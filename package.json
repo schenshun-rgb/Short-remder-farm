@@ -1,0 +1,1 @@
+{"dependencies":{"playwright-core":"^1.63.0"},"description":"GitHub Actions render farm for the RicksClips-style Shorts pipeline. Test video: Yawn (2,434 frames). Scene code only — no video or audio in this repo.","name":"shorts-render-farm","private":true,"version":"1.0.0"}
