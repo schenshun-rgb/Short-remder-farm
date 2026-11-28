@@ -1,5 +1,5 @@
 # DRAFT — untested. Render farm for the RicksClips-style Shorts pipeline.
-# Splits one video's frames across 10 GitHub Actions runners.
+# Splits one video's frames across 20 GitHub Actions runners.
 # Each job renders its own frame range with the existing render.mjs
 # (no renderer change needed) and uploads its frames as an artifact.
 # Captions + finish.sh still run locally after downloading the shards.
@@ -18,7 +18,7 @@
 #
 # Trigger: Actions tab -> "Render farm" -> Run workflow, enter total frames
 # (e.g. 2434 for Yawn). After the run: `gh run download <run-id>`,
-# merge the 10 shard folders into frames/, then run captions.py,
+# merge the 20 shard folders into frames/, then run captions.py,
 # hold_captions.py and finish.sh locally as usual.
 name: render-farm
 
@@ -29,20 +29,18 @@ on:
         description: "Total frames in this video (e.g. 2434)"
         required: true
         default: "2434"
-      # NOTE: shard count is fixed at 10 — the matrix below is a literal
-      # [0..9] list, and GitHub cannot build a matrix from an input
+      # NOTE: shard count is fixed at 20 — the matrix below is a literal
+      # [0..19] list, and GitHub cannot build a matrix from an input
       # without a separate job. An editable "shards" input was removed
-      # on 2026-11-27 after review: entering e.g. 20 would split the
-      # frames into 20 ranges but only run shards 0-9, silently
-      # never rendering the second half while reporting success.
+      # on 2026-11-27 after review.
 
 jobs:
   render:
     runs-on: ubuntu-latest
     strategy:
-      fail-fast: false # one dead shard must not kill the other nine
+      fail-fast: false # one dead shard must not kill the other nineteen
       matrix:
-        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
     steps:
       - uses: actions/checkout@v4
 
@@ -67,7 +65,7 @@ jobs:
       - name: Render this shard's frames
         env:
           TOTAL: ${{ inputs.total_frames }}
-          SHARDS: 10 # must match the matrix list below — see note at top
+          SHARDS: 20 # must match the matrix list below — see note at top
           SHARD: ${{ matrix.shard }}
         run: |
           # Chromium's path differs per install; find it instead of hard-coding
