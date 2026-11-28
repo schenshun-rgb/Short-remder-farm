@@ -47,3 +47,21 @@ export const blinkAt = (f, seed) => { const per = 38 + (seed * 17) % 31, ph = (f
 export const walk = (f, f0, speed = 1.1, stride = 0.8) => { const t = Math.max(0, f - f0) / 30; return { dist: t * speed, phase: (t * speed / (2 * stride)) % 1 }; };
 /** Round values used in card keys so canvas redraws happen only when the pose visibly changes. */
 export const q = (x, n = 2) => Math.round(x * 10 ** n) / 10 ** n;
+
+/** ---- RicksClips framing (measured 2026-11-28, see RICKSCLIPS_GAP_ANALYSIS.md) ----
+ *  Hero fill targets (% of frame height): MS 55-65, CU face 80+, WS establishing 20-30.
+ *  frameFor(charH, frac, fov): camera distance (m) that makes a character of
+ *  DRAWN height charH (m) fill `frac` of the frame height at vertical fov `fov` (deg).
+ *  NOTE: the card is 2.25 m tall but the drawing occupies ~78% of it, so an adult's
+ *  drawn height is ~1.75 m — pass 1.75, not 2.25.
+ *  Example: frameFor(1.75, 0.60, 34) = 4.8 m for a medium shot;
+ *  frameFor(1.75, 0.85, 30) = 3.8 m for a close-up.
+ *  Old videos shot at 6-9.5 m (hero ~35-40%); the refs sit at ~4.4-5.2 m for a
+ *  medium (hero ~55%). Always aim the look point at chest height (~1.3 m) so
+ *  the head lands in the upper third. */
+export const frameFor = (charH, frac, fov) => (charH / frac) / (2 * Math.tan(fov * Math.PI / 360));
+export const SHOT_SCALE = {
+  CU: { frac: 0.85, fov: 30 },   // close-up: face fills the frame, hard edge-crop is fine
+  MS: { frac: 0.60, fov: 34 },   // medium: the default dialogue shot, hero 55-65%
+  WS: { frac: 0.25, fov: 42 },   // wide: establishing only, hero small on purpose
+};

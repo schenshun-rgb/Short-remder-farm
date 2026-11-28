@@ -1083,15 +1083,15 @@ const hatOn = (p, o, hp, H, cx, hc, light, seed, facing, side)=>{
 };
 const BUILD = {
     adult: {
-        a: 118,
+        a: 128,
         torso: 1.1,
-        legs: 1.4,
+        legs: 1.25,
         tw: 0.8
     },
     stout: {
-        a: 118,
+        a: 128,
         torso: 1.15,
-        legs: 1.32,
+        legs: 1.2,
         tw: 0.92
     },
     kid: {

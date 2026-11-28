@@ -11,6 +11,9 @@ const STEEL = "#aeb6bf", BRASS = "#d9a845", LEATHER = "#7a4a2a";
 export const OUTFITS = {
   // --- Heart-race cast (our own designs) ---
   hero: { tunic: "#2f4a6b", skin: SKIN, hair: "#2b211c" },
+  // --- Discount-buys (#7) cast (our own designs) ---
+  shopper: { tunic: "#2f7f6b", skin: SKIN, hair: "#2b211c" }, // teal hoodie, the everyday shopper (hero)
+  clerk: { tunic: "#c25a3a", skin: "#f5c9a0", cap: "#2f4a6b", apron: "#d8c9a6" }, // store clerk
   // --- Rich-feel-poor (#6) cast (our own designs) ---
   rich: { tunic: "#23283a", skin: SKIN, hair: "#1e1714" }, // black suit, the rich hero
   gold: { tunic: "#8a6a1a", skin: "#f5c9a0", hair: "#2b211c" }, // gold suit, the richest neighbour
@@ -85,8 +88,8 @@ export const romanFront = (p, key, opts = {}) => {
   const { expr = "neutral", blink = 0, look = 0, facing = 0, seed = 3, L = "hang", R = O.spear ? "spear" : "hang", tilt = 0, headTilt = 0,
     bob = 0, nohelmet = false, light = rad(-120), web = false, step = 0 } = opts;
   const lid = lidOf(blink), skin = O.skin ?? SKIN;
-  const H = headBlob(seed, 118, facing), W = 2 * H.a, HH = 2 * H.b, u = W / 100;
-  const torsoL = O.stout ? 1.12 : 1.08, legsL = 1.38, sole = 975;
+  const H = headBlob(seed, 128, facing), W = 2 * H.a, HH = 2 * H.b, u = W / 100;
+  const torsoL = O.stout ? 1.12 : 1.08, legsL = 1.25, sole = 975;
   const torsoBot = sole - legsL * HH - bob * HH, chin = torsoBot - torsoL * HH, hc = chin - H.b, hipY = torsoBot - 0.12 * HH;
   const thick = thickAngle(light), ow = 5 * u, cx = 300;
   const legCol = mix(O.tunic, INK, 0.62), armCol = mix(O.tunic, INK, 0.5);
@@ -246,7 +249,7 @@ export const romanFront = (p, key, opts = {}) => {
 
 /** loose helmet prop card (lifted off the old soldier) */
 export const helmetCard = (p) => {
-  const H = headBlob(3, 118, 0), u = 2 * H.a / 100, hc = 560, light = rad(-120), thick = thickAngle(light), ow = 5 * u;
+  const H = headBlob(3, 128, 0), u = 2 * H.a / 100, hc = 560, light = rad(-120), thick = thickAngle(light), ow = 5 * u;
   galea(p, H, 300, hc, light, thick, ow, true, u);
   const bandY = hc - H.b * 0.42, bp = ellPts(300, bandY, H.a * 1.05, H.b * 0.66, 180, 360, 0, 48);
   // dark inside visible from below
@@ -312,7 +315,7 @@ export const fxSaleSign = (p) => {
   p.stroke([[300, 620], [300, 700]], 12, "#5a3b2a");
 };
 
-export const headCenter = (seed = 3) => { const H = headBlob(seed, 118, 0), HH = 2 * H.b; return 975 - 1.38 * HH - 1.08 * HH - H.b; };
+export const headCenter = (seed = 3) => { const H = headBlob(seed, 128, 0), HH = 2 * H.b; return 975 - 1.25 * HH - 1.08 * HH - H.b; };
 
 // ---------------- Heart-race FX cards (our own designs) ----------------
 /** pulsing red heart (card scale is animated by the shot, this just draws it) */
@@ -1042,5 +1045,156 @@ export const fxPayRiseBig = (p) => {
   g.strokeText("PAY RISE", 300, 610); g.fillStyle = "#2b2b33"; g.fillText("PAY RISE", 300, 610);
   g.font = "900 92px Arial Black, Arial";
   g.strokeText("x3", 300, 700); g.fillStyle = "#c9a227"; g.fillText("x3", 300, 700);
+  g.restore();
+};
+
+// ---------------- Discount-buys (#7) FX cards ----------------
+/** big price tag: "$100" crossed out in red, "$50" in green below. k 0..1 animates the cross-out + $50. Drawn at design (300, 500). */
+export const fxAnchorTag = (p, k = 1) => {
+  const g = p.g; g.save();
+  p.poly([[110, 360], [490, 360], [490, 640], [110, 640]], "#f2e8cf", 12);
+  p.poly([[110, 360], [490, 360], [490, 640], [110, 640]], null, 8);
+  p.ell(140, 500, 14, 14, "#c0302c", 6);
+  g.font = "900 64px Arial Black, Arial"; g.textAlign = "center"; g.textBaseline = "middle";
+  g.lineWidth = 9; g.lineJoin = "round"; g.strokeStyle = "#241726";
+  g.strokeText("$100", 300, 440); g.fillStyle = "#8a8078"; g.fillText("$100", 300, 440);
+  if (k > 0.05) { // red cross-out line grows with k
+    g.strokeStyle = "#c0302c"; g.lineWidth = 12; g.lineCap = "round";
+    g.beginPath(); g.moveTo(190, 440 - 40 * k); g.lineTo(190 + 220 * k, 440 + 40 * k); g.stroke();
+  }
+  if (k > 0.5) {
+    g.font = "900 84px Arial Black, Arial";
+    g.strokeText("$50", 300, 560); g.fillStyle = "#3f8a4a"; g.fillText("$50", 300, 560);
+  }
+  g.restore();
+};
+/** red starburst sale sign: "50% OFF". Drawn centred at design (300, 500). */
+export const fxSaleBurst = (p) => {
+  const g = p.g; g.save();
+  g.translate(300, 500);
+  g.beginPath();
+  for (let i = 0; i < 24; i++) {
+    const r = i % 2 ? 150 : 210, a = (i / 24) * Math.PI * 2;
+    if (i === 0) g.moveTo(Math.cos(a) * r, Math.sin(a) * r); else g.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+  }
+  g.closePath();
+  g.fillStyle = "#c0302c"; g.fill(); g.lineWidth = 10; g.lineJoin = "round"; g.strokeStyle = "#241726"; g.stroke();
+  g.font = "900 92px Arial Black, Arial"; g.textAlign = "center"; g.textBaseline = "middle";
+  g.lineWidth = 10; g.strokeStyle = "#241726";
+  g.strokeText("50%", 0, -30); g.fillStyle = "#ffffff"; g.fillText("50%", 0, -30);
+  g.font = "900 64px Arial Black, Arial";
+  g.strokeText("OFF", 0, 55); g.fillStyle = "#ffe98a"; g.fillText("OFF", 0, 55);
+  g.restore();
+};
+/** experiment chart: CALCULATOR bar (green, 68) vs JACKET bar (red, 29). k 0..1 grows the bars. */
+export const fxBarChart68 = (p, k = 1) => {
+  const g = p.g; g.save();
+  p.poly([[60, 180], [540, 180], [540, 820], [60, 820]], "#f7f1de", 12);
+  p.poly([[60, 180], [540, 180], [540, 820], [60, 820]], null, 8);
+  g.font = "900 40px Arial Black, Arial"; g.textAlign = "center"; g.textBaseline = "middle";
+  g.lineWidth = 9; g.lineJoin = "round"; g.strokeStyle = "#241726";
+  g.strokeText("WHO DRIVES", 300, 240); g.fillStyle = "#2b2b33"; g.fillText("WHO DRIVES", 300, 240);
+  g.strokeText("ACROSS TOWN?", 300, 290); g.fillStyle = "#2b2b33"; g.fillText("ACROSS TOWN?", 300, 290);
+  // calculator bar: 68 of 100 (green, tall) vs jacket bar: 29 of 100 (red, short)
+  const h1 = 300 * k, h2 = 128 * k;
+  g.fillStyle = "#3f8a4a"; g.fillRect(140, 660 - h1, 120, h1);
+  g.fillStyle = "#c0302c"; g.fillRect(340, 660 - h2, 120, h2);
+  g.strokeStyle = "#241726"; g.lineWidth = 7; g.strokeRect(140, 660 - h1, 120, h1); g.strokeRect(340, 660 - h2, 120, h2);
+  g.font = "900 56px Arial Black, Arial";
+  if (k > 0.6) { g.strokeText("68", 200, 620 - h1); g.fillStyle = "#3f8a4a"; g.fillText("68", 200, 620 - h1); }
+  if (k > 0.6) { g.strokeText("29", 400, 620 - h2); g.fillStyle = "#a32e2e"; g.fillText("29", 400, 620 - h2); }
+  g.font = "900 30px Arial Black, Arial";
+  g.strokeText("$15 CALC.", 200, 700); g.fillStyle = "#3f8a4a"; g.fillText("$15 CALC.", 200, 700);
+  g.strokeText("$125 JACKET", 400, 700); g.fillStyle = "#a32e2e"; g.fillText("$125 JACKET", 400, 700);
+  g.font = "900 34px Arial Black, Arial";
+  g.strokeText("SAME $5 SAVING", 300, 775); g.fillStyle = "#a32e2e"; g.fillText("SAME $5 SAVING", 300, 775);
+  g.restore();
+};
+/** red countdown sign: "ONLY TODAY" + big "3 LEFT". Drawn centred at design (300, 500). */
+export const fxCountdown = (p) => {
+  const g = p.g; g.save();
+  p.poly([[80, 380], [520, 380], [520, 640], [80, 640]], "#c0302c", 12);
+  p.poly([[80, 380], [520, 380], [520, 640], [80, 640]], null, 8);
+  g.font = "900 56px Arial Black, Arial"; g.textAlign = "center"; g.textBaseline = "middle";
+  g.lineWidth = 9; g.lineJoin = "round"; g.strokeStyle = "#241726";
+  g.strokeText("ONLY TODAY", 300, 455); g.fillStyle = "#ffffff"; g.fillText("ONLY TODAY", 300, 455);
+  g.font = "900 84px Arial Black, Arial";
+  g.strokeText("3 LEFT", 300, 555); g.fillStyle = "#ffe98a"; g.fillText("3 LEFT", 300, 555);
+  g.restore();
+};
+/** wooden sign: "TRANSACTION" / "UTILITY". Drawn centred at design (300, 500). */
+export const fxUtilitySign = (p) => {
+  const g = p.g; g.save();
+  p.poly([[70, 400], [530, 400], [530, 620], [70, 620]], "#7a5434", 12);
+  p.poly([[70, 400], [530, 400], [530, 620], [70, 620]], null, 8);
+  g.font = "900 46px Arial Black, Arial"; g.textAlign = "center"; g.textBaseline = "middle";
+  g.lineWidth = 9; g.lineJoin = "round"; g.strokeStyle = "#241726";
+  g.strokeText("TRANSACTION", 300, 465); g.fillStyle = "#ffe98a"; g.fillText("TRANSACTION", 300, 465);
+  g.strokeText("UTILITY", 300, 545); g.fillStyle = "#ffffff"; g.fillText("UTILITY", 300, 545);
+  g.restore();
+};
+/** thought bubble: "WOULD I BUY" / "THIS AT FULL" / "PRICE?" — the test. Drawn centred at design (300, 450). */
+export const fxTestBubble = (p) => {
+  const g = p.g; g.save();
+  p.ell(300, 440, 220, 130, "#ffffff", 8);
+  p.ell(180, 610, 26, 26, "#ffffff", 6);
+  p.ell(140, 670, 16, 16, "#ffffff", 6);
+  g.font = "900 36px Arial Black, Arial"; g.textAlign = "center"; g.textBaseline = "middle";
+  g.lineWidth = 7; g.lineJoin = "round"; g.strokeStyle = "#241726";
+  g.strokeText("WOULD I BUY", 300, 395); g.fillStyle = "#2b2b33"; g.fillText("WOULD I BUY", 300, 395);
+  g.strokeText("THIS AT FULL", 300, 445); g.fillStyle = "#2b2b33"; g.fillText("THIS AT FULL", 300, 445);
+  g.strokeText("PRICE?", 300, 495); g.fillStyle = "#a32e2e"; g.fillText("PRICE?", 300, 495);
+  g.restore();
+};
+/** receipt: "RECEIPT" + item lines + "TOTAL $50" + "NEED? NO". Drawn at design (300, 650). */
+export const fxReceipt = (p) => {
+  const g = p.g; g.save();
+  p.poly([[190, 420], [410, 420], [410, 800], [190, 800]], "#f7f1de", 10);
+  p.poly([[190, 420], [410, 420], [410, 800], [190, 800]], null, 6);
+  // zigzag bottom edge
+  g.fillStyle = "#f7f1de";
+  g.beginPath(); g.moveTo(190, 800);
+  for (let x = 190; x <= 410; x += 22) g.lineTo(x + 11, 822), g.lineTo(x + 22, 800);
+  g.closePath(); g.fill();
+  g.font = "900 34px Arial Black, Arial"; g.textAlign = "center"; g.textBaseline = "middle";
+  g.lineWidth = 7; g.lineJoin = "round"; g.strokeStyle = "#241726";
+  g.strokeText("RECEIPT", 300, 470); g.fillStyle = "#2b2b33"; g.fillText("RECEIPT", 300, 470);
+  g.font = "900 26px Arial Black, Arial";
+  g.strokeText("JACKET....$50", 300, 530); g.fillStyle = "#2b2b33"; g.fillText("JACKET....$50", 300, 530);
+  g.strokeText("SHOES....$40", 300, 575); g.fillStyle = "#2b2b33"; g.fillText("SHOES....$40", 300, 575);
+  g.strokeText("HAT........$25", 300, 620); g.fillStyle = "#2b2b33"; g.fillText("HAT........$25", 300, 620);
+  g.font = "900 36px Arial Black, Arial";
+  g.strokeText("TOTAL $115", 300, 685); g.fillStyle = "#a32e2e"; g.fillText("TOTAL $115", 300, 685);
+  g.font = "900 30px Arial Black, Arial";
+  g.strokeText("NEED? NO", 300, 740); g.fillStyle = "#a32e2e"; g.fillText("NEED? NO", 300, 740);
+  g.restore();
+};
+/** open book: "MENTAL" / "ACCOUNTING" + "THALER 1985". Drawn at design (300, 500). */
+export const fxBookThaler = (p) => {
+  const g = p.g; g.save();
+  p.poly([[90, 400], [300, 340], [510, 400], [510, 640], [300, 580], [90, 640]], "#f7f1de", 10);
+  p.stroke([[300, 340], [300, 580]], 6, "#c9b896");
+  g.font = "900 44px Arial Black, Arial"; g.textAlign = "center"; g.textBaseline = "middle";
+  g.lineWidth = 8; g.lineJoin = "round"; g.strokeStyle = "#241726";
+  g.strokeText("MENTAL", 195, 450); g.fillStyle = "#2b2b33"; g.fillText("MENTAL", 195, 450);
+  g.strokeText("ACCOUNT-", 195, 505); g.fillStyle = "#2b2b33"; g.fillText("ACCOUNT-", 195, 505);
+  g.strokeText("ING", 195, 555); g.fillStyle = "#2b2b33"; g.fillText("ING", 195, 555);
+  g.font = "900 30px Arial Black, Arial";
+  g.strokeText("THALER", 405, 450); g.fillStyle = "#a32e2e"; g.fillText("THALER", 405, 450);
+  g.strokeText("1985", 405, 495); g.fillStyle = "#a32e2e"; g.fillText("1985", 405, 495);
+  g.strokeStyle = "#8a8078"; g.lineWidth = 6;
+  for (let i = 0; i < 3; i++) { g.beginPath(); g.moveTo(340, 540 + i * 28); g.lineTo(470, 540 + i * 28); g.stroke(); }
+  g.restore();
+};
+/** wooden sign: "ANCHOR" — the first price. Drawn centred at design (300, 500). */
+export const fxAnchorSign = (p) => {
+  const g = p.g; g.save();
+  p.poly([[90, 400], [510, 400], [510, 620], [90, 620]], "#7a5434", 12);
+  p.poly([[90, 400], [510, 400], [510, 620], [90, 620]], null, 8);
+  g.font = "900 64px Arial Black, Arial"; g.textAlign = "center"; g.textBaseline = "middle";
+  g.lineWidth = 9; g.lineJoin = "round"; g.strokeStyle = "#241726";
+  g.strokeText("ANCHOR", 300, 470); g.fillStyle = "#ffe98a"; g.fillText("ANCHOR", 300, 470);
+  g.font = "900 40px Arial Black, Arial";
+  g.strokeText("FIRST PRICE", 300, 550); g.fillStyle = "#ffffff"; g.fillText("FIRST PRICE", 300, 550);
   g.restore();
 };

@@ -86,6 +86,65 @@ export function dirt(seed = 7) {
   for (let i = 0; i < 300; i++) { g.fillStyle = hsl(30 + r() * 10, 25, 40 + r() * 25, .6); g.beginPath(); g.ellipse(r() * 512, r() * 512, 3 + r() * 14, 2 + r() * 8, r() * 3, 0, 7); g.fill(); }
   return c;
 }
+/** gravel ballast: individual stones with varied tone, size and shadow (Ref-1 railroad).
+ *  Tile it small (tbox t ~0.5-1) so the stones read at frame scale. */
+export function gravel(seed = 11) {
+  const [c, g] = cv(512, 512), r = rng(seed);
+  g.fillStyle = '#5a5148'; g.fillRect(0, 0, 512, 512);
+  for (let i = 0; i < 260; i++) {
+    const x = r() * 512, y = r() * 512, rx = 8 + r() * 22, ry = rx * (0.6 + r() * 0.4), L = 32 + r() * 34, H = 20 + r() * 30;
+    g.fillStyle = hsl(H, 12 + r() * 14, L - 10, .9); g.beginPath(); g.ellipse(x + 2, y + 3, rx, ry, r() * 3, 0, 7); g.fill();
+    g.fillStyle = hsl(H, 14 + r() * 14, L, .95); g.beginPath(); g.ellipse(x, y, rx, ry, r() * 3, 0, 7); g.fill();
+    g.fillStyle = hsl(H, 12, L + 14, .5); g.beginPath(); g.ellipse(x - rx * 0.25, y - ry * 0.3, rx * 0.4, ry * 0.35, 0, 0, 7); g.fill();
+  }
+  return c;
+}
+/** cobblestone street: rounded stones in rows with dark mortar gaps and per-stone tone. */
+export function cobble(seed = 12) {
+  const [c, g] = cv(512, 512), r = rng(seed);
+  g.fillStyle = '#3a352f'; g.fillRect(0, 0, 512, 512);
+  const rows = 8, cols = 8, w = 512 / cols, h = 512 / rows;
+  for (let row = 0; row < rows; row++) for (let col = -1; col <= cols; col++) {
+    const x = col * w + (row % 2) * w / 2, y = row * h, L = 48 + r() * 22, H = 30 + r() * 20;
+    g.fillStyle = hsl(H, 10 + r() * 10, L); g.beginPath(); g.roundRect(x + 4, y + 4, w - 8, h - 8, 12); g.fill();
+    g.fillStyle = hsl(H, 10, L + 12, .55); g.fillRect(x + 8, y + 7, w - 18, 6);
+    g.fillStyle = hsl(H, 10, L - 14, .5); g.fillRect(x + 8, y + h - 12, w - 16, 5);
+  }
+  return c;
+}
+/** layered canyon rock: horizontal strata bands with per-band hue/light and thin dark seams (Ref-1).
+ *  Use on tall cliff faces; the bands read as depth even from far away. */
+export function strata(seed = 13) {
+  const [c, g] = cv(512, 512), r = rng(seed);
+  const bands = [ // [hue, sat, light] per band, top -> bottom
+    [28, 55, 62], [18, 70, 52], [32, 60, 66], [12, 65, 45], [26, 58, 58], [8, 60, 42], [30, 52, 64], [16, 62, 48]];
+  let y = 0;
+  while (y < 512) {
+    const bh = 34 + r() * 40, b = bands[(r() * bands.length) | 0];
+    g.fillStyle = hsl(b[0] + r() * 6 - 3, b[1], b[2] + r() * 8 - 4); g.fillRect(0, y, 512, bh);
+    for (let k = 0; k < 26; k++) { g.fillStyle = hsl(b[0], b[1], b[2] - 12 - r() * 10, .5); g.beginPath(); g.ellipse(r() * 512, y + r() * bh, 4 + r() * 18, 2 + r() * 5, 0, 0, 7); g.fill(); }
+    g.fillStyle = 'rgba(20,8,4,.85)'; g.fillRect(0, y + bh - 3, 512, 3);
+    g.fillStyle = hsl(b[0], b[1], b[2] + 14, .45); g.fillRect(0, y + 2, 512, 4);
+    y += bh;
+  }
+  return c;
+}
+/** fine grain / mottling: overlay on any flat colour so no surface stays a flat plane.
+ *  mottle(baseCanvas, seed, amt) returns a new canvas with subtle light/dark speckle. */
+export function mottle(c0, seed = 14, amt = 1) {
+  const [c, g] = cv(c0.width, c0.height), r = rng(seed); g.drawImage(c0, 0, 0);
+  for (let i = 0; i < 900 * amt; i++) {
+    g.fillStyle = r() < 0.5 ? `rgba(0,0,0,${.04 + r() * .08})` : `rgba(255,255,255,${.03 + r() * .06})`;
+    g.beginPath(); g.ellipse(r() * c.width, r() * c.height, 2 + r() * 9, 1 + r() * 6, r() * 3, 0, 7); g.fill();
+  }
+  return c;
+}
+/** flat colour -> textured canvas: use for any material that would otherwise be a
+ *  bare toon({color}). Keeps the hue, kills the flatness (gap 2). */
+export function texFlat(col, seed = 15) {
+  const [c, g] = cv(256, 256); g.fillStyle = col; g.fillRect(0, 0, 256, 256);
+  return mottle(c, seed, 1.2);
+}
 export function plaster(seed = 8, hue = 40) {
   const [c, g] = cv(256, 256), r = rng(seed);
   g.fillStyle = hsl(hue, 40, 86); g.fillRect(0, 0, 256, 256);
