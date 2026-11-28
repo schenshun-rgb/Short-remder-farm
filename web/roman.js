@@ -1345,3 +1345,124 @@ export const fxLongBeam = (p, k = 1, label = "MUCH MORE AIR") => {
   g.strokeText("BLUE SCATTERS OUT", 300, 620); g.fillStyle = "#3f80d4"; g.fillText("BLUE SCATTERS OUT", 300, 620);
   g.restore();
 };
+/** H2O molecule: bent shape — big red oxygen, two small white hydrogens at ~104 deg, + on H, - on O. */
+export const fxMolecule = (p) => {
+  const g = p.g; g.save();
+  p.poly([[90, 300], [510, 300], [510, 720], [90, 720]], "#f7f1de", 10);
+  p.poly([[90, 300], [510, 300], [510, 720], [90, 720]], null, 6);
+  // bent arms: O at centre, H up-left and up-right
+  p.stroke([[300, 520], [205, 400]], 14, "#8a8078");
+  p.stroke([[300, 520], [395, 400]], 14, "#8a8078");
+  p.ell(205, 395, 52, 52, "#ffffff", 10);
+  p.ell(395, 395, 52, 52, "#ffffff", 10);
+  p.ell(300, 530, 82, 82, "#d2372f", 10);
+  g.font = "900 44px Arial Black, Arial"; g.textAlign = "center"; g.textBaseline = "middle";
+  g.lineWidth = 7; g.lineJoin = "round"; g.strokeStyle = "#241726";
+  g.strokeText("+", 205, 395); g.fillStyle = "#2b2b33"; g.fillText("+", 205, 395);
+  g.strokeText("+", 395, 395); g.fillStyle = "#2b2b33"; g.fillText("+", 395, 395);
+  g.font = "900 52px Arial Black, Arial";
+  g.strokeText("–", 300, 530); g.fillStyle = "#ffffff"; g.fillText("–", 300, 530);
+  g.font = "900 34px Arial Black, Arial";
+  g.strokeText("H2O", 300, 340); g.fillStyle = "#2b2b33"; g.fillText("H2O", 300, 340);
+  g.font = "900 30px Arial Black, Arial";
+  g.strokeText("BENT LIKE A", 300, 650); g.fillStyle = "#2b2b33"; g.fillText("BENT LIKE A", 300, 650);
+  g.strokeText("BOOMERANG", 300, 690); g.fillStyle = "#2b2b33"; g.fillText("BOOMERANG", 300, 690);
+  g.restore();
+};
+/** hexagonal ice lattice: open honeycomb of linked molecules, big empty holes. k 0..1 = links drawn in. */
+export const fxLattice = (p, k = 1) => {
+  const g = p.g; g.save();
+  p.poly([[90, 300], [510, 300], [510, 720], [90, 720]], "#e8f2fb", 10);
+  p.poly([[90, 300], [510, 300], [510, 720], [90, 720]], null, 6);
+  // hex grid centres
+  const hex = (cx, cy, r) => { const pts = []; for (let i = 0; i < 6; i++) { const a = Math.PI / 6 + i * Math.PI / 3; pts.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]); } return pts; };
+  const centres = [[210, 420], [330, 420], [270, 500], [390, 500], [210, 580], [330, 580]];
+  const n = Math.floor(k * centres.length);
+  for (let i = 0; i < n; i++) {
+    const [cx, cy] = centres[i];
+    p.stroke([...hex(cx, cy, 58), hex(cx, cy, 58)[0]], 10, "#3f80d4");
+    p.ell(cx, cy, 22, 22, "#d2372f", 6);
+  }
+  // dotted hand-hold lines between neighbouring oxygens
+  g.setLineDash([10, 10]);
+  for (let i = 0; i < n - 1; i++) p.stroke([centres[i], centres[i + 1]], 6, "#8a8078");
+  g.setLineDash([]);
+  g.font = "900 32px Arial Black, Arial"; g.textAlign = "center"; g.textBaseline = "middle";
+  g.lineWidth = 7; g.lineJoin = "round"; g.strokeStyle = "#241726";
+  g.strokeText("OPEN HONEYCOMB", 300, 340); g.fillStyle = "#2b2b33"; g.fillText("OPEN HONEYCOMB", 300, 340);
+  g.font = "900 28px Arial Black, Arial";
+  g.strokeText("FULL OF EMPTY SPACE", 300, 670); g.fillStyle = "#3f80d4"; g.fillText("FULL OF EMPTY SPACE", 300, 670);
+  g.restore();
+};
+/** density bars: WATER 1000 (tall) vs ICE 917 (shorter), 9% lighter. k 0..1 = ice bar grows. */
+export const fxDensity = (p, k = 1) => {
+  const g = p.g; g.save();
+  p.poly([[90, 300], [510, 300], [510, 720], [90, 720]], "#f7f1de", 10);
+  p.poly([[90, 300], [510, 300], [510, 720], [90, 720]], null, 6);
+  p.stroke([[120, 660], [480, 660]], 6, "#8a8078");
+  p.poly([[150, 400], [260, 400], [260, 660], [150, 660]], "#3f80d4", 8);
+  const ih = 30 + k * 230;
+  p.poly([[340, 660 - ih], [450, 660 - ih], [450, 660], [340, 660]], "#bfe8ff", 8);
+  g.font = "900 32px Arial Black, Arial"; g.textAlign = "center"; g.textBaseline = "middle";
+  g.lineWidth = 7; g.lineJoin = "round"; g.strokeStyle = "#241726";
+  g.strokeText("WATER", 205, 360); g.fillStyle = "#3f80d4"; g.fillText("WATER", 205, 360);
+  g.strokeText("1000", 205, 440); g.fillStyle = "#2b2b33"; g.fillText("1000", 205, 440);
+  g.strokeText("ICE", 395, 360); g.fillStyle = "#5a8ab8"; g.fillText("ICE", 395, 360);
+  g.strokeText("917", 395, 440); g.fillStyle = "#2b2b33"; g.fillText("917", 395, 440);
+  if (k > 0.7) {
+    g.font = "900 44px Arial Black, Arial";
+    g.strokeText("9% LIGHTER", 300, 700); g.fillStyle = "#d2372f"; g.fillText("9% LIGHTER", 300, 700);
+  }
+  g.restore();
+};
+/** thermometer: mercury stops at 4 deg, the heaviest point. */
+export const fxThermo = (p) => {
+  const g = p.g; g.save();
+  p.poly([[90, 300], [510, 300], [510, 720], [90, 720]], "#f7f1de", 10);
+  p.poly([[90, 300], [510, 300], [510, 720], [90, 720]], null, 6);
+  // tube + bulb
+  p.poly([[270, 340], [330, 340], [330, 580], [270, 580]], "#ffffff", 8);
+  p.ell(300, 610, 62, 62, "#d2372f", 8);
+  p.poly([[282, 580], [318, 580], [318, 460], [282, 460]], "#d2372f", 0);
+  p.ell(300, 460, 18, 18, "#d2372f", 0);
+  // ticks
+  for (let i = 0; i < 5; i++) p.stroke([[330, 380 + i * 40], [360, 380 + i * 40]], 6, "#241726");
+  g.font = "900 40px Arial Black, Arial"; g.textAlign = "center"; g.textBaseline = "middle";
+  g.lineWidth = 7; g.lineJoin = "round"; g.strokeStyle = "#241726";
+  g.strokeText("4°C", 420, 460); g.fillStyle = "#d2372f"; g.fillText("4°C", 420, 460);
+  g.font = "900 32px Arial Black, Arial";
+  g.strokeText("HEAVIEST", 300, 340); g.fillStyle = "#2b2b33"; g.fillText("HEAVIEST", 300, 340);
+  g.strokeText("WATER", 300, 690); g.fillStyle = "#2b2b33"; g.fillText("WATER", 300, 690);
+  g.restore();
+};
+/** "WHAT IF ICE SANK?" — arrow down into dark water. */
+export const fxSink = (p) => {
+  const g = p.g; g.save();
+  p.poly([[90, 300], [510, 300], [510, 470], [90, 470]], "#bfe8ff", 8);
+  p.poly([[90, 470], [510, 470], [510, 720], [90, 720]], "#1e3a5a", 8);
+  // ice cube sinking to the dark bottom
+  p.poly([[240, 620], [360, 620], [360, 700], [240, 700]], "#bfe8ff", 8);
+  p.poly([[240, 620], [360, 620], [360, 700], [240, 700]], null, 5);
+  // down arrow
+  p.stroke([[300, 500], [300, 600]], 16, "#ffffff");
+  p.poly([[270, 570], [330, 570], [300, 610]], "#ffffff", 6);
+  g.font = "900 32px Arial Black, Arial"; g.textAlign = "center"; g.textBaseline = "middle";
+  g.lineWidth = 7; g.lineJoin = "round"; g.strokeStyle = "#241726";
+  g.strokeText("WHAT IF ICE SANK?", 300, 350); g.fillStyle = "#2b2b33"; g.fillText("WHAT IF ICE SANK?", 300, 350);
+  g.strokeText("FROZEN FROM", 300, 430); g.fillStyle = "#ffffff"; g.fillText("FROZEN FROM", 300, 430);
+  g.restore();
+};
+/** clink burst: star rays + two ice cubes, "CLINK!" */
+export const fxClink = (p) => {
+  const g = p.g; g.save();
+  for (let i = 0; i < 10; i++) {
+    const a = i * Math.PI / 5;
+    p.stroke([[300 + Math.cos(a) * 60, 500 + Math.sin(a) * 60], [300 + Math.cos(a) * 150, 500 + Math.sin(a) * 150]], 10, "#e8a13a");
+  }
+  p.poly([[230, 440], [310, 440], [310, 540], [230, 540]], "#bfe8ff", 8);
+  p.poly([[330, 470], [400, 470], [400, 560], [330, 560]], "#bfe8ff", 8);
+  g.font = "900 56px Arial Black, Arial"; g.textAlign = "center"; g.textBaseline = "middle";
+  g.lineWidth = 8; g.lineJoin = "round"; g.strokeStyle = "#241726";
+  g.strokeText("CLINK!", 300, 350); g.fillStyle = "#e8a13a"; g.fillText("CLINK!", 300, 350);
+  g.restore();
+};

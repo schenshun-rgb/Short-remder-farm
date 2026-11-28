@@ -1,73 +1,60 @@
-// Shot plan for "Why Is the Sky Blue, Not Green?" (#8) — timed to voice.mp3 (88.19 s, 30 fps).
-// Narration: Brian v1 take cut at sentence boundaries (rainbow list, "something strange happens",
-// "Three reasons." removed). Phrases: 0 "Look up." 0.00-0.41 | 1 "The sky is blue." 0.94-1.83 |
-// 2 "But why blue, and not green?" 2.40-3.85 | 3 "Sunlight looks white." 4.38-5.50 |
-// 4 "But white light is a crowd." 6.05-7.52 | 5 "It is every colour," 7.97-9.00 |
-// 6 "travelling together." 9.45-10.35 | 7 "And the air is full of tiny molecules," 11.06-12.94 |
-// 8 "far too small to see." 13.29-14.60 | 9 "Nitrogen," 15.15-15.86 | 10 "oxygen," 16.00-16.70 |
-// 11 "billions of them," 16.88-17.72 | 12 "floating above your head." 18.01-19.14 |
-// 13 "When sunlight hits them," 19.64-21.09 | 14 "the molecules scatter the light," 21.39-22.88 |
-// 15 "bouncing it in every direction." 23.20-24.52 | 16 "But they do not scatter every colour equally." 25.10-27.18 |
-// 17 "Blue light is scattered about four and a half times more strongly than red." 27.85-31.33 |
-// 18 "Think of it like waves hitting a crowd." 31.90-33.77 | 19 "The short," 34.27-34.74 |
-// 20 "fast waves trip and tumble everywhere." 34.87-37.21 | 21 "The long, slow waves slip straight through." 37.76-40.12 |
-// 22 "So blue light bounces around the sky," 40.66-43.19 | 23 "and reaches your eyes from every direction." 43.54-45.46 |
-// 24 "That is why the sky looks blue." 46.15-47.59 | 25 "But wait." 48.13-48.49 |
-// 26 "Violet scatters even more than blue." 49.10-51.13 | 27 "So why is the sky not violet?" 51.93-53.54 |
-// 28 "The Sun gives off less violet light." 54.27-56.19 | 29 "Your eyes are less sensitive to violet." 56.88-58.59 |
-// 30 "And some violet is absorbed, high in the air." 59.17-61.54 |
-// 31 "Near the horizon, the sky looks pale," 62.33-64.30 | 32 "almost white." 64.67-65.44 |
-// 33 "That light has crossed much more air," 66.06-67.92 | 34 "so most of the blue has already been scattered away." 68.28-70.60 |
-// 35 "At sunset, the same trick runs in reverse." 71.48-73.86 |
-// 36 "The Sun sits low, and its light crosses up to thirty eight times more air." 74.39-77.95 |
-// 37 "The blue is scattered out of the beam," 78.48-80.08 | 38 "and only orange and red are left." 80.48-81.95 |
-// 39 "So the sky is not really blue." 82.40-84.10 | 40 "It is sunlight, taking a detour," 84.61-86.48 |
-// 41 "on its way to your eyes." 86.71-87.86
+// Shot plan for "Why Does Ice Float When Solid Things Sink?" (#9) — timed to voice.mp3 (86.10 s, 30 fps).
+// Narration: Brian, 235 words, 41 phrases, TOTAL = 2583 frames (30 fps).
+// Phrases: 0 "Drop a stone in a pond," 0.00-1.32 | 1 "and it sinks." 1.46-2.18 |
+// 2 "Drop a block of ice in the same pond," 2.78-4.99 | 3 "and it floats." 5.49-6.28 |
+// 4 "Almost everything gets denser when it freezes." 6.84-9.34 | 5 "Water breaks the rule." 10.28-11.43 |
+// 6 "To see why," 11.92-12.83 | 7 "look closer." 13.29-14.13 |
+// 8 "A water molecule is two hydrogen atoms," 14.67-17.40 | 9 "stuck to one oxygen." 17.56-18.90 |
+// 10 "And it is bent like a tiny boomerang." 19.44-21.39 | 11 "That bend charges each end." 22.08-23.70 |
+// 12 "So molecules hold hands," 24.07-25.52 | 13 "in a grip called a hydrogen bond." 25.88-27.60 |
+// 14 "In liquid water, those handshakes break as fast as they form." 28.14-31.21 |
+// 15 "They slide past each other," 31.70-32.95 | 16 "and pack in tight." 33.14-33.94 |
+// 17 "But as the water cools, the handshakes hold." 34.57-36.73 |
+// 18 "At four degrees, water is at its heaviest." 37.20-39.30 |
+// 19 "Below that, the bonds win," 39.87-41.30 | 20 "and they spread out." 41.49-42.29 |
+// 21 "When it freezes, every molecule locks hands with four neighbours." 42.98-46.00 |
+// 22 "They form an open honeycomb, full of empty space." 46.53-49.11 |
+// 23 "Same weight," 49.65-50.22 | 24 "but more room between them." 50.44-51.70 |
+// 25 "So ice is nine percent lighter than water." 52.49-54.63 | 26 "Nine percent." 55.44-56.19 |
+// 27 "That is all it takes to float." 56.82-58.25 | 28 "And that tiny difference saves whole lakes." 58.75-60.91 |
+// 29 "In winter, the surface freezes first," 61.51-63.49 | 30 "and the ice stays on top." 63.91-65.10 |
+// 31 "Below, the water stays liquid at four degrees all winter." 65.86-68.63 |
+// 32 "Fish swim below," 69.42-70.57 | 33 "safe under their roof of ice." 70.92-72.47 |
+// 34 "If ice sank, lakes would freeze from the bottom up." 73.04-75.53 |
+// 35 "Instead, one bent molecule keeps the water open." 76.20-78.97 |
+// 36 "So next time your ice cubes clink," 79.48-81.14 | 37 "remember." 81.33-81.82 |
+// 38 "They float on a mistake." 82.30-83.43 | 39 "A mistake that makes life possible." 83.91-85.68
 import { camFromKeys, idle, blinkAt, walk, q } from './motion.js';
 
-export const FPS = 30, TOTAL = 2646, DECK = 0;
+export const FPS = 30, TOTAL = 2583, DECK = 0;
 export const SHOTS = [
-  { id: 'hook', a: 0, b: 55, light: 'day' },
-  { id: 'whygreen', a: 56, b: 116, light: 'day' },
-  { id: 'whitelight', a: 117, b: 165, light: 'lab' },
-  { id: 'crowd', a: 166, b: 226, light: 'lab' },
-  { id: 'prism', a: 227, b: 310, light: 'lab' },
-  { id: 'molecules', a: 311, b: 388, light: 'day' },
-  { id: 'toosmall', a: 389, b: 438, light: 'day' },
-  { id: 'nitrogen', a: 439, b: 501, light: 'day' },
-  { id: 'billions', a: 502, b: 574, light: 'day' },
-  { id: 'hits', a: 575, b: 633, light: 'lab' },
-  { id: 'scatter', a: 634, b: 686, light: 'lab' },
-  { id: 'bounce', a: 687, b: 735, light: 'lab' },
-  { id: 'notequal', a: 736, b: 816, light: 'lab' },
-  { id: 'blue45a', a: 817, b: 880, light: 'lab' },
-  { id: 'blue45b', a: 881, b: 940, light: 'lab' },
-  { id: 'waves', a: 941, b: 990, light: 'lab' },
-  { id: 'crowd2', a: 991, b: 1042, light: 'lab' },
-  { id: 'shortwaves', a: 1043, b: 1116, light: 'lab' },
-  { id: 'longwaves', a: 1117, b: 1203, light: 'lab' },
-  { id: 'bluebounces', a: 1204, b: 1296, light: 'day' },
-  { id: 'reaches', a: 1297, b: 1364, light: 'day' },
-  { id: 'whyblue', a: 1365, b: 1428, light: 'day' },
-  { id: 'butwait', a: 1429, b: 1472, light: 'lab' },
-  { id: 'violetmore', a: 1473, b: 1534, light: 'lab' },
-  { id: 'notviolet', a: 1535, b: 1606, light: 'lab' },
-  { id: 'sunless', a: 1607, b: 1686, light: 'lab' },
-  { id: 'eyes', a: 1687, b: 1758, light: 'lab' },
-  { id: 'absorbed', a: 1759, b: 1846, light: 'lab' },
-  { id: 'horizon', a: 1847, b: 1929, light: 'day' },
-  { id: 'almostwhite', a: 1930, b: 1963, light: 'day' },
-  { id: 'crossed', a: 1964, b: 2038, light: 'day' },
-  { id: 'scatteredaway', a: 2039, b: 2118, light: 'day' },
-  { id: 'sunset', a: 2119, b: 2165, light: 'sunset' },
-  { id: 'reverse', a: 2166, b: 2216, light: 'sunset' },
-  { id: 'sunlow', a: 2217, b: 2285, light: 'sunset' },
-  { id: 'thirtyeight', a: 2286, b: 2339, light: 'sunset' },
-  { id: 'blueout', a: 2340, b: 2402, light: 'sunset' },
-  { id: 'orangered', a: 2403, b: 2459, light: 'sunset' },
-  { id: 'notblue', a: 2460, b: 2523, light: 'sunset' },
-  { id: 'detour', a: 2524, b: 2594, light: 'sunset' },
-  { id: 'eyes2', a: 2595, b: 2645, light: 'sunset' },
+  { id: 'hookstone', a: 0, b: 82, light: 'frost' },
+  { id: 'icefloats', a: 83, b: 204, light: 'frost' },
+  { id: 'denser', a: 205, b: 307, light: 'lab' },
+  { id: 'breaksrule', a: 308, b: 356, light: 'lab' },
+  { id: 'lookcloser', a: 357, b: 439, light: 'lab' },
+  { id: 'molecule', a: 440, b: 566, light: 'lab' },
+  { id: 'boomerang', a: 567, b: 641, light: 'lab' },
+  { id: 'charges', a: 642, b: 721, light: 'lab' },
+  { id: 'holdhands', a: 722, b: 828, light: 'lab' },
+  { id: 'liquid', a: 829, b: 936, light: 'lab' },
+  { id: 'slidepack', a: 937, b: 1035, light: 'lab' },
+  { id: 'cools', a: 1036, b: 1115, light: 'lab' },
+  { id: 'fourdeg', a: 1116, b: 1195, light: 'lab' },
+  { id: 'belowthat', a: 1196, b: 1288, light: 'lab' },
+  { id: 'freezes', a: 1289, b: 1394, light: 'lab' },
+  { id: 'honeycomb', a: 1395, b: 1488, light: 'lab' },
+  { id: 'sameweight', a: 1489, b: 1573, light: 'lab' },
+  { id: 'ninepct', a: 1574, b: 1703, light: 'lab' },
+  { id: 'float', a: 1704, b: 1761, light: 'frost' },
+  { id: 'saveslakes', a: 1762, b: 1844, light: 'frost' },
+  { id: 'winter', a: 1845, b: 1974, light: 'frost' },
+  { id: 'below', a: 1975, b: 2116, light: 'frost' },
+  { id: 'fish', a: 2117, b: 2190, light: 'frost' },
+  { id: 'ifsank', a: 2191, b: 2284, light: 'frost' },
+  { id: 'bentmol', a: 2285, b: 2383, light: 'lab' },
+  { id: 'clink', a: 2384, b: 2467, light: 'lamp' },
+  { id: 'mistake', a: 2468, b: 2582, light: 'lamp' },
 ];
 export const shotAt = (f) => SHOTS.find((s) => f >= s.a && f <= s.b) || SHOTS[SHOTS.length - 1];
 
@@ -80,7 +67,9 @@ const smooth = (t) => { t = clamp(t); return t * t * t * (t * (t * 6 - 15) + 10)
 export const LIGHTS = {
   day: { az: 140, el: 46, sky: '#c4d6f2', ground: '#8a8262', hemi: 1.15, sun: '#fff1dc', sunI: 2.5, fog: '#cadcf0', fogNear: 70, fogFar: 900,
     skyTop: '#3f80d4', skyHor: '#c3daf2', sat: 1.0, contrast: 1.08, glint: '#effaff', vig: 0.2, shadowExt: 18 },
-  lamp: { az: 200, el: 30, sky: '#2a2438', ground: '#3a2f28', hemi: 0.85, sun: '#ffb46c', sunI: 1.9, fog: '#2a2438', fogNear: 40, fogFar: 500,
+  frost: { az: 140, el: 46, sky: '#d6e2f2', ground: '#c8d2e0', hemi: 1.2, sun: '#fff1dc', sunI: 2.4, fog: '#d8e4f0', fogNear: 70, fogFar: 900,
+    skyTop: '#5a90d0', skyHor: '#dceaf4', sat: 1.0, contrast: 1.08, glint: '#effaff', vig: 0.2, shadowExt: 18 },
+  lamp: { az: 200, el: 30, sky: '#7a6a8a', ground: '#6a5a4a', hemi: 1.35, sun: '#ffb46c', sunI: 2.2, fog: '#2a2438', fogNear: 40, fogFar: 500,
     skyTop: '#1e1830', skyHor: '#4a3a5a', sat: 1.0, contrast: 1.08, glint: '#ffd9a0', vig: 0.3, shadowExt: 14 },
   lab: { az: 120, el: 55, sky: '#d8e4f0', ground: '#7a8a9a', hemi: 1.2, sun: '#ffffff', sunI: 2.6, fog: '#d8e4f0', fogNear: 70, fogFar: 900,
     skyTop: '#6a9ac8', skyHor: '#dceaf4', sat: 1.0, contrast: 1.08, glint: '#ffffff', vig: 0.18, shadowExt: 18 },
@@ -96,69 +85,55 @@ export const LIGHTS = {
 };
 export const lightFor = (S, f) => {
   const L = { ...LIGHTS[S.light] };
-  if (S.id === 'hook' || S.id === 'sunset') L.shadowExt = 30;
+  if (S.id === 'hookstone' || S.id === 'saveslakes') L.shadowExt = 30;
   return L;
 };
 
 // ---------- cameras ----------
 // K(f, cx, cz, d, y, ly, lz, fov): camera at (cx, y, cz+d), looking at (cx, ly, lz).
 // MS ~4.6-4.8 m @ fov 34 (hero ~60%), CU ~3.2-3.6 m @ fov 30 (face 80%+), WS ~8.8 m @ fov 42.
-// FIELD (0,0,0): hero (0,0,0.5), pale horizon band (0,2.5,-25), trees (-7,0,-8) (7,0,-10) (-8,0,6), hills z -25.
-// LAB (-45,0,0): scientist (-45,0,0.5), prism bench (-45,0,-2.0), prism (-45,1.30,-2.0), board (-45,1.9,-2.6), book table (-42.5,0,-2.5).
-// SUNSET (45,0,0): hero (45,0,0.5), low sun disc in the west sky.
+// POND (0,0,0): hero (0,0,0.5), meltwater pool (0,0,3.0), lake slice diorama (3.4,0,-3.0), ice sheet (0,0,-8).
+// LAB (-45,0,0): scientist (-45,0,0.5), hero glass bench (-45,0,-2.0), molecule model (-42.5,1.35,-2.5), easel board (-45,1.9,-2.6).
+// KITCHEN (45,0,0): hero (45,0,0.5), table + tall glass (45,0,-1.5), window (-3.5,2.4,-4.75) local.
 const K = (f, cx, cz, d, y, ly, lz, fov) => ({ f, pos: [cx, y, cz + d], look: [cx, ly, lz], fov });
 const CAMS = {
-  hook: [K(0, 0, 0.5, 7.8, 2.2, 2.0, -2.0, 42), K(55, 0, 0.5, 7.6, 2.2, 2.0, -2.0, 42)],
-  whygreen: [K(56, 0, 0.5, 4.8, 1.7, 1.3, 0.5, 34), K(116, 0, 0.5, 4.6, 1.7, 1.3, 0.5, 34)],
-  whitelight: [K(117, -45, 0.5, 4.8, 1.7, 1.3, 0.5, 34), K(165, -45, 0.5, 4.6, 1.7, 1.3, 0.5, 34)],
-  crowd: [K(166, -45, 0.5, 4.8, 1.7, 1.3, 0.5, 34), K(226, -45, 0.5, 4.6, 1.7, 1.3, 0.5, 34)],
-  prism: [K(227, -45, -2.0, 3.6, 1.30, 1.30, -2.0, 30), K(310, -45, -2.0, 3.4, 1.30, 1.30, -2.0, 30)],
-  molecules: [K(311, 0, 0.5, 4.8, 1.7, 1.3, 0.5, 34), K(388, 0, 0.5, 4.6, 1.7, 1.3, 0.5, 34)],
-  toosmall: [K(389, 0, -0.5, 3.6, 1.6, 1.6, -0.5, 30), K(438, 0, -0.5, 3.4, 1.6, 1.6, -0.5, 30)],
-  nitrogen: [K(439, 0, 0.5, 1.2, 4.8, 0.0, 0.5, 40), K(501, 0, 0.5, 1.2, 4.6, 0.0, 0.5, 40)],
-  billions: [K(502, 0, 0.5, 4.8, 1.7, 1.3, 0.5, 34), K(574, 0, 0.5, 4.6, 1.7, 1.3, 0.5, 34)],
-  hits: [K(575, -45, 0.5, 4.8, 1.7, 1.3, 0.5, 34), K(633, -45, 0.5, 4.6, 1.7, 1.3, 0.5, 34)],
-  scatter: [K(634, -45, -2.0, 3.6, 1.3, 1.3, -2.0, 30), K(686, -45, -2.0, 3.4, 1.3, 1.3, -2.0, 30)],
-  bounce: [K(687, -45, -2.0, 3.6, 1.3, 1.3, -2.0, 30), K(735, -45, -2.0, 3.4, 1.3, 1.3, -2.0, 30)],
-  notequal: [K(736, -45, 0.5, 4.8, 1.7, 1.3, 0.5, 34), K(816, -45, 0.5, 4.6, 1.7, 1.3, 0.5, 34)],
-  blue45a: [K(817, -45, -2.6, 3.6, 1.9, 1.9, -2.6, 30), K(880, -45, -2.6, 3.4, 1.9, 1.9, -2.6, 30)],
-  blue45b: [K(881, -45, -2.6, 3.4, 1.9, 1.9, -2.6, 30), K(940, -45, -2.6, 3.2, 1.9, 1.9, -2.6, 30)],
-  waves: [K(941, -45, 0.5, 4.8, 1.7, 1.3, 0.5, 34), K(990, -45, 0.5, 4.6, 1.7, 1.3, 0.5, 34)],
-  crowd2: [K(991, -45, 0.5, 4.8, 1.7, 1.3, 0.5, 34), K(1042, -45, 0.5, 4.6, 1.7, 1.3, 0.5, 34)],
-  shortwaves: [K(1043, -45, -1.9, 3.6, 1.5, 1.5, -1.9, 30), K(1116, -45, -1.9, 3.4, 1.5, 1.5, -1.9, 30)],
-  longwaves: [K(1117, -45, -1.9, 3.6, 1.5, 1.5, -1.9, 30), K(1203, -45, -1.9, 3.4, 1.5, 1.5, -1.9, 30)],
-  bluebounces: [K(1204, 0, 0.5, 8.8, 2.0, 1.8, -2.0, 42), K(1296, 0, 0.5, 8.6, 2.0, 1.8, -2.0, 42)],
-  reaches: [K(1297, 0, 0.5, 4.8, 1.7, 1.3, 0.5, 34), K(1364, 0, 0.5, 4.6, 1.7, 1.3, 0.5, 34)],
-  whyblue: [K(1365, 0, 0.5, 4.8, 1.7, 1.3, 0.5, 34), K(1428, 0, 0.5, 4.6, 1.7, 1.3, 0.5, 34)],
-  butwait: [K(1429, -45, 0.5, 4.8, 1.7, 1.3, 0.5, 34), K(1472, -45, 0.5, 4.6, 1.7, 1.3, 0.5, 34)],
-  violetmore: [K(1473, -45, -2.0, 3.6, 1.3, 1.3, -2.0, 30), K(1534, -45, -2.0, 3.4, 1.3, 1.3, -2.0, 30)],
-  notviolet: [K(1535, -45, 0.5, 3.2, 1.6, 1.55, 0.5, 28), K(1606, -45, 0.5, 3.0, 1.6, 1.55, 0.5, 28)],
-  sunless: [K(1607, -45, -2.6, 3.6, 1.9, 1.9, -2.6, 30), K(1686, -45, -2.6, 3.4, 1.9, 1.9, -2.6, 30)],
-  eyes: [K(1687, -45, -2.6, 3.6, 1.9, 1.9, -2.6, 30), K(1758, -45, -2.6, 3.4, 1.9, 1.9, -2.6, 30)],
-  absorbed: [K(1759, -45, 0.5, 4.8, 1.7, 1.3, 0.5, 34), K(1846, -45, 0.5, 4.6, 1.7, 1.3, 0.5, 34)],
-  horizon: [K(1847, 0, 0.5, 8.8, 2.0, 1.8, -2.0, 42), K(1929, 0, 0.5, 8.6, 2.0, 1.8, -2.0, 42)],
-  almostwhite: [K(1930, 0, -6.0, 3.6, 2.0, 2.0, -6.0, 30), K(1963, 0, -6.0, 3.4, 2.0, 2.0, -6.0, 30)],
-  crossed: [K(1964, 0, 0.5, 4.8, 0.6, 1.8, 0.5, 34), K(2038, 0, 0.5, 4.6, 0.6, 1.8, 0.5, 34)],
-  scatteredaway: [K(2039, 0, -4.0, 3.6, 2.5, 2.5, -4.0, 30), K(2118, 0, -4.0, 3.4, 2.5, 2.5, -4.0, 30)],
-  sunset: [K(2119, 45, 0.5, 8.8, 0.8, 1.6, -2.0, 42), K(2165, 45, 0.5, 8.6, 0.8, 1.6, -2.0, 42)],
-  reverse: [K(2166, 45, 0.5, 8.8, 0.8, 1.6, -2.0, 42), K(2216, 45, 0.5, 8.6, 0.8, 1.6, -2.0, 42)],
-  sunlow: [K(2217, 45, 0.5, 4.8, 1.7, 1.3, 0.5, 34), K(2285, 45, 0.5, 4.6, 1.7, 1.3, 0.5, 34)],
-  thirtyeight: [K(2286, 45, -4.0, 3.6, 2.5, 2.5, -4.0, 30), K(2339, 45, -4.0, 3.4, 2.5, 2.5, -4.0, 30)],
-  blueout: [K(2340, 45, -4.0, 3.6, 2.5, 2.5, -4.0, 30), K(2402, 45, -4.0, 3.4, 2.5, 2.5, -4.0, 30)],
-  orangered: [K(2403, 45, -6.0, 3.6, 2.2, 2.2, -6.0, 30), K(2459, 45, -6.0, 3.4, 2.2, 2.2, -6.0, 30)],
-  notblue: [K(2460, 45, 0.5, 4.8, 1.7, 1.3, 0.5, 34), K(2523, 45, 0.5, 4.6, 1.7, 1.3, 0.5, 34)],
-  detour: [K(2524, 45, 0.5, 3.6, 1.6, 1.5, 0.5, 30), K(2594, 45, 0.5, 3.4, 1.6, 1.5, 0.5, 30)],
-  eyes2: [K(2595, 45, 0.5, 3.6, 1.6, 1.5, 0.5, 30), K(2645, 45, 0.5, 3.2, 1.6, 1.5, 0.5, 30)],
+  hookstone: [K(0, 0, 0.5, 7.8, 2.2, 2.0, -2.0, 42), K(82, 0, 0.5, 7.6, 2.2, 2.0, -2.0, 42)],
+  icefloats: [K(83, 0, 0.5, 4.8, 0.9, 1.2, 0.5, 34), K(204, 0, 0.5, 4.6, 0.9, 1.2, 0.5, 34)],
+  denser: [K(205, -45, 0.5, 4.8, 1.7, 1.3, 0.5, 34), K(307, -45, 0.5, 4.6, 1.7, 1.3, 0.5, 34)],
+  breaksrule: [K(308, -45, 0.5, 3.2, 1.6, 1.55, 0.5, 28), K(356, -45, 0.5, 3.0, 1.6, 1.55, 0.5, 28)],
+  lookcloser: [K(357, -45, -2.0, 3.6, 1.31, 1.31, -2.0, 30), K(439, -45, -2.0, 3.4, 1.31, 1.31, -2.0, 30)],
+  molecule: [K(440, -42.5, -2.5, 3.6, 1.35, 1.35, -2.5, 30), K(566, -42.5, -2.5, 3.4, 1.35, 1.35, -2.5, 30)],
+  boomerang: [K(567, -45, -2.6, 3.6, 1.9, 1.9, -2.6, 30), K(641, -45, -2.6, 3.4, 1.9, 1.9, -2.6, 30)],
+  charges: [K(642, -42.5, -2.5, 3.4, 1.35, 1.35, -2.5, 30), K(721, -42.5, -2.5, 3.2, 1.35, 1.35, -2.5, 30)],
+  holdhands: [K(722, -45, 0.5, 4.8, 1.7, 1.3, 0.5, 34), K(828, -45, 0.5, 4.6, 1.7, 1.3, 0.5, 34)],
+  liquid: [K(829, -45, -1.2, 3.6, 1.2, 1.2, -1.2, 30), K(936, -45, -1.2, 3.4, 1.2, 1.2, -1.2, 30)],
+  slidepack: [K(937, -45, -1.2, 3.4, 1.2, 1.2, -1.2, 30), K(1035, -45, -1.2, 3.2, 1.2, 1.2, -1.2, 30)],
+  cools: [K(1036, -45, 0.5, 4.8, 1.7, 1.3, 0.5, 34), K(1115, -45, 0.5, 4.6, 1.7, 1.3, 0.5, 34)],
+  fourdeg: [K(1116, -45, -2.6, 3.6, 1.9, 1.9, -2.6, 30), K(1195, -45, -2.6, 3.4, 1.9, 1.9, -2.6, 30)],
+  belowthat: [K(1196, -46.5, -1.6, 3.6, 1.3, 1.3, -1.6, 30), K(1288, -46.5, -1.6, 3.4, 1.3, 1.3, -1.6, 30)],
+  freezes: [K(1289, -45, -2.6, 3.6, 1.9, 1.9, -2.6, 30), K(1394, -45, -2.6, 3.4, 1.9, 1.9, -2.6, 30)],
+  honeycomb: [K(1395, -45, -2.6, 3.4, 1.9, 1.9, -2.6, 30), K(1488, -45, -2.6, 3.2, 1.9, 1.9, -2.6, 30)],
+  sameweight: [K(1489, -45, 0.5, 4.8, 1.7, 1.3, 0.5, 34), K(1573, -45, 0.5, 4.6, 1.7, 1.3, 0.5, 34)],
+  ninepct: [K(1574, -45, -2.6, 3.6, 1.9, 1.9, -2.6, 30), K(1703, -45, -2.6, 3.4, 1.9, 1.9, -2.6, 30)],
+  float: [K(1704, 0, 0.5, 4.8, 1.7, 1.3, 0.5, 34), K(1761, 0, 0.5, 4.6, 1.7, 1.3, 0.5, 34)],
+  saveslakes: [K(1762, 0, 0.5, 8.8, 2.0, 1.8, -2.0, 42), K(1844, 0, 0.5, 8.6, 2.0, 1.8, -2.0, 42)],
+  winter: [K(1845, 3.4, -3.0, 2.2, 6.5, 0.7, -3.0, 42), K(1974, 3.4, -3.0, 2.2, 6.3, 0.7, -3.0, 42)],
+  below: [K(1975, 3.1, -3.0, 4.2, 0.9, 0.7, -3.0, 30), K(2116, 3.1, -3.0, 4.0, 0.9, 0.7, -3.0, 30)],
+  fish: [K(2117, 3.1, -3.0, 3.8, 0.9, 0.7, -3.0, 30), K(2190, 3.1, -3.0, 3.6, 0.9, 0.7, -3.0, 30)],
+  ifsank: [K(2191, 3.1, -3.0, 4.2, 0.9, 0.7, -3.0, 30), K(2284, 3.1, -3.0, 4.0, 0.9, 0.7, -3.0, 30)],
+  bentmol: [K(2285, -42.5, -2.5, 3.6, 1.35, 1.35, -2.5, 30), K(2383, -42.5, -2.5, 3.2, 1.35, 1.35, -2.5, 30)],
+  clink: [K(2384, 45, 0.5, 4.8, 1.7, 1.3, 0.5, 34), K(2467, 45, 0.5, 4.6, 1.7, 1.3, 0.5, 34)],
+  mistake: [K(2468, 45, -1.5, 3.6, 1.22, 1.22, -1.5, 30), K(2582, 45, -1.5, 3.2, 1.22, 1.22, -1.5, 30)],
 };
-const KICKS = [{ f: 2472, a: 0.05 }];
+const KICKS = [{ f: 2468, a: 0.05 }];
 export const camAt = (f) => {
-  const S = shotAt(f), c = camFromKeys(CAMS[S.id], f, { kicks: S.id === 'notblue' ? KICKS : [] });
+  const S = shotAt(f), c = camFromKeys(CAMS[S.id], f, { kicks: S.id === 'mistake' ? KICKS : [] });
   // white flashes for the place jumps
   const flash = (a) => (f >= a && f < a + 6 ? (1 - (f - a) / 6) * 0.85 : 0);
-  c.flash = Math.max(flash(117), flash(311), flash(575), flash(1204), flash(1429), flash(1847), flash(2119));
-  if (['hook', 'whygreen', 'molecules', 'toosmall', 'nitrogen', 'billions', 'bluebounces', 'reaches', 'whyblue', 'horizon', 'almostwhite', 'crossed', 'scatteredaway'].includes(S.id)) c.shadowAt = [0, 1.5, 0];
-  if (['whitelight', 'crowd', 'prism', 'hits', 'scatter', 'bounce', 'notequal', 'blue45a', 'blue45b', 'waves', 'crowd2', 'shortwaves', 'longwaves', 'butwait', 'violetmore', 'notviolet', 'sunless', 'eyes', 'absorbed'].includes(S.id)) c.shadowAt = [-45, 1.5, 0];
-  if (['sunset', 'reverse', 'sunlow', 'thirtyeight', 'blueout', 'orangered', 'notblue', 'detour', 'eyes2'].includes(S.id)) c.shadowAt = [45, 1.5, 0];
+  c.flash = Math.max(flash(205), flash(1704), flash(2285), flash(2384));
+  if (['hookstone', 'icefloats', 'float', 'saveslakes', 'winter', 'below', 'fish', 'ifsank'].includes(S.id)) c.shadowAt = [0, 1.5, 0];
+  if (['denser', 'breaksrule', 'lookcloser', 'molecule', 'boomerang', 'charges', 'holdhands', 'liquid', 'slidepack', 'cools', 'fourdeg', 'belowthat', 'freezes', 'honeycomb', 'sameweight', 'ninepct', 'bentmol'].includes(S.id)) c.shadowAt = [-45, 1.5, 0];
+  if (['clink', 'mistake'].includes(S.id)) c.shadowAt = [45, 1.5, 0];
   return c;
 };
 
@@ -166,21 +141,21 @@ export const camAt = (f) => {
 const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
 export const dofAt = (f) => {
   const S = shotAt(f), C = camAt(f);
-  const cinf = (S.id === 'hook' || S.id === 'sunset') ? 9 : 11;
+  const cinf = (S.id === 'hookstone' || S.id === 'saveslakes') ? 9 : 11;
   return { focus: dist(C.pos, C.look), cinf };
 };
 
 // ---------- world state ----------
-// scatterK: 0..1 blue-dot burst in the lab. wavesK: 0..1 wave FX. beamK: 0..1 long-beam FX.
+// sinkK: 0..1 ice cubes sink in the lake slice (the "what if" shot).
+// latticeK: 0..1 lattice FX links drawn in. densityK: 0..1 ice bar grows.
 export const worldAt = (f) => {
   const S = shotAt(f);
-  let scatterK = 0, wavesK = 0, beamK = 0;
-  if (S.id === 'scatter') scatterK = smooth(ramp(f, 634, 686));
-  if (S.id === 'bounce') scatterK = 1;
-  if (S.id === 'violetmore') scatterK = smooth(ramp(f, 1473, 1534));
-  if (S.id === 'shortwaves' || S.id === 'longwaves') wavesK = smooth(ramp(f, S.a, S.b));
-  if (['crossed', 'scatteredaway', 'thirtyeight', 'blueout'].includes(S.id)) beamK = smooth(ramp(f, S.a, S.a + 30));
-  return { scatterK, wavesK, beamK, flag: Math.sin(f * 0.06) };
+  let sinkK = 0, latticeK = 0, densityK = 0;
+  if (S.id === 'ifsank') sinkK = smooth(ramp(f, S.a + 10, S.b));
+  if (S.id === 'freezes') latticeK = smooth(ramp(f, S.a, S.a + 40));
+  if (S.id === 'honeycomb') latticeK = 1;
+  if (S.id === 'ninepct') densityK = smooth(ramp(f, S.a, S.a + 50));
+  return { sinkK, latticeK, densityK, flag: Math.sin(f * 0.06) };
 };
 
 // ---------- actors ----------
@@ -191,215 +166,105 @@ export const actorsAt = (f, T) => {
   const tint = S.light === 'golden' ? '#ffe2c8' : S.light === 'night' ? '#c8d4ff' : S.light === 'lamp' ? '#ffd9a0' : S.light === 'sunset' ? '#ffd9a8' : '#ffffff';
   const watcher = (o, pos = [0, 0, 0.5], extra = {}) => out.push(R(T, 'watcher', { seed: 3, blink: blinkAt(f, 3), ...idle(f, 3), ...o }, pos, { tint, ...extra }));
   const scientist = (o, pos = [-45, 0, 0.5], extra = {}) => out.push(R(T, 'scientist', { seed: 5, blink: blinkAt(f, 5), ...idle(f, 5), ...o }, pos, { tint, ...extra }));
-  const sunWatcher = (o, pos = [45, 0, 0.5], extra = {}) => out.push(R(T, 'watcher', { seed: 3, blink: blinkAt(f, 3), ...idle(f, 3), ...o }, pos, { tint, ...extra }));
+  const kWatcher = (o, pos = [45, 0, 0.5], extra = {}) => out.push(R(T, 'watcher', { seed: 3, blink: blinkAt(f, 3), ...idle(f, 3), ...o }, pos, { tint, ...extra }));
   switch (S.id) {
-    case 'hook': {
-      // looking up at the sky, hand shading his eyes
-      watcher({ expr: 'smile', R: 'up', L: 'hang', look: 0.6, headTilt: -4 });
+    case 'hookstone': {
+      // watcher points down at the pool as the stone drops
+      watcher({ expr: 'neutral', R: 'point', L: 'hang', look: 0.3, headTilt: 5 });
       break;
     }
-    case 'whygreen': {
-      // puzzled: why blue, not green?
-      watcher({ expr: 'squint', R: 'belly', L: 'hang', look: 0.5, headTilt: -3 });
-      break;
-    }
-    case 'whitelight': {
-      // scientist points at the sunbeam
-      scientist({ expr: 'neutral', R: 'point', L: 'hang', look: 0.3 });
-      break;
-    }
-    case 'crowd': {
-      // scientist opens his arms wide: a crowd of colours
-      scientist({ expr: 'smile', R: 'up', L: 'wave', look: 0.2, wv: f * 0.2 });
-      break;
-    }
-    case 'prism': break; // prop only: the 3D prism + spectrum
-    case 'molecules': {
-      // watcher reaches up at the floating molecules
-      watcher({ expr: 'smile', R: 'reach', L: 'hang', look: 0.6, headTilt: -4 });
-      break;
-    }
-    case 'toosmall': break; // prop only: molecule dots CU
-    case 'nitrogen': {
-      // top-down: watcher from above, arms out
-      watcher({ expr: 'smile', R: 'hang', L: 'hang', look: 0.2 });
-      break;
-    }
-    case 'billions': {
-      // watcher looks up, amazed
+    case 'icefloats': {
+      // low angle: watcher amazed at the floating ice cube
       watcher({ expr: 'grin', R: 'up', L: 'hang', look: 0.6, headTilt: -4 });
       break;
     }
-    case 'hits': {
-      // scientist points at the prism
-      scientist({ expr: 'neutral', R: 'point', L: 'hang', look: 0.3 });
-      break;
-    }
-    case 'scatter': break; // prop only: blue dots burst
-    case 'bounce': break; // prop only: dots fly everywhere
-    case 'notequal': {
-      // scientist holds up two hands: blue vs red
+    case 'denser': {
+      // scientist holds up two hands: everything gets denser
       scientist({ expr: 'neutral', R: 'up', L: 'up', look: 0.3 });
       break;
     }
-    case 'blue45a': break; // prop only: the x4.5 chart
-    case 'blue45b': break; // prop only: chart push-in
-    case 'waves': {
-      // scientist gestures rolling waves
+    case 'breaksrule': {
+      // face fills the frame: water breaks the rule
+      scientist({ expr: 'squint', R: 'up', L: 'hang', look: 0.4, headTilt: 3 });
+      break;
+    }
+    case 'lookcloser': break; // prop only: the hero glass + floating cube
+    case 'molecule': break; // prop only: the H2O model
+    case 'boomerang': break; // prop only: the H2O diagram FX
+    case 'charges': break; // prop only: the H2O model push-in
+    case 'holdhands': {
+      // scientist waves both hands: molecules holding hands
       scientist({ expr: 'smile', R: 'wave', L: 'wave', look: 0.2, wv: f * 0.25 });
       break;
     }
-    case 'crowd2': {
-      // scientist cups his hands: the crowd the waves hit
-      scientist({ expr: 'smile', R: 'belly', L: 'hang', look: 0.3 });
+    case 'liquid': break; // prop only: jostling molecule dots
+    case 'slidepack': break; // prop only: dots packing tight
+    case 'cools': {
+      // scientist hugs himself: cold
+      scientist({ expr: 'squint', R: 'belly', L: 'hang', look: 0.3, headTilt: 2 });
       break;
     }
-    case 'shortwaves': break; // prop only: short waves FX
-    case 'longwaves': break; // prop only: long waves FX
-    case 'bluebounces': {
-      // watcher under the big sky, arms out
+    case 'fourdeg': break; // prop only: thermometer FX
+    case 'belowthat': break; // prop only: lattice dots
+    case 'freezes': break; // prop only: lattice FX
+    case 'honeycomb': break; // prop only: lattice FX push-in
+    case 'sameweight': {
+      // scientist holds his hands like scales: same weight
+      scientist({ expr: 'neutral', R: 'up', L: 'up', look: 0.3 });
+      break;
+    }
+    case 'ninepct': break; // prop only: density bars FX
+    case 'float': {
+      // watcher at the pool, ice cube floating, thumbs up
+      watcher({ expr: 'grin', R: 'thumb', L: 'hang', look: 0.5, headTilt: -3 });
+      break;
+    }
+    case 'saveslakes': {
+      // watcher under the wide frozen lake, arms out
       watcher({ expr: 'grin', R: 'wave', L: 'wave', look: 0.5, headTilt: -3, wv: f * 0.2 });
       break;
     }
-    case 'reaches': {
-      // watcher points at his own eyes, smiling
-      watcher({ expr: 'smile', R: 'point', L: 'hang', look: 0.4 });
+    case 'winter': break; // prop only: top-down over the lake slice
+    case 'below': break; // prop only: lake slice CU, fish below
+    case 'fish': break; // prop only: lake slice push-in
+    case 'ifsank': break; // prop only: ice cubes sink in the slice
+    case 'bentmol': break; // prop only: molecule model CU
+    case 'clink': {
+      // watcher at the kitchen table, reaching for the glass
+      kWatcher({ expr: 'smile', R: 'reach', L: 'hang', look: 0.4, headTilt: -2 });
       break;
     }
-    case 'whyblue': {
-      // watcher points up at the sky, grinning
-      watcher({ expr: 'grin', R: 'up', L: 'hang', look: 0.6, headTilt: -4 });
-      break;
-    }
-    case 'butwait': {
-      // scientist finger up: but wait
-      scientist({ expr: 'neutral', R: 'up', L: 'hang', look: 0.4 });
-      break;
-    }
-    case 'violetmore': break; // prop only: violet dots burst
-    case 'notviolet': {
-      // face fills the frame, puzzled
-      scientist({ expr: 'squint', R: 'hang', L: 'hang', look: 0.4, headTilt: 3 });
-      break;
-    }
-    case 'sunless': break; // prop only: sun diagram
-    case 'eyes': break; // prop only: eye diagram
-    case 'absorbed': {
-      // scientist points up, violet dots fade
-      scientist({ expr: 'neutral', R: 'up', L: 'hang', look: 0.5, headTilt: -3 });
-      break;
-    }
-    case 'horizon': {
-      // watcher at the horizon, pale band behind
-      watcher({ expr: 'neutral', R: 'hang', L: 'hang', look: 0.3, headTilt: -2 });
-      break;
-    }
-    case 'almostwhite': break; // prop only: pale band CU
-    case 'crossed': {
-      // watcher looks along the long beam (low angle)
-      watcher({ expr: 'squint', R: 'up', L: 'hang', look: 0.5, headTilt: -4 });
-      break;
-    }
-    case 'scatteredaway': break; // prop only: beam CU
-    case 'sunset': {
-      // watcher silhouette against the low sun
-      sunWatcher({ expr: 'smile', R: 'hang', L: 'hang', look: 0.2 });
-      break;
-    }
-    case 'reverse': {
-      // watcher turns, the sky behind him turning orange
-      sunWatcher({ expr: 'smile', R: 'up', L: 'hang', look: 0.3 });
-      break;
-    }
-    case 'sunlow': {
-      // watcher shades his eyes at the low sun
-      sunWatcher({ expr: 'squint', R: 'up', L: 'hang', look: 0.4, headTilt: -3 });
-      break;
-    }
-    case 'thirtyeight': break; // prop only: x38 beam
-    case 'blueout': break; // prop only: beam CU
-    case 'orangered': break; // prop only: orange sky CU
-    case 'notblue': {
-      // watcher turns to camera
-      sunWatcher({ expr: 'neutral', R: 'point', L: 'hang', look: 0.4 });
-      break;
-    }
-    case 'detour': {
-      // watcher smiles, sun behind
-      sunWatcher({ expr: 'smile', R: 'hang', L: 'hang', look: 0.3, headTilt: 2 });
-      break;
-    }
-    case 'eyes2': {
-      // thumbs up, sun flare behind
-      sunWatcher({ expr: 'grin', R: 'thumb', L: 'hang', look: 0.2 });
-      break;
-    }
+    case 'mistake': break; // prop only: the kitchen glass CU, payoff
   }
   return out;
 };
 
 // ---------- 2D effects ----------
+// FX Y rule (learned on #8): design centre (dy 500) lands at mesh.y + scale*1.065,
+// so every FX y = targetCentreY - scale*1.065. Easel charts: centre 1.9, s 0.7 -> y 1.15.
 const FX = (key, draw, pos, s, extra = {}) => ({ key, draw, x: pos[0], y: pos[1], z: pos[2], s, blob: false, shadow: false, order: 5, ...extra });
 export const fxAt = (f, T) => {
   const S = shotAt(f), out = [];
   const W_ = worldAt(f);
-  if (S.id === 'prism') {
-    out.push(FX('prismbeam', (p) => T.fxPrism(p), [-45, 0.55, -1.55], 0.7));
+  if (S.id === 'boomerang') {
+    out.push(FX('mol', (p) => T.fxMolecule(p), [-45, 1.30, -2.45], 0.7));
   }
-  if (S.id === 'toosmall') {
-    out.push(FX('dots', (p) => T.fxScatter(p, 0.6, '#3f80d4'), [0, 0.75, -0.5], 0.8));
+  if (S.id === 'fourdeg') {
+    out.push(FX('thermo', (p) => T.fxThermo(p), [-45, 1.30, -2.45], 0.7));
   }
-  if (S.id === 'scatter') {
-    const k = W_.scatterK;
-    out.push(FX('scatter' + q(k, 2), (p) => T.fxScatter(p, k, '#3f80d4'), [-45, 0.34, -1.6], 0.9));
+  if (S.id === 'freezes') {
+    const k = W_.latticeK;
+    out.push(FX('lattice' + q(k, 2), (p) => T.fxLattice(p, k), [-45, 1.30, -2.45], 0.7));
   }
-  if (S.id === 'bounce') {
-    out.push(FX('bounce', (p) => T.fxScatter(p, 1, '#3f80d4'), [-45, 0.34, -1.6], 0.9));
+  if (S.id === 'honeycomb') {
+    out.push(FX('lattice1', (p) => T.fxLattice(p, 1), [-45, 1.30, -2.45], 0.7));
   }
-  if (S.id === 'notequal') {
-    out.push(FX('bluered', (p) => T.fxBlueRed(p), [-44.5, 0.57, 0.9], 0.5));
+  if (S.id === 'ninepct') {
+    const k = W_.densityK;
+    out.push(FX('density' + q(k, 2), (p) => T.fxDensity(p, k), [-45, 1.30, -2.45], 0.7));
   }
-  if (S.id === 'blue45a' || S.id === 'blue45b') {
-    const k = S.id === 'blue45a' ? smooth(ramp(f, 817, 880)) : 1;
-    out.push(FX('blue45' + q(k, 2), (p) => T.fxBlueRed(p, k), [-45, 1.05, -2.45], 0.8));
-  }
-  if (S.id === 'shortwaves') {
-    const k = W_.wavesK;
-    out.push(FX('shortw' + q(k, 2), (p) => T.fxWaves(p, k, 0), [-45, 0.59, -1.9], 0.85));
-  }
-  if (S.id === 'longwaves') {
-    const k = W_.wavesK;
-    out.push(FX('longw' + q(k, 2), (p) => T.fxWaves(p, k, 1), [-45, 0.59, -1.9], 0.85));
-  }
-  if (S.id === 'violetmore') {
-    const k = W_.scatterK;
-    out.push(FX('violet' + q(k, 2), (p) => T.fxScatter(p, k, '#a06ae8'), [-45, 0.34, -1.6], 0.9));
-  }
-  if (S.id === 'sunless') {
-    out.push(FX('sundiag', (p) => T.fxSunDiagram(p), [-45, 1.05, -2.45], 0.8));
-  }
-  if (S.id === 'eyes') {
-    out.push(FX('eyediag', (p) => T.fxEyeDiagram(p), [-45, 1.05, -2.45], 0.8));
-  }
-  if (S.id === 'almostwhite') {
-    out.push(FX('horizoncu', (p) => T.fxHorizon(p), [0, 0.93, -6.0], 1.0));
-  }
-  if (S.id === 'crossed') {
-    const k = W_.beamK;
-    out.push(FX('beam' + q(k, 2), (p) => T.fxLongBeam(p, k, 'MUCH MORE AIR'), [1.1, 1.54, -4.0], 0.9));
-  }
-  if (S.id === 'scatteredaway') {
-    out.push(FX('beamout', (p) => T.fxLongBeam(p, 1, 'BLUE GONE'), [0, 1.43, -4.0], 1.0));
-  }
-  if (S.id === 'thirtyeight') {
-    const k = W_.beamK;
-    out.push(FX('beam38' + q(k, 2), (p) => T.fxLongBeam(p, k, 'x38 MORE AIR'), [45, 1.43, -4.0], 1.0));
-  }
-  if (S.id === 'blueout') {
-    out.push(FX('beamblueout', (p) => T.fxLongBeam(p, 1, 'BLUE OUT'), [45, 1.43, -4.0], 1.0));
-  }
-  if (S.id === 'orangered') {
-    out.push(FX('orangesky', (p) => T.fxHorizon(p, 1), [45, 1.13, -6.0], 1.0));
+  if (S.id === 'clink') {
+    out.push(FX('clink', (p) => T.fxClink(p), [45.9, 0.65, -1.2], 0.7));
   }
   return out;
 };
