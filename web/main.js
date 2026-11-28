@@ -88,28 +88,37 @@ scene.add(sun); scene.add(sun.target);
 scene.fog = new THREE.Fog('#ffffff', 40, 600);
 
 // ---------- world ----------
-// Three sets, one world. POND (0,0,0) — frozen winter pond, day/frost light.
-// LAB (-45,0,0) — bright lab: glass of water with a floating ice cube (hero prop),
-//   molecule model, easel board, beakers. KITCHEN (45,0,0) — warm lamp-lit kitchen:
-//   wooden table, tall glass of iced water, window, hanging lamp.
+// Three sets, one world. BEDROOM (0,0,0) — moonlit bedroom: bed with blanket mound,
+//   nightstand with 3D alarm clock + journal, window with moon, rug, dresser.
+// LAB (-45,0,0) — bright sleep-lab: bench with HERO BRAIN prop on a stand,
+//   easel board, beakers. DREAMSCAPE (45,0,0) — golden dream sky: floating clock,
+//   big moon, stars, clouds, shadow monster, floating file cards.
 const DECK = 0;
 const world = new THREE.Group(); scene.add(world);
 // shared ground
 const ground = add(new THREE.PlaneGeometry(220, 160), M.dirt, 0, 0, 15, world, { cast: false }); ground.rotation.x = -Math.PI / 2;
+// clock-hand geometry helper: pivot at the base of the hand
+const handGeo = (w, len) => { const g = tbox(w, len, 0.03, 1); g.translate(0, len / 2, 0); return g; };
 
 // extra materials for the new sets
 const M2 = {
-  snow: texM(P.plaster(8), 1, 1, '#eef2f6'),
-  snowSpark: texM(P.mottle(P.plaster(8), 31, 0.8), 1, 1, '#f4f8fc'),
-  iceSheet: texM(P.mottle(P.plaster(8), 33, 0.9), 1, 1, '#bfe0f2'),
-  iceBlue: toon({ color: '#bfe0f2' }),
-  iceWhite: toon({ color: '#eef6fb' }),
-  waterBlue: new THREE.MeshToonMaterial({ gradientMap: grad, color: '#2f6fb8', transparent: true, opacity: 0.45 }),
-  glassMat: new THREE.MeshToonMaterial({ gradientMap: grad, color: '#d8ecf8', transparent: true, opacity: 0.45 }),
-  pineTrunk: toon({ color: '#4a3626' }),
-  pineSnow: texM(P.grass(27), 2, 2, '#dfe8ee'),
-  pineGreen: texM(P.grass(27), 2, 2),
-  hillSnow: texM(P.texFlat('#dfe8ee', 21), 2, 2),
+  bedWood: toon({ color: '#5a3a5a' }),
+  bedFrame: toon({ color: '#6a4a6a' }),
+  mattress: texM(P.plaster(8), 1, 1, '#e8e0f0'),
+  pillow: texM(P.plaster(8), 1, 1, '#f4f0fa'),
+  blanket: texM(P.plaster(8), 1, 1, '#9a8ad0'),
+  blanketFold: texM(P.plaster(8), 1, 1, '#9a8ad0'),
+  nightWall: texM(P.plaster(8), 1, 1, '#3a3a5e'),
+  nightFloor: texM(P.plaster(8), 1, 1, '#4a3a4a'),
+  rug: texM(P.plaster(8), 1, 1, '#8a4a6a'),
+  moonDisc: toon({ color: '#fff2c8' }),
+  starMat: toon({ color: '#fffbe0' }),
+  windowDark: toon({ color: '#1e2a4a' }),
+  clockGold: toon({ color: '#d9a845' }),
+  clockFace: toon({ color: '#f7f1de' }),
+  clockHand: toon({ color: '#241726' }),
+  journalCover: toon({ color: '#a32e2e' }),
+  journalPage: toon({ color: '#f7f1de' }),
   labWall: texM(P.plaster(8), 1, 1, '#b8cfe8'),
   labFloor: texM(P.plaster(8), 1, 1, '#aebfd0'),
   benchTop: toon({ color: '#ece2cf' }),
@@ -118,89 +127,64 @@ const M2 = {
   boardWhite: toon({ color: '#f7f1de' }),
   beaker: toon({ color: '#9fd4c0' }),
   beaker2: toon({ color: '#e8a0c0' }),
-  molO: toon({ color: '#d2372f' }),
-  molH: toon({ color: '#f4f4f4' }),
-  molStick: toon({ color: '#8a8078' }),
-  fishOrange: toon({ color: '#e8862e' }),
-  fishBelly: toon({ color: '#f2d8a8' }),
-  sliceBack: texM(P.plaster(8), 1, 1, '#c8d8e8'),
-  sliceFrame: toon({ color: '#5a4a34' }),
-  kitchenWall: texM(P.plaster(8), 1, 1, '#e8c9a0'),
-  kitchenFloor: texM(P.plaster(8), 1, 1, '#8a6a4a'),
-  tableWood: toon({ color: '#7a5434' }),
-  tableTop: texM(P.planks(1), 1, 2),
-  windowDark: toon({ color: '#1e2a4a' }),
-  lampShade: toon({ color: '#e8a13a' }),
-  lampGlow: toon({ color: '#ffe9a8' }),
-  cubeWhite: toon({ color: '#cfe8f8' }),
+  brainPink: toon({ color: '#e88aa0' }),
+  brainDark: toon({ color: '#a34a62' }),
+  brainStem: toon({ color: '#d8c9c0' }),
+  brainGlow: new THREE.MeshToonMaterial({ gradientMap: grad, color: '#ffe98a', transparent: true, opacity: 0.25 }),
+  standMetal: toon({ color: '#5c5a57' }),
+  monsterMat: toon({ color: '#3a2a5a' }),
+  monsterEye: toon({ color: '#ff5040' }),
+  dreamCloud: texM(P.plaster(8), 1, 1, '#ffe8d0'),
+  fileWhite: toon({ color: '#f7f1de' }),
+  goldGround: texM(P.plaster(8), 2, 2, '#d8a878'),
 };
 
-// ---------- frozen pond (0,0,0) ----------
-// local coords: hero (0,0,0.5), ice sheet centre (0,0,-6), lake slice diorama (3.4,0,-3.0),
-// pines at the sides, snowy hills far back.
-const pond = new THREE.Group(); pond.position.set(0, 0, 0); world.add(pond);
-const pondSnow = add(new THREE.PlaneGeometry(46, 34), M2.snowSpark, 0, 0.02, -2, pond, { cast: false }); pondSnow.rotation.x = -Math.PI / 2;
-// the frozen lake: a big ice-blue sheet with a snow rim
-const iceSheet = add(new THREE.PlaneGeometry(26, 14), M2.iceSheet, 0, 0.04, -8, pond, { cast: false }); iceSheet.rotation.x = -Math.PI / 2;
-// cracks on the ice (thin dark seams)
-for (const [cx, cz, rot] of [[-4, -6, 0.4], [3, -9, -0.7], [0, -12, 1.2], [6, -5, 0.9]]) {
-  const crack = add(new THREE.PlaneGeometry(3.2, 0.07), M2.sliceFrame, cx, 0.05, cz, pond, { cast: false });
-  crack.rotation.x = -Math.PI / 2; crack.rotation.z = rot;
+// ---------- bedroom (0,0,0) — moonlit ----------
+// local coords: sleeper (0,0,0.2) behind the blanket mound, nightstand (-2.4,0,-1.2),
+// window + moon (2.8,2.4,-4.5), dresser (3.6,0,-3.5), rug (0,0,2.6).
+const bedroom = new THREE.Group(); bedroom.position.set(0, 0, 0); world.add(bedroom);
+const bedFloor = add(new THREE.PlaneGeometry(16, 12), M2.nightFloor, 0, 0.02, 0, bedroom, { cast: false }); bedFloor.rotation.x = -Math.PI / 2;
+add(tbox(16, 5, 0.4, 2), M2.nightWall, 0, 2.5, -6, bedroom);
+add(tbox(0.4, 5, 12, 2), M2.nightWall, -8, 2.5, 0, bedroom);
+add(tbox(0.4, 5, 12, 2), M2.nightWall, 8, 2.5, 0, bedroom);
+// window with the moon outside
+add(tbox(2.6, 2.0, 0.1, 1), M2.bedWood, 2.8, 2.4, -4.75, bedroom);
+add(tbox(2.2, 1.6, 0.12, 1), M2.windowDark, 2.8, 2.4, -4.72, bedroom);
+add(tbox(0.08, 1.6, 0.14, 1), M2.bedWood, 2.8, 2.4, -4.7, bedroom);
+add(tbox(2.2, 0.08, 0.14, 1), M2.bedWood, 2.8, 2.4, -4.7, bedroom);
+add(new THREE.CircleGeometry(0.55, 24), M2.moonDisc, 3.3, 2.7, -4.68, bedroom, { cast: false });
+for (const [sx, sy] of [[2.2, 2.9], [3.1, 2.2], [2.5, 1.9], [3.6, 2.8]]) {
+  add(new THREE.SphereGeometry(0.04, 6, 4), M2.starMat, sx, sy, -4.68, bedroom, { cast: false });
 }
-// meltwater pool in front of the hero (the hook pond): liquid water where the stone sinks and the ice floats
-const pool = add(new THREE.CircleGeometry(1.6, 24), M2.waterBlue, 0, 0.03, 3.0, pond, { cast: false });
-pool.rotation.x = -Math.PI / 2; pool.scale.set(1.4, 1, 1);
-const stone = add(new THREE.SphereGeometry(0.2, 10, 8), M2.sliceFrame, 0.2, 1.2, 3.0, pond);
-const poolCube = add(tbox(0.3, 0.3, 0.3, 1), M2.cubeWhite, -0.4, 0.18, 3.0, pond);
-poolCube.rotation.set(0.2, 0.5, 0.15);
-poolCube.visible = false;
-// snowy hills far back
-{
-  const hr = P.rng(44);
-  for (const hx of [-16, -8, 8, 16]) {
-    const h = add(new THREE.SphereGeometry(9 + hr() * 5, 16, 8), M2.hillSnow, hx, -5, -28, pond, { cast: false });
-    h.scale.y = 0.32;
-  }
-}
-// snow pines (kept clear of the hero and the camera lane |x| < 2.5 near z 0.5)
-for (const [tx, tz, s] of [[-7.5, -8, 1.2], [7.5, -10, 1.4], [-8.5, 6, 1.0], [8, 5, 1.1], [-5, -14, 1.3], [5.5, -13, 1.2]]) {
-  const tr = new THREE.Group(); tr.position.set(tx, 0, tz); tr.scale.setScalar(s); pond.add(tr);
-  add(new THREE.CylinderGeometry(0.22, 0.35, 2.2, 8), M2.pineTrunk, 0, 1.1, 0, tr);
-  const c1 = add(new THREE.ConeGeometry(1.6, 2.6, 10), M2.pineGreen, 0, 3.2, 0, tr);
-  const c2 = add(new THREE.ConeGeometry(1.2, 2.0, 10), M2.pineSnow, 0, 4.4, 0, tr);
-  c1.scale.y = 1; c2.scale.y = 1;
-}
-// snow bushes + tufts
-for (const [bx, bz] of [[-5.5, -4], [5.5, -5], [4.5, 7], [-5, 8]]) {
-  const b = add(new THREE.SphereGeometry(0.9, 10, 8), M2.snow, bx, 0.55, bz, pond, { cast: false }); b.scale.y = 0.7;
-}
-// LAKE SLICE diorama: a cutaway tank showing the ice lid on top and fish in 4C water below.
-// local coords: slice centre (3.4,0,-3.0); tank 2.4 wide, 1.5 tall; ice slab y 1.18; water y 0.15..1.05; fish y 0.4..0.8.
-const slice = new THREE.Group(); slice.position.set(3.4, 0, -3.0); pond.add(slice);
-add(tbox(2.6, 0.12, 0.9, 1), M2.sliceFrame, 0, 0.06, 0, slice); // base
-add(tbox(2.6, 1.5, 0.1, 1), M2.sliceBack, 0, 0.85, -0.42, slice); // back wall
-add(tbox(0.1, 1.5, 0.9, 1), M2.sliceFrame, -1.3, 0.85, 0, slice); // left wall
-add(tbox(0.1, 1.5, 0.9, 1), M2.sliceFrame, 1.3, 0.85, 0, slice); // right wall
-add(tbox(2.4, 0.9, 0.7, 1), M2.waterBlue, 0, 0.6, 0, slice, { cast: false }); // the water
-const iceSlab = add(tbox(2.4, 0.18, 0.7, 1), M2.iceWhite, 0, 1.18, 0, slice); // the ice lid
-// fish (3D): orange ellipsoids with tail fins, bobbing in the water
-const fishGroup = new THREE.Group(); slice.add(fishGroup);
-const fishDefs = [[-0.6, 0.45, 0.3], [0.4, 0.75, -0.6], [0.1, 0.35, 0.9]];
-for (const [fx, fy, ry] of fishDefs) {
-  const fg = new THREE.Group(); fg.position.set(fx, fy, 0); fg.rotation.y = ry; fishGroup.add(fg);
-  const body = add(new THREE.SphereGeometry(0.16, 12, 8), M2.fishOrange, 0, 0, 0, fg, { cast: false }); body.scale.set(2.2, 0.9, 0.8);
-  const tail = add(new THREE.ConeGeometry(0.1, 0.22, 4), M2.fishOrange, -0.3, 0, 0, fg, { cast: false }); tail.rotation.z = Math.PI / 2;
-}
-// sinking ice cubes for the "what if ice sank" shot: they drop to the tank floor when sinkK = 1
-const sinkCubes = new THREE.Group(); slice.add(sinkCubes);
-for (const [cx, cz] of [[-0.7, 0], [0.6, 0.1]]) {
-  const c = add(tbox(0.24, 0.24, 0.24, 1), M2.cubeWhite, cx, 1.0, cz, sinkCubes);
-  c.rotation.y = 0.4;
-}
+// the bed: frame, mattress, pillow, blanket mound (the sleeper card stands behind it at z 0.2)
+const bed = new THREE.Group(); bed.position.set(0, 0, 0.2); bedroom.add(bed);
+add(tbox(2.0, 0.25, 3.2, 1), M2.bedFrame, 0, 0.15, 0, bed);
+add(tbox(1.9, 0.22, 3.0, 1), M2.mattress, 0, 0.38, 0, bed);
+add(tbox(1.7, 0.14, 0.7, 1), M2.pillow, 0, 0.55, -1.15, bed);
+const blanket = add(new THREE.SphereGeometry(0.95, 12, 8), M2.blanket, 0, 0.45, 0.7, bed, { cast: false }); blanket.scale.set(0.9, 0.35, 1.3);
+add(tbox(2.0, 1.2, 0.1, 1), M2.bedWood, 0, 0.9, -1.55, bed); // headboard
+// nightstand with the 3D alarm clock + dream journal
+const nightstand = new THREE.Group(); nightstand.position.set(-2.4, 0, -1.2); bedroom.add(nightstand);
+add(tbox(0.9, 0.08, 0.7, 1), M2.bedWood, 0, 0.72, 0, nightstand);
+for (const sx of [-0.4, 0.4]) for (const sz of [-0.3, 0.3]) add(tbox(0.07, 0.72, 0.07, 1), M2.bedWood, sx, 0.36, sz, nightstand);
+const alarmClock = new THREE.Group(); alarmClock.position.set(-0.1, 1.04, 0); nightstand.add(alarmClock);
+const acBody = add(new THREE.CylinderGeometry(0.28, 0.28, 0.12, 20), M2.clockGold, 0, 0, 0, alarmClock); acBody.rotation.x = Math.PI / 2;
+add(new THREE.CircleGeometry(0.24, 20), M2.clockFace, 0, 0, 0.065, alarmClock, { cast: false });
+for (const s of [-1, 1]) { const bell = add(new THREE.SphereGeometry(0.09, 8, 6), M2.clockGold, s * 0.2, 0.3, 0, alarmClock, { cast: false }); bell.scale.y = 0.7; }
+for (const s of [-1, 1]) add(new THREE.CylinderGeometry(0.02, 0.02, 0.1, 6), M2.standMetal, s * 0.16, -0.3, 0, alarmClock, { cast: false });
+const acHour = add(handGeo(0.045, 0.13), M2.clockHand, 0, 0, 0.075, alarmClock, { cast: false }); acHour.rotation.z = -0.9;
+const acMin = add(handGeo(0.03, 0.19), M2.clockHand, 0, 0, 0.075, alarmClock, { cast: false }); acMin.rotation.z = 0.5;
+// dream journal: red cover, blank pages
+add(tbox(0.5, 0.05, 0.65, 1), M2.journalCover, 0.32, 0.79, 0.1, nightstand);
+add(tbox(0.46, 0.02, 0.6, 1), M2.journalPage, 0.32, 0.82, 0.1, nightstand);
+// rug + dresser
+const rug = add(new THREE.PlaneGeometry(3.2, 2.2), M2.rug, 0, 0.03, 2.6, bedroom, { cast: false }); rug.rotation.x = -Math.PI / 2;
+const dresser = new THREE.Group(); dresser.position.set(3.6, 0, -3.5); bedroom.add(dresser);
+add(tbox(1.6, 1.1, 0.6, 1), M2.bedWood, 0, 0.55, 0, dresser);
+add(tbox(1.4, 0.08, 0.5, 1), M2.blanketFold, 0, 1.14, 0, dresser);
 
-// ---------- lab (-45,0,0) — bright lab ----------
-// local coords: scientist (0,0,0.5), hero bench (0,0,-2.0) with glass + floating ice cube,
-// molecule model table (2.5,0,-2.5), easel board (0,1.9,-2.6), beakers (-3.2,0,-4).
+// ---------- lab (-45,0,0) — bright sleep-lab ----------
+// local coords: scientist (0,0,0.5), hero brain bench (0,0,-2.0), easel (0,1.9,-2.6), beakers (-3.2,0,-4).
 const lab = new THREE.Group(); lab.position.set(-45, 0, 0); world.add(lab);
 const labFloor = add(new THREE.PlaneGeometry(16, 12), M2.labFloor, 0, 0.02, 0, lab, { cast: false }); labFloor.rotation.x = -Math.PI / 2;
 add(tbox(16, 5, 0.4, 2), M2.labWall, 0, 2.5, -6, lab);
@@ -209,45 +193,19 @@ add(tbox(0.4, 5, 12, 2), M2.labWall, 8, 2.5, 0, lab);
 const easel = new THREE.Group(); easel.position.set(0, 0, -2.6); lab.add(easel);
 add(tbox(3.0, 2.0, 0.08, 1), M2.boardWhite, 0, 1.9, 0, easel);
 for (const sx of [-1.3, 1.3]) add(tbox(0.08, 1.0, 0.08, 1), M2.benchWood, sx, 0.5, 0, easel);
-// HERO PROP: a glass of water with an ice cube floating in it (bench top y 0.95)
+// HERO PROP: the brain on a stand (bench top y 0.95, brain centre y 1.35)
 const bench = new THREE.Group(); bench.position.set(0, 0, -2.0); lab.add(bench);
 add(tbox(1.6, 0.1, 0.9, 1), M2.benchTop, 0, 0.9, 0, bench);
 for (const sx of [-0.7, 0.7]) for (const sz of [-0.35, 0.35]) add(tbox(0.09, 0.9, 0.09, 1), M2.benchWood, sx, 0.45, sz, bench);
-const heroGlass = add(new THREE.CylinderGeometry(0.3, 0.26, 0.72, 16, 1, true), M2.glassMat, 0, 1.31, 0, bench, { cast: false });
-const heroWater = add(new THREE.CylinderGeometry(0.27, 0.24, 0.5, 16), new THREE.MeshToonMaterial({ gradientMap: grad, color: '#2f6fb8', transparent: true, opacity: 0.85 }), 0, 1.2, 0, bench, { cast: false });
-const heroCube = add(tbox(0.24, 0.24, 0.24, 1), M2.cubeWhite, 0, 1.5, 0, bench);
-heroCube.rotation.set(0.3, 0.5, 0.2);
-// MOLECULE MODEL: bent H2O — big red oxygen, two white hydrogens on sticks (on the side table)
-const molTable = new THREE.Group(); molTable.position.set(2.5, 0, -2.5); lab.add(molTable);
-add(tbox(1.4, 0.08, 0.9, 1), M2.benchTop, 0, 0.78, 0, molTable);
-for (const sx of [-0.6, 0.6]) for (const sz of [-0.35, 0.35]) add(tbox(0.08, 0.78, 0.08, 1), M2.benchWood, sx, 0.39, sz, molTable);
-const molModel = new THREE.Group(); molModel.position.set(0, 1.35, 0); molTable.add(molModel);
-add(new THREE.SphereGeometry(0.17, 16, 12), M2.molO, 0, 0, 0, molModel, { cast: false });
-for (const [hx, hy] of [[-0.26, 0.2], [0.26, 0.2]]) {
-  const stick = add(new THREE.CylinderGeometry(0.03, 0.03, 0.34, 8), M2.molStick, hx / 2, hy / 2, 0, molModel, { cast: false });
-  stick.rotation.z = hx < 0 ? 0.9 : -0.9;
-  add(new THREE.SphereGeometry(0.1, 12, 10), M2.molH, hx, hy, 0, molModel, { cast: false });
+add(new THREE.CylinderGeometry(0.04, 0.06, 0.4, 8), M2.standMetal, 0, 1.1, 0, bench, { cast: false });
+const brain = new THREE.Group(); brain.position.set(0, 1.30, 0); bench.add(brain);
+const brainL = add(new THREE.SphereGeometry(0.22, 14, 10), M2.brainPink, -0.1, 0, 0, brain, { cast: false }); brainL.scale.set(1.15, 0.85, 0.9);
+const brainR = add(new THREE.SphereGeometry(0.22, 14, 10), M2.brainPink, 0.12, 0.02, 0, brain, { cast: false }); brainR.scale.set(1.1, 0.85, 0.9);
+for (const [fx, fy, fr] of [[-0.12, 0.14, 0.5], [0.1, 0.16, 0.4], [0, 0.18, 0.35]]) {
+  const fold = add(new THREE.TorusGeometry(0.09, 0.02, 6, 12, Math.PI), M2.brainDark, fx, fy, 0.12, brain, { cast: false });
+  fold.rotation.x = -0.4; fold.rotation.z = fr;
 }
-// liquid molecule dots (jostling, shots 10-11) and lattice dots (locked hex, shots 14-16)
-const liquidDots = new THREE.Group(); lab.add(liquidDots);
-{
-  const dr = P.rng(55);
-  for (let i = 0; i < 14; i++) {
-    const a = dr() * Math.PI * 2, r = 0.4 + dr() * 0.9;
-    add(new THREE.SphereGeometry(0.07 + dr() * 0.04, 8, 6), dr() < 0.7 ? M2.molO : M2.molH, Math.cos(a) * r, 0.6 + dr() * 1.2, -1.0 + Math.sin(a) * r * 0.5, liquidDots, { cast: false });
-  }
-}
-const latticeDots = new THREE.Group(); latticeDots.position.set(-1.5, 0, 0); lab.add(latticeDots);
-{
-  // hexagonal ring left of the bench (clear of the hero glass): 6 oxygens in a hex, hydrogens between
-  for (let i = 0; i < 6; i++) {
-    const a = i * Math.PI / 3;
-    add(new THREE.SphereGeometry(0.13, 10, 8), M2.molO, Math.cos(a) * 0.45, 1.3 + Math.sin(a) * 0.45, -1.6, latticeDots, { cast: false });
-    const a2 = a + Math.PI / 6;
-    add(new THREE.SphereGeometry(0.08, 8, 6), M2.molH, Math.cos(a2) * 0.45, 1.3 + Math.sin(a2) * 0.45, -1.6, latticeDots, { cast: false });
-  }
-}
-liquidDots.visible = false; latticeDots.visible = false;
+add(new THREE.CylinderGeometry(0.05, 0.07, 0.22, 8), M2.brainStem, 0.02, -0.24, 0, brain, { cast: false });
 // beakers on a side table
 const labSide = new THREE.Group(); labSide.position.set(-3.2, 0, -4); lab.add(labSide);
 add(tbox(1.2, 0.08, 0.8, 1), M2.benchTop, 0, 0.78, 0, labSide);
@@ -257,34 +215,46 @@ add(new THREE.CylinderGeometry(0.12, 0.16, 0.4, 10), M2.beaker2, 0.3, 1.02, 0, l
 add(tbox(0.9, 1.2, 0.06, 1), M2.beaker, -5.5, 2.6, -5.75, lab);
 add(tbox(0.9, 1.2, 0.06, 1), M2.beaker2, 5.5, 2.6, -5.75, lab);
 
-// ---------- kitchen (45,0,0) — warm lamp-lit kitchen ----------
-// local coords: watcher (0,0,0.5), table (0,0,-1.5) with the tall glass, window (0,2.2,-4), lamp above the table.
-const kitchen = new THREE.Group(); kitchen.position.set(45, 0, 0); world.add(kitchen);
-const kFloor = add(new THREE.PlaneGeometry(14, 12), M2.kitchenFloor, 0, 0.02, 0, kitchen, { cast: false }); kFloor.rotation.x = -Math.PI / 2;
-add(tbox(14, 4.5, 0.4, 2), M2.kitchenWall, 0, 2.25, -5, kitchen);
-add(tbox(0.4, 4.5, 12, 2), M2.kitchenWall, -7, 2.25, 0, kitchen);
-add(tbox(0.4, 4.5, 12, 2), M2.kitchenWall, 7, 2.25, 0, kitchen);
-// window: dark night-blue outside, warm frame
-add(tbox(2.4, 1.8, 0.1, 1), M2.tableWood, -3.5, 2.4, -4.75, kitchen);
-add(tbox(2.0, 1.4, 0.12, 1), M2.windowDark, -3.5, 2.4, -4.72, kitchen);
-add(tbox(0.08, 1.4, 0.14, 1), M2.tableWood, -3.5, 2.4, -4.7, kitchen);
-add(tbox(2.0, 0.08, 0.14, 1), M2.tableWood, -3.5, 2.4, -4.7, kitchen);
-// table with the tall glass of iced water (hero prop for the payoff)
-const kTable = new THREE.Group(); kTable.position.set(0, 0, -1.5); kitchen.add(kTable);
-add(tbox(1.8, 0.1, 1.0, 1), M2.tableTop, 0, 0.78, 0, kTable);
-for (const sx of [-0.8, 0.8]) for (const sz of [-0.4, 0.4]) add(tbox(0.1, 0.78, 0.1, 1), M2.tableWood, sx, 0.39, sz, kTable);
-const kGlass = add(new THREE.CylinderGeometry(0.26, 0.22, 0.8, 16, 1, true), M2.glassMat, 0, 1.22, 0, kTable, { cast: false });
-const kWater = add(new THREE.CylinderGeometry(0.23, 0.2, 0.6, 16), new THREE.MeshToonMaterial({ gradientMap: grad, color: '#2f6fb8', transparent: true, opacity: 0.85 }), 0, 1.12, 0, kTable, { cast: false });
-const kCube1 = add(tbox(0.2, 0.2, 0.2, 1), M2.cubeWhite, -0.05, 1.45, 0, kTable);
-const kCube2 = add(tbox(0.2, 0.2, 0.2, 1), M2.cubeWhite, 0.08, 1.42, 0.05, kTable);
-kCube1.rotation.set(0.3, 0.4, 0.2); kCube2.rotation.set(0.2, 0.7, -0.3);
-// hanging lamp above the table
-add(new THREE.CylinderGeometry(0.02, 0.02, 1.2, 6), M2.sliceFrame, 0, 3.6, -1.5, kitchen, { cast: false });
-add(new THREE.ConeGeometry(0.45, 0.4, 16, 1, true), M2.lampShade, 0, 2.95, -1.5, kitchen, { cast: false });
-add(new THREE.SphereGeometry(0.12, 10, 8), M2.lampGlow, 0, 2.8, -1.5, kitchen, { cast: false });
-// kitchen dressing: fruit bowl + wall clock
-add(new THREE.SphereGeometry(0.3, 12, 8, 0, Math.PI * 2, 0, Math.PI / 2), M2.beaker2, -3.5, 0.85, -1.5, kitchen, { cast: false });
-add(new THREE.CylinderGeometry(0.5, 0.5, 0.08, 24), M2.benchTop, 4.5, 2.8, -4.75, kitchen, { cast: false });
+// ---------- dreamscape (45,0,0) — golden dream sky ----------
+// local coords: watcher floats (0,1.2,0.5), floating clock (0,2.2,-3.0), moon (-3,4.5,-8),
+// shadow monster (2,1.0,-2.5), file cards drifting.
+const dream = new THREE.Group(); dream.position.set(45, 0, 0); world.add(dream);
+const dreamGround = add(new THREE.PlaneGeometry(40, 30), M2.goldGround, 0, 0.02, 0, dream, { cast: false }); dreamGround.rotation.x = -Math.PI / 2;
+add(new THREE.CircleGeometry(1.6, 28), M2.moonDisc, -3, 4.5, -8, dream, { cast: false });
+{
+  const sr = P.rng(31);
+  for (let i = 0; i < 22; i++) {
+    add(new THREE.SphereGeometry(0.08 + sr() * 0.07, 6, 4), M2.starMat, -6 + sr() * 12, 2.5 + sr() * 4, -6 - sr() * 4, dream, { cast: false });
+  }
+}
+// floating clock (hero prop of the dreamscape): face + hands + bells, floats and bobs
+const dreamClock = new THREE.Group(); dreamClock.position.set(0, 2.2, -3.0); dream.add(dreamClock);
+const dcBody = add(new THREE.CylinderGeometry(0.55, 0.55, 0.16, 24), M2.clockGold, 0, 0, 0, dreamClock); dcBody.rotation.x = Math.PI / 2;
+add(new THREE.CircleGeometry(0.48, 24), M2.clockFace, 0, 0, 0.09, dreamClock, { cast: false });
+for (const s of [-1, 1]) { const bell = add(new THREE.SphereGeometry(0.16, 8, 6), M2.clockGold, s * 0.4, 0.6, 0, dreamClock, { cast: false }); bell.scale.y = 0.7; }
+const dcHour = add(handGeo(0.05, 0.26), M2.clockHand, 0, 0, 0.1, dreamClock, { cast: false });
+const dcMin = add(handGeo(0.04, 0.36), M2.clockHand, 0, 0, 0.1, dreamClock, { cast: false });
+// shadow monster: a dark looming blob with glowing eyes, shrinks in the "without the alarm" shot
+const monster = new THREE.Group(); monster.position.set(2, 1.0, -2.5); dream.add(monster);
+const mBody = add(new THREE.SphereGeometry(0.7, 14, 10), M2.monsterMat, 0, 0, 0, monster, { cast: false }); mBody.scale.set(1, 1.25, 0.7);
+for (const s of [-1, 1]) add(new THREE.SphereGeometry(0.14, 8, 6), M2.monsterEye, s * 0.24, 0.28, 0.5, monster, { cast: false });
+const mMouth = add(tbox(0.42, 0.06, 0.04, 1), M2.clockFace, 0, -0.18, 0.52, monster, { cast: false }); mMouth.rotation.z = 0.08;
+// floating file cards
+const dreamFiles = new THREE.Group(); dream.add(dreamFiles);
+for (const [fx, fy, fz, ry] of [[-2, 2.0, -2, 0.4], [2.5, 2.6, -4, -0.5], [1.5, 3.2, -1, 0.2], [-3, 3.0, -3, 0.9]]) {
+  const fc = add(tbox(0.5, 0.65, 0.03, 1), M2.fileWhite, fx, fy, fz, dreamFiles, { cast: false }); fc.rotation.y = ry; fc.rotation.z = 0.1;
+}
+// floating islands (textured) so the dreamscape floor is not one flat colour
+for (const [ix, iy, iz, s] of [[-4.5, 0.8, -5, 1.2], [5, 1.1, -6, 1.0], [-5.5, 0.6, 2, 0.9]]) {
+  const isl = new THREE.Group(); isl.position.set(ix, iy, iz); dream.add(isl);
+  add(tbox(1.6, 0.5, 1.2, 1), M2.dreamCloud, 0, 0, 0, isl, { cast: false });
+  add(tbox(1.7, 0.12, 1.3, 1), M2.blanketFold, 0, 0.3, 0, isl, { cast: false });
+  isl.scale.setScalar(s);
+}
+// soft golden clouds on the ground of the dreamscape
+for (const [cx, cz, s] of [[-4, 3, 1.4], [4, 4, 1.2], [-5, -1, 1.0], [5, -4, 1.3]]) {
+  const cl = add(new THREE.SphereGeometry(1.1, 10, 8), M2.dreamCloud, cx, 0.5, cz, dream, { cast: false }); cl.scale.set(s, 0.5, s * 0.8);
+}
 
 const clouds = [];
 { const r = P.rng(90);
@@ -404,27 +374,20 @@ const clamp01 = (x) => Math.max(0, Math.min(1, x));
 const ramp01 = (f, a, b) => clamp01((f - a) / (b - a));
 const smooth01 = (t) => { t = clamp01(t); return t * t * t * (t * (t * 6 - 15) + 10); };
 function worldState(S, f) {
-  // fish bob in the lake slice; hero ice cubes bob gently; sinking cubes drop in the "what if" shot
+  // brain glow halo pulses in the brain CU shots; the shadow monster shrinks;
+  // the dream clock bobs and its minute hand spins fast; file cards drift.
   const W_ = worldAt(f);
-  fishGroup.children.forEach((fg, i) => { if (fg.userData.y0 === undefined) fg.userData.y0 = fg.position.y; fg.position.y = fg.userData.y0 + 0.05 * Math.sin(f * 0.05 + i * 1.7); fg.rotation.y = fishDefs[i][2] + 0.1 * Math.sin(f * 0.03 + i); });
-  heroCube.position.y = 1.5 + 0.015 * Math.sin(f * 0.08);
-  heroCube.rotation.y = 0.5 + 0.05 * Math.sin(f * 0.05);
-  kCube1.position.y = 1.45 + 0.02 * Math.sin(f * 0.09);
-  kCube2.position.y = 1.42 + 0.02 * Math.sin(f * 0.09 + 1.2);
-  sinkCubes.children.forEach((c) => { c.position.y = 1.0 - 0.75 * W_.sinkK; });
-  stone.position.y = S.id === 'hookstone' ? Math.max(-0.3, 1.2 - 1.5 * smooth01(ramp01(f, 10, 60))) : -0.3;
-  poolCube.visible = ['icefloats', 'float'].includes(S.id);
-  poolCube.position.y = 0.18 + 0.03 * Math.sin(f * 0.08);
-  if (S.id === 'slidepack') liquidDots.scale.setScalar(0.75); else liquidDots.scale.setScalar(1);
-  liquidDots.visible = ['liquid', 'slidepack'].includes(S.id);
-  latticeDots.visible = S.id === 'belowthat';
-  if (liquidDots.visible) {
-    liquidDots.children.forEach((d, i) => {
-      if (d.userData.x0 === undefined) { d.userData.x0 = d.position.x; d.userData.y0 = d.position.y; }
-      d.position.x = d.userData.x0 + 0.08 * Math.sin(f * 0.12 + i * 1.3);
-      d.position.y = d.userData.y0 + 0.05 * Math.sin(f * 0.09 + i * 2.1);
-    });
-  }
+  const mg = W_.monsterK; monster.scale.setScalar(mg);
+  monster.position.y = 1.0 - (1 - mg) * 0.3;
+  dreamClock.position.y = 2.2 + 0.08 * Math.sin(f * 0.05);
+  dreamClock.rotation.z = 0.05 * Math.sin(f * 0.03);
+  dcMin.rotation.z = -f * 0.02;
+  dcHour.rotation.z = -0.9 - f * 0.001;
+  dreamFiles.children.forEach((fc, i) => {
+    if (fc.userData.y0 === undefined) fc.userData.y0 = fc.position.y;
+    fc.position.y = fc.userData.y0 + 0.12 * Math.sin(f * 0.04 + i * 1.3);
+    fc.rotation.z = 0.1 + 0.05 * Math.sin(f * 0.03 + i);
+  });
 }
 
 function drawActors(list, cam) {

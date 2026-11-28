@@ -2463,6 +2463,8 @@ export const OUTFITS = {
   shopper: { tunic: "#2f7f6b", skin: SKIN, hair: "#2b211c" }, // teal hoodie, the everyday shopper (hero)
   // --- Sky-blue (#8) cast (our own designs) ---
   watcher: { tunic: "#3f7fb8", skin: SKIN, hair: "#2b211c", cap: "#e8a13a" }, // blue tee + yellow cap, the curious sky-watcher (hero)
+  // --- Dream (#10) cast (our own designs) ---
+  sleeper: { tunic: "#8a7ab8", skin: SKIN, hair: "#2b211c", cap: "#c8b8e8" }, // purple pajamas + lavender nightcap, the dreamer (hero)
   clerk: { tunic: "#c25a3a", skin: "#f5c9a0", cap: "#2f4a6b", apron: "#d8c9a6" }, // store clerk
   // --- Rich-feel-poor (#6) cast (our own designs) ---
   rich: { tunic: "#23283a", skin: SKIN, hair: "#1e1714" }, // black suit, the rich hero
@@ -3912,5 +3914,203 @@ export const fxClink = (p) => {
   g.font = "900 56px Arial Black, Arial"; g.textAlign = "center"; g.textBaseline = "middle";
   g.lineWidth = 8; g.lineJoin = "round"; g.strokeStyle = "#241726";
   g.strokeText("CLINK!", 300, 350); g.fillStyle = "#e8a13a"; g.fillText("CLINK!", 300, 350);
+  g.restore();
+};
+
+/** REM sleep chart: sleep-stage timeline, REM blocks (red) growing toward morning. */
+export const fxREM = (p) => {
+  const g = p.g; g.save();
+  p.poly([[60, 180], [540, 180], [540, 820], [60, 820]], "#f7f1de", 12);
+  p.poly([[60, 180], [540, 180], [540, 820], [60, 820]], null, 8);
+  g.font = "900 52px Arial Black, Arial"; g.textAlign = "center"; g.textBaseline = "middle";
+  g.lineWidth = 9; g.lineJoin = "round"; g.strokeStyle = "#241726";
+  g.strokeText("REM SLEEP", 300, 260); g.fillStyle = "#2b2b33"; g.fillText("REM SLEEP", 300, 260);
+  const rems = [50, 80, 110, 140];
+  for (let i = 0; i < 4; i++) {
+    const y = 350 + i * 105;
+    g.fillStyle = "#8ab8e8"; g.fillRect(100, y, 360, 44);
+    g.strokeStyle = "#241726"; g.lineWidth = 6; g.strokeRect(100, y, 360, 44);
+    g.fillStyle = "#c0302c"; g.fillRect(460 - rems[i], y, rems[i], 44);
+    g.strokeRect(460 - rems[i], y, rems[i], 44);
+  }
+  g.font = "900 30px Arial Black, Arial";
+  g.strokeText("FIRST REM: 90 MIN", 300, 790); g.fillStyle = "#a32e2e"; g.fillText("FIRST REM: 90 MIN", 300, 790);
+  g.restore();
+};
+/** noradrenaline meter: vertical bar, fill = k (1 full, 0 empty). */
+export const fxGauge = (p, k = 1) => {
+  const g = p.g; g.save();
+  p.poly([[60, 180], [540, 180], [540, 820], [60, 820]], "#f7f1de", 12);
+  p.poly([[60, 180], [540, 180], [540, 820], [60, 820]], null, 8);
+  g.font = "900 40px Arial Black, Arial"; g.textAlign = "center"; g.textBaseline = "middle";
+  g.lineWidth = 8; g.lineJoin = "round"; g.strokeStyle = "#241726";
+  g.strokeText("NORADRENALINE", 300, 250); g.fillStyle = "#2b2b33"; g.fillText("NORADRENALINE", 300, 250);
+  g.fillStyle = "#ffffff"; g.fillRect(220, 320, 160, 340);
+  g.strokeStyle = "#241726"; g.lineWidth = 7; g.strokeRect(220, 320, 160, 340);
+  const h = 340 * Math.max(0, Math.min(1, k));
+  g.fillStyle = k > 0.5 ? "#c0302c" : k > 0.15 ? "#e8a13a" : "#8a8a8a";
+  if (h > 2) g.fillRect(220, 320 + 340 - h, 160, h);
+  for (let i = 0; i < 5; i++) p.stroke([[380, 340 + i * 68], [410, 340 + i * 68]], 6, "#241726");
+  g.font = "900 64px Arial Black, Arial";
+  const pct = Math.round(Math.max(0, Math.min(1, k)) * 100) + "%";
+  g.strokeText(pct, 300, 730); g.fillStyle = "#2b2b33"; g.fillText(pct, 300, 730);
+  g.restore();
+};
+/** vintage tape recorder: two reels, a flat dead line, "NO RECORD" — the payoff prop. */
+export const fxRecorder = (p) => {
+  const g = p.g; g.save();
+  p.poly([[60, 180], [540, 180], [540, 820], [60, 820]], "#f7f1de", 12);
+  p.poly([[60, 180], [540, 180], [540, 820], [60, 820]], null, 8);
+  p.poly([[110, 380], [490, 380], [490, 640], [110, 640]], "#3f4a5a", 10);
+  p.poly([[110, 380], [490, 380], [490, 640], [110, 640]], null, 6);
+  for (const cx of [200, 400]) {
+    g.beginPath(); g.arc(cx, 480, 62, 0, Math.PI * 2); g.fillStyle = "#e8e8e8"; g.fill(); g.lineWidth = 6; g.strokeStyle = "#241726"; g.stroke();
+    g.beginPath(); g.arc(cx, 480, 16, 0, Math.PI * 2); g.fillStyle = "#241726"; g.fill();
+    for (let i = 0; i < 3; i++) { const a = i * Math.PI * 2 / 3; g.beginPath(); g.arc(cx + Math.cos(a) * 38, 480 + Math.sin(a) * 38, 10, 0, Math.PI * 2); g.fillStyle = "#3f4a5a"; g.fill(); }
+  }
+  g.strokeStyle = "#241726"; g.lineWidth = 6;
+  g.beginPath(); g.moveTo(200, 560); g.lineTo(400, 560); g.stroke();
+  g.beginPath(); g.arc(300, 680, 22, 0, Math.PI * 2); g.fillStyle = "#c0302c"; g.fill(); g.lineWidth = 6; g.strokeStyle = "#241726"; g.stroke();
+  g.strokeStyle = "#c0302c"; g.lineWidth = 10; g.beginPath(); g.moveTo(278, 658); g.lineTo(322, 702); g.stroke();
+  g.font = "900 44px Arial Black, Arial"; g.textAlign = "center"; g.textBaseline = "middle";
+  g.lineWidth = 8; g.lineJoin = "round"; g.strokeStyle = "#241726";
+  g.strokeText("NO RECORD", 300, 260); g.fillStyle = "#a32e2e"; g.fillText("NO RECORD", 300, 260);
+  g.font = "900 32px Arial Black, Arial";
+  g.strokeText("THE TAPE STAYS", 300, 760); g.fillStyle = "#2b2b33"; g.fillText("THE TAPE STAYS", 300, 760);
+  g.strokeText("BLANK", 300, 800); g.fillStyle = "#a32e2e"; g.fillText("BLANK", 300, 800);
+  g.restore();
+};
+/** memory filing: today's fragments (blue dots) link up to older memories (gold). k 0..1 = links drawn in. */
+export const fxMemory = (p, k = 1) => {
+  const g = p.g; g.save();
+  p.poly([[60, 180], [540, 180], [540, 820], [60, 820]], "#f7f1de", 12);
+  p.poly([[60, 180], [540, 180], [540, 820], [60, 820]], null, 8);
+  g.font = "900 40px Arial Black, Arial"; g.textAlign = "center"; g.textBaseline = "middle";
+  g.lineWidth = 8; g.lineJoin = "round"; g.strokeStyle = "#241726";
+  g.strokeText("FILING THE DAY", 300, 250); g.fillStyle = "#2b2b33"; g.fillText("FILING THE DAY", 300, 250);
+  const today = [[150, 380], [190, 470], [140, 560], [200, 640]];
+  const old = [[430, 380], [390, 470], [440, 560], [400, 640]];
+  for (let i = 0; i < 4; i++) {
+    p.ell(today[i][0], today[i][1], 26, 26, "#3f80d4", 6);
+    p.ell(old[i][0], old[i][1], 26, 26, "#e8a13a", 6);
+  }
+  g.strokeStyle = "#a34a62"; g.lineWidth = 7; g.lineCap = "round";
+  for (let i = 0; i < 4; i++) {
+    const t = Math.max(0, Math.min(1, k * 4 - i));
+    if (t <= 0) continue;
+    const x2 = today[i][0] + (old[i][0] - today[i][0]) * t;
+    const y2 = today[i][1] + (old[i][1] - today[i][1]) * t;
+    g.beginPath(); g.moveTo(today[i][0], today[i][1]); g.lineTo(x2, y2); g.stroke();
+  }
+  g.font = "900 32px Arial Black, Arial";
+  g.strokeText("TODAY", 165, 720); g.fillStyle = "#3f80d4"; g.fillText("TODAY", 165, 720);
+  g.strokeText("MEMORIES", 420, 720); g.fillStyle = "#8a6a1a"; g.fillText("MEMORIES", 420, 720);
+  g.restore();
+};
+/** closed eyes with pupils darting underneath: the REM eye movement. t 0..1 = dart cycle. */
+export const fxDartEyes = (p, t = 0) => {
+  // EYES ONLY, no text: two closed-lid curves with blue pupils darting under
+  // them. Drawn small (s 0.45 in story.js) and centred on the sleeper's eyes,
+  // so it sits ON the face instead of floating above the head (sheet A defect).
+  const g = p.g; g.save();
+  const dx = 22 + Math.sin(t * Math.PI * 2) * 16;
+  for (const cx of [210, 390]) {
+    g.strokeStyle = '#2a2a2a'; g.lineWidth = 9; g.lineCap = 'round';
+    g.beginPath(); g.moveTo(cx - 52, 498); g.quadraticCurveTo(cx, 468, cx + 52, 498); g.stroke();
+    g.beginPath(); g.ellipse(cx + dx, 496, 17, 12, 0, 0, Math.PI * 2); g.fillStyle = '#3a8ad8'; g.fill();
+  }
+  g.strokeStyle = 'rgba(58,138,216,0.5)'; g.lineWidth = 4;
+  g.beginPath(); g.moveTo(158, 540); g.quadraticCurveTo(300, 560, 442, 540); g.stroke();
+  g.restore();
+};
+/** speaker with volume bars: k 0..1 = level. */
+export const fxVolume = (p, k = 0.15) => {
+  const g = p.g; g.save();
+  p.poly([[60, 180], [540, 180], [540, 820], [60, 820]], "#f7f1de", 12);
+  p.poly([[60, 180], [540, 180], [540, 820], [60, 820]], null, 8);
+  p.poly([[150, 420], [230, 420], [300, 340], [300, 620], [230, 540], [150, 540]], "#3f4a5a", 8);
+  g.beginPath(); g.arc(240, 480, 46, 0, Math.PI * 2); g.fillStyle = "#e8e8e8"; g.fill(); g.lineWidth = 6; g.strokeStyle = "#241726"; g.stroke();
+  for (let i = 0; i < 4; i++) {
+    const h = 60 + i * 50, x = 350 + i * 42;
+    g.fillStyle = i < k * 4 ? "#3f80d4" : "#d8d8d8";
+    g.fillRect(x, 560 - h, 30, h);
+    g.strokeStyle = "#241726"; g.lineWidth = 5; g.strokeRect(x, 560 - h, 30, h);
+  }
+  g.font = "900 44px Arial Black, Arial"; g.textAlign = "center"; g.textBaseline = "middle";
+  g.lineWidth = 8; g.lineJoin = "round"; g.strokeStyle = "#241726";
+  g.strokeText("SOUND", 300, 260); g.fillStyle = "#2b2b33"; g.fillText("SOUND", 300, 260);
+  g.strokeText("TURNED DOWN", 300, 320); g.fillStyle = "#a32e2e"; g.fillText("TURNED DOWN", 300, 320);
+  g.font = "900 36px Arial Black, Arial";
+  g.strokeText("THE SCARY BIT,", 300, 700); g.fillStyle = "#2b2b33"; g.fillText("THE SCARY BIT,", 300, 700);
+  g.strokeText("QUIETER", 300, 750); g.fillStyle = "#a32e2e"; g.fillText("QUIETER", 300, 750);
+  g.restore();
+};
+/** replay screen: a scary face on a monitor, "REPLAY" — the dream replays a memory. */
+export const fxScreen = (p) => {
+  const g = p.g; g.save();
+  p.poly([[60, 180], [540, 180], [540, 820], [60, 820]], "#1e2430", 12);
+  p.poly([[60, 180], [540, 180], [540, 820], [60, 820]], null, 8);
+  g.beginPath(); g.ellipse(300, 480, 130, 150, 0, 0, Math.PI * 2); g.fillStyle = "#3a2a5a"; g.fill(); g.lineWidth = 8; g.strokeStyle = "#241726"; g.stroke();
+  for (const s of [-1, 1]) {
+    g.beginPath(); g.ellipse(300 + s * 55, 440, 22, 30, 0, 0, Math.PI * 2); g.fillStyle = "#ff5040"; g.fill();
+  }
+  g.strokeStyle = "#ffffff"; g.lineWidth = 8; g.lineCap = "round";
+  g.beginPath(); g.moveTo(250, 540); g.quadraticCurveTo(300, 570, 350, 540); g.stroke();
+  g.beginPath(); g.moveTo(470, 220); g.lineTo(470, 280); g.lineTo(520, 250); g.closePath(); g.fillStyle = "#ffffff"; g.fill();
+  g.font = "900 44px Arial Black, Arial"; g.textAlign = "center"; g.textBaseline = "middle";
+  g.lineWidth = 8; g.lineJoin = "round"; g.strokeStyle = "#241726";
+  g.strokeText("REPLAY", 300, 680); g.fillStyle = "#ffffff"; g.fillText("REPLAY", 300, 680);
+  g.font = "900 32px Arial Black, Arial";
+  g.strokeText("THE SCARY SCENE", 300, 740); g.fillStyle = "#ffe98a"; g.fillText("THE SCARY SCENE", 300, 740);
+  g.restore();
+};
+/** open dream journal: blank pages, big red question mark. */
+export const fxJournal = (p) => {
+  const g = p.g; g.save();
+  p.poly([[60, 180], [540, 180], [540, 820], [60, 820]], "#f7f1de", 12);
+  p.poly([[60, 180], [540, 180], [540, 820], [60, 820]], null, 8);
+  p.poly([[110, 340], [290, 340], [290, 640], [110, 640]], "#ffffff", 8);
+  p.poly([[310, 340], [490, 340], [490, 640], [310, 640]], "#ffffff", 8);
+  p.poly([[110, 340], [290, 340], [290, 640], [110, 640]], null, 5);
+  p.poly([[310, 340], [490, 340], [490, 640], [310, 640]], null, 5);
+  g.strokeStyle = "#c8c8d8"; g.lineWidth = 4;
+  for (let i = 0; i < 5; i++) {
+    g.beginPath(); g.moveTo(130, 400 + i * 40); g.lineTo(270, 400 + i * 40); g.stroke();
+    g.beginPath(); g.moveTo(330, 400 + i * 40); g.lineTo(470, 400 + i * 40); g.stroke();
+  }
+  g.font = "900 120px Arial Black, Arial"; g.textAlign = "center"; g.textBaseline = "middle";
+  g.lineWidth = 10; g.lineJoin = "round"; g.strokeStyle = "#241726";
+  g.strokeText("?", 300, 490); g.fillStyle = "#a32e2e"; g.fillText("?", 300, 490);
+  g.font = "900 40px Arial Black, Arial";
+  g.strokeText("WHERE DID", 300, 260); g.fillStyle = "#2b2b33"; g.fillText("WHERE DID", 300, 260);
+  g.strokeText("IT GO?", 300, 310); g.fillStyle = "#a32e2e"; g.fillText("IT GO?", 300, 310);
+  g.font = "900 32px Arial Black, Arial";
+  g.strokeText("THE DREAM JOURNAL", 300, 700); g.fillStyle = "#2b2b33"; g.fillText("THE DREAM JOURNAL", 300, 700);
+  g.strokeText("STAYS BLANK", 300, 750); g.fillStyle = "#a32e2e"; g.fillText("STAYS BLANK", 300, 750);
+  g.restore();
+};
+/** file cards falling into a filing box: "sleep files the day away". */
+export const fxFiles = (p) => {
+  const g = p.g; g.save();
+  p.poly([[60, 180], [540, 180], [540, 820], [60, 820]], "#f7f1de", 12);
+  p.poly([[60, 180], [540, 180], [540, 820], [60, 820]], null, 8);
+  p.poly([[180, 620], [420, 620], [420, 740], [180, 740]], "#8a6a3a", 8);
+  p.poly([[180, 620], [420, 620], [420, 740], [180, 740]], null, 5);
+  const cards = [[170, 370, -0.2], [300, 340, 0.15], [400, 400, -0.1]];
+  for (const [cx, cy, r] of cards) {
+    g.save(); g.translate(cx, cy); g.rotate(r);
+    g.fillStyle = "#ffffff"; g.fillRect(-55, -70, 110, 140);
+    g.strokeStyle = "#241726"; g.lineWidth = 6; g.strokeRect(-55, -70, 110, 140);
+    g.strokeStyle = "#3f80d4"; g.lineWidth = 5;
+    for (let i = 0; i < 3; i++) { g.beginPath(); g.moveTo(-40, -40 + i * 30); g.lineTo(40, -40 + i * 30); g.stroke(); }
+    g.restore();
+  }
+  g.strokeStyle = "#a32e2e"; g.lineWidth = 10; g.lineCap = "round";
+  g.beginPath(); g.moveTo(300, 480); g.lineTo(300, 590); g.stroke();
+  g.beginPath(); g.moveTo(275, 565); g.lineTo(300, 595); g.lineTo(325, 565); g.stroke();
+  g.font = "900 40px Arial Black, Arial"; g.textAlign = "center"; g.textBaseline = "middle";
+  g.lineWidth = 8; g.lineJoin = "round"; g.strokeStyle = "#241726";
+  g.strokeText("SLEEP FILES", 300, 240); g.fillStyle = "#2b2b33"; g.fillText("SLEEP FILES", 300, 240);
+  g.strokeText("THE DAY AWAY", 300, 780); g.fillStyle = "#a32e2e"; g.fillText("THE DAY AWAY", 300, 780);
   g.restore();
 };
