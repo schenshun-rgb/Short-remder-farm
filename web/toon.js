@@ -2461,6 +2461,8 @@ export const OUTFITS = {
   hero: { tunic: "#2f4a6b", skin: SKIN, hair: "#2b211c" },
   // --- Discount-buys (#7) cast (our own designs) ---
   shopper: { tunic: "#2f7f6b", skin: SKIN, hair: "#2b211c" }, // teal hoodie, the everyday shopper (hero)
+  // --- Sky-blue (#8) cast (our own designs) ---
+  watcher: { tunic: "#3f7fb8", skin: SKIN, hair: "#2b211c", cap: "#e8a13a" }, // blue tee + yellow cap, the curious sky-watcher (hero)
   clerk: { tunic: "#c25a3a", skin: "#f5c9a0", cap: "#2f4a6b", apron: "#d8c9a6" }, // store clerk
   // --- Rich-feel-poor (#6) cast (our own designs) ---
   rich: { tunic: "#23283a", skin: SKIN, hair: "#1e1714" }, // black suit, the rich hero
@@ -3644,5 +3646,150 @@ export const fxAnchorSign = (p) => {
   g.strokeText("ANCHOR", 300, 470); g.fillStyle = "#ffe98a"; g.fillText("ANCHOR", 300, 470);
   g.font = "900 40px Arial Black, Arial";
   g.strokeText("FIRST PRICE", 300, 550); g.fillStyle = "#ffffff"; g.fillText("FIRST PRICE", 300, 550);
+  g.restore();
+};
+
+/** --- Sky-blue (#8) FX --- */
+/** prism: white beam in from the left, glass triangle, rainbow fan out to the right. Drawn at design (300, 500). */
+export const fxPrism = (p) => {
+  const g = p.g; g.save();
+  // white beam in (glow + core)
+  p.stroke([[60, 500], [250, 500]], 34, "#ffffff88");
+  p.stroke([[60, 500], [250, 500]], 22, "#ffffff");
+  // (no drawn triangle: the 3D glass prism itself is the triangle; this card is only beam + spectrum)
+  // rainbow fan out
+  const cols = ["#d2372f", "#e8862e", "#e8c25a", "#5c8a3c", "#3f80d4", "#8a5ac8"];
+  for (let i = 0; i < 6; i++) p.stroke([[350, 500], [545, 380 + i * 48]], 13, cols[i]);
+  g.font = "900 28px Arial Black, Arial"; g.textAlign = "center"; g.textBaseline = "middle";
+  g.lineWidth = 7; g.lineJoin = "round"; g.strokeStyle = "#241726";
+  g.strokeText("WHITE LIGHT", 195, 440); g.fillStyle = "#ffffff"; g.fillText("WHITE LIGHT", 195, 440);
+  g.strokeText("RAINBOW", 440, 660); g.fillStyle = "#2b2b33"; g.fillText("RAINBOW", 440, 660);
+  g.restore();
+};
+/** scatter burst: dots fly out from the centre. k 0..1 = spread. col = dot colour. */
+export const fxScatter = (p, k = 1, col = "#3f80d4") => {
+  const g = p.g; g.save();
+  const angs = [0, 0.45, 0.9, 1.35, 1.8, 2.25, 2.7, 3.15, 3.6, 4.05, 4.5, 4.95, 5.4, 5.85];
+  for (let i = 0; i < angs.length; i++) {
+    const r = 30 + k * (120 + (i % 3) * 55), a = angs[i] + i * 0.03;
+    p.ell(300 + Math.cos(a) * r, 500 + Math.sin(a) * r * 0.8, 15 + (i % 3) * 5, 15 + (i % 3) * 5, col, 5);
+  }
+  p.ell(300, 500, 26, 26, col, 6);
+  p.ell(300, 500, 12, 12, "#ffffff", 0);
+  g.restore();
+};
+/** blue-vs-red chart: blue bar grows with k to x4.5, red bar stays short. k 0..1. */
+export const fxBlueRed = (p, k = 1) => {
+  const g = p.g; g.save();
+  p.poly([[90, 300], [510, 300], [510, 720], [90, 720]], "#f7f1de", 10);
+  p.poly([[90, 300], [510, 300], [510, 720], [90, 720]], null, 6);
+  p.stroke([[120, 660], [480, 660]], 6, "#8a8078");
+  const bh = 60 + k * 260;
+  p.poly([[150, 660 - bh], [260, 660 - bh], [260, 660], [150, 660]], "#3f80d4", 8);
+  p.poly([[340, 590], [450, 590], [450, 660], [340, 660]], "#d2372f", 8);
+  g.font = "900 34px Arial Black, Arial"; g.textAlign = "center"; g.textBaseline = "middle";
+  g.lineWidth = 7; g.lineJoin = "round"; g.strokeStyle = "#241726";
+  g.strokeText("BLUE", 205, 340); g.fillStyle = "#3f80d4"; g.fillText("BLUE", 205, 340);
+  g.strokeText("RED", 395, 560); g.fillStyle = "#d2372f"; g.fillText("RED", 395, 560);
+  if (k > 0.7) {
+    g.font = "900 52px Arial Black, Arial";
+    g.strokeText("x4.5", 205, 420); g.fillStyle = "#2b2b33"; g.fillText("x4.5", 205, 420);
+  }
+  g.restore();
+};
+/** waves: mode 0 = short choppy waves that trip, mode 1 = long smooth waves that glide through. k 0..1 = phase. */
+export const fxWaves = (p, k = 1, mode = 0) => {
+  const g = p.g; g.save();
+  g.font = "900 34px Arial Black, Arial"; g.textAlign = "center"; g.textBaseline = "middle";
+  g.lineWidth = 7; g.lineJoin = "round"; g.strokeStyle = "#241726";
+  const label = mode === 0 ? "SHORT WAVES" : "LONG WAVES";
+  g.strokeText(label, 300, 330); g.fillStyle = "#2b2b33"; g.fillText(label, 300, 330);
+  // crowd of molecules on the right
+  for (let i = 0; i < 8; i++) p.ell(440 + (i % 2) * 55, 400 + i * 38, 13, 13, "#3f80d4", 5);
+  for (let r = 0; r < 3; r++) {
+    const y = 420 + r * 90, pts = [];
+    for (let x = 80; x <= 420; x += 10) {
+      let yy;
+      if (mode === 0) { const ph = ((x + k * 60) % 60) / 60; yy = y + (ph < 0.5 ? -38 * (ph * 2) : -38 + 76 * (ph - 0.5)); }
+      else yy = y + Math.sin((x + k * 120) / 160 * Math.PI * 2) * 22;
+      pts.push([x, yy]);
+    }
+    p.stroke(pts, 9, r === 1 ? "#3f80d4" : "#5a8ab8");
+  }
+  g.font = "900 28px Arial Black, Arial";
+  g.strokeText(mode === 0 ? "TRIP + TUMBLE" : "SLIP THROUGH", 300, 700); g.fillStyle = "#2b2b33"; g.fillText(mode === 0 ? "TRIP + TUMBLE" : "SLIP THROUGH", 300, 700);
+  g.restore();
+};
+/** sun diagram: big sun, only a small violet slice. */
+export const fxSunDiagram = (p) => {
+  const g = p.g; g.save();
+  p.poly([[90, 300], [510, 300], [510, 720], [90, 720]], "#f7f1de", 10);
+  p.poly([[90, 300], [510, 300], [510, 720], [90, 720]], null, 6);
+  for (let i = 0; i < 8; i++) {
+    const a = i * Math.PI / 4;
+    p.stroke([[300 + Math.cos(a) * 130, 460 + Math.sin(a) * 130], [300 + Math.cos(a) * 160, 460 + Math.sin(a) * 160]], 10, "#e8a13a");
+  }
+  p.ell(300, 460, 110, 110, "#ffdf6a", 8);
+  // small violet slice of the sun
+  g.fillStyle = "#a06ae8"; g.beginPath(); g.moveTo(300, 460); g.arc(300, 460, 110, -0.5, 0.35); g.closePath(); g.fill();
+  g.lineWidth = 6; g.strokeStyle = "#241726"; g.stroke();
+  g.font = "900 34px Arial Black, Arial"; g.textAlign = "center"; g.textBaseline = "middle";
+  g.lineWidth = 7; g.lineJoin = "round"; g.strokeStyle = "#241726";
+  g.strokeText("THE SUN", 300, 340); g.fillStyle = "#2b2b33"; g.fillText("THE SUN", 300, 340);
+  g.strokeText("ONLY A LITTLE", 300, 640); g.fillStyle = "#a06ae8"; g.fillText("ONLY A LITTLE", 300, 640);
+  g.strokeText("VIOLET", 300, 685); g.fillStyle = "#a06ae8"; g.fillText("VIOLET", 300, 685);
+  g.restore();
+};
+/** eye diagram: a big eye, violet light reaching it weakly. */
+export const fxEyeDiagram = (p) => {
+  const g = p.g; g.save();
+  p.poly([[90, 300], [510, 300], [510, 720], [90, 720]], "#f7f1de", 10);
+  p.poly([[90, 300], [510, 300], [510, 720], [90, 720]], null, 6);
+  // eye: white almond + blue iris + pupil
+  p.ell(300, 470, 150, 80, "#ffffff", 10);
+  p.ell(300, 470, 62, 62, "#3f80d4", 8);
+  p.ell(300, 470, 28, 28, "#241726", 0);
+  p.ell(282, 448, 12, 12, "#ffffff", 0);
+  // faint violet ray reaching the eye
+  g.setLineDash([14, 12]); p.stroke([[110, 470], [160, 470]], 8, "#a06ae8"); g.setLineDash([]);
+  p.ell(120, 470, 18, 18, "#a06ae8", 5);
+  g.font = "900 32px Arial Black, Arial"; g.textAlign = "center"; g.textBaseline = "middle";
+  g.lineWidth = 7; g.lineJoin = "round"; g.strokeStyle = "#241726";
+  g.strokeText("EYES SEE VIOLET", 300, 340); g.fillStyle = "#2b2b33"; g.fillText("EYES SEE VIOLET", 300, 340);
+  g.strokeText("WEAKLY", 300, 640); g.fillStyle = "#a06ae8"; g.fillText("WEAKLY", 300, 640);
+  g.restore();
+};
+/** horizon band: pale sky over ground. sunset=1 gives the orange/red version. */
+export const fxHorizon = (p, sunset = 0) => {
+  const g = p.g; g.save();
+  const sky = sunset ? "#ff9a4c" : "#7fb2e8", pale = sunset ? "#ffb27e" : "#eef2f6", ground = sunset ? "#8a5a3a" : "#7aa64c";
+  p.poly([[80, 320], [520, 320], [520, 470], [80, 470]], sky, 8);
+  p.poly([[80, 470], [520, 470], [520, 580], [80, 580]], pale, 8);
+  p.poly([[80, 580], [520, 580], [520, 700], [80, 700]], ground, 8);
+  if (sunset) p.ell(430, 540, 42, 42, "#fff0c8", 6);
+  g.font = "900 32px Arial Black, Arial"; g.textAlign = "center"; g.textBaseline = "middle";
+  g.lineWidth = 7; g.lineJoin = "round"; g.strokeStyle = "#241726";
+  const label = sunset ? "ORANGE + RED LEFT" : "PALE HORIZON";
+  g.strokeText(label, 300, 360); g.fillStyle = "#ffffff"; g.fillText(label, 300, 360);
+  g.strokeText(sunset ? "BLUE IS GONE" : "BLUE IS MOSTLY GONE", 300, 660); g.fillStyle = "#2b2b33"; g.fillText(sunset ? "BLUE IS GONE" : "BLUE IS MOSTLY GONE", 300, 660);
+  g.restore();
+};
+/** long beam: sunlight crossing a lot of air. k 0..1 = beam drawn in; blue dots escape upward. */
+export const fxLongBeam = (p, k = 1, label = "MUCH MORE AIR") => {
+  const g = p.g; g.save();
+  const w = 60 + k * 420;
+  p.stroke([[60, 500], [60 + w, 500]], 46, "#ffe98a");
+  p.stroke([[60, 500], [60 + w, 500]], 28, "#ffffff");
+  // arrowhead
+  p.poly([[60 + w, 470], [60 + w + 30, 500], [60 + w, 530]], "#fff3c4", 6);
+  // blue dots scattered out of the beam
+  for (let i = 0; i < 6; i++) {
+    const x = 140 + i * 62, y = 430 - (i % 2) * 30;
+    p.ell(x, y, 14, 14, "#3f80d4", 5);
+  }
+  g.font = "900 32px Arial Black, Arial"; g.textAlign = "center"; g.textBaseline = "middle";
+  g.lineWidth = 7; g.lineJoin = "round"; g.strokeStyle = "#241726";
+  g.strokeText(label, 300, 380); g.fillStyle = "#2b2b33"; g.fillText(label, 300, 380);
+  g.strokeText("BLUE SCATTERS OUT", 300, 620); g.fillStyle = "#3f80d4"; g.fillText("BLUE SCATTERS OUT", 300, 620);
   g.restore();
 };
