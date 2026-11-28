@@ -88,173 +88,259 @@ scene.add(sun); scene.add(sun.target);
 scene.fog = new THREE.Fog('#ffffff', 40, 600);
 
 // ---------- world ----------
-// Three sets, one world. BEDROOM (0,0,0) — moonlit bedroom: bed with blanket mound,
-//   nightstand with 3D alarm clock + journal, window with moon, rug, dresser.
-// LAB (-45,0,0) — bright sleep-lab: bench with HERO BRAIN prop on a stand,
-//   easel board, beakers. DREAMSCAPE (45,0,0) — golden dream sky: floating clock,
-//   big moon, stars, clouds, shadow monster, floating file cards.
+// Five sets, one world. GIZA (0,0,0) — plateau: three pyramids, sphinx, dunes,
+//   sledge + block hero prop, ramp, stele, stairs to the sun, sun/moon discs, stars.
+// QUARRY (-45,0,0) — construction: quarry wall, blocks, ramp, sledge, scaffolding, lever.
+// TOWN (45,0,0) — workers' town evening: mud-brick houses, bakery oven, scribe board, jars.
+// NILE (-90,0,0) — golden hour: water, boats, fields, primeval mound, palms.
+// TOMB (90,0,0) — torch-lit interior: sarcophagus, columns, torches, painted bands.
 const DECK = 0;
 const world = new THREE.Group(); scene.add(world);
-// shared ground
-const ground = add(new THREE.PlaneGeometry(220, 160), M.dirt, 0, 0, 15, world, { cast: false }); ground.rotation.x = -Math.PI / 2;
-// clock-hand geometry helper: pivot at the base of the hand
-const handGeo = (w, len) => { const g = tbox(w, len, 0.03, 1); g.translate(0, len / 2, 0); return g; };
+// shared ground: one big sand plane under every set
+const ground = add(new THREE.PlaneGeometry(400, 260), texM(P.plaster(8), 30, 20, '#d8b078'), 0, -0.02, 0, world, { cast: false }); ground.rotation.x = -Math.PI / 2;
 
 // extra materials for the new sets
 const M2 = {
-  bedWood: toon({ color: '#5a3a5a' }),
-  bedFrame: toon({ color: '#6a4a6a' }),
-  mattress: texM(P.plaster(8), 1, 1, '#e8e0f0'),
-  pillow: texM(P.plaster(8), 1, 1, '#f4f0fa'),
-  blanket: texM(P.plaster(8), 1, 1, '#9a8ad0'),
-  blanketFold: texM(P.plaster(8), 1, 1, '#9a8ad0'),
-  nightWall: texM(P.plaster(8), 1, 1, '#3a3a5e'),
-  nightFloor: texM(P.plaster(8), 1, 1, '#4a3a4a'),
-  rug: texM(P.plaster(8), 1, 1, '#8a4a6a'),
+  sandDark: texM(P.plaster(8), 1, 1, '#c9a06a'),
+  stoneSand: texM(P.stone(4, 40, 16, 70), 2, 2, '#e8c890'),
+  blockStone: texM(P.stone(4, 40, 14, 72), 1, 1, '#d8c9a6'),
+  quarryWall: texM(P.mottle(P.texFlat('#c9a06a'), 21, 1.5), 3, 2, '#ffffff'),
+  goldCap: toon({ color: '#d9a845' }),
+  goldDark: toon({ color: '#b88a2e' }),
+  mudbrick: texM(P.plaster(8), 2, 2, '#c9a876'),
+  mudbrick2: texM(P.plaster(18, 28), 2, 2, '#b89a6a'),
+  oven: texM(P.plaster(8), 1, 1, '#b89a6a'),
+  loaf: toon({ color: '#e0a05e' }),
+  jar: toon({ color: '#a8763e' }),
+  jar2: toon({ color: '#7a9a5a' }),
+  scroll: texM(P.plaster(8), 1, 1, '#e8d9a8'),
+  woodDark: toon({ color: '#7a5434' }),
+  woodLight: toon({ color: '#a8763e' }),
+  rope: toon({ color: '#c9b896' }),
+  fieldGreen: texM(P.grass(6), 10, 10, '#7aa64c'),
+  tombWall: texM(P.plaster(8), 2, 2, '#d8b878'),
+  tombFloor: texM(P.plaster(8), 2, 2, '#a89a7a'),
+  sarcGold: toon({ color: '#d9a845' }),
+  sarcDark: toon({ color: '#3a2a3a' }),
+  torchFlame: toon({ color: '#ffb46c' }),
+  torchPole: toon({ color: '#5a3a24' }),
   moonDisc: toon({ color: '#fff2c8' }),
   starMat: toon({ color: '#fffbe0' }),
-  windowDark: toon({ color: '#1e2a4a' }),
-  clockGold: toon({ color: '#d9a845' }),
-  clockFace: toon({ color: '#f7f1de' }),
-  clockHand: toon({ color: '#241726' }),
-  journalCover: toon({ color: '#a32e2e' }),
-  journalPage: toon({ color: '#f7f1de' }),
-  labWall: texM(P.plaster(8), 1, 1, '#b8cfe8'),
-  labFloor: texM(P.plaster(8), 1, 1, '#aebfd0'),
-  benchTop: toon({ color: '#ece2cf' }),
-  benchWood: toon({ color: '#5a6a7a' }),
-  boardFrame: toon({ color: '#5a6270' }),
-  boardWhite: toon({ color: '#f7f1de' }),
-  beaker: toon({ color: '#9fd4c0' }),
-  beaker2: toon({ color: '#e8a0c0' }),
-  brainPink: toon({ color: '#e88aa0' }),
-  brainDark: toon({ color: '#a34a62' }),
-  brainStem: toon({ color: '#d8c9c0' }),
-  brainGlow: new THREE.MeshToonMaterial({ gradientMap: grad, color: '#ffe98a', transparent: true, opacity: 0.25 }),
-  standMetal: toon({ color: '#5c5a57' }),
-  monsterMat: toon({ color: '#3a2a5a' }),
-  monsterEye: toon({ color: '#ff5040' }),
-  dreamCloud: texM(P.plaster(8), 1, 1, '#ffe8d0'),
-  fileWhite: toon({ color: '#f7f1de' }),
-  goldGround: texM(P.plaster(8), 2, 2, '#d8a878'),
+  sunDisc: toon({ color: '#fff0c8' }),
+  sailWhite: texM(P.plaster(8), 1, 1, '#f2ead8'),
+  palmTrunk: texM(P.texFlat('#6a4a32', 29), 1, 1),
+  palmLeaf: texM(P.grass(26), 2, 2, '#4a7a3a'),
+  dark: toon({ color: '#2b2430' }),
+  bandBlue: toon({ color: '#2b4a8a' }),
+  bandRed: toon({ color: '#a32e2e' }),
 };
 
-// ---------- bedroom (0,0,0) — moonlit ----------
-// local coords: sleeper (0,0,0.2) behind the blanket mound, nightstand (-2.4,0,-1.2),
-// window + moon (2.8,2.4,-4.5), dresser (3.6,0,-3.5), rug (0,0,2.6).
-const bedroom = new THREE.Group(); bedroom.position.set(0, 0, 0); world.add(bedroom);
-const bedFloor = add(new THREE.PlaneGeometry(16, 12), M2.nightFloor, 0, 0.02, 0, bedroom, { cast: false }); bedFloor.rotation.x = -Math.PI / 2;
-add(tbox(16, 5, 0.4, 2), M2.nightWall, 0, 2.5, -6, bedroom);
-add(tbox(0.4, 5, 12, 2), M2.nightWall, -8, 2.5, 0, bedroom);
-add(tbox(0.4, 5, 12, 2), M2.nightWall, 8, 2.5, 0, bedroom);
-// window with the moon outside
-add(tbox(2.6, 2.0, 0.1, 1), M2.bedWood, 2.8, 2.4, -4.75, bedroom);
-add(tbox(2.2, 1.6, 0.12, 1), M2.windowDark, 2.8, 2.4, -4.72, bedroom);
-add(tbox(0.08, 1.6, 0.14, 1), M2.bedWood, 2.8, 2.4, -4.7, bedroom);
-add(tbox(2.2, 0.08, 0.14, 1), M2.bedWood, 2.8, 2.4, -4.7, bedroom);
-add(new THREE.CircleGeometry(0.55, 24), M2.moonDisc, 3.3, 2.7, -4.68, bedroom, { cast: false });
-for (const [sx, sy] of [[2.2, 2.9], [3.1, 2.2], [2.5, 1.9], [3.6, 2.8]]) {
-  add(new THREE.SphereGeometry(0.04, 6, 4), M2.starMat, sx, sy, -4.68, bedroom, { cast: false });
-}
-// the bed: frame, mattress, pillow, blanket mound (the sleeper card stands behind it at z 0.2)
-const bed = new THREE.Group(); bed.position.set(0, 0, 0.2); bedroom.add(bed);
-add(tbox(2.0, 0.25, 3.2, 1), M2.bedFrame, 0, 0.15, 0, bed);
-add(tbox(1.9, 0.22, 3.0, 1), M2.mattress, 0, 0.38, 0, bed);
-add(tbox(1.7, 0.14, 0.7, 1), M2.pillow, 0, 0.55, -1.15, bed);
-const blanket = add(new THREE.SphereGeometry(0.95, 12, 8), M2.blanket, 0, 0.45, 0.7, bed, { cast: false }); blanket.scale.set(0.9, 0.35, 1.3);
-add(tbox(2.0, 1.2, 0.1, 1), M2.bedWood, 0, 0.9, -1.55, bed); // headboard
-// nightstand with the 3D alarm clock + dream journal
-const nightstand = new THREE.Group(); nightstand.position.set(-2.4, 0, -1.2); bedroom.add(nightstand);
-add(tbox(0.9, 0.08, 0.7, 1), M2.bedWood, 0, 0.72, 0, nightstand);
-for (const sx of [-0.4, 0.4]) for (const sz of [-0.3, 0.3]) add(tbox(0.07, 0.72, 0.07, 1), M2.bedWood, sx, 0.36, sz, nightstand);
-const alarmClock = new THREE.Group(); alarmClock.position.set(-0.1, 1.04, 0); nightstand.add(alarmClock);
-const acBody = add(new THREE.CylinderGeometry(0.28, 0.28, 0.12, 20), M2.clockGold, 0, 0, 0, alarmClock); acBody.rotation.x = Math.PI / 2;
-add(new THREE.CircleGeometry(0.24, 20), M2.clockFace, 0, 0, 0.065, alarmClock, { cast: false });
-for (const s of [-1, 1]) { const bell = add(new THREE.SphereGeometry(0.09, 8, 6), M2.clockGold, s * 0.2, 0.3, 0, alarmClock, { cast: false }); bell.scale.y = 0.7; }
-for (const s of [-1, 1]) add(new THREE.CylinderGeometry(0.02, 0.02, 0.1, 6), M2.standMetal, s * 0.16, -0.3, 0, alarmClock, { cast: false });
-const acHour = add(handGeo(0.045, 0.13), M2.clockHand, 0, 0, 0.075, alarmClock, { cast: false }); acHour.rotation.z = -0.9;
-const acMin = add(handGeo(0.03, 0.19), M2.clockHand, 0, 0, 0.075, alarmClock, { cast: false }); acMin.rotation.z = 0.5;
-// dream journal: red cover, blank pages
-add(tbox(0.5, 0.05, 0.65, 1), M2.journalCover, 0.32, 0.79, 0.1, nightstand);
-add(tbox(0.46, 0.02, 0.6, 1), M2.journalPage, 0.32, 0.82, 0.1, nightstand);
-// rug + dresser
-const rug = add(new THREE.PlaneGeometry(3.2, 2.2), M2.rug, 0, 0.03, 2.6, bedroom, { cast: false }); rug.rotation.x = -Math.PI / 2;
-const dresser = new THREE.Group(); dresser.position.set(3.6, 0, -3.5); bedroom.add(dresser);
-add(tbox(1.6, 1.1, 0.6, 1), M2.bedWood, 0, 0.55, 0, dresser);
-add(tbox(1.4, 0.08, 0.5, 1), M2.blanketFold, 0, 1.14, 0, dresser);
-
-// ---------- lab (-45,0,0) — bright sleep-lab ----------
-// local coords: scientist (0,0,0.5), hero brain bench (0,0,-2.0), easel (0,1.9,-2.6), beakers (-3.2,0,-4).
-const lab = new THREE.Group(); lab.position.set(-45, 0, 0); world.add(lab);
-const labFloor = add(new THREE.PlaneGeometry(16, 12), M2.labFloor, 0, 0.02, 0, lab, { cast: false }); labFloor.rotation.x = -Math.PI / 2;
-add(tbox(16, 5, 0.4, 2), M2.labWall, 0, 2.5, -6, lab);
-add(tbox(0.4, 5, 12, 2), M2.labWall, -8, 2.5, 0, lab);
-add(tbox(0.4, 5, 12, 2), M2.labWall, 8, 2.5, 0, lab);
-const easel = new THREE.Group(); easel.position.set(0, 0, -2.6); lab.add(easel);
-add(tbox(3.0, 2.0, 0.08, 1), M2.boardWhite, 0, 1.9, 0, easel);
-for (const sx of [-1.3, 1.3]) add(tbox(0.08, 1.0, 0.08, 1), M2.benchWood, sx, 0.5, 0, easel);
-// HERO PROP: the brain on a stand (bench top y 0.95, brain centre y 1.35)
-const bench = new THREE.Group(); bench.position.set(0, 0, -2.0); lab.add(bench);
-add(tbox(1.6, 0.1, 0.9, 1), M2.benchTop, 0, 0.9, 0, bench);
-for (const sx of [-0.7, 0.7]) for (const sz of [-0.35, 0.35]) add(tbox(0.09, 0.9, 0.09, 1), M2.benchWood, sx, 0.45, sz, bench);
-add(new THREE.CylinderGeometry(0.04, 0.06, 0.4, 8), M2.standMetal, 0, 1.1, 0, bench, { cast: false });
-const brain = new THREE.Group(); brain.position.set(0, 1.30, 0); bench.add(brain);
-const brainL = add(new THREE.SphereGeometry(0.22, 14, 10), M2.brainPink, -0.1, 0, 0, brain, { cast: false }); brainL.scale.set(1.15, 0.85, 0.9);
-const brainR = add(new THREE.SphereGeometry(0.22, 14, 10), M2.brainPink, 0.12, 0.02, 0, brain, { cast: false }); brainR.scale.set(1.1, 0.85, 0.9);
-for (const [fx, fy, fr] of [[-0.12, 0.14, 0.5], [0.1, 0.16, 0.4], [0, 0.18, 0.35]]) {
-  const fold = add(new THREE.TorusGeometry(0.09, 0.02, 6, 12, Math.PI), M2.brainDark, fx, fy, 0.12, brain, { cast: false });
-  fold.rotation.x = -0.4; fold.rotation.z = fr;
-}
-add(new THREE.CylinderGeometry(0.05, 0.07, 0.22, 8), M2.brainStem, 0.02, -0.24, 0, brain, { cast: false });
-// beakers on a side table
-const labSide = new THREE.Group(); labSide.position.set(-3.2, 0, -4); lab.add(labSide);
-add(tbox(1.2, 0.08, 0.8, 1), M2.benchTop, 0, 0.78, 0, labSide);
-for (const sx of [-0.5, 0.5]) for (const sz of [-0.3, 0.3]) add(tbox(0.08, 0.78, 0.08, 1), M2.benchWood, sx, 0.39, sz, labSide);
-add(new THREE.CylinderGeometry(0.12, 0.16, 0.4, 10), M2.beaker, -0.3, 1.02, 0, labSide, { cast: false });
-add(new THREE.CylinderGeometry(0.12, 0.16, 0.4, 10), M2.beaker2, 0.3, 1.02, 0, labSide, { cast: false });
-add(tbox(0.9, 1.2, 0.06, 1), M2.beaker, -5.5, 2.6, -5.75, lab);
-add(tbox(0.9, 1.2, 0.06, 1), M2.beaker2, 5.5, 2.6, -5.75, lab);
-
-// ---------- dreamscape (45,0,0) — golden dream sky ----------
-// local coords: watcher floats (0,1.2,0.5), floating clock (0,2.2,-3.0), moon (-3,4.5,-8),
-// shadow monster (2,1.0,-2.5), file cards drifting.
-const dream = new THREE.Group(); dream.position.set(45, 0, 0); world.add(dream);
-const dreamGround = add(new THREE.PlaneGeometry(40, 30), M2.goldGround, 0, 0.02, 0, dream, { cast: false }); dreamGround.rotation.x = -Math.PI / 2;
-add(new THREE.CircleGeometry(1.6, 28), M2.moonDisc, -3, 4.5, -8, dream, { cast: false });
+// ---------- GIZA (0,0,0) — plateau ----------
+// local coords: worker (0,0,0.5), pharaoh (1.2,0,-0.3), sledge hero (-2.5,0,-2),
+// stele (-3.2,0,-3.2), ramp base (-12,0,-22), Khufu apex (0,28,-45), sphinx (2.5,0,-13),
+// top platform (0,24,-41.5), stairs (0,0,-2)->(0,2.7,-8.6).
+const giza = new THREE.Group(); giza.position.set(0, 0, 0); world.add(giza);
+const pyramid = (x, z, h, half) => {
+  const cone = add(new THREE.ConeGeometry(half * Math.SQRT2, h, 4, 1), M2.stoneSand, x, h / 2, z, giza);
+  cone.rotation.y = Math.PI / 4;
+  return cone;
+};
+pyramid(0, -45, 28, 20);       // Khufu — the Great Pyramid
+pyramid(-10, -50, 20, 15);     // Khafre
+pyramid(-15, -54, 13, 11);      // Menkaure
+// gold capstone on Khufu's apex
+const capstone = add(new THREE.ConeGeometry(1.7, 2.2, 4), M2.goldCap, 0, 28.8, -45, giza); capstone.rotation.y = Math.PI / 4;
+// sphinx: lion body + human head, facing the camera (+z)
+add(tbox(1.8, 1.4, 4.5, 2), M2.stoneSand, 2.5, 0.7, -13, giza);
+add(new THREE.SphereGeometry(0.75, 12, 10), M2.stoneSand, 2.5, 1.9, -10.9, giza, { cast: false });
+add(tbox(1.6, 1.0, 0.7, 1), M2.goldDark, 2.5, 1.9, -11.7, giza);
+for (const s of [-1, 1]) add(tbox(0.5, 0.4, 1.6, 1), M2.stoneSand, 2.5 + s * 0.55, 0.2, -10.2, giza);
+// dunes + scattered rocks so the sand is never one flat colour
 {
-  const sr = P.rng(31);
-  for (let i = 0; i < 22; i++) {
-    add(new THREE.SphereGeometry(0.08 + sr() * 0.07, 6, 4), M2.starMat, -6 + sr() * 12, 2.5 + sr() * 4, -6 - sr() * 4, dream, { cast: false });
+  const r = P.rng(21);
+  for (let i = 0; i < 14; i++) {
+    const x = -55 + r() * 110, z = -8 - r() * 55;
+    if (Math.abs(x) < 24 && z > -30) continue; // keep the foreground clear
+    if (Math.hypot(x, z + 45) < 24 || Math.hypot(x + 10, z + 50) < 18 || Math.hypot(x + 15, z + 54) < 13) continue;
+    const d = add(new THREE.SphereGeometry(5 + r() * 7, 12, 8), M2.sandDark, x, -0.4, z, giza, { cast: false });
+    d.scale.set(1, 0.16 + r() * 0.08, 0.7);
+  }
+  for (let i = 0; i < 10; i++) {
+    const x = -20 + r() * 40, z = -6 - r() * 30;
+    if (Math.hypot(x + 12, z + 22) < 4) continue;
+    const rk = add(tbox(0.5 + r() * 0.9, 0.4 + r() * 0.5, 0.5 + r() * 0.8, 1), M2.blockStone, x, 0.25, z, giza, { cast: false });
+    rk.rotation.y = r() * 3;
   }
 }
-// floating clock (hero prop of the dreamscape): face + hands + bells, floats and bobs
-const dreamClock = new THREE.Group(); dreamClock.position.set(0, 2.2, -3.0); dream.add(dreamClock);
-const dcBody = add(new THREE.CylinderGeometry(0.55, 0.55, 0.16, 24), M2.clockGold, 0, 0, 0, dreamClock); dcBody.rotation.x = Math.PI / 2;
-add(new THREE.CircleGeometry(0.48, 24), M2.clockFace, 0, 0, 0.09, dreamClock, { cast: false });
-for (const s of [-1, 1]) { const bell = add(new THREE.SphereGeometry(0.16, 8, 6), M2.clockGold, s * 0.4, 0.6, 0, dreamClock, { cast: false }); bell.scale.y = 0.7; }
-const dcHour = add(handGeo(0.05, 0.26), M2.clockHand, 0, 0, 0.1, dreamClock, { cast: false });
-const dcMin = add(handGeo(0.04, 0.36), M2.clockHand, 0, 0, 0.1, dreamClock, { cast: false });
-// shadow monster: a dark looming blob with glowing eyes, shrinks in the "without the alarm" shot
-const monster = new THREE.Group(); monster.position.set(2, 1.0, -2.5); dream.add(monster);
-const mBody = add(new THREE.SphereGeometry(0.7, 14, 10), M2.monsterMat, 0, 0, 0, monster, { cast: false }); mBody.scale.set(1, 1.25, 0.7);
-for (const s of [-1, 1]) add(new THREE.SphereGeometry(0.14, 8, 6), M2.monsterEye, s * 0.24, 0.28, 0.5, monster, { cast: false });
-const mMouth = add(tbox(0.42, 0.06, 0.04, 1), M2.clockFace, 0, -0.18, 0.52, monster, { cast: false }); mMouth.rotation.z = 0.08;
-// floating file cards
-const dreamFiles = new THREE.Group(); dream.add(dreamFiles);
-for (const [fx, fy, fz, ry] of [[-2, 2.0, -2, 0.4], [2.5, 2.6, -4, -0.5], [1.5, 3.2, -1, 0.2], [-3, 3.0, -3, 0.9]]) {
-  const fc = add(tbox(0.5, 0.65, 0.03, 1), M2.fileWhite, fx, fy, fz, dreamFiles, { cast: false }); fc.rotation.y = ry; fc.rotation.z = 0.1;
+// ramp against Khufu's face: base (-12,0,-22) -> top (-12,9,-33)
+const gizaRamp = add(tbox(2.4, 0.5, 14.5, 2), M2.blockStone, -12, 4.5, -27.5, giza); gizaRamp.rotation.x = 0.687;
+// HERO PROP: limestone block on a wooden sledge, sliding up the ramp (animated in worldState)
+const sledgeGiza = new THREE.Group(); giza.add(sledgeGiza);
+add(tbox(1.6, 0.25, 2.2, 1), M2.woodLight, 0, 0, 0, sledgeGiza);
+add(tbox(1.2, 1.0, 1.6, 1), M2.blockStone, 0, 0.62, -0.1, sledgeGiza);
+for (const s of [-1, 1]) { const rp = add(new THREE.CylinderGeometry(0.04, 0.04, 2.6, 6), M2.rope, s * 0.5, 0.1, 2.2, sledgeGiza, { cast: false }); rp.rotation.x = Math.PI / 2 - 0.687; }
+// static hero sledge for the CU shots (blockcu / sledge / wetsand)
+const sledgeHero = new THREE.Group(); sledgeHero.position.set(-2.5, 0, -2); giza.add(sledgeHero);
+add(tbox(1.6, 0.25, 2.2, 1), M2.woodLight, 0, 0.12, 0, sledgeHero);
+add(tbox(1.2, 1.0, 1.6, 1), M2.blockStone, 0, 0.75, -0.1, sledgeHero);
+for (const s of [-1, 1]) { const rp = add(new THREE.CylinderGeometry(0.04, 0.04, 2.4, 6), M2.rope, s * 0.5, 0.2, 2.1, sledgeHero, { cast: false }); rp.rotation.x = Math.PI / 2; }
+// stone stele for the cartouche FX (board centre 1.9, FX y 1.30 s 0.7)
+add(tbox(1.8, 2.6, 0.35, 1), M2.blockStone, -3.2, 1.3, -3.2, giza);
+// staircase to the sky: 6 steps rising from (0,0,-2) to (0,2.7,-8.6)
+for (let i = 0; i < 6; i++) add(tbox(2.4, 0.45, 1.15, 1), M2.blockStone, 0, (i + 1) * 0.45 - 0.225, -2 - i * 1.15 - 0.575, giza);
+// top platform near Khufu's apex for the "topmost blocks" shot
+add(tbox(4, 0.8, 3, 1), M2.blockStone, 0, 23.6, -41.5, giza);
+// sun disc (staircase + time-lapse) and moon + stars (night)
+const sunDisc = add(new THREE.CircleGeometry(2.4, 24), M2.sunDisc, 5, 13, -55, giza, { cast: false }); sunDisc.visible = false;
+const moonDisc = add(new THREE.CircleGeometry(1.7, 24), M2.moonDisc, 18, 20, -70, giza, { cast: false }); moonDisc.visible = false;
+const gizaStars = [];
+{
+  const r = P.rng(7);
+  for (let i = 0; i < 26; i++) {
+    const st = add(new THREE.SphereGeometry(0.12 + r() * 0.1, 6, 4), M2.starMat, -45 + r() * 90, 16 + r() * 32, -65 - r() * 40, giza, { cast: false });
+    st.visible = false; gizaStars.push(st);
+  }
 }
-// floating islands (textured) so the dreamscape floor is not one flat colour
-for (const [ix, iy, iz, s] of [[-4.5, 0.8, -5, 1.2], [5, 1.1, -6, 1.0], [-5.5, 0.6, 2, 0.9]]) {
-  const isl = new THREE.Group(); isl.position.set(ix, iy, iz); dream.add(isl);
-  add(tbox(1.6, 0.5, 1.2, 1), M2.dreamCloud, 0, 0, 0, isl, { cast: false });
-  add(tbox(1.7, 0.12, 1.3, 1), M2.blanketFold, 0, 0.3, 0, isl, { cast: false });
-  isl.scale.setScalar(s);
+
+// ---------- QUARRY (-45,0,0) — construction ----------
+// local coords: workers (0,0,0.5), quarry wall (0,4.5,-9), ramp (-3,0,-4), blocks scattered.
+const quarry = new THREE.Group(); quarry.position.set(-45, 0, 0); world.add(quarry);
+add(tbox(18, 9, 2.5, 3), M2.quarryWall, 0, 4.5, -9, quarry);
+for (const [bx, by, bz, w, h, d] of [[2.5, 0.5, -3.5, 1.6, 1, 1.2], [-3, 0.4, -4.5, 1.4, 0.8, 1.1], [4, 0.35, -2, 1.2, 0.7, 1], [1, 0.3, -6, 1.8, 0.6, 1.3], [-5.5, 0.3, -1.5, 1.1, 0.6, 0.9]]) {
+  const b = add(tbox(w, h, d, 1), M2.blockStone, bx, by, bz, quarry, { cast: false }); b.rotation.y = (bx * 0.7) % 0.6;
 }
-// soft golden clouds on the ground of the dreamscape
-for (const [cx, cz, s] of [[-4, 3, 1.4], [4, 4, 1.2], [-5, -1, 1.0], [5, -4, 1.3]]) {
-  const cl = add(new THREE.SphereGeometry(1.1, 10, 8), M2.dreamCloud, cx, 0.5, cz, dream, { cast: false }); cl.scale.set(s, 0.5, s * 0.8);
+// ramp leaning on the quarry wall: base (-3,0,-2.5) -> top (-3,3.5,-6.5)
+const quarryRamp = add(tbox(2.2, 0.45, 5.4, 2), M2.blockStone, -3, 1.75, -4.5, quarry); quarryRamp.rotation.x = 0.72;
+// sledge on the quarry ramp (animated in worldState)
+const sledgeQuarry = new THREE.Group(); quarry.add(sledgeQuarry);
+add(tbox(1.4, 0.2, 1.8, 1), M2.woodLight, 0, 0, 0, sledgeQuarry);
+add(tbox(1.0, 0.8, 1.3, 1), M2.blockStone, 0, 0.5, -0.1, sledgeQuarry);
+for (const s of [-1, 1]) { const rp = add(new THREE.CylinderGeometry(0.04, 0.04, 2.2, 6), M2.rope, s * 0.45, 0.08, 1.8, sledgeQuarry, { cast: false }); rp.rotation.x = Math.PI / 2 - 0.72; }
+// scaffolding poles + cross bars
+for (const [sx, sz] of [[3.5, -6.5], [5, -6.5], [3.5, -5], [5, -5]]) add(new THREE.CylinderGeometry(0.08, 0.08, 5, 6), M2.woodDark, sx, 2.5, sz, quarry, { cast: false });
+for (const sy of [1.5, 3.2]) { const bar = add(tbox(1.9, 0.12, 0.12, 1), M2.woodDark, 4.25, sy, -6.5, quarry, { cast: false }); bar.rotation.z = 0; }
+// lever leaning on a block (ramps shot CU)
+const lever = add(tbox(0.18, 3.2, 0.18, 1), M2.woodDark, -4.5, 1.5, -3, quarry); lever.rotation.z = 0.5;
+add(tbox(0.7, 0.35, 0.7, 1), M2.blockStone, -4.5, 0.18, -3, quarry, { cast: false });
+
+// ---------- TOWN (45,0,0) — workers' town, evening ----------
+// local coords: archaeologist/Merer (0,0,0.5), bakery oven (-2.5,0,-2), scribe board (0,1.9,-2.6), jars (2.5..3.2,0,-2).
+const town = new THREE.Group(); town.position.set(45, 0, 0); world.add(town);
+const house = (x, z, w, d, h, mat) => {
+  const g = new THREE.Group(); g.position.set(x, 0, z); town.add(g);
+  add(tbox(w, h, d, 2), mat, 0, h / 2, 0, g);
+  add(tbox(w + 0.3, 0.25, d + 0.3, 1), M2.woodDark, 0, h + 0.12, 0, g);
+  add(box(0.9, 1.7, 0.1), M2.dark, 0, 0.85, d / 2 + 0.03, g, { cast: false });
+  add(box(0.6, 0.6, 0.1), M2.dark, w * 0.28, h * 0.62, d / 2 + 0.03, g, { cast: false });
+  return g;
+};
+house(-5, -5, 4, 3.5, 3, M2.mudbrick);
+house(5, -6, 4.5, 4, 3.5, M2.mudbrick2);
+house(-7.5, 2.5, 3.5, 3, 2.8, M2.mudbrick2);
+house(6, 0.5, 3.8, 3.2, 3, M2.mudbrick);
+house(0, -8.5, 5, 3.5, 3.2, M2.mudbrick);
+// bakery: domed oven + counter with loaves
+const oven = new THREE.Group(); oven.position.set(-2.5, 0, -2); town.add(oven);
+const dome = add(new THREE.SphereGeometry(0.95, 14, 10, 0, Math.PI * 2, 0, Math.PI / 2), M2.oven, 0, 0.3, 0, oven, { cast: false }); dome.scale.y = 0.85;
+add(tbox(0.55, 0.55, 0.12, 1), M2.dark, 0, 0.45, 0.92, oven, { cast: false });
+add(tbox(1.5, 0.8, 0.8, 1), M2.mudbrick, 0, 0.4, 1.3, oven);
+for (let i = 0; i < 3; i++) { const lf = add(new THREE.SphereGeometry(0.22, 8, 6), M2.loaf, -0.45 + i * 0.45, 0.9, 1.3, oven, { cast: false }); lf.scale.y = 0.6; }
+// beer + bread jars
+for (const [jx, jz, jm, tip] of [[2.5, -2, M2.jar, 0], [3.2, -1.5, M2.jar2, 0], [2.8, -2.8, M2.jar, 0]]) {
+  const jar = add(new THREE.CylinderGeometry(0.32, 0.38, 0.9, 10), jm, jx, 0.45, jz, town, { cast: false });
+  if (tip) jar.rotation.z = 1.2;
 }
+add(new THREE.CylinderGeometry(0.32, 0.38, 0.9, 10), M2.jar2, 1.8, 0.45, -1.2, town, { cast: false });
+// scribe board for the papyrus FX (board centre 1.9, FX y 1.30 s 0.7)
+const scribe = new THREE.Group(); scribe.position.set(0, 0, -2.6); town.add(scribe);
+add(tbox(2.4, 1.8, 0.08, 1), M2.scroll, 0, 2.0, 0, scribe);
+for (const sx of [-1.0, 1.0]) { const leg = add(tbox(0.1, 1.2, 0.1, 1), M2.woodDark, sx, 0.6, 0.1, scribe, { cast: false }); leg.rotation.x = 0.15; }
+
+// ---------- NILE (-90,0,0) — golden hour ----------
+// local coords: worker (-90,0,-2) world, water (0,0.06,-18), boats (-2,0,-16) (4,0,-20),
+// mound (4,0,-18), fields (0,0.03,-30).
+const nile = new THREE.Group(); nile.position.set(-90, 0, 0); world.add(nile);
+// flooded fields behind the water
+const fields = add(new THREE.PlaneGeometry(44, 12), M2.fieldGreen, 0, 0.03, -32, nile, { cast: false }); fields.rotation.x = -Math.PI / 2;
+const fields2 = add(new THREE.PlaneGeometry(44, 8), M2.fieldGreen, 0, 0.03, 6, nile, { cast: false }); fields2.rotation.x = -Math.PI / 2;
+// the river: animated shader water (edge fades at the banks, z = -18 centre line)
+const waterU = { t: { value: 0 }, deep: { value: new THREE.Color('#3a7a9c') }, shal: { value: new THREE.Color('#6ab8cc') }, glint: { value: new THREE.Color('#ffe2a8') } };
+const waterMat = new THREE.ShaderMaterial({
+  uniforms: { ...THREE.UniformsUtils.clone(THREE.UniformsLib.fog), ...waterU }, fog: true,
+  vertexShader: `#include <fog_pars_vertex>
+    varying vec3 vW; void main(){ vec4 w = modelMatrix*vec4(position,1.); vW = w.xyz; vec4 mvPosition = viewMatrix*w; gl_Position = projectionMatrix*mvPosition;
+    #include <fog_vertex>
+    }`,
+  fragmentShader: `#include <fog_pars_fragment>
+    uniform float t; uniform vec3 deep, shal, glint; varying vec3 vW;
+    float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7)))*43758.5453); }
+    float noise(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f); return mix(mix(hash(i),hash(i+vec2(1,0)),f.x), mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x), f.y); }
+    void main(){ vec2 p = vW.xz*vec2(.35,.12) + vec2(0., -t*.25);
+      float n = noise(p) * .6 + noise(p*2.3 + 7.) * .4; float edge = smoothstep(7., 11., abs(vW.z + 18.));
+      vec3 c = mix(deep, shal, .35 + .4*n + .4*edge);
+      float streak = smoothstep(.72, .78, noise(vW.xz*vec2(.8,.09) + vec2(0., -t*.6))) * (1.-edge*.5);
+      c = mix(c, glint, streak*.75);
+      gl_FragColor = vec4(c,1.);
+      #include <fog_fragment>
+    }`,
+});
+const nileWater = new THREE.Mesh(new THREE.PlaneGeometry(50, 22), waterMat); nileWater.rotation.x = -Math.PI / 2; nileWater.position.set(0, 0.06, -18);
+nileWater.userData.nd = waterNd; nileWater.receiveShadow = false; nile.add(nileWater);
+// stone boats with mast + sail
+const boat = (x, z, ry) => {
+  const g = new THREE.Group(); g.position.set(x, 0.05, z); g.rotation.y = ry; nile.add(g);
+  add(tbox(1.6, 0.6, 5, 1), M2.woodLight, 0, 0.3, 0, g);
+  for (const s of [-1, 1]) { const prow = add(new THREE.ConeGeometry(0.8, 1.2, 4), M2.woodLight, 0, 0.3, s * 2.9, g, { cast: false }); prow.rotation.x = s * Math.PI / 2; prow.rotation.y = Math.PI / 4; }
+  add(tbox(1.0, 0.7, 0.9, 1), M2.blockStone, 0, 0.9, -0.6, g);
+  add(new THREE.CylinderGeometry(0.07, 0.09, 4.2, 8), M2.woodDark, 0, 2.4, 0.3, g, { cast: false });
+  const sailShape = new THREE.Shape(); sailShape.moveTo(0, 0); sailShape.lineTo(0, 3.4); sailShape.lineTo(2.3, 0.5); sailShape.closePath();
+  const sail = add(new THREE.ShapeGeometry(sailShape), M2.sailWhite, 0.1, 1.2, 0.3, g, { cast: false }); sail.material.side = THREE.DoubleSide;
+  return g;
+};
+boat(-2, -16, 0.3);
+boat(4, -20, -0.2);
+// primeval mound rising from the water (animated in worldState; only visible in the mound shot)
+const mound = new THREE.Group(); mound.position.set(4, 0.06, -18); mound.visible = false; nile.add(mound);
+add(new THREE.ConeGeometry(4, 3.5, 12), M2.sandDark, 0, 1.75, 0, mound, { cast: false });
+add(new THREE.ConeGeometry(0.9, 1.6, 8), M2.palmLeaf, 0, 3.8, 0, mound, { cast: false });
+// palms on the bank
+const palm = (x, z, h = 4) => {
+  const g = new THREE.Group(); g.position.set(x, 0, z); nile.add(g);
+  const t = add(new THREE.CylinderGeometry(0.18, 0.28, h, 6), M2.palmTrunk, 0, h / 2, 0, g); t.rotation.z = 0.08;
+  for (let i = 0; i < 5; i++) { const a = i / 5 * Math.PI * 2; const fr = add(new THREE.ConeGeometry(0.5, 2.2, 4), M2.palmLeaf, Math.cos(a) * 0.9, h + 0.2, Math.sin(a) * 0.9, g, { cast: false }); fr.rotation.z = Math.cos(a) * 1.1; fr.rotation.x = -Math.sin(a) * 1.1; }
+  return g;
+};
+palm(-8, -6, 4.5); palm(8, -8, 4); palm(-6, -28, 5);
+
+// ---------- TOMB (90,0,0) — torch-lit interior ----------
+// local coords: pharaoh (0,0,0.5), priest (1.8,0,-0.5), sarcophagus (0,0,-2.5), columns (+-3.5,0,-3.5).
+const tomb = new THREE.Group(); tomb.position.set(90, 0, 0); world.add(tomb);
+const tombFloor = add(new THREE.PlaneGeometry(13, 11), M2.tombFloor, 0, 0.02, 0, tomb, { cast: false }); tombFloor.rotation.x = -Math.PI / 2;
+add(tbox(13, 4.5, 0.4, 2), M2.tombWall, 0, 2.25, -5.5, tomb);
+add(tbox(0.4, 4.5, 11, 2), M2.tombWall, -6.5, 2.25, 0, tomb);
+add(tbox(0.4, 4.5, 11, 2), M2.tombWall, 6.5, 2.25, 0, tomb);
+add(tbox(13, 0.3, 11, 2), M2.tombWall, 0, 4.6, 0, tomb);
+// painted bands on the back wall (hieroglyph frieze)
+for (const [by, bm] of [[3.4, M2.goldCap], [2.6, M2.bandBlue], [1.4, M2.bandRed]]) add(tbox(12, 0.45, 0.06, 1), bm, 0, by, -5.28, tomb, { cast: false });
+for (let i = 0; i < 9; i++) add(tbox(0.5, 0.6, 0.06, 1), i % 2 ? M2.bandBlue : M2.goldCap, -5 + i * 1.25, 2.0, -5.28, tomb, { cast: false });
+// sarcophagus: gold base + lid + head bump
+add(tbox(2.4, 0.7, 1.2, 1), M2.sarcGold, 0, 0.35, -2.5, tomb);
+add(tbox(2.2, 0.4, 1.0, 1), M2.sarcDark, 0, 0.9, -2.5, tomb);
+add(new THREE.SphereGeometry(0.32, 10, 8), M2.sarcGold, 0, 1.15, -2.1, tomb, { cast: false });
+// columns with capitals
+for (const s of [-1, 1]) {
+  add(new THREE.CylinderGeometry(0.35, 0.4, 4.2, 10), M2.tombWall, s * 3.5, 2.1, -3.5, tomb);
+  add(tbox(0.9, 0.3, 0.9, 1), M2.goldCap, s * 3.5, 4.3, -3.5, tomb);
+}
+// torches: pole + flame
+for (const s of [-1, 1]) {
+  add(new THREE.CylinderGeometry(0.06, 0.08, 2.2, 6), M2.torchPole, s * 4.5, 1.1, -4.8, tomb, { cast: false });
+  const fl = add(new THREE.ConeGeometry(0.2, 0.55, 8), M2.torchFlame, s * 4.5, 2.45, -4.8, tomb, { cast: false }); fl.rotation.x = 0.1;
+}
+// offering table with jars
+add(tbox(1.4, 0.8, 0.8, 1), M2.woodDark, -2.5, 0.4, -2, tomb);
+add(new THREE.CylinderGeometry(0.25, 0.3, 0.7, 8), M2.jar, -2.8, 1.15, -2, tomb, { cast: false });
+add(new THREE.CylinderGeometry(0.25, 0.3, 0.7, 8), M2.jar2, -2.2, 1.15, -2, tomb, { cast: false });
 
 const clouds = [];
 { const r = P.rng(90);
@@ -374,20 +460,30 @@ const clamp01 = (x) => Math.max(0, Math.min(1, x));
 const ramp01 = (f, a, b) => clamp01((f - a) / (b - a));
 const smooth01 = (t) => { t = clamp01(t); return t * t * t * (t * (t * 6 - 15) + 10); };
 function worldState(S, f) {
-  // brain glow halo pulses in the brain CU shots; the shadow monster shrinks;
-  // the dream clock bobs and its minute hand spins fast; file cards drift.
   const W_ = worldAt(f);
-  const mg = W_.monsterK; monster.scale.setScalar(mg);
-  monster.position.y = 1.0 - (1 - mg) * 0.3;
-  dreamClock.position.y = 2.2 + 0.08 * Math.sin(f * 0.05);
-  dreamClock.rotation.z = 0.05 * Math.sin(f * 0.03);
-  dcMin.rotation.z = -f * 0.02;
-  dcHour.rotation.z = -0.9 - f * 0.001;
-  dreamFiles.children.forEach((fc, i) => {
-    if (fc.userData.y0 === undefined) fc.userData.y0 = fc.position.y;
-    fc.position.y = fc.userData.y0 + 0.12 * Math.sin(f * 0.04 + i * 1.3);
-    fc.rotation.z = 0.1 + 0.05 * Math.sin(f * 0.03 + i);
-  });
+  // sledges climb their ramps (haul + crews shots); static mid-ramp otherwise
+  const gk = W_.sledgeK;
+  sledgeGiza.position.set(-12, 0.35 + gk * 9, -22 - gk * 11);
+  sledgeGiza.rotation.x = 0.687;
+  sledgeQuarry.position.set(-3, 0.3 + gk * 3.5, -2.5 - gk * 4);
+  sledgeQuarry.rotation.x = 0.72;
+  // primeval mound rises from the Nile (mound shot only)
+  const mk = W_.moundK;
+  mound.visible = S.id === 'mound';
+  mound.scale.set(1, 0.05 + 0.95 * mk, 1);
+  mound.position.y = 0.06 + 1.75 * mound.scale.y;
+  // sun disc: fixed high sun for the staircase, sweeping sun for the time-lapse
+  if (S.id === 'staircase') { sunDisc.visible = true; sunDisc.position.set(5, 13, -55); }
+  else if (S.id === 'timelapse') { sunDisc.visible = true; sunDisc.position.set(-28 + 56 * W_.sunK, 12 + 8 * Math.sin(Math.PI * W_.sunK), -60); }
+  else sunDisc.visible = false;
+  // moon + stars at night (and the moon rising at the end of the time-lapse)
+  const night = S.light === 'night';
+  moonDisc.visible = night || (S.id === 'timelapse' && W_.moonK > 0.05);
+  if (S.id === 'timelapse') moonDisc.position.set(22, 6 + 14 * W_.moonK, -70);
+  else moonDisc.position.set(18, 20, -70);
+  const showStars = night || (S.id === 'timelapse' && W_.moonK > 0.3);
+  gizaStars.forEach((st) => { st.visible = showStars; });
+  waterU.t.value = f / 30;
 }
 
 function drawActors(list, cam) {
