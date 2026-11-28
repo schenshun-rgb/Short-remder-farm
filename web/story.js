@@ -1,48 +1,54 @@
-// Shot plan for "Why Do We Yawn When We See Someone Else Yawn?" — timed to voice_natural.mp3 (81.131 s, 30 fps).
-// Phrases: 0 "Someone yawns across the room." 0.00-1.46 | 1 "And before you can stop yourself..." 1.94-3.48 |
-// 2 "you yawn too." 3.88-4.76 | 3 "You are not tired." 5.27-6.23 | 4 "You slept fine." 6.57-7.28 |
-// 5 "So why did your body just copy a stranger?" 7.83-9.93 | 6 "Because yawning is contagious." 10.25-11.62 |
-// 7 "In lab studies, about half of adults yawn," 12.21-14.71 | 8 "just from watching a video of someone else yawning." 15.13-17.28 |
-// 9 "Hearing a yawn works too." 18.14-19.58 | 10 "Even reading about yawning can do it." 20.11-21.89 |
-// 11 "And here is the strange part." 22.47-23.67 | 12 "It is not about needing more air." 24.32-25.92 |
-// 13 "Scientists settled that years ago." 26.30-27.95 | 14 "Your brain has a shortcut," 28.97-30.26 |
-// 15 "for copying the people around you." 30.62-32.09 | 16 "It is the same wiring that helps you learn," 32.66-34.98 |
-// 17 "move as a group," 35.31-36.41 | 18 "and read how others feel." 36.70-37.89 |
-// 19 "When you see a yawn," 38.57-39.75 | 20 "your brain quietly rehearses it." 39.99-41.58 |
-// 21 "And sometimes," 42.16-43.04 | 22 "the rehearsal escapes." 43.32-44.55 | 23 "You yawn." 45.03-45.69 |
-// 24 "Brain scans back this up." 46.38-47.81 | 25 "When people catch a yawn," 48.82-49.98 |
-// 26 "a brain area called the inferior frontal gyrus lights up." 50.27-53.63 |
-// 27 "It belongs to the mirror neuron network," 54.32-56.13 | 28 "which fires both when you act," 56.50-58.23 |
-// 29 "and when you watch someone act." 58.53-59.77 | 30 "Nobody has proven that mirror neurons are the whole answer." 60.58-63.31 |
-// 31 "The evidence is still mixed." 63.89-65.17 | 32 "But the pattern is clear." 65.62-66.73 |
-// 33 "The closer you feel to someone," 67.29-68.98 | 34 "the more likely you are to catch their yawn." 69.34-71.53 |
-// 35 "So, if you yawned while watching this..." 72.31-74.40 | 36 "congratulations." 74.98-76.05 |
-// 37 "That was not boredom." 76.63-77.51 | 38 "That was your brain," 78.05-78.99 |
-// 39 "syncing with another human being." 79.15-80.75
+// Shot plan for "Why Do Rich People Still Feel Poor?" — timed to voice_natural.mp3 (88.840 s, 30 fps).
+// Phrases: 0 "He has a mansion." 0.00-1.01 | 1 "A yacht." 1.17-1.65 | 2 "A bank account with seven figures." 2.18-4.04 |
+// 3 "And he still feels poor." 4.56-5.64 | 4 "How is that possible?" 6.53-7.52 | 5 "The answer is not in his wallet." 8.21-9.84 |
+// 6 "It is in his neighbours." 10.29-11.35 | 7 "In 1974, economist Richard Easterlin found something strange." 12.25-15.03 |
+// 8 "Inside one country," 15.33-16.49 | 9 "richer people said they were happier." 17.11-20.31 |
+// 10 "But as the whole country got richer," 20.84-22.61 | 11 "average happiness barely moved." 23.03-24.77 |
+// 12 "More money." 25.21-25.78 | 13 "Same happiness." 26.02-26.97 | 14 "Scientists call this the Easterlin paradox." 27.50-30.23 |
+// 15 "And the reason is simple." 30.70-31.85 | 16 "We do not judge our money in dollars. We judge it in comparison." 32.40-35.59 |
+// 17 "A raise feels amazing..." 36.15-37.59 | 18 "until your colleague gets a bigger one." 38.08-39.71 |
+// 19 "A new car feels like a victory..." 40.15-41.86 | 20 "until your neighbour parks a better one next door." 42.37-44.53 |
+// 21 "Your brain is not asking," 45.26-46.57 | 22 "Do I have enough?" 46.73-47.53 | 23 "It is asking," 48.15-49.05 |
+// 24 "Do I have more than them?" 49.35-50.92 | 25 "Psychologists call it social comparison." 51.82-54.03 |
+// 26 "And the game has no finish line." 54.55-56.08 | 27 "Because every time you climb one rung," 56.63-58.40 |
+// 28 "you meet richer people." 58.81-59.76 | 29 "Your reference group moves up with you." 60.25-61.99 |
+// 30 "In 2010, Kahneman and Deaton found happiness stopped rising around seventy-five thousand dollars." 62.56-68.23 |
+// 31 "Later research disagreed." 68.96-70.27 | 32 "But for the unhappiest twenty percent," 70.84-72.83 |
+// 33 "the plateau is real." 73.35-74.48 | 34 "Past a point," 75.07-75.87 |
+// 35 "money stops fixing what is actually wrong." 76.17-78.43 | 36 "So, rich people feel poor for the same reason you do." 78.98-81.42 |
+// 37 "The target keeps moving." 81.91-83.25 | 38 "The trick is not to earn more." 83.78-85.26 |
+// 39 "It is to stop letting someone else set your finish line." 85.77-88.42
 import { camFromKeys, idle, blinkAt, walk, q } from './motion.js';
 
-export const FPS = 30, TOTAL = 2434, DECK = 0;
+export const FPS = 30, TOTAL = 2665, DECK = 0;
 export const SHOTS = [
-  { id: 'hook', a: 0, b: 142, light: 'day' },
-  { id: 'nottired', a: 143, b: 218, light: 'lamp' },
-  { id: 'question', a: 219, b: 297, light: 'day' },
-  { id: 'contagious', a: 298, b: 348, light: 'lab' },
-  { id: 'labstudy', a: 349, b: 518, light: 'lab' },
-  { id: 'hearing', a: 519, b: 587, light: 'lab' },
-  { id: 'reading', a: 588, b: 656, light: 'lamp' },
-  { id: 'strangepart', a: 657, b: 777, light: 'day' },
-  { id: 'settled', a: 778, b: 838, light: 'lab' },
-  { id: 'shortcut', a: 839, b: 962, light: 'night' },
-  { id: 'wiring', a: 963, b: 1049, light: 'night' },
-  { id: 'group', a: 1050, b: 1136, light: 'golden' },
-  { id: 'seeyawn', a: 1137, b: 1192, light: 'golden' },
-  { id: 'rehearse', a: 1193, b: 1336, light: 'night' },
-  { id: 'youyawn', a: 1337, b: 1370, light: 'golden' },
-  { id: 'scans', a: 1371, b: 1608, light: 'lab' },
-  { id: 'mirrornet', a: 1609, b: 1793, light: 'night' },
-  { id: 'notproven', a: 1794, b: 2001, light: 'lab' },
-  { id: 'closer', a: 2002, b: 2145, light: 'golden' },
-  { id: 'payoff', a: 2146, b: 2433, light: 'day' },
+  { id: 'mansion', a: 0, b: 30, light: 'day' },
+  { id: 'yacht', a: 31, b: 64, light: 'golden' },
+  { id: 'bank', a: 65, b: 132, light: 'day' },
+  { id: 'poor', a: 133, b: 225, light: 'day' },
+  { id: 'wallet', a: 226, b: 295, light: 'day' },
+  { id: 'neighbours', a: 296, b: 366, light: 'golden' },
+  { id: 'easterlin', a: 367, b: 494, light: 'night' },
+  { id: 'happier', a: 495, b: 609, light: 'night' },
+  { id: 'country', a: 610, b: 743, light: 'night' },
+  { id: 'moremoney', a: 744, b: 809, light: 'night' },
+  { id: 'paradox', a: 810, b: 955, light: 'night' },
+  { id: 'comparison', a: 956, b: 1067, light: 'night' },
+  { id: 'raise', a: 1068, b: 1127, light: 'day' },
+  { id: 'colleague', a: 1128, b: 1191, light: 'day' },
+  { id: 'car', a: 1192, b: 1335, light: 'golden' },
+  { id: 'brainask', a: 1336, b: 1425, light: 'night' },
+  { id: 'them', a: 1426, b: 1527, light: 'night' },
+  { id: 'social', a: 1528, b: 1682, light: 'night' },
+  { id: 'ladder', a: 1683, b: 1859, light: 'night' },
+  { id: 'plateau', a: 1860, b: 2046, light: 'day' },
+  { id: 'disagree', a: 2047, b: 2108, light: 'day' },
+  { id: 'twenty', a: 2109, b: 2234, light: 'day' },
+  { id: 'point', a: 2235, b: 2352, light: 'night' },
+  { id: 'same', a: 2353, b: 2442, light: 'lamp' },
+  { id: 'target', a: 2443, b: 2497, light: 'night' },
+  { id: 'trick', a: 2498, b: 2557, light: 'lamp' },
+  { id: 'payoff', a: 2558, b: 2664, light: 'golden' },
 ];
 export const shotAt = (f) => SHOTS.find((s) => f >= s.a && f <= s.b) || SHOTS[SHOTS.length - 1];
 
@@ -51,7 +57,7 @@ const lerp = (a, b, t) => a + (b - a) * t;
 const ramp = (f, a, b) => clamp((f - a) / (b - a));
 const smooth = (t) => { t = clamp(t); return t * t * t * (t * (t * 6 - 15) + 10); };
 
-// ---------- lights ----------
+// ---------- lights (same presets as salary-feels-small) ----------
 export const LIGHTS = {
   day: { az: 140, el: 46, sky: '#c4d6f2', ground: '#8a8262', hemi: 1.15, sun: '#fff1dc', sunI: 2.5, fog: '#cadcf0', fogNear: 70, fogFar: 900,
     skyTop: '#3f80d4', skyHor: '#c3daf2', sat: 1.1, glint: '#effaff', vig: 0.2, shadowExt: 18 },
@@ -67,114 +73,141 @@ export const LIGHTS = {
 };
 export const lightFor = (S, f) => {
   const L = { ...LIGHTS[S.light] };
-  if (S.id === 'hook' || S.id === 'question') L.shadowExt = 8;
-  if (S.id === 'labstudy') L.shadowExt = 30;
+  if (S.id === 'mansion') L.shadowExt = 8;
+  if (S.id === 'country' || S.id === 'moremoney' || S.id === 'plateau' || S.id === 'twenty') L.shadowExt = 30;
   return L;
 };
 
 // ---------- cameras ----------
-// Living room: hero (0,0,1.5), stranger (-1.4,0,0.6), sofa (0,0,-2.6), lamp (2.4,0,-1.2), window back wall z=-5.5.
-// Lab: centre (45,0,0), scientist (45,0,1.5), hero (46.6,0,1.8), chart board (45,2.3,-4.2), screen (43.2,2.1,-4.2).
-// Brain interior: centre (-45,0,0), brain prop (-45,2.4,-4), neuron tubes along floor.
-// Park: centre (0,0,45), bench (0,0,43), friends walk along z=44.5.
+// Living room: hero at desk (2.8,0,-1.6), laptop (2.8,0,-2.8), piggy (3.35,0.82,-2.85), sofa (0,0,-2.6), lamp (4.4,0,-1.2).
+// Street: hero mansion = houseB (49.5,0,-4.5), mega-mansion houseC (54.5,0,-5), red car (48,0,0.8), gold car slides 59->50.2.
+// Marina: yacht (0,0,-47), dock (2.5,0,-43), small boat (-9,0,-54).
+// Brain room: treadmill (-45,0,0.5), brain prop (-45,2.7,-4), stepped platform local x -6.2/-4.7/-3.2 (world -51.2/-49.7/-48.2).
 const CAMS = {
-  hook: [
-    { f: 0, pos: [-1.4, 1.7, 5.2], look: [-1.2, 1.7, 0.6], fov: 34 },
-    { f: 110, pos: [-1.35, 1.68, 5.0], look: [-1.2, 1.7, 0.6], fov: 33 },
-    { f: 116, pos: [0.9, 1.7, 5.2], look: [0.9, 1.7, 1.5], fov: 34 },
-    { f: 142, pos: [0.85, 1.65, 4.7], look: [0.9, 1.7, 1.5], fov: 32 },
+  mansion: [
+    { f: 0, pos: [49.5, 1.7, 3.6], look: [49.5, 1.5, -1.0], fov: 34 },
+    { f: 30, pos: [49.5, 1.65, 3.2], look: [49.5, 1.5, -1.0], fov: 32 },
   ],
-  nottired: [
-    { f: 143, pos: [0, 1.7, 6.0], look: [0, 1.6, 1.5], fov: 36 },
-    { f: 218, pos: [0, 1.65, 5.4], look: [0, 1.6, 1.5], fov: 34 },
+  yacht: [
+    { f: 31, pos: [2.5, 2.6, -38.0], look: [0, 1.5, -47], fov: 40 },
+    { f: 64, pos: [2.2, 2.4, -38.8], look: [0, 1.5, -47], fov: 38 },
   ],
-  question: [
-    { f: 219, pos: [0.3, 1.8, 6.2], look: [0, 1.6, 1.5], fov: 34 },
-    { f: 297, pos: [0.2, 1.75, 5.6], look: [0, 1.6, 1.5], fov: 32 },
+  bank: [
+    { f: 65, pos: [2.8, 1.6, 2.6], look: [2.7, 1.1, -1.2], fov: 32 },
+    { f: 132, pos: [2.8, 1.55, 2.3], look: [2.7, 1.1, -1.2], fov: 30 },
   ],
-  contagious: [
-    { f: 298, pos: [45, 3.4, 11.5], look: [45, 1.6, 0], fov: 44 },
-    { f: 348, pos: [45, 3.2, 10.8], look: [45, 1.6, 0], fov: 42 },
+  poor: [
+    { f: 133, pos: [2.8, 1.7, 2.8], look: [2.8, 1.5, -1.6], fov: 34 },
+    { f: 225, pos: [2.8, 1.65, 2.4], look: [2.8, 1.5, -1.6], fov: 32 },
   ],
-  labstudy: [
-    { f: 349, pos: [45, 2.4, 1.2], look: [45, 2.3, -4.2], fov: 38 },
-    { f: 440, pos: [45, 2.4, 1.0], look: [45, 2.3, -4.2], fov: 36 },
-    { f: 441, pos: [46.0, 2.0, 2.5], look: [44.0, 1.9, -2.5], fov: 40 },
-    { f: 518, pos: [45.8, 1.95, 2.2], look: [44.0, 1.9, -2.5], fov: 38 },
+  wallet: [
+    { f: 226, pos: [2.8, 1.6, 2.6], look: [2.7, 1.2, -1.2], fov: 32 },
+    { f: 295, pos: [2.8, 1.55, 2.3], look: [2.7, 1.2, -1.2], fov: 30 },
   ],
-  hearing: [
-    { f: 519, pos: [45.45, 1.8, 6.0], look: [45.45, 1.6, 1.6], fov: 38 },
-    { f: 587, pos: [45.45, 1.75, 5.5], look: [45.45, 1.6, 1.6], fov: 36 },
+  neighbours: [
+    { f: 296, pos: [48.5, 2.2, 6.5], look: [49.5, 1.8, -2], fov: 40 },
+    { f: 330, pos: [51, 2.2, 6.0], look: [52.5, 2.0, -4], fov: 40 },
+    { f: 366, pos: [52.5, 2.2, 5.5], look: [54.5, 2.2, -4.5], fov: 38 },
   ],
-  reading: [
-    { f: 588, pos: [0, 1.7, 5.2], look: [0, 1.5, 1.5], fov: 32 },
-    { f: 656, pos: [0, 1.65, 4.8], look: [0, 1.5, 1.5], fov: 30 },
+  easterlin: [
+    { f: 367, pos: [-45, 1.9, 5.0], look: [-45, 1.5, -0.5], fov: 36 },
+    { f: 494, pos: [-45, 1.85, 4.7], look: [-45, 1.5, -0.5], fov: 34 },
   ],
-  strangepart: [
-    { f: 657, pos: [0, 1.7, 6.0], look: [0, 1.7, 1.5], fov: 34 },
-    { f: 777, pos: [0, 1.65, 5.2], look: [0, 1.7, 1.5], fov: 30 },
+  happier: [
+    { f: 495, pos: [-45, 1.8, 5.4], look: [-44.75, 1.4, 0.2], fov: 36 },
+    { f: 609, pos: [-45, 1.75, 5.1], look: [-44.75, 1.4, 0.2], fov: 36 },
   ],
-  settled: [
-    { f: 778, pos: [45, 1.8, 6.0], look: [45, 1.6, 1.5], fov: 36 },
-    { f: 838, pos: [45, 1.75, 5.5], look: [45, 1.6, 1.5], fov: 34 },
+  country: [
+    { f: 610, pos: [-45, 2.0, 4.2], look: [-45, 1.9, -0.8], fov: 38 },
+    { f: 743, pos: [-45, 1.95, 3.9], look: [-45, 1.9, -0.8], fov: 36 },
   ],
-  shortcut: [
-    { f: 839, pos: [-45, 3.0, 6.0], look: [-45, 2.2, -3.5], fov: 40 },
-    { f: 962, pos: [-45, 2.8, 5.4], look: [-45, 2.2, -3.5], fov: 38 },
+  moremoney: [
+    { f: 744, pos: [-45, 2.0, 4.2], look: [-45, 1.9, -0.8], fov: 38 },
+    { f: 809, pos: [-45, 1.95, 3.9], look: [-45, 1.9, -0.8], fov: 36 },
   ],
-  wiring: [
-    { f: 963, pos: [-43.8, 2.9, 3.6], look: [-45, 2.3, -3.5], fov: 38 },
-    { f: 1049, pos: [-44.0, 2.85, 3.3], look: [-45, 2.3, -3.5], fov: 36 },
+  paradox: [
+    { f: 810, pos: [-45, 1.9, 4.6], look: [-45, 1.6, -0.5], fov: 34 },
+    { f: 955, pos: [-45, 1.85, 4.3], look: [-45, 1.6, -0.5], fov: 32 },
   ],
-  group: [
-    { f: 1050, pos: [0, 2.2, 51.5], look: [0, 1.4, 44], fov: 42 },
-    { f: 1136, pos: [0, 2.0, 50.8], look: [0, 1.4, 44], fov: 40 },
+  comparison: [
+    { f: 956, pos: [-45, 1.8, 6.0], look: [-44.9, 1.4, 0.8], fov: 40 },
+    { f: 1067, pos: [-45, 1.75, 5.7], look: [-44.9, 1.4, 0.8], fov: 40 },
   ],
-  seeyawn: [
-    { f: 1137, pos: [0, 1.8, 49.6], look: [0, 1.6, 44.2], fov: 36 },
-    { f: 1192, pos: [0, 1.75, 49.0], look: [0, 1.6, 44.2], fov: 34 },
+  raise: [
+    { f: 1068, pos: [2.8, 1.7, 2.8], look: [2.8, 1.5, -1.6], fov: 34 },
+    { f: 1127, pos: [2.8, 1.65, 2.4], look: [2.8, 1.5, -1.6], fov: 32 },
   ],
-  rehearse: [
-    { f: 1193, pos: [-43.2, 4.2, 3.5], look: [-45, 2.0, -3.5], fov: 40 },
-    { f: 1336, pos: [-43.4, 4.0, 3.2], look: [-45, 2.0, -3.5], fov: 38 },
+  colleague: [
+    { f: 1128, pos: [3.0, 1.8, 3.9], look: [3.0, 1.5, -1.2], fov: 38 },
+    { f: 1191, pos: [3.0, 1.75, 3.6], look: [3.0, 1.5, -1.2], fov: 38 },
   ],
-  youyawn: [
-    { f: 1337, pos: [0, 1.7, 48.0], look: [0, 1.6, 44.2], fov: 30 },
-    { f: 1370, pos: [0, 1.65, 47.6], look: [0, 1.6, 44.2], fov: 28 },
+  car: [
+    { f: 1192, pos: [47.5, 2.2, 7.6], look: [48.3, 1.1, 0.8], fov: 42 },
+    { f: 1271, pos: [47.5, 2.2, 7.6], look: [48.3, 1.1, 0.8], fov: 42 },
+    { f: 1335, pos: [48.3, 2.2, 7.6], look: [49.0, 1.1, 0.8], fov: 42 },
   ],
-  scans: [
-    { f: 1371, pos: [45, 2.4, 1.4], look: [45, 2.2, -4.2], fov: 38 },
-    { f: 1464, pos: [45, 2.35, 1.0], look: [45, 2.2, -4.2], fov: 36 },
-    { f: 1465, pos: [45.6, 1.8, 5.8], look: [45.4, 1.6, 1.5], fov: 36 },
-    { f: 1608, pos: [45.5, 1.75, 5.3], look: [45.4, 1.6, 1.5], fov: 34 },
+  brainask: [
+    { f: 1336, pos: [-45, 1.8, 4.8], look: [-45, 1.5, 0.2], fov: 34 },
+    { f: 1425, pos: [-45, 1.75, 4.5], look: [-45, 1.5, 0.2], fov: 32 },
   ],
-  mirrornet: [
-    { f: 1609, pos: [-45, 2.6, 6.5], look: [-45.6, 2.2, -3.5], fov: 42 },
-    { f: 1793, pos: [-45, 2.5, 5.9], look: [-45.6, 2.2, -3.5], fov: 40 },
+  them: [
+    { f: 1426, pos: [-45, 1.8, 4.6], look: [-45, 1.55, 0], fov: 34 },
+    { f: 1527, pos: [-45, 1.75, 4.1], look: [-45, 1.55, 0], fov: 30 },
   ],
-  notproven: [
-    { f: 1794, pos: [45, 1.8, 6.2], look: [45, 1.6, 1.5], fov: 36 },
-    { f: 2001, pos: [45, 1.75, 5.6], look: [45, 1.6, 1.5], fov: 34 },
+  social: [
+    { f: 1528, pos: [-45, 1.9, 5.0], look: [-45, 1.4, 0.2], fov: 36 },
+    { f: 1682, pos: [-45, 1.85, 4.7], look: [-45, 1.4, 0.2], fov: 34 },
   ],
-  closer: [
-    { f: 2002, pos: [0, 1.8, 49.6], look: [0, 1.6, 44.2], fov: 36 },
-    { f: 2145, pos: [0, 1.75, 49.0], look: [0, 1.6, 44.2], fov: 34 },
+  ladder: [
+    { f: 1683, pos: [-50.2, 2.4, 13.8], look: [-50.2, 1.4, 0.3], fov: 46 },
+    { f: 1859, pos: [-50.2, 2.3, 13.2], look: [-50.2, 1.4, 0.3], fov: 46 },
+  ],
+  plateau: [
+    { f: 1860, pos: [2.8, 2.0, 2.2], look: [2.8, 1.9, -0.8], fov: 38 },
+    { f: 2046, pos: [2.8, 1.95, 1.9], look: [2.8, 1.9, -0.8], fov: 36 },
+  ],
+  disagree: [
+    { f: 2047, pos: [2.8, 1.7, 2.8], look: [2.8, 1.5, -1.6], fov: 34 },
+    { f: 2108, pos: [2.8, 1.65, 2.4], look: [2.8, 1.5, -1.6], fov: 32 },
+  ],
+  twenty: [
+    { f: 2109, pos: [2.8, 2.0, 2.2], look: [2.8, 1.9, -0.8], fov: 38 },
+    { f: 2234, pos: [2.8, 1.95, 1.9], look: [2.8, 1.9, -0.8], fov: 36 },
+  ],
+  point: [
+    { f: 2235, pos: [-45, 1.8, 4.8], look: [-45, 1.5, 0.2], fov: 34 },
+    { f: 2352, pos: [-45, 1.75, 4.5], look: [-45, 1.5, 0.2], fov: 32 },
+  ],
+  same: [
+    { f: 2353, pos: [2.8, 1.7, 2.8], look: [2.8, 1.5, -1.6], fov: 34 },
+    { f: 2442, pos: [2.8, 1.65, 2.2], look: [2.8, 1.6, -1.6], fov: 32 },
+  ],
+  target: [
+    { f: 2443, pos: [-45, 2.4, 5.8], look: [-45, 1.6, 0], fov: 38 },
+    { f: 2497, pos: [-45, 2.3, 5.5], look: [-45, 1.6, 0], fov: 36 },
+  ],
+  trick: [
+    { f: 2498, pos: [2.8, 1.7, 2.8], look: [2.8, 1.4, -1.6], fov: 34 },
+    { f: 2557, pos: [2.8, 1.65, 2.5], look: [2.8, 1.4, -1.6], fov: 32 },
   ],
   payoff: [
-    { f: 2146, pos: [0, 1.8, 7.0], look: [0, 1.7, 1.5], fov: 34 },
-    { f: 2433, pos: [0, 1.75, 6.6], look: [0.2, 1.7, 1.5], fov: 36 },
+    { f: 2558, pos: [2.8, 1.7, 2.8], look: [2.8, 1.5, -1.6], fov: 34 },
+    { f: 2664, pos: [2.8, 1.65, 2.2], look: [2.8, 1.6, -1.6], fov: 32 },
   ],
 };
-const KICKS = [{ f: 2169, a: 0.05 }, { f: 2400, a: 0.03 }];
+const KICKS = [{ f: 2369, a: 0.05 }];
 export const camAt = (f) => {
-  const S = shotAt(f), c = camFromKeys(CAMS[S.id], f, { kicks: S.id === 'payoff' ? KICKS : [] });
-  // white flashes for the place jumps: lab f298, brain f839, park f1050, brain f1193, lab f1371, brain f1609, lab f1794, park f2002
+  const S = shotAt(f), c = camFromKeys(CAMS[S.id], f, { kicks: S.id === 'same' ? KICKS : [] });
+  // white flashes for the place jumps
   const flash = (a) => (f >= a && f < a + 6 ? (1 - (f - a) / 6) * 0.85 : 0);
-  c.flash = Math.max(flash(298), flash(839), flash(1050), flash(1193), flash(1371), flash(1609), flash(1794), flash(2002));
-  if (['hook', 'nottired', 'question', 'reading', 'strangepart', 'payoff'].includes(S.id)) c.shadowAt = [0, 1.5, 1.5];
-  if (['contagious', 'labstudy', 'hearing', 'settled', 'scans', 'notproven'].includes(S.id)) c.shadowAt = [45, 1.5, 0];
-  if (['shortcut', 'wiring', 'rehearse', 'mirrornet'].includes(S.id)) c.shadowAt = [-45, 1.5, 0];
-  if (['group', 'seeyawn', 'youyawn', 'closer'].includes(S.id)) c.shadowAt = [0, 1.5, 44];
+  c.flash = Math.max(flash(31), flash(65), flash(296), flash(367), flash(1068), flash(1192), flash(1336), flash(1860), flash(2235), flash(2353), flash(2443), flash(2498), flash(2558));
+  if (['mansion'].includes(S.id)) c.shadowAt = [49.5, 1.5, -1];
+  if (['neighbours'].includes(S.id)) c.shadowAt = [52, 1.5, -2];
+  if (['car'].includes(S.id)) c.shadowAt = [48.5, 1.5, 0.8];
+  if (['yacht'].includes(S.id)) c.shadowAt = [0, 1.5, -47];
+  if (['easterlin', 'happier', 'country', 'moremoney', 'paradox', 'comparison', 'brainask', 'them', 'social', 'point', 'target'].includes(S.id)) c.shadowAt = [-45, 1.5, 0];
+  if (['ladder'].includes(S.id)) c.shadowAt = [-49.7, 1.5, 0.3];
+  if (['bank', 'poor', 'wallet', 'raise', 'colleague', 'plateau', 'disagree', 'twenty', 'same', 'trick', 'payoff'].includes(S.id)) c.shadowAt = [2.8, 1.5, -1.6];
   return c;
 };
 
@@ -183,45 +216,56 @@ const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
 export const dofAt = (f) => {
   const S = shotAt(f), C = camAt(f);
   switch (S.id) {
-    case 'hook': return { focus: dist(C.pos, [-1.2, 1.7, 0.6]), cinf: 11 };
-    case 'nottired': return { focus: dist(C.pos, [0, 1.6, 1.5]), cinf: 11 };
-    case 'question': return { focus: dist(C.pos, [0, 1.6, 1.5]), cinf: 11 };
-    case 'contagious': return { focus: 30, cinf: 0 };
-    case 'labstudy': return { focus: f < 441 ? dist(C.pos, [45, 2.3, -4.2]) : dist(C.pos, [44.3, 1.9, -2.0]), cinf: 10 };
-    case 'hearing': return { focus: dist(C.pos, [45.45, 1.6, 1.6]), cinf: 10 };
-    case 'reading': return { focus: dist(C.pos, [0, 1.5, 1.5]), cinf: 12 };
-    case 'strangepart': return { focus: dist(C.pos, [0, 1.7, 1.5]), cinf: 11 };
-    case 'settled': return { focus: dist(C.pos, [45, 1.6, 1.5]), cinf: 10 };
-    case 'shortcut': return { focus: dist(C.pos, [-45, 2.2, -3.5]), cinf: 9 };
-    case 'wiring': return { focus: dist(C.pos, [-45, 2.4, -4]), cinf: 12 };
-    case 'group': return { focus: dist(C.pos, [0, 1.4, 44]), cinf: 10 };
-    case 'seeyawn': return { focus: dist(C.pos, [0, 1.6, 44.2]), cinf: 11 };
-    case 'rehearse': return { focus: 12, cinf: 0 };
-    case 'youyawn': return { focus: dist(C.pos, [0, 1.6, 44.2]), cinf: 13 };
-    case 'scans': return { focus: dist(C.pos, [45, 2.2, -4.2]), cinf: 10 };
-    case 'mirrornet': return { focus: dist(C.pos, [-45, 2.2, -3.5]), cinf: 11 };
-    case 'notproven': return { focus: dist(C.pos, [45, 1.6, 1.5]), cinf: 10 };
-    case 'closer': return { focus: dist(C.pos, [0, 1.6, 44.2]), cinf: 11 };
-    case 'payoff': return { focus: dist(C.pos, [0, 1.7, 1.5]), cinf: lerp(6, 12, smooth(ramp(f, 2146, 2433))) };
+    case 'mansion': return { focus: dist(C.pos, [49.5, 1.5, -1.0]), cinf: 11 };
+    case 'yacht': return { focus: dist(C.pos, [0, 1.5, -47]), cinf: 9 };
+    case 'bank': return { focus: dist(C.pos, [2.7, 1.1, -1.2]), cinf: 11 };
+    case 'poor': return { focus: dist(C.pos, [2.8, 1.5, -1.6]), cinf: 11 };
+    case 'wallet': return { focus: dist(C.pos, [2.7, 1.2, -1.2]), cinf: 11 };
+    case 'neighbours': return { focus: dist(C.pos, [52, 2.0, -4]), cinf: 9 };
+    case 'easterlin': return { focus: dist(C.pos, [-45, 1.5, -0.5]), cinf: 11 };
+    case 'happier': return { focus: dist(C.pos, [-44.75, 1.4, 0.2]), cinf: 11 };
+    case 'country': return { focus: dist(C.pos, [-45, 1.9, -0.8]), cinf: 10 };
+    case 'moremoney': return { focus: dist(C.pos, [-45, 1.9, -0.8]), cinf: 10 };
+    case 'paradox': return { focus: dist(C.pos, [-45, 1.6, -0.5]), cinf: 11 };
+    case 'comparison': return { focus: dist(C.pos, [-44.9, 1.4, 0.8]), cinf: 11 };
+    case 'raise': return { focus: dist(C.pos, [2.8, 1.5, -1.6]), cinf: 11 };
+    case 'colleague': return { focus: dist(C.pos, [3.0, 1.5, -1.2]), cinf: 11 };
+    case 'car': return { focus: dist(C.pos, [49.0, 1.1, 0.8]), cinf: 10 };
+    case 'brainask': return { focus: dist(C.pos, [-45, 1.5, 0.2]), cinf: 11 };
+    case 'them': return { focus: dist(C.pos, [-45, 1.55, 0]), cinf: lerp(6, 12, smooth(ramp(f, 1426, 1527))) };
+    case 'social': return { focus: dist(C.pos, [-45, 1.4, 0.2]), cinf: 11 };
+    case 'ladder': return { focus: dist(C.pos, [-50.0, 1.4, 0.3]), cinf: 9 };
+    case 'plateau': return { focus: dist(C.pos, [2.8, 1.9, -0.8]), cinf: 10 };
+    case 'disagree': return { focus: dist(C.pos, [2.8, 1.5, -1.6]), cinf: 11 };
+    case 'twenty': return { focus: dist(C.pos, [2.8, 1.9, -0.8]), cinf: 10 };
+    case 'point': return { focus: dist(C.pos, [-45, 1.5, 0.2]), cinf: 11 };
+    case 'same': return { focus: dist(C.pos, [2.8, 1.6, -1.6]), cinf: lerp(6, 12, smooth(ramp(f, 2353, 2442))) };
+    case 'target': return { focus: dist(C.pos, [-45, 1.6, 0]), cinf: 9 };
+    case 'trick': return { focus: dist(C.pos, [2.8, 1.4, -1.6]), cinf: 11 };
+    case 'payoff': return { focus: dist(C.pos, [2.8, 1.6, -1.6]), cinf: lerp(6, 12, smooth(ramp(f, 2558, 2664))) };
   }
   return { focus: 10, cinf: 0 };
 };
 
 // ---------- world state ----------
-// brainGlow: 0..1 how brightly the brain prop glows. neuron: 0..1 how much of the network is lit.
-// burst: 0..1 rehearsal-escape flash. scanGlow: 0..1 pulsing glow on the scan spot. syncGlow: payoff warmth.
+// brainGlow: 0..1 brain prop glow. lampGlow: lamp bulb swell. goldCar: 0..1 gold car slide-in.
 export const worldAt = (f) => {
   const S = shotAt(f);
-  let brainGlow = 0, neuron = 0, burst = 0, scanGlow = 0, syncGlow = 0, lampGlow = 0;
-  if (S.id === 'nottired') lampGlow = 1;
-  if (S.id === 'reading') lampGlow = 1;
-  if (S.id === 'shortcut') { brainGlow = smooth(ramp(f, 860, 950)); neuron = smooth(ramp(f, 900, 960)); }
-  if (S.id === 'wiring') { brainGlow = 0.8; neuron = 0.9 + 0.1 * Math.sin(f * 0.08); }
-  if (S.id === 'rehearse') { brainGlow = 0.7 + 0.3 * Math.sin(f * 0.06); neuron = smooth(ramp(f, 1200, 1300)); burst = smooth(ramp(f, 1300, 1336)); }
-  if (S.id === 'scans') scanGlow = f >= 1508 ? 0.6 + 0.4 * Math.sin(f * 0.15) : 0.3;
-  if (S.id === 'mirrornet') { brainGlow = 0.85; neuron = 1; }
-  if (S.id === 'payoff') syncGlow = smooth(ramp(f, 2341, 2433));
-  return { brainGlow, neuron, burst, scanGlow, syncGlow, lampGlow, flag: Math.sin(f * 0.06) };
+  let brainGlow = 0, neuron = 0, alarm = 0, worry = 0, lampGlow = 0, syncGlow = 0, piggyGlow = 0, coin = 0, goldCar = 0;
+  if (S.id === 'same' || S.id === 'trick') lampGlow = 1;
+  if (S.id === 'easterlin') brainGlow = 0.5;
+  if (S.id === 'happier') brainGlow = smooth(ramp(f, 495, 609)) * 0.8;
+  if (S.id === 'country' || S.id === 'moremoney') brainGlow = 0.4;
+  if (S.id === 'paradox') brainGlow = 0.5;
+  if (S.id === 'comparison') brainGlow = 0.5;
+  if (S.id === 'brainask') brainGlow = 0.5;
+  if (S.id === 'them') brainGlow = 0.6;
+  if (S.id === 'social') brainGlow = 0.6;
+  if (S.id === 'ladder') brainGlow = 0.4;
+  if (S.id === 'point') brainGlow = 0.6 * (1 - smooth(ramp(f, 2235, 2352)));
+  if (S.id === 'target') brainGlow = 0.7;
+  if (S.id === 'car') goldCar = smooth(ramp(f, 1271, 1335));
+  return { brainGlow, neuron, alarm, worry, lampGlow, syncGlow, piggyGlow, coin, goldCar, flag: Math.sin(f * 0.06) };
 };
 
 // ---------- actors ----------
@@ -229,110 +273,146 @@ const R = (T, who, o, pos, extra = {}) => ({ key: who + JSON.stringify(o), draw:
 
 export const actorsAt = (f, T) => {
   const S = shotAt(f), out = [];
-  const tint = S.light === 'golden' ? '#ffe2c8' : S.light === 'night' ? '#c8d4ff' : S.light === 'lamp' ? '#ffd9a0' : S.light === 'lab' ? '#eef4ff' : '#ffffff';
-  const hero = (o, pos = [0, 0, 1.5], extra = {}) => out.push(R(T, 'hero', { seed: 3, blink: blinkAt(f, 3), ...idle(f, 3), ...o }, pos, { tint, ...extra }));
-  const friend = (o, pos, extra = {}) => out.push(R(T, 'friend', { seed: 6, blink: blinkAt(f, 6), ...idle(f, 6), ...o }, pos, { tint, ...extra }));
-  const stranger = (o, pos, extra = {}) => out.push(R(T, 'stranger', { seed: 8, blink: blinkAt(f, 8), ...idle(f, 8), ...o }, pos, { tint, ...extra }));
-  const scientist = (o, pos = [45, 0, 1.5], extra = {}) => out.push(R(T, 'scientist', { seed: 11, blink: blinkAt(f, 11), ...idle(f, 11), ...o }, pos, { tint, ...extra }));
+  const tint = S.light === 'golden' ? '#ffe2c8' : S.light === 'night' ? '#c8d4ff' : S.light === 'lamp' ? '#ffd9a0' : '#ffffff';
+  const hero = (o, pos = [2.8, 0, -1.6], extra = {}) => out.push(R(T, 'rich', { seed: 3, blink: blinkAt(f, 3), ...idle(f, 3), ...o }, pos, { tint, ...extra }));
+  const other = (who, seed, o, pos, extra = {}) => out.push(R(T, who, { seed, blink: blinkAt(f, seed), ...idle(f, seed), ...o }, pos, { tint, ...extra }));
   switch (S.id) {
-    case 'hook': {
-      // stranger yawns from f5; hero (right edge) starts yawning at f116 "you yawn too."
-      stranger({ expr: f < 10 ? 'neutral' : 'yawn', R: f >= 20 ? 'cheek' : 'hang', L: 'hang', look: 0.2, headTilt: f >= 10 ? -4 : 0 }, [-1.4, 0, 0.6]);
-      hero({ expr: f >= 116 ? 'yawn' : 'neutral', R: f >= 116 ? 'cheek' : 'hang', L: 'hang', look: 0.2 }, [0.9, 0, 1.5]);
+    case 'mansion': {
+      // proud in front of his mansion, arms wide
+      hero({ expr: 'grin', R: 'up', L: 'wave', look: 0.2, wv: f * 0.3 }, [49.5, 0, -1.0]);
       break;
     }
-    case 'nottired': {
-      hero({ expr: f < 197 ? 'stern' : 'neutral', R: f < 197 ? 'belly' : 'hang', L: 'hang', look: 0.3, headTilt: f < 197 ? 3 : 0 });
+    case 'yacht': {
+      // yacht only — no actors
       break;
     }
-    case 'question': {
-      hero({ expr: 'squint', R: 'temple', L: 'hang', look: 0.4, headTilt: 4 });
+    case 'bank': {
+      // staring at the gold balance card
+      hero({ expr: 'squint', R: 'belly', L: 'hang', look: 0.3, headTilt: 2 });
       break;
     }
-    case 'contagious': {
-      scientist({ expr: 'grin', R: 'point', L: 'hang', look: 0.3 });
-      hero({ expr: 'neutral', L: 'hang', R: 'hang', look: -0.3 }, [45.9, 0, 1.8]);
+    case 'poor': {
+      // sad, then puzzled: "How is that possible?"
+      hero({ expr: f >= 195 ? 'squint' : 'worried', R: 'belly', L: 'hang', look: 0.3, headTilt: -3 });
       break;
     }
-    case 'labstudy': {
-      if (f < 441) {
-        // chart close-up only — no actors (camera is tight on the board)
-      } else {
-        // watching the yawning face on the screen — hero catches it at f470
-        hero({ expr: f >= 470 ? 'yawn' : 'neutral', R: f >= 470 ? 'cheek' : 'hang', L: 'hang', look: 0.3 }, [44.6, 0, -1.0]);
-      }
+    case 'wallet': {
+      // holding the empty wallet open
+      hero({ expr: 'worried', R: 'belly', L: 'hang', look: 0.3, headTilt: -2 });
       break;
     }
-    case 'hearing': {
-      scientist({ expr: 'neutral', R: 'cheek', L: 'hang', look: 0.3 });
-      hero({ expr: f >= 550 ? 'yawn' : 'neutral', R: f >= 550 ? 'cheek' : 'hang', L: 'hang', look: -0.3 }, [45.9, 0, 1.7]);
+    case 'neighbours': {
+      // hero in front of his mansion, looking toward the mega-mansion
+      hero({ expr: 'neutral', L: 'hang', R: 'hang', look: 0.3 }, [49.5, 0, -1.0]);
+      other('stranger', 5, { expr: 'grin', R: 'wave', L: 'hip', look: -0.2, wv: f * 0.2 }, [53.0, 0, -1.5]);
       break;
     }
-    case 'reading': {
-      hero({ expr: f >= 630 ? 'yawn' : 'neutral', R: f >= 630 ? 'cheek' : 'belly', L: 'hang', look: 0.1, headTilt: f >= 630 ? -3 : 0 });
+    case 'easterlin': {
+      // pointing at the 1974 sign, curious
+      hero({ expr: 'squint', R: 'point', L: 'hang', look: 0.3, headTilt: 3 }, [-45, 0, 0.5]);
       break;
     }
-    case 'strangepart': {
-      const wave = f >= 729; // "It is not about needing more air."
-      hero({ expr: 'grin', R: wave ? 'wave' : 'point', L: 'hang', look: 0.4, headTilt: 4 });
+    case 'happier': {
+      // smiling as the happiness bar rises
+      hero({ expr: 'smile', R: 'up', L: 'hang', look: 0.2, headTilt: 2 }, [-45, 0, 0.5]);
       break;
     }
-    case 'settled': {
-      scientist({ expr: 'grin', R: f >= 800 ? 'thumb' : 'point', L: 'hang', look: 0.3 });
+    case 'country': {
+      // chart close-up only — no actors
       break;
     }
-    case 'shortcut': {
-      // two small figures mirroring each other beside the brain
-      hero({ expr: 'smile', R: 'wave', L: 'hang', look: 0.3 }, [-45.9, 0, -0.5]);
-      friend({ expr: 'smile', R: 'wave', L: 'hang', look: -0.3 }, [-44.1, 0, -0.5]);
+    case 'moremoney': {
+      // chart close-up only — no actors
       break;
     }
-    case 'wiring': {
-      // brain close-up only — the travelling neuron dots carry this beat
+    case 'paradox': {
+      // pointing at the EASTERLIN PARADOX sign
+      hero({ expr: 'neutral', R: 'point', L: 'hang', look: 0.3 }, [-45, 0, 0.5]);
       break;
     }
-    case 'group': {
-      // three friends walking in step along the park path (z=44.5)
-      const d = ((f - 1050) / 30) * 0.55; // slow drift along the path
-      hero({ expr: 'smile', L: 'hang', R: 'hang', look: 0.2, step: ((f - 1050) / 30) * 0.55 / 1.6 }, [-0.9 + d * 0.3, 0, 44.5]);
-      friend({ expr: 'smile', L: 'hang', R: 'hang', look: -0.2, step: ((f - 1050) / 30) * 0.55 / 1.6 }, [0.1 + d * 0.3, 0, 44.8]);
-      stranger({ expr: 'smile', L: 'hang', R: 'hang', look: 0.2, step: ((f - 1050) / 30) * 0.55 / 1.6 }, [1.0 + d * 0.3, 0, 44.5]);
+    case 'comparison': {
+      // hero glances sideways at the gold-suited neighbour, who grins
+      hero({ expr: 'worried', L: 'hang', R: 'hang', look: 0.5, headTilt: -3 }, [-45.45, 0, 0.8]);
+      other('gold', 9, { expr: 'grin', R: 'hip', L: 'hang', look: -0.2 }, [-44.35, 0, 0.8]);
       break;
     }
-    case 'seeyawn': {
-      friend({ expr: f >= 1150 ? 'yawn' : 'neutral', R: f >= 1150 ? 'cheek' : 'hang', L: 'hang', look: 0.2 }, [-0.55, 0, 44.2]);
-      hero({ expr: f >= 1150 ? 'shock' : 'neutral', L: 'hang', R: 'hang', look: -0.4 }, [0.55, 0, 44.2]);
+    case 'raise': {
+      // cheering at the raise, phone in hand
+      hero({ expr: f >= 1100 ? 'grin' : 'smile', R: 'up', L: 'wave', look: 0.2, wv: f * 0.3 });
       break;
     }
-    case 'youyawn': {
-      hero({ expr: 'yawn', R: 'cheek', L: 'hang', look: 0.1, headTilt: -3 }, [0, 0, 44.2]);
+    case 'colleague': {
+      // hero deflates as the colleague shows the bigger raise
+      hero({ expr: 'worried', R: 'belly', L: 'hang', look: 0.3, headTilt: -3 }, [2.4, 0, -1.6]);
+      other('civA', 7, { expr: 'grin', R: 'up', L: 'hang', look: -0.2 }, [3.6, 0, -1.0]);
       break;
     }
-    case 'scans': {
-      if (f >= 1465) scientist({ expr: 'grin', R: 'point', L: 'hang', look: 0.3 });
+    case 'car': {
+      // proud by the red car, then walks toward the gold car arriving
+      const k = smooth(ramp(f, 1271, 1335));
+      const hx = lerp(47.6, 48.8, k);
+      hero({ expr: k > 0.5 ? 'worried' : 'grin', L: 'hang', R: 'hang', look: 0.3, headTilt: k > 0.5 ? -3 : 0,
+        step: k > 0.01 && k < 0.99 ? ((f - 1271) / 30) * 1.2 : 0 }, [hx, 0, 1.4]);
       break;
     }
-    case 'mirrornet': {
-      // hero waves, friend mirrors the wave
-      const wave = f >= 1694;
-      hero({ expr: 'smile', R: wave ? 'wave' : 'hang', L: 'hang', look: 0.3, wv: wave ? f * 0.35 : 0 }, [-45.75, 0, -0.5]);
-      friend({ expr: 'smile', R: wave ? 'wave' : 'hang', L: 'hang', look: -0.3, wv: wave ? f * 0.35 : 0 }, [-44.25, 0, -0.5]);
+    case 'brainask': {
+      // thinking, hand on chin, looking up at the thought bubble
+      hero({ expr: 'squint', R: 'temple', L: 'hang', look: 0.4, headTilt: 4 }, [-45, 0, 0.5]);
       break;
     }
-    case 'notproven': {
-      scientist({ expr: f < 1968 ? 'squint' : 'smile', R: f < 1968 ? 'belly' : 'thumb', L: 'hang', look: 0.3 });
+    case 'them': {
+      // eyes widen at the second question
+      hero({ expr: 'worried', R: 'temple', L: 'hang', look: 0.4, headTilt: 4 }, [-45, 0, 0.5]);
       break;
     }
-    case 'closer': {
-      // arm in arm; friend yawns at f2040, hero catches it at f2100
-      friend({ expr: f >= 2040 ? 'yawn' : 'smile', R: f >= 2040 ? 'cheek' : 'hang', L: 'hang', look: 0.2 }, [-0.55, 0, 44.2]);
-      hero({ expr: f >= 2100 ? 'yawn' : 'smile', R: f >= 2100 ? 'cheek' : 'hang', L: 'hang', look: -0.2 }, [0.55, 0, 44.2]);
+    case 'social': {
+      // walking on the treadmill under the SOCIAL COMPARISON sign
+      hero({ expr: 'neutral', L: 'hang', R: 'hang', look: 0.2, step: ((f - 1528) / 30) * 0.55 }, [-45, 0.14, 0.5], { ground: 0.14 });
+      break;
+    }
+    case 'ladder': {
+      // hero on the floor, neighbour one rung up, gold neighbour highest
+      hero({ expr: 'worried', L: 'hang', R: 'hang', look: 0.4, headTilt: -4 }, [-51.7, 0, 1.2]);
+      other('stranger', 5, { expr: 'smile', R: 'wave', L: 'hang', look: -0.2, wv: f * 0.2 }, [-51.2, 0.5, 0.3], { ground: 0.5 });
+      other('gold', 9, { expr: 'grin', R: 'hip', L: 'hang', look: -0.2 }, [-48.2, 1.5, 0.3], { ground: 1.5 });
+      break;
+    }
+    case 'plateau': {
+      // chart close-up only — no actors
+      break;
+    }
+    case 'disagree': {
+      // shrugs: "Later research disagreed."
+      hero({ expr: 'squint', R: 'belly', L: 'hang', look: 0.3, headTilt: -3 });
+      break;
+    }
+    case 'twenty': {
+      // chart close-up only — no actors
+      break;
+    }
+    case 'point': {
+      // looking down at the cracked coin, the brain dimming behind him
+      hero({ expr: 'worried', L: 'hang', R: 'belly', look: 0.3, headTilt: -4 }, [-45, 0, 0.5]);
+      break;
+    }
+    case 'same': {
+      // turns to camera and points at the viewer — the twist
+      hero({ expr: f >= 2400 ? 'smile' : 'neutral', R: 'point', L: 'hang', look: 0.4, headTilt: 2 });
+      break;
+    }
+    case 'target': {
+      // running hard while the finish line moves away
+      hero({ expr: 'worried', L: 'hang', R: 'hang', look: 0.2, step: ((f - 2443) / 30) * 2.0 }, [-45, 0.14, 0.5], { ground: 0.14 });
+      break;
+    }
+    case 'trick': {
+      // pushes the wallet away, shakes his head
+      hero({ expr: 'neutral', R: 'belly', L: 'hang', look: 0.3, headTilt: -3 });
       break;
     }
     case 'payoff': {
-      const smile = f >= 2249; // "congratulations."
-      hero({ expr: f >= 2390 ? 'yawn' : smile ? 'grin' : 'smile', L: 'hang', R: smile && f < 2390 ? 'thumb' : f >= 2390 ? 'cheek' : 'hang', look: 0.2 });
-      if (f >= 2374) friend({ expr: 'yawn', R: 'cheek', L: 'hang', look: 0.2 }, [0.9, 0, 1.6]);
+      // smiles, thumbs up, flag in hand
+      hero({ expr: 'grin', R: 'thumb', L: 'hang', look: 0.2 });
       break;
     }
   }
@@ -344,64 +424,66 @@ const FX = (key, draw, pos, s, extra = {}) => ({ key, draw, x: pos[0], y: pos[1]
 export const fxAt = (f, T) => {
   const S = shotAt(f), out = [];
   const W_ = worldAt(f);
-  if (S.id === 'nottired' && f >= 197) {
-    // Zzz drifting up while hero "slept fine"
-    out.push(FX('zzz' + q(f, 0), (p) => T.fxZ(p, (f - 197) / 22), [0.6, 1.3, 2.0], 0.45));
+  if (S.id === 'bank') {
+    out.push(FX('balance', (p) => T.fxBalance(p), [2.4, 1.05, -1.2], 0.30));
   }
-  if (S.id === 'labstudy' && f < 441) {
-    out.push(FX('chart', (p) => T.fxChart(p), [45, 1.5, -4.0], 1.0));
+  if (S.id === 'wallet') {
+    out.push(FX('wallet', (p) => T.fxWallet(p), [2.4, 1.1, -1.2], 0.32));
   }
-  if (S.id === 'labstudy' && f >= 441) {
-    out.push(FX('yscreen', (p) => T.fxYawnScreen(p), [43.2, 1.4, -4.0], 0.9));
+  if (S.id === 'easterlin') {
+    out.push(FX('year1974', (p) => T.fxYearSign(p), [-45, 2.2, -1.5], 0.9));
   }
-  if (S.id === 'hearing') {
-    // sound waves drifting from the speaker card
-    for (let i = 0; i < 3; i++) {
-      const t = ((f * 0.02 + i / 3) % 1);
-      out.push(FX('snd' + i + q(t, 2), (p) => T.fxSound(p, t), [46.0, 1.7, 2.0], 0.25 + t * 0.2, { alpha: 1 - t }));
-    }
+  if (S.id === 'happier') {
+    out.push(FX('happier' + q(f < 560 ? 0 : 1, 0), (p) => T.fxPriceTag(p, 'HAPPIER', 'AND RICHER'), [-44.2, 1.6, -0.5], 0.5));
   }
-  if (S.id === 'reading') {
-    out.push(FX('book', (p) => T.fxBook(p), [0.35, 0.75, 2.05], 0.45));
+  if (S.id === 'country') {
+    const k = smooth(ramp(f, 630, 743));
+    out.push(FX('paradoxchart' + q(k, 2), (p) => T.fxParadoxChart(p, k), [-45, 1.9, -0.8], 0.8));
   }
-  if (S.id === 'strangepart' && f >= 729) {
-    // little puff of air the hero waves away
-    const t = clamp((f - 729) / 30, 0, 1);
-    out.push(FX('puff' + q(t, 2), (p) => T.fxDust(p, t, '#cfe4f4'), [-0.55, 1.5, 2.0], 0.35));
+  if (S.id === 'moremoney') {
+    const k = smooth(ramp(f, 750, 809));
+    out.push(FX('moneybars' + q(k, 2), (p) => T.fxMoneyBars(p, k), [-45, 1.9, -0.8], 0.8));
   }
-  if (S.id === 'settled' && f >= 800) {
-    out.push(FX('check', (p) => T.fxCheck(p), [45.35, 2.05, 2.2], 0.45));
+  if (S.id === 'paradox') {
+    out.push(FX('paradoxsign', (p) => T.fxParadoxSign(p), [-45, 2.2, -1.5], 0.9));
   }
-  if (S.id === 'shortcut' || S.id === 'wiring' || S.id === 'mirrornet') {
-    // neuron dots racing along the floor tubes
-    for (let i = 0; i < 3; i++) {
-      const t = clamp((f - 860 - i * 40) / 110, 0, 1);
-      const x = lerp(-47.5 + i * 1.2, -42.5 - i * 0.8, t), z = lerp(-3.5 + i * 1.5, 2.5 - i * 0.5, t);
-      out.push(FX('neu' + i + q(t, 2), (p) => T.fxSignal(p), [x, 0.35, z], 0.3));
-    }
+  if (S.id === 'brainask') {
+    out.push(FX('thought1', (p) => T.fxThought(p, 'DO I HAVE', 'ENOUGH?'), [-45, 1.8, -0.5], 0.7));
   }
-  if (S.id === 'rehearse') {
-    for (let i = 0; i < 5; i++) {
-      const t = ((f * 0.012 + i / 5) % 1);
-      out.push(FX('neu' + i, (p) => T.fxSignal(p), [-47 + i * 1.0, 1.2 + Math.sin(i * 2.1 + f * 0.05) * 0.7 + t * 1.6, -1.5 + (i % 3) * 1.2], 0.22));
-    }
-    if (W_.burst > 0) out.push(FX('burst' + q(W_.burst, 2), (p) => T.fxBurst(p, W_.burst, '#fff3b0', 12, 40, 260), [-45, 2.4, -3.2], 0.9));
+  if (S.id === 'them') {
+    out.push(FX('thought2', (p) => T.fxThought(p, 'DO I HAVE MORE', 'THAN THEM?'), [-45, 1.8, -0.5], 0.7));
   }
-  if (S.id === 'scans' && f < 1465) {
-    out.push(FX('scan', (p) => T.fxScan(p, W_.scanGlow), [45, 1.3, -4.0], 1.0));
+  if (S.id === 'social') {
+    out.push(FX('socialsign', (p) => T.fxSocialSign(p), [-45, 1.7, -1.2], 0.8));
+    out.push(FX('finishfar', (p) => T.fxPriceTag(p, 'FINISH', 'LINE'), [-45, 1.8, -3.4], 0.75));
   }
-  if (S.id === 'mirrornet') {
-    // diagram hangs on the back wall, left of the brain prop (cards stand up from their y position)
-    out.push(FX('mdiag', (p) => T.fxMirrorDiagram(p), [-47.6, 1.5, -5.5], 0.9));
+  if (S.id === 'raise') {
+    out.push(FX('payrise', (p) => T.fxPayRise(p), [2.35, 1.5, -1.2], 0.30));
   }
-  if (S.id === 'notproven' && f < 1968) {
-    out.push(FX('qmark', (p) => T.fxQuestion(p), [45.4, 1.9, 2.2], 0.45));
+  if (S.id === 'colleague') {
+    out.push(FX('payrisebig', (p) => T.fxPayRiseBig(p), [3.7, 1.5, -0.6], 0.30));
   }
-  if (S.id === 'notproven' && f >= 1916 && f < 1968) {
-    out.push(FX('mixed', (p) => T.fxMixed(p), [44.6, 1.5, 2.3], 0.45));
+  if (S.id === 'plateau') {
+    const k = smooth(ramp(f, 1880, 2046));
+    out.push(FX('plateau' + q(k, 2), (p) => T.fxPlateauChart(p, k, 0), [2.8, 1.9, -0.8], 0.8));
   }
-  if (S.id === 'payoff' && W_.syncGlow > 0.2) {
-    out.push(FX('sync' + q(W_.syncGlow, 2), (p) => T.fxSync(p, W_.syncGlow), [0.55, 2.35, 2.0], 0.3));
+  if (S.id === 'twenty') {
+    const h = smooth(ramp(f, 2140, 2234));
+    out.push(FX('plateau20' + q(h, 2), (p) => T.fxPlateauChart(p, 1, h), [2.8, 1.9, -0.8], 0.8));
+  }
+  if (S.id === 'point') {
+    out.push(FX('cantfix', (p) => T.fxCantFix(p), [-44, 1.7, -0.8], 0.6));
+  }
+  if (S.id === 'target') {
+    // finish-line banner drifting away from the hero
+    const z = lerp(-1.2, -3.4, smooth(ramp(f, 2459, 2497)));
+    out.push(FX('finish' + q(z, 1), (p) => T.fxPriceTag(p, 'FINISH', 'LINE'), [-45, 1.8, z], 0.75));
+  }
+  if (S.id === 'trick') {
+    out.push(FX('wallet2', (p) => T.fxWallet(p), [2.2, 0.95, -1.0], 0.25));
+  }
+  if (S.id === 'payoff') {
+    out.push(FX('flag', (p) => T.fxFlag(p), [3.7, 0, -1.0], 0.35));
   }
   return out;
 };
