@@ -1,0 +1,93 @@
+# DRAFT — untested. Render farm for the RicksClips-style Shorts pipeline.
+# Splits one video's frames across 10 GitHub Actions runners.
+# Each job renders its own frame range with the existing render.mjs
+# (no renderer change needed) and uploads its frames as an artifact.
+# Captions + finish.sh still run locally after downloading the shards.
+#
+# Repo layout expected (commit per video, or one repo with a folder per video):
+#   web/            <- scene code (index.html, main.js, story.js, ...).
+#                      web/lib/three.module.js is NOT stored in the repo: the
+#                      workflow downloads Three.js r160 from jsDelivr at run
+#                      time (pinned 0.160.0, sha256-verified, byte-identical
+#                      to the local file). The 1.27 MB library cannot be pushed
+#                      through the available upload transports (push_files 403s
+#                      on git/trees; call-tool argv caps at 128 KiB).
+#   render.mjs      <- unchanged from ~/shorts/yawn/render.mjs
+#   package.json    <- must declare playwright-core (the local project has none;
+#                      its node_modules is a symlink — do NOT copy that)
+#
+# Trigger: Actions tab -> "Render farm" -> Run workflow, enter total frames
+# (e.g. 2434 for Yawn). After the run: `gh run download <run-id>`,
+# merge the 10 shard folders into frames/, then run captions.py,
+# hold_captions.py and finish.sh locally as usual.
+name: render-farm
+
+on:
+  workflow_dispatch:
+    inputs:
+      total_frames:
+        description: "Total frames in this video (e.g. 2434)"
+        required: true
+        default: "2434"
+      # NOTE: shard count is fixed at 10 — the matrix below is a literal
+      # [0..9] list, and GitHub cannot build a matrix from an input
+      # without a separate job. An editable "shards" input was removed
+      # on 2026-11-27 after review: entering e.g. 20 would split the
+      # frames into 20 ranges but only run shards 0-9, silently
+      # never rendering the second half while reporting success.
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false # one dead shard must not kill the other nine
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch Three.js r160 (not stored in the repo)
+        run: |
+          mkdir -p web/lib
+          curl -fSL --max-time 120 -o web/lib/three.module.js https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js
+          echo "76dea8151bc9352aef3528b4262e249b2604f62543828328db978d060d61a495  web/lib/three.module.js" | sha256sum -c -
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install renderer dependencies
+        run: |
+          npm init -y >/dev/null 2>&1 || true
+          npm install playwright-core playwright
+
+      - name: Install Chromium headless shell
+        run: npx playwright install chromium
+
+      - name: Render this shard's frames
+        env:
+          TOTAL: ${{ inputs.total_frames }}
+          SHARDS: 10 # must match the matrix list below — see note at top
+          SHARD: ${{ matrix.shard }}
+        run: |
+          # Chromium's path differs per install; find it instead of hard-coding
+          # the local path baked into render.mjs.
+          export CHROME=$(find ~/.cache/ms-playwright -path '*chrome-headless-shell-linux64/chrome-headless-shell' | head -1)
+          test -x "$CHROME" || { echo "chromium headless shell not found"; exit 1; }
+          # Split TOTAL frames into SHARDS contiguous ranges.
+          SIZE=$(( (TOTAL + SHARDS - 1) / SHARDS ))
+          START=$(( SHARD * SIZE ))
+          END=$(( START + SIZE - 1 ))
+          [ "$END" -ge "$TOTAL" ] && END=$(( TOTAL - 1 ))
+          echo "shard $SHARD renders frames $START-$END of $TOTAL"
+          node render.mjs frames "$START-$END"
+
+      - name: Upload this shard's frames
+        uses: actions/upload-artifact@v4
+        with:
+          name: frames-shard-${{ matrix.shard }}
+          path: frames/
+          # One video's frames are ~400-460 MB; the Free plan includes
+          # 500 MB of artifact storage. Keep retention at 1 day and
+          # delete the artifacts right after downloading.
+          retention-days: 1
