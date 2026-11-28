@@ -88,9 +88,9 @@ scene.add(sun); scene.add(sun.target);
 scene.fog = new THREE.Fog('#ffffff', 40, 600);
 
 // ---------- world ----------
-// Four sets, one world. Living room (0,0,0) — warm day + lamplight night, sofa, window, floor lamp.
-// Lab (45,0,0) — cool white, bench, chart + screen backing boards.
-// Brain interior (-45,0,0) — night-blue, big brain prop, glowing neuron tubes.
+// Four sets, one world. Living room (0,0,0) — warm day + lamplight night, sofa, window, floor lamp, piggy bank.
+// Street (45,0,0) — golden hour, hero's small house vs neighbor's big house + new car.
+// Brain interior (-45,0,0) — night-blue, big brain prop, glowing neuron tubes, treadmill.
 // Park (0,0,45) — golden hour, bench, path, trees.
 const DECK = 0;
 const world = new THREE.Group(); scene.add(world);
@@ -106,6 +106,7 @@ const M2 = {
   rugRed: toon({ color: '#c25a5a' }),
   lampShade: toon({ color: '#e8c25a' }),
   lampBulb: new THREE.MeshBasicMaterial({ color: '#ffe9b0' }),
+  fridge: toon({ color: '#e8ecef' }),
   winNight: toon({ color: '#1e2c52' }),
   moon: new THREE.MeshBasicMaterial({ color: '#fff3c4' }),
   labWall: texM(P.plaster(8), 1, 1, '#dce8f2'),
@@ -129,6 +130,23 @@ const M2 = {
   trunk: toon({ color: '#6a4a32' }),
   leaf: toon({ color: '#7a8a3c' }),
   leaf2: toon({ color: '#5c8a3c' }),
+  streetHouseA: texM(P.plaster(8), 1, 1, '#d8c9a6'),
+  streetHouseB: texM(P.plaster(8), 1, 1, '#c9a68a'),
+  roadMat: toon({ color: '#3a3a42' }),
+  fenceWhite: toon({ color: '#f2efe8' }),
+  mailboxRed: toon({ color: '#a32e2e' }),
+  treadBelt: toon({ color: '#4a4a55' }),
+  treadRail: toon({ color: '#b8b8c0' }),
+  treadScreen: new THREE.MeshBasicMaterial({ color: '#9fd4ff' }),
+  piggyPink: toon({ color: '#f2a0b8' }),
+  piggyDark: toon({ color: '#d07090' }),
+  coinGold: toon({ color: '#e8c25a' }),
+  piggyGlowMat: new THREE.MeshBasicMaterial({ color: '#ffd94a', transparent: true, opacity: 0, depthWrite: false }),
+  waterMat: toon({ color: '#3a6a9a' }),
+  yachtWhite: toon({ color: '#f2f0e8' }),
+  sailWhite: toon({ color: '#ffffff', side: THREE.DoubleSide }),
+  goldMat: toon({ color: '#c9a227' }),
+  stepMat: toon({ color: '#4a5a8a' }),
 };
 
 // ---------- living room (0,0,0) ----------
@@ -158,11 +176,39 @@ add(tbox(1.2, 0.25, 0.9, 1), M2.rugRed, 0.8, 0.92, 0.1, sofa);
 add(tbox(1.6, 0.12, 0.9, 1), M.wood, 0, 0.5, -0.6, room);
 add(tbox(0.12, 0.5, 0.12, 1), M.wood, -0.7, 0.25, -0.6, room);
 add(tbox(0.12, 0.5, 0.12, 1), M.wood, 0.7, 0.25, -0.6, room);
-// floor lamp (right side) — bulb swells in the lamplight shots
-const lampGroup = new THREE.Group(); lampGroup.position.set(2.4, 0, -1.2); room.add(lampGroup);
+// floor lamp (right side) — bulb swells in the lamplight shots (moved to x=4.4 so it clears the desk hero)
+const lampGroup = new THREE.Group(); lampGroup.position.set(4.4, 0, -1.2); room.add(lampGroup);
 add(new THREE.CylinderGeometry(0.05, 0.05, 1.9, 8), M.iron, 0, 0.95, 0, lampGroup);
 add(new THREE.ConeGeometry(0.45, 0.5, 12, 1, true), M2.lampShade, 0, 2.0, 0, lampGroup);
 const lampBulb = add(new THREE.SphereGeometry(0.16, 12, 8), M2.lampBulb, 0, 1.85, 0, lampGroup, { cast: false });
+// desk + laptop (right side) — the report lives here; FX cards draw the screen content in front of it
+const desk = new THREE.Group(); desk.position.set(2.8, 0, -2.8); room.add(desk);
+add(tbox(1.4, 0.08, 0.9, 1), M.wood, 0, 0.78, 0, desk);
+add(tbox(0.08, 0.78, 0.08, 1), M.wood, -0.62, 0.39, -0.37, desk);
+add(tbox(0.08, 0.78, 0.08, 1), M.wood, 0.62, 0.39, -0.37, desk);
+add(tbox(0.08, 0.78, 0.08, 1), M.wood, -0.62, 0.39, 0.37, desk);
+add(tbox(0.08, 0.78, 0.08, 1), M.wood, 0.62, 0.39, 0.37, desk);
+add(tbox(0.55, 0.04, 0.38, 1), M.iron, 0, 0.84, 0.05, desk); // laptop base
+const lapScreen = add(tbox(0.55, 0.38, 0.03, 1), M.iron, 0, 1.02, -0.12, desk); // laptop screen, tilted back
+lapScreen.rotation.x = -0.25;
+// piggy bank on the desk (right of the laptop) — the "gap" the hero chases
+const piggy = new THREE.Group(); piggy.position.set(3.35, 0.82, -2.85); room.add(piggy);
+const piggyBody = add(new THREE.SphereGeometry(0.22, 16, 12), M2.piggyPink, 0, 0.2, 0, piggy); piggyBody.scale.set(1.25, 0.9, 0.9);
+add(tbox(0.12, 0.1, 0.08, 1), M2.piggyDark, 0, 0.22, 0.26, piggy); // snout
+for (const sx of [-0.12, 0.12]) add(new THREE.ConeGeometry(0.05, 0.1, 6), M2.piggyDark, sx, 0.42, 0, piggy); // ears
+for (const [lx, lz] of [[-0.18, 0.12], [0.18, 0.12], [-0.18, -0.12], [0.18, -0.12]])
+  add(new THREE.CylinderGeometry(0.03, 0.03, 0.08, 6), M2.piggyDark, lx, 0.04, lz, piggy);
+add(tbox(0.14, 0.02, 0.03, 1), M2.treadBelt, 0, 0.4, 0, piggy, { cast: false }); // coin slot
+const piggyGlowSphere = add(new THREE.SphereGeometry(0.22, 16, 12), M2.piggyGlowMat, 3.35, 1.05, -2.85, room, { cast: false });
+// gold coin that drops into the piggy during the bank shot (worldState drives its y)
+const coinMesh = add(new THREE.CylinderGeometry(0.13, 0.13, 0.02, 16), M2.coinGold, 3.35, 1.9, -2.85, room, { cast: false });
+coinMesh.rotation.x = Math.PI / 2; // flat face toward the camera so it reads as a coin
+coinMesh.visible = false;
+// fridge (kitchen corner, right wall) — hero wipes it and peeks inside
+const fridge = new THREE.Group(); fridge.position.set(7.6, 0, -3.5); room.add(fridge);
+add(tbox(1.2, 2.2, 0.8, 1), M2.fridge, 0, 1.1, 0, fridge);
+add(tbox(1.2, 0.04, 0.03, 1), M.iron, 0, 1.7, 0.41, fridge); // freezer split line
+add(tbox(0.06, 0.5, 0.06, 1), M.iron, -0.4, 1.4, 0.43, fridge); // handle
 // bookshelf against the left wall
 const shelf = new THREE.Group(); shelf.position.set(-8.6, 0, -2); room.add(shelf);
 add(tbox(0.5, 2.6, 2.4, 1), M.wood, 0, 1.3, 0, shelf);
@@ -170,27 +216,100 @@ for (let i = 0; i < 3; i++) for (let j = 0; j < 4; j++) {
   add(tbox(0.3, 0.5, 0.28, 1), j % 2 ? M2.beaker : M2.beaker2, 0.1, 0.55 + i * 0.8, -0.9 + j * 0.55, shelf, { cast: false });
 }
 
-// ---------- lab (45,0,0) ----------
-const lab = new THREE.Group(); lab.position.set(45, 0, 0); world.add(lab);
-const labFloor = add(new THREE.PlaneGeometry(16, 12), M2.labFloor, 0, 0.02, 0, lab, { cast: false }); labFloor.rotation.x = -Math.PI / 2;
-add(tbox(16, 5, 0.4, 2), M2.labWall, 0, 2.5, -6, lab); // back wall
-add(tbox(0.4, 5, 12, 2), M2.labWall, -8, 2.5, 0, lab);
-add(tbox(0.4, 5, 12, 2), M2.labWall, 8, 2.5, 0, lab);
-// backing boards for the FX cards (chart at 45, screen at 43.2 — cards sit 0.15 m in front)
-add(tbox(1.55, 2.3, 0.12, 1), M2.boardFrame, 0, 2.3, -4.35, lab);
-add(tbox(1.45, 2.1, 0.12, 1), M2.boardFrame, -1.8, 2.1, -4.35, lab);
-// bench along the back wall with beakers
-const bench = new THREE.Group(); bench.position.set(2.5, 0, -4.6); lab.add(bench);
-add(tbox(3.0, 0.9, 0.9, 1), M2.benchWood, 0, 0.45, 0, bench);
-add(tbox(3.2, 0.1, 1.1, 1), M2.benchTop, 0, 0.95, 0, bench);
-add(new THREE.CylinderGeometry(0.14, 0.11, 0.5, 10), M2.beaker, -0.9, 1.25, 0, bench, { cast: false });
-add(new THREE.CylinderGeometry(0.14, 0.11, 0.5, 10), M2.beaker2, -0.3, 1.25, 0, bench, { cast: false });
-add(new THREE.CylinderGeometry(0.11, 0.09, 0.4, 10), M2.beaker, 0.4, 1.2, 0, bench, { cast: false });
-// stools
-for (const sx of [-1.5, 1.5]) {
-  add(new THREE.CylinderGeometry(0.35, 0.35, 0.12, 12), M2.benchWood, sx, 0.75, -3.2, lab);
-  add(new THREE.CylinderGeometry(0.06, 0.06, 0.7, 8), M.iron, sx, 0.35, -3.2, lab);
+// ---------- street (45,0,0) — golden hour: hero's small house vs neighbor's big house ----------
+// local coords: hero house x=-4 (small), neighbor house x=+4.5 (big), road along x at z=2.5, car at (3,0,0.8)
+const street = new THREE.Group(); street.position.set(45, 0, 0); world.add(street);
+const streetGround = add(new THREE.PlaneGeometry(22, 16), M2.parkGrass, 0, 0.02, 0, street, { cast: false }); streetGround.rotation.x = -Math.PI / 2;
+const road = add(new THREE.PlaneGeometry(22, 3.0), M2.roadMat, 0, 0.03, 2.5, street, { cast: false }); road.rotation.x = -Math.PI / 2;
+// hero's small house (left)
+const houseA = new THREE.Group(); houseA.position.set(-4, 0, -4); street.add(houseA);
+add(tbox(3.2, 2.2, 2.6, 1), M2.streetHouseA, 0, 1.1, 0, houseA);
+const roofA = add(new THREE.ConeGeometry(2.6, 1.2, 4), M.roof, 0, 2.8, 0, houseA); roofA.rotation.y = Math.PI / 4; roofA.scale.set(1, 1, 0.85);
+add(tbox(0.8, 1.4, 0.1, 1), M.door, 0, 0.7, 1.32, houseA);
+add(tbox(0.85, 0.85, 0.06, 1), M2.fenceWhite, -1.0, 1.4, 1.30, houseA);
+add(tbox(0.65, 0.65, 0.1, 1), M.window, -1.0, 1.4, 1.32, houseA);
+add(tbox(0.85, 0.85, 0.06, 1), M2.fenceWhite, 1.0, 1.4, 1.30, houseA);
+add(tbox(0.65, 0.65, 0.1, 1), M.window, 1.0, 1.4, 1.32, houseA);
+// neighbor's bigger house (right) — taller, wider, two windows + fence
+const houseB = new THREE.Group(); houseB.position.set(4.5, 0, -4.5); street.add(houseB);
+add(tbox(4.6, 3.2, 3.2, 1), M2.streetHouseB, 0, 1.6, 0, houseB);
+const roofB = add(new THREE.ConeGeometry(3.7, 1.5, 4), M.roof, 0, 3.95, 0, houseB); roofB.rotation.y = Math.PI / 4; roofB.scale.set(1.25, 1, 0.9);
+add(tbox(0.9, 1.6, 0.1, 1), M.door, -0.8, 0.8, 1.62, houseB);
+add(tbox(0.85, 0.85, 0.06, 1), M2.fenceWhite, 1.2, 1.8, 1.60, houseB);
+add(tbox(0.65, 0.65, 0.1, 1), M.window, 1.2, 1.8, 1.62, houseB);
+add(tbox(0.85, 0.85, 0.06, 1), M2.fenceWhite, 1.2, 0.9, 1.60, houseB);
+add(tbox(0.65, 0.65, 0.1, 1), M.window, 1.2, 0.9, 1.62, houseB);
+add(tbox(0.85, 0.85, 0.06, 1), M2.fenceWhite, -2.0, 1.8, 1.60, houseB);
+add(tbox(0.65, 0.65, 0.1, 1), M.window, -2.0, 1.8, 1.62, houseB);
+// white picket fence in front of the neighbor house
+for (let i = 0; i < 6; i++) add(tbox(0.12, 0.7, 0.06, 1), M2.fenceWhite, 1.6 + i * 0.55, 0.35, -2.2, houseB, { cast: false });
+// mansion columns + gold trim on the hero's mansion (houseB)
+for (const sx of [-1.6, 1.6]) add(new THREE.CylinderGeometry(0.18, 0.22, 2.6, 10), M2.fenceWhite, sx, 1.3, 1.75, houseB);
+add(tbox(4.7, 0.15, 0.15, 1), M2.goldMat, 0, 3.25, 1.62, houseB);
+// neighbour's MEGA-mansion (houseC) — bigger, gold roof, looms over the hero's mansion
+const houseC = new THREE.Group(); houseC.position.set(9.5, 0, -5); street.add(houseC);
+add(tbox(5.0, 4.2, 3.6, 1), M2.streetHouseB, 0, 2.1, 0, houseC);
+const roofC = add(new THREE.ConeGeometry(3.9, 1.8, 4), M2.goldMat, 0, 5.1, 0, houseC); roofC.rotation.y = Math.PI / 4; roofC.scale.set(1.35, 1, 0.95);
+add(tbox(1.0, 1.8, 0.12, 1), M2.goldMat, 0, 0.9, 1.82, houseC);
+add(tbox(0.8, 1.5, 0.1, 1), M.door, 0, 0.75, 1.84, houseC);
+for (const [wx, wy] of [[-1.8, 2.6], [1.8, 2.6], [-1.8, 1.2], [1.8, 1.2]]) {
+  add(tbox(0.85, 0.85, 0.06, 1), M2.fenceWhite, wx, wy, 1.80, houseC);
+  add(tbox(0.65, 0.65, 0.1, 1), M.window, wx, wy, 1.82, houseC);
 }
+for (const sx of [-2.0, 2.0]) add(new THREE.CylinderGeometry(0.2, 0.24, 3.2, 10), M2.fenceWhite, sx, 1.6, 1.9, houseC);
+// neighbour's gold car — parked off-frame (local x=14) until worldState slides it in
+const goldCar = new THREE.Group(); goldCar.position.set(14, 0, 0.8); street.add(goldCar);
+add(tbox(2.5, 0.6, 1.2, 1), M2.goldMat, 0, 0.5, 0, goldCar);
+add(tbox(1.3, 0.55, 1.05, 1), M.window, -0.1, 1.05, 0, goldCar);
+for (const [wx, wz] of [[-0.85, 0.6], [0.85, 0.6], [-0.85, -0.6], [0.85, -0.6]]) {
+  const wh = add(new THREE.CylinderGeometry(0.22, 0.22, 0.16, 12), M.iron, wx, 0.22, wz, goldCar); wh.rotation.x = Math.PI / 2;
+}
+// new car in front of the neighbor house (shiny red)
+const car = new THREE.Group(); car.position.set(3, 0, 0.8); street.add(car);
+add(tbox(2.3, 0.55, 1.15, 1), M.red, 0, 0.45, 0, car);
+add(tbox(1.2, 0.5, 1.0, 1), M.window, -0.1, 0.95, 0, car);
+for (const [wx, wz] of [[-0.8, 0.58], [0.8, 0.58], [-0.8, -0.58], [0.8, -0.58]]) {
+  const wh = add(new THREE.CylinderGeometry(0.2, 0.2, 0.16, 12), M.iron, wx, 0.2, wz, car); wh.rotation.x = Math.PI / 2;
+}
+// mailbox by the hero house + dirt path to the road
+const mailbox = new THREE.Group(); mailbox.position.set(-2.2, 0, -1.6); street.add(mailbox);
+add(new THREE.CylinderGeometry(0.05, 0.05, 0.9, 8), M.iron, 0, 0.45, 0, mailbox);
+add(tbox(0.35, 0.25, 0.5, 1), M2.mailboxRed, 0, 1.0, 0, mailbox);
+const walk2 = add(new THREE.PlaneGeometry(1.2, 3.4), M2.pathDirt, -4, 0.03, -0.6, street, { cast: false }); walk2.rotation.x = -Math.PI / 2;
+// street tree (kept clear of the road and the actors)
+const streetTree = new THREE.Group(); streetTree.position.set(-7.5, 0, -2); street.add(streetTree);
+add(new THREE.CylinderGeometry(0.22, 0.35, 2.6, 8), M2.trunk, 0, 1.3, 0, streetTree);
+const stTop = add(new THREE.SphereGeometry(1.6, 14, 10), M2.leaf, 0, 3.2, 0, streetTree); stTop.scale.set(1.2, 0.9, 1.1);
+
+// ---------- marina (0,0,-45) — golden hour: water, dock, yacht ----------
+// local coords: water plane, dock at z=2, yacht at (0,0,-2), small boat at (-9,0,-9)
+const marina = new THREE.Group(); marina.position.set(0, 0, -45); world.add(marina);
+const water = add(new THREE.PlaneGeometry(50, 36), M2.waterMat, 0, 0.01, 0, marina, { cast: false }); water.rotation.x = -Math.PI / 2;
+// wooden dock
+const dock = new THREE.Group(); dock.position.set(2.5, 0, 2); marina.add(dock);
+add(tbox(5, 0.15, 1.4, 1), M.wood, 0, 0.35, 0, dock);
+for (const [px, pz] of [[-2.2, -0.5], [2.2, -0.5], [-2.2, 0.5], [2.2, 0.5]])
+  add(new THREE.CylinderGeometry(0.09, 0.09, 0.5, 8), M.wood, px, 0.1, pz, dock);
+// the yacht (bobs gently via worldState)
+const yachtGroup = new THREE.Group(); yachtGroup.position.set(0, 0, -2); marina.add(yachtGroup);
+add(tbox(3.4, 0.9, 1.3, 1), M2.yachtWhite, 0, 0.55, 0, yachtGroup);
+const bow = add(tbox(1.2, 0.7, 1.0, 1), M2.yachtWhite, 2.0, 0.45, 0, yachtGroup); bow.rotation.z = -0.25;
+add(tbox(1.7, 0.7, 1.0, 1), M2.yachtWhite, -0.3, 1.35, 0, yachtGroup);
+add(tbox(1.5, 0.4, 0.06, 1), M.window, -0.3, 1.4, 0.52, yachtGroup);
+add(tbox(1.5, 0.4, 0.06, 1), M.window, -0.3, 1.4, -0.52, yachtGroup);
+add(new THREE.CylinderGeometry(0.06, 0.06, 3.6, 8), M.iron, 0.2, 2.6, 0, yachtGroup);
+const boom = add(new THREE.CylinderGeometry(0.05, 0.05, 1.8, 8), M.wood, 1.0, 1.85, 0, yachtGroup); boom.rotation.z = Math.PI / 2;
+{ // triangular sail in the XY plane, mast at x=0.2
+  const tri = new THREE.Shape(); tri.moveTo(0.2, 1.9); tri.lineTo(0.2, 4.3); tri.lineTo(1.9, 1.9); tri.closePath();
+  const sail = new THREE.Mesh(new THREE.ShapeGeometry(tri), M2.sailWhite); sail.position.z = 0.01; yachtGroup.add(sail);
+}
+// small boat in the background + buoys
+const boat2 = new THREE.Group(); boat2.position.set(-9, 0, -9); marina.add(boat2);
+add(tbox(1.8, 0.6, 0.9, 1), M2.yachtWhite, 0, 0.4, 0, boat2);
+add(new THREE.CylinderGeometry(0.05, 0.05, 2.2, 8), M.iron, 0, 1.4, 0, boat2);
+{ const tri2 = new THREE.Shape(); tri2.moveTo(0, 1.0); tri2.lineTo(0, 2.4); tri2.lineTo(1.1, 1.0); tri2.closePath();
+  const sail2 = new THREE.Mesh(new THREE.ShapeGeometry(tri2), M2.sailWhite); sail2.position.z = 0.01; boat2.add(sail2); }
+for (const [bx, bz] of [[5, 3], [-5, 4]]) add(new THREE.SphereGeometry(0.22, 10, 8), M.red, bx, 0.12, bz, marina, { cast: false });
 
 // ---------- brain interior (-45,0,0) ----------
 const brainRoom = new THREE.Group(); brainRoom.position.set(-45, 0, 0); world.add(brainRoom);
@@ -199,7 +318,7 @@ add(tbox(16, 5, 0.4, 2), M2.brainWall, 0, 2.5, -6, brainRoom); // back wall
 add(tbox(0.4, 5, 12, 2), M2.brainWall, -8, 2.5, 0, brainRoom);
 add(tbox(0.4, 5, 12, 2), M2.brainWall, 8, 2.5, 0, brainRoom);
 // big brain prop (cluster of pink spheres + squiggle tori)
-const brainGroup = new THREE.Group(); brainGroup.position.set(0, 2.4, -4); brainRoom.add(brainGroup);
+const brainGroup = new THREE.Group(); brainGroup.position.set(0, 2.7, -4); brainRoom.add(brainGroup);
 add(new THREE.SphereGeometry(0.95, 20, 14), M2.brainPink, 0, 0, 0, brainGroup).scale.set(1.25, 0.85, 1);
 add(new THREE.SphereGeometry(0.6, 16, 12), M2.brainPink, -0.8, 0.35, 0.2, brainGroup);
 add(new THREE.SphereGeometry(0.55, 16, 12), M2.brainPink, 0.85, 0.3, -0.15, brainGroup);
@@ -208,10 +327,10 @@ for (let i = 0; i < 3; i++) {
   sq.rotation.set(0.4, i * 0.7, 0.3);
 }
 // glow halo around the brain (opacity driven by worldState) — kept small so it never fills the frame
-const brainGlowSphere = add(new THREE.SphereGeometry(1.15, 16, 12), M2.glowMat, 0, 2.4, -4, brainRoom, { cast: false });
+const brainGlowSphere = add(new THREE.SphereGeometry(1.15, 16, 12), M2.glowMat, 0, 2.7, -4, brainRoom, { cast: false });
 brainGlowSphere.scale.set(1.1, 0.8, 0.9);
 // burst flash sphere for the "rehearsal escapes" beat
-const burstSphere = add(new THREE.SphereGeometry(1.0, 16, 12), M2.burstMat, 0, 2.4, -3.2, brainRoom, { cast: false });
+const burstSphere = add(new THREE.SphereGeometry(1.0, 16, 12), M2.burstMat, 0, 2.7, -3.2, brainRoom, { cast: false });
 // glowing neuron tubes along the floor + one up the back wall
 const tubesGroup = new THREE.Group(); brainRoom.add(tubesGroup);
 for (let i = 0; i < 3; i++) {
@@ -221,11 +340,21 @@ for (let i = 0; i < 3; i++) {
   add(new THREE.SphereGeometry(0.14, 10, 8), M2.wireGlow, -2.5 + i * 2.5, 0.12, 2.6, tubesGroup, { cast: false });
 }
 // dim neuron blobs on the walls
+// stepped platform — the reference group climbs: hero on the floor, neighbours on higher steps
+for (const [sx, sh] of [[-6.2, 0.5], [-4.7, 1.0], [-3.2, 1.5]])
+  add(tbox(1.5, sh, 1.4, 1), M2.stepMat, sx, sh / 2, 0.3, brainRoom);
 const nr = P.rng(31);
 for (let i = 0; i < 8; i++) {
   const s = add(new THREE.SphereGeometry(0.16 + nr() * 0.14, 10, 8), i % 2 ? M2.wireGlow : M2.brainPink, -7.5 + nr() * 15, 1 + nr() * 3, -5.7, brainRoom, { cast: false });
   s.scale.z = 0.4;
 }
+// treadmill (the hedonic treadmill): belt along z, console at the front (-z), hero runs at (0,0,0.5)
+const tread = new THREE.Group(); tread.position.set(0, 0, 0.5); brainRoom.add(tread);
+add(tbox(1.0, 0.14, 2.2, 1), M2.treadBelt, 0, 0.07, 0, tread);
+for (const sx of [-0.55, 0.55]) add(tbox(0.08, 0.1, 2.2, 1), M2.treadRail, sx, 0.2, 0, tread);
+for (const sx of [-0.5, 0.5]) add(new THREE.CylinderGeometry(0.05, 0.05, 1.1, 8), M2.treadRail, sx, 0.7, -1.05, tread);
+const treadConsole = add(tbox(1.1, 0.5, 0.08, 1), M2.treadBelt, 0, 1.3, -1.1, tread); treadConsole.rotation.x = -0.35;
+add(new THREE.PlaneGeometry(0.7, 0.28), M2.treadScreen, 0, 1.32, -1.05, tread, { cast: false }).rotation.x = -0.35;
 
 // ---------- park (0,0,45) ----------
 const park = new THREE.Group(); park.position.set(0, 0, 45); world.add(park);
@@ -373,6 +502,19 @@ function worldState(S, f) {
   lampBulb.scale.setScalar(1 + 0.5 * (S.lampGlow || 0));
   burstSphere.scale.setScalar(0.2 + 2.2 * (S.burst || 0));
   M2.burstMat.opacity = (S.burst || 0) > 0 ? 0.85 * (1 - (S.burst || 0)) + 0.15 : 0;
+  // piggy bank glow + falling coin (gap / bank / payoff shots)
+  const pg = S.piggyGlow || 0;
+  piggyGlowSphere.visible = pg > 0.02;
+  M2.piggyGlowMat.opacity = 0.03 + 0.08 * pg;
+  piggy.scale.setScalar(1 + 0.06 * pg);
+  const cn = S.coin || 0;
+  coinMesh.visible = cn > 0.01 && cn < 0.999;
+  if (coinMesh.visible) coinMesh.position.y = 1.9 - 0.88 * cn; // rotation.x = PI/2 (face-on) set at creation; no spin — it would tilt the face away
+  // yacht bobs gently on the water; gold car slides in from off-frame during the car shot
+  yachtGroup.rotation.z = 0.02 * Math.sin(f * 0.04);
+  yachtGroup.position.y = 0.05 * Math.sin(f * 0.03);
+  const gc = S.goldCar || 0;
+  goldCar.position.x = 14 - 8.8 * gc;
 }
 
 function drawActors(list, cam) {
