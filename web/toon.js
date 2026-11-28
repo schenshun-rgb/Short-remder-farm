@@ -2451,12 +2451,17 @@ FACE.stubborn = { eye: ["lid", "lid"], brow: [4, -3], mouth: "frown" };
 FACE.squint = { eye: ["slit", "slit"], brow: [3, -2], mouth: "dash" };
 // Yawn: eyes squeezed shut, mouth wide open. Used on every contagious-yawn beat.
 FACE.yawn = { eye: ["dash", "dash"], brow: [-2, -2], mouth: "O" };
+// Worried: wide eyes, inner brows raised, small open mouth. Procrastinate hook / fear beats.
+FACE.worried = { eye: ["shock", "shock"], brow: [-4, 1], mouth: "o" };
 
 // ---------------- Roman-era cast (our own designs), built on the Pen / blob / face helpers above ----------------
 const STEEL = "#aeb6bf", BRASS = "#d9a845", LEATHER = "#7a4a2a";
 export const OUTFITS = {
   // --- Heart-race cast (our own designs) ---
   hero: { tunic: "#2f4a6b", skin: SKIN, hair: "#2b211c" },
+  // --- Rich-feel-poor (#6) cast (our own designs) ---
+  rich: { tunic: "#23283a", skin: SKIN, hair: "#1e1714" }, // black suit, the rich hero
+  gold: { tunic: "#8a6a1a", skin: "#f5c9a0", hair: "#2b211c" }, // gold suit, the richest neighbour
   ancestor: { tunic: "#8a6a4a", skin: "#c99067", hair: "#1e1714", beard: "#3a2a1a" },
   // --- Yawn cast (our own designs) ---
   friend: { tunic: "#c25a7a", skin: "#f5c9a0", hair: "#5a3b2a", dress: "#c25a7a" },
@@ -2991,5 +2996,499 @@ export const fxSync = (p, glow = 1) => {
   g.beginPath(); g.moveTo(400, 460); g.lineTo(370, 450); g.moveTo(400, 460); g.lineTo(380, 485); g.stroke();
   g.beginPath(); g.moveTo(400, 540); g.quadraticCurveTo(300, 600, 200, 540); g.stroke();
   g.beginPath(); g.moveTo(200, 540); g.lineTo(230, 530); g.moveTo(200, 540); g.lineTo(220, 565); g.stroke();
+  g.restore();
+};
+
+/** --- Procrastinate FX (laptop screen rect: design x 55..545, y 375..686; anchor (2.8, 0.55, -2.65), s=0.5) --- */
+/** laptop screen: empty report document, "0 words", red deadline note. */
+export const fxLaptopReport = (p) => {
+  p.poly([[55, 375], [545, 375], [545, 686], [55, 686]], "#1e2430", 10);
+  p.poly([[55, 375], [545, 375], [545, 686], [55, 686]], null, 6);
+  const g = p.g; g.save();
+  g.font = "900 52px Arial Black, Arial"; g.textAlign = "center"; g.textBaseline = "middle";
+  g.lineWidth = 8; g.lineJoin = "round"; g.strokeStyle = "#241726";
+  g.strokeText("REPORT", 300, 445); g.fillStyle = "#ffffff"; g.fillText("REPORT", 300, 445);
+  g.font = "900 64px Arial Black, Arial";
+  g.strokeText("0 words", 300, 530); g.fillStyle = "#ff5040"; g.fillText("0 words", 300, 530);
+  // blinking cursor + deadline note
+  g.fillStyle = "#ffffff"; g.fillRect(255, 585, 8, 44);
+  g.font = "900 30px Arial Black, Arial";
+  g.strokeText("DUE TOMORROW", 300, 650); g.fillStyle = "#ff5040"; g.fillText("DUE TOMORROW", 300, 650);
+  g.restore();
+};
+/** laptop screen: the tiny first step. */
+export const fxLaptopPrompt = (p) => {
+  p.poly([[55, 375], [545, 375], [545, 686], [55, 686]], "#1e2430", 10);
+  p.poly([[55, 375], [545, 375], [545, 686], [55, 686]], null, 6);
+  const g = p.g; g.save();
+  g.font = "900 52px Arial Black, Arial"; g.textAlign = "center"; g.textBaseline = "middle";
+  g.lineWidth = 8; g.lineJoin = "round"; g.strokeStyle = "#241726";
+  g.strokeText("WRITE ONE", 300, 445); g.fillStyle = "#ffffff"; g.fillText("WRITE ONE", 300, 445);
+  g.strokeText("SENTENCE", 300, 510); g.fillStyle = "#ffe98a"; g.fillText("SENTENCE", 300, 510);
+  g.fillStyle = "#ffffff"; g.fillRect(180, 575, 240, 8);
+  g.font = "900 30px Arial Black, Arial";
+  g.strokeText("THAT IS IT.", 300, 640); g.fillStyle = "#3f8a4a"; g.fillText("THAT IS IT.", 300, 640);
+  g.restore();
+};
+/** laptop screen: the one sentence, typed. */
+export const fxLaptopTyped = (p) => {
+  p.poly([[55, 375], [545, 375], [545, 686], [55, 686]], "#1e2430", 10);
+  p.poly([[55, 375], [545, 375], [545, 686], [55, 686]], null, 6);
+  const g = p.g; g.save();
+  g.font = "900 44px Arial Black, Arial"; g.textAlign = "center"; g.textBaseline = "middle";
+  g.lineWidth = 8; g.lineJoin = "round"; g.strokeStyle = "#241726";
+  g.strokeText("The report is...", 300, 450); g.fillStyle = "#ffffff"; g.fillText("The report is...", 300, 450);
+  // fake typed lines below
+  g.strokeStyle = "#8a8078"; g.lineWidth = 6;
+  for (let i = 0; i < 3; i++) { g.beginPath(); g.moveTo(120, 530 + i * 34); g.lineTo(480, 530 + i * 34); g.stroke(); }
+  g.fillStyle = "#ffffff"; g.fillRect(470, 510, 8, 44);
+  g.restore();
+};
+/** alarm bell with AMYGDALA label, ringing arcs (k 0..1 = ring strength). Bell drawn at design (300, 500). */
+export const fxAlarm = (p, k = 0.7) => {
+  const g = p.g; g.save();
+  // ringing arcs
+  g.strokeStyle = "#ffe98a"; g.lineWidth = 10; g.lineCap = "round";
+  g.globalAlpha = 0.3 + 0.6 * k;
+  g.beginPath(); g.arc(300, 500, 150 + 20 * k, -Math.PI * 0.4, Math.PI * 0.4); g.stroke();
+  g.beginPath(); g.arc(300, 500, 190 + 20 * k, -Math.PI * 0.35, Math.PI * 0.35); g.stroke();
+  g.globalAlpha = 1;
+  // bell dome + skirt + clapper
+  g.beginPath(); g.moveTo(215, 560); g.quadraticCurveTo(215, 430, 300, 420); g.quadraticCurveTo(385, 430, 385, 560); g.closePath();
+  g.fillStyle = "#d9a845"; g.fill(); g.lineWidth = 10; g.strokeStyle = "#241726"; g.stroke();
+  g.beginPath(); g.moveTo(200, 560); g.lineTo(400, 560); g.lineTo(415, 590); g.lineTo(185, 590); g.closePath();
+  g.fillStyle = "#b88a2e"; g.fill(); g.stroke();
+  g.beginPath(); g.arc(300, 610, 16, 0, Math.PI * 2); g.fillStyle = "#241726"; g.fill();
+  // handle loop
+  g.beginPath(); g.arc(300, 415, 22, Math.PI, 0); g.strokeStyle = "#241726"; g.lineWidth = 10; g.stroke();
+  // label
+  g.font = "900 52px Arial Black, Arial"; g.textAlign = "center"; g.textBaseline = "middle";
+  g.lineWidth = 9; g.lineJoin = "round"; g.strokeStyle = "#241726";
+  g.strokeText("AMYGDALA", 300, 690); g.fillStyle = "#ff5040"; g.fillText("AMYGDALA", 300, 690);
+  g.restore();
+};
+/** present-bias chart: NOW bar tall red, LATER bar short grey. Fills the card like fxChart. */
+export const fxBias = (p) => {
+  p.poly([[60, 180], [540, 180], [540, 820], [60, 820]], "#f7f1de", 12);
+  p.poly([[60, 180], [540, 180], [540, 820], [60, 820]], null, 8);
+  const g = p.g; g.save();
+  g.font = "900 52px Arial Black, Arial"; g.textAlign = "center"; g.textBaseline = "middle";
+  g.lineWidth = 9; g.lineJoin = "round"; g.strokeStyle = "#241726";
+  g.strokeText("PRESENT", 300, 260); g.fillStyle = "#2b2b33"; g.fillText("PRESENT", 300, 260);
+  g.strokeText("BIAS", 300, 325); g.fillStyle = "#a32e2e"; g.fillText("BIAS", 300, 325);
+  // NOW bar (tall, red) vs LATER bar (short, grey)
+  g.fillStyle = "#c0302c"; g.fillRect(150, 400, 110, 260);
+  g.fillStyle = "#b8b0a0"; g.fillRect(340, 560, 110, 100);
+  g.strokeStyle = "#241726"; g.lineWidth = 7; g.strokeRect(150, 400, 110, 260); g.strokeRect(340, 560, 110, 100);
+  g.font = "900 40px Arial Black, Arial";
+  g.strokeText("NOW", 205, 700); g.fillStyle = "#a32e2e"; g.fillText("NOW", 205, 700);
+  g.strokeText("LATER", 395, 700); g.fillStyle = "#2b2b33"; g.fillText("LATER", 395, 700);
+  g.font = "900 38px Arial Black, Arial";
+  g.strokeText("NOW WINS", 300, 780); g.fillStyle = "#a32e2e"; g.fillText("NOW WINS", 300, 780);
+  g.restore();
+};
+/** mousetrap on the coffee table (drawn at the card bottom: design y 640..880). snap = bar closed. */
+export const fxTrap = (p, snap = false) => {
+  const g = p.g; g.save();
+  g.font = "900 52px Arial Black, Arial"; g.textAlign = "center"; g.textBaseline = "middle";
+  g.lineWidth = 9; g.lineJoin = "round"; g.strokeStyle = "#241726";
+  g.strokeText("TRAP", 300, 640); g.fillStyle = "#a32e2e"; g.fillText("TRAP", 300, 640);
+  // wooden base
+  p.poly([[80, 700], [520, 700], [520, 880], [80, 880]], "#7a5434", 8);
+  p.stroke([[110, 730], [490, 730]], 4, "#5a3b22");
+  // cheese
+  p.poly([[350, 665], [415, 700], [350, 720]], "#ffd94a", 6);
+  p.ell(378, 695, 6, 6, "#c9a227", 0); p.ell(398, 710, 5, 5, "#c9a227", 0);
+  // snap bar: open = cocked up at an angle, snapped = flat across the base
+  g.strokeStyle = "#241726"; g.lineWidth = 12; g.lineCap = "round";
+  if (snap) {
+    g.beginPath(); g.moveTo(100, 790); g.lineTo(500, 790); g.stroke();
+    g.beginPath(); g.moveTo(100, 790); g.lineTo(100, 830); g.moveTo(500, 790); g.lineTo(500, 830); g.stroke();
+  } else {
+    g.beginPath(); g.moveTo(100, 790); g.lineTo(300, 700); g.lineTo(500, 760); g.stroke();
+  }
+  g.restore();
+};
+/** phone in hand with a scrolling feed (f shifts the feed lines). Drawn at design (300, 650). */
+export const fxPhone = (p, f = 0) => {
+  const g = p.g; g.save();
+  const off = (f % 30) * 1.5;
+  // phone body
+  p.poly([[230, 560], [370, 560], [370, 800], [230, 800]], "#1e2430", 10);
+  p.poly([[230, 560], [370, 560], [370, 800], [230, 800]], null, 6);
+  // screen
+  p.poly([[242, 580], [358, 580], [358, 780], [242, 780]], "#dceaf4", 4);
+  // feed lines, scrolling
+  g.strokeStyle = "#8a9ab0"; g.lineWidth = 8;
+  for (let i = 0; i < 4; i++) {
+    const y = 610 + i * 42 + off;
+    if (y > 770) continue;
+    g.beginPath(); g.moveTo(258, y); g.lineTo(342, y); g.stroke();
+  }
+  // thumb at the bottom edge
+  p.ell(330, 790, 14, 10, "#f5c9a0", 4);
+  g.restore();
+};
+/** worry cloud above the hero's head, k 0..1 = size/presence. Drawn at design (300, 500). */
+export const fxWorry = (p, k = 1) => {
+  const g = p.g; g.save();
+  g.translate(300, 500); g.scale(k, k); g.translate(-300, -500);
+  g.globalAlpha = Math.min(1, k + 0.2);
+  p.ell(300, 500, 150, 80, "#6a6a80", 10);
+  p.ell(210, 530, 90, 60, "#6a6a80", 10);
+  p.ell(390, 530, 90, 60, "#6a6a80", 10);
+  p.ell(300, 450, 100, 60, "#7a7a92", 8);
+  // rain drops
+  g.strokeStyle = "#5a6a9a"; g.lineWidth = 8; g.lineCap = "round";
+  for (let i = -1; i <= 1; i++) { g.beginPath(); g.moveTo(300 + i * 60, 600); g.lineTo(300 + i * 60, 640); g.stroke(); }
+  g.restore();
+};
+/** calendar page: TOMORROW circled in red. Drawn centred at design (300, 600). */
+export const fxCalendar = (p) => {
+  const g = p.g; g.save();
+  p.poly([[180, 460], [420, 460], [420, 760], [180, 760]], "#f7f1de", 10);
+  p.poly([[180, 460], [420, 460], [420, 760], [180, 760]], null, 6);
+  // top bar + rings
+  p.poly([[180, 460], [420, 460], [420, 520], [180, 520]], "#c0302c", 6);
+  g.strokeStyle = "#241726"; g.lineWidth = 8; g.lineCap = "round";
+  g.beginPath(); g.moveTo(240, 450); g.lineTo(240, 480); g.moveTo(360, 450); g.lineTo(360, 480); g.stroke();
+  g.font = "900 40px Arial Black, Arial"; g.textAlign = "center"; g.textBaseline = "middle";
+  g.lineWidth = 8; g.lineJoin = "round"; g.strokeStyle = "#241726";
+  g.strokeText("TOMORROW", 300, 580); g.fillStyle = "#2b2b33"; g.fillText("TOMORROW", 300, 580);
+  // circled date
+  g.strokeStyle = "#c0302c"; g.lineWidth = 9;
+  g.beginPath(); g.arc(300, 660, 42, 0, Math.PI * 2); g.stroke();
+  g.font = "900 56px Arial Black, Arial";
+  g.strokeText("15", 300, 660); g.fillStyle = "#a32e2e"; g.fillText("15", 300, 660);
+  g.font = "900 30px Arial Black, Arial";
+  g.strokeText("DEADLINE", 300, 725); g.fillStyle = "#a32e2e"; g.fillText("DEADLINE", 300, 725);
+  g.restore();
+};
+
+// ---------------- Salary (#5) FX cards ----------------
+/** phone showing the raise: "PAY RISE" + big green "x2". Drawn at design (300, 650). */
+export const fxPayRise = (p) => {
+  const g = p.g; g.save();
+  p.poly([[230, 540], [370, 540], [370, 800], [230, 800]], "#1e2430", 10);
+  p.poly([[230, 540], [370, 540], [370, 800], [230, 800]], null, 6);
+  p.poly([[242, 560], [358, 560], [358, 780], [242, 780]], "#dceaf4", 4);
+  g.font = "900 34px Arial Black, Arial"; g.textAlign = "center"; g.textBaseline = "middle";
+  g.lineWidth = 7; g.lineJoin = "round"; g.strokeStyle = "#241726";
+  g.strokeText("PAY RISE", 300, 610); g.fillStyle = "#2b2b33"; g.fillText("PAY RISE", 300, 610);
+  g.font = "900 92px Arial Black, Arial";
+  g.strokeText("x2", 300, 700); g.fillStyle = "#3f8a4a"; g.fillText("x2", 300, 700);
+  g.restore();
+};
+/** phone showing the bank app: "BALANCE" + "SAME AS BEFORE". Drawn at design (300, 650). */
+export const fxBankApp = (p) => {
+  const g = p.g; g.save();
+  p.poly([[230, 540], [370, 540], [370, 800], [230, 800]], "#1e2430", 10);
+  p.poly([[230, 540], [370, 540], [370, 800], [230, 800]], null, 6);
+  p.poly([[242, 560], [358, 560], [358, 780], [242, 780]], "#dceaf4", 4);
+  g.font = "900 34px Arial Black, Arial"; g.textAlign = "center"; g.textBaseline = "middle";
+  g.lineWidth = 7; g.lineJoin = "round"; g.strokeStyle = "#241726";
+  g.strokeText("BALANCE", 300, 610); g.fillStyle = "#2b2b33"; g.fillText("BALANCE", 300, 610);
+  g.font = "900 40px Arial Black, Arial";
+  g.strokeText("SAME AS", 300, 680); g.fillStyle = "#a32e2e"; g.fillText("SAME AS", 300, 680);
+  g.strokeText("BEFORE", 300, 730); g.fillStyle = "#a32e2e"; g.fillText("BEFORE", 300, 730);
+  g.restore();
+};
+/** wooden sign: "HEDONIC TREADMILL". Drawn centred at design (300, 500). */
+export const fxTreadLabel = (p) => {
+  const g = p.g; g.save();
+  p.poly([[90, 400], [510, 400], [510, 620], [90, 620]], "#7a5434", 12);
+  p.poly([[90, 400], [510, 400], [510, 620], [90, 620]], null, 8);
+  g.font = "900 56px Arial Black, Arial"; g.textAlign = "center"; g.textBaseline = "middle";
+  g.lineWidth = 9; g.lineJoin = "round"; g.strokeStyle = "#241726";
+  g.strokeText("HEDONIC", 300, 470); g.fillStyle = "#ffe98a"; g.fillText("HEDONIC", 300, 470);
+  g.strokeText("TREADMILL", 300, 545); g.fillStyle = "#ffffff"; g.fillText("TREADMILL", 300, 545);
+  g.restore();
+};
+/** price tag with two lines of text. Drawn at design (300, 500). */
+export const fxPriceTag = (p, line1, line2) => {
+  const g = p.g; g.save();
+  p.poly([[110, 380], [490, 380], [490, 620], [110, 620]], "#f2e8cf", 12);
+  p.poly([[110, 380], [490, 380], [490, 620], [110, 620]], null, 8);
+  p.ell(140, 500, 14, 14, "#c0302c", 6);
+  g.font = "900 52px Arial Black, Arial"; g.textAlign = "center"; g.textBaseline = "middle";
+  g.lineWidth = 9; g.lineJoin = "round"; g.strokeStyle = "#241726";
+  g.strokeText(line1, 300, 465); g.fillStyle = "#2b2b33"; g.fillText(line1, 300, 465);
+  g.font = "900 44px Arial Black, Arial";
+  g.strokeText(line2, 300, 545); g.fillStyle = "#a32e2e"; g.fillText(line2, 300, 545);
+  g.restore();
+};
+/** lifestyle-creep chart: INCOME bar fixed tall, SPENDING bar grows (k 0..1) to meet it. */
+export const fxCreepChart = (p, k = 1) => {
+  const g = p.g; g.save();
+  p.poly([[60, 180], [540, 180], [540, 820], [60, 820]], "#f7f1de", 12);
+  p.poly([[60, 180], [540, 180], [540, 820], [60, 820]], null, 8);
+  g.font = "900 46px Arial Black, Arial"; g.textAlign = "center"; g.textBaseline = "middle";
+  g.lineWidth = 9; g.lineJoin = "round"; g.strokeStyle = "#241726";
+  g.strokeText("LIFESTYLE", 300, 250); g.fillStyle = "#2b2b33"; g.fillText("LIFESTYLE", 300, 250);
+  g.strokeText("CREEP", 300, 310); g.fillStyle = "#a32e2e"; g.fillText("CREEP", 300, 310);
+  // INCOME bar (tall, green) vs SPENDING bar (grows with k, red)
+  g.fillStyle = "#3f8a4a"; g.fillRect(150, 380, 110, 280);
+  const sh = 40 + 240 * k;
+  g.fillStyle = "#c0302c"; g.fillRect(340, 660 - sh, 110, sh);
+  g.strokeStyle = "#241726"; g.lineWidth = 7; g.strokeRect(150, 380, 110, 280); g.strokeRect(340, 660 - sh, 110, sh);
+  g.font = "900 36px Arial Black, Arial";
+  g.strokeText("INCOME", 205, 700); g.fillStyle = "#3f8a4a"; g.fillText("INCOME", 205, 700);
+  g.strokeText("SPENDING", 395, 700); g.fillStyle = "#a32e2e"; g.fillText("SPENDING", 395, 700);
+  g.font = "900 38px Arial Black, Arial";
+  g.strokeText("IT CATCHES UP", 300, 780); g.fillStyle = "#a32e2e"; g.fillText("IT CATCHES UP", 300, 780);
+  g.restore();
+};
+/** "YOU vs YOU" chart: 1 YEAR AGO short bar vs NOW tall bar, THE GAP highlighted. */
+export const fxGapChart = (p) => {
+  const g = p.g; g.save();
+  p.poly([[60, 180], [540, 180], [540, 820], [60, 820]], "#f7f1de", 12);
+  p.poly([[60, 180], [540, 180], [540, 820], [60, 820]], null, 8);
+  g.font = "900 52px Arial Black, Arial"; g.textAlign = "center"; g.textBaseline = "middle";
+  g.lineWidth = 9; g.lineJoin = "round"; g.strokeStyle = "#241726";
+  g.strokeText("YOU vs YOU", 300, 260); g.fillStyle = "#2b2b33"; g.fillText("YOU vs YOU", 300, 260);
+  // 1 YEAR AGO bar (short, grey) vs NOW bar (tall, green); gap arrow between tops
+  g.fillStyle = "#b8b0a0"; g.fillRect(150, 540, 110, 120);
+  g.fillStyle = "#3f8a4a"; g.fillRect(340, 400, 110, 260);
+  g.strokeStyle = "#241726"; g.lineWidth = 7; g.strokeRect(150, 540, 110, 120); g.strokeRect(340, 400, 110, 260);
+  g.font = "900 34px Arial Black, Arial";
+  g.strokeText("1 YEAR AGO", 205, 700); g.fillStyle = "#2b2b33"; g.fillText("1 YEAR AGO", 205, 700);
+  g.strokeText("NOW", 395, 700); g.fillStyle = "#3f8a4a"; g.fillText("NOW", 395, 700);
+  g.strokeStyle = "#e8c25a"; g.lineWidth = 10; g.lineCap = "round";
+  g.beginPath(); g.moveTo(280, 500); g.lineTo(320, 500); g.stroke();
+  g.font = "900 44px Arial Black, Arial";
+  g.strokeText("THE GAP", 300, 780); g.fillStyle = "#a32e2e"; g.fillText("THE GAP", 300, 780);
+  g.restore();
+};
+/** rising expectations arrow (k 0..1 = height). Yellow on dark blue so it reads in the brain room. Drawn at design (300, 500). */
+export const fxExpect = (p, k = 0.5) => {
+  const g = p.g; g.save();
+  const top = 640 - 260 * k;
+  g.strokeStyle = "#ffe98a"; g.lineWidth = 16; g.lineCap = "round"; g.lineJoin = "round";
+  g.beginPath(); g.moveTo(300, 660); g.lineTo(300, top + 40); g.lineTo(260, top + 90); g.moveTo(300, top + 40); g.lineTo(340, top + 90); g.stroke();
+  g.font = "900 46px Arial Black, Arial"; g.textAlign = "center"; g.textBaseline = "middle";
+  g.lineWidth = 9; g.lineJoin = "round"; g.strokeStyle = "#241726";
+  g.strokeText("EXPECTATIONS", 300, 730); g.fillStyle = "#ffe98a"; g.fillText("EXPECTATIONS", 300, 730);
+  g.restore();
+};
+/** social feed phone: two avatar posts with hearts. Drawn at design (300, 650). */
+export const fxFeed = (p, f = 0) => {
+  const g = p.g; g.save();
+  const off = (f % 30) * 1.2;
+  p.poly([[230, 540], [370, 540], [370, 800], [230, 800]], "#1e2430", 10);
+  p.poly([[230, 540], [370, 540], [370, 800], [230, 800]], null, 6);
+  p.poly([[242, 560], [358, 560], [358, 780], [242, 780]], "#dceaf4", 4);
+  for (let i = 0; i < 2; i++) {
+    const y = 610 + i * 90 + off;
+    if (y > 760) continue;
+    p.ell(268, y, 16, 16, i ? "#c25a7a" : "#4f7fb8", 5);
+    g.strokeStyle = "#8a9ab0"; g.lineWidth = 7;
+    g.beginPath(); g.moveTo(292, y - 6); g.lineTo(345, y - 6); g.stroke();
+    g.beginPath(); g.moveTo(292, y + 8); g.lineTo(330, y + 8); g.stroke();
+    p.ell(345, y + 22, 7, 7, "#c0302c", 3);
+  }
+  g.restore();
+};
+/** gold coins drifting away (k 0..1 = drift). Drawn around design (300, 500). */
+export const fxCoins = (p, k = 0.5) => {
+  const g = p.g; g.save();
+  for (let i = 0; i < 3; i++) {
+    const x = 220 + i * 80 + k * (i - 1) * 60, y = 460 + (i % 2) * 70 - k * 40;
+    p.ell(x, y, 34, 34, "#e8c25a", 7);
+    g.font = "900 40px Arial Black, Arial"; g.textAlign = "center"; g.textBaseline = "middle";
+    g.fillStyle = "#8a6a1a"; g.fillText("$", x, y + 2);
+  }
+  g.restore();
+};
+
+// ---------------- Rich-feel-poor (#6) FX cards ----------------
+/** gold bank card: "BALANCE" + "$1,000,000" + "SEVEN FIGURES". Drawn at design (300, 650). */
+export const fxBalance = (p) => {
+  const g = p.g; g.save();
+  p.poly([[110, 530], [490, 530], [490, 780], [110, 780]], "#e8c25a", 12);
+  p.poly([[110, 530], [490, 530], [490, 780], [110, 780]], null, 8);
+  p.poly([[130, 550], [250, 550], [250, 585], [130, 585]], "#c9a227", 4); // chip
+  g.font = "900 36px Arial Black, Arial"; g.textAlign = "center"; g.textBaseline = "middle";
+  g.lineWidth = 7; g.lineJoin = "round"; g.strokeStyle = "#241726";
+  g.strokeText("BALANCE", 300, 620); g.fillStyle = "#2b2b33"; g.fillText("BALANCE", 300, 620);
+  g.font = "900 46px Arial Black, Arial";
+  g.strokeText("$1,000,000", 300, 680); g.fillStyle = "#2b2b33"; g.fillText("$1,000,000", 300, 680);
+  g.font = "900 30px Arial Black, Arial";
+  g.strokeText("SEVEN FIGURES", 300, 740); g.fillStyle = "#8a6a1a"; g.fillText("SEVEN FIGURES", 300, 740);
+  g.restore();
+};
+/** open wallet, empty inside: "EMPTY" + "NOT HERE". Drawn at design (300, 500). */
+export const fxWallet = (p) => {
+  const g = p.g; g.save();
+  p.poly([[150, 420], [450, 420], [450, 600], [150, 600]], "#7a4a2a", 12);
+  p.poly([[150, 420], [450, 420], [450, 600], [150, 600]], null, 8);
+  p.poly([[170, 440], [430, 440], [430, 580], [170, 580]], "#d8c9a6", 4);
+  p.poly([[170, 440], [430, 440], [430, 500], [170, 500]], "#b8a888", 4);
+  g.font = "900 52px Arial Black, Arial"; g.textAlign = "center"; g.textBaseline = "middle";
+  g.lineWidth = 9; g.lineJoin = "round"; g.strokeStyle = "#241726";
+  g.strokeText("EMPTY", 300, 650); g.fillStyle = "#a32e2e"; g.fillText("EMPTY", 300, 650);
+  g.font = "900 36px Arial Black, Arial";
+  g.strokeText("NOT HERE", 300, 705); g.fillStyle = "#2b2b33"; g.fillText("NOT HERE", 300, 705);
+  g.restore();
+};
+/** wooden sign: big "1974" + "EASTERLIN". Drawn centred at design (300, 500). */
+export const fxYearSign = (p) => {
+  const g = p.g; g.save();
+  p.poly([[90, 380], [510, 380], [510, 640], [90, 640]], "#7a5434", 12);
+  p.poly([[90, 380], [510, 380], [510, 640], [90, 640]], null, 8);
+  g.font = "900 110px Arial Black, Arial"; g.textAlign = "center"; g.textBaseline = "middle";
+  g.lineWidth = 10; g.lineJoin = "round"; g.strokeStyle = "#241726";
+  g.strokeText("1974", 300, 470); g.fillStyle = "#ffe98a"; g.fillText("1974", 300, 470);
+  g.font = "900 44px Arial Black, Arial";
+  g.strokeText("EASTERLIN", 300, 570); g.fillStyle = "#ffffff"; g.fillText("EASTERLIN", 300, 570);
+  g.restore();
+};
+/** "HAPPINESS vs INCOME" line chart: green income line rises (k), blue happiness line stays flat. */
+export const fxParadoxChart = (p, k = 1) => {
+  const g = p.g; g.save();
+  p.poly([[60, 180], [540, 180], [540, 820], [60, 820]], "#f7f1de", 12);
+  p.poly([[60, 180], [540, 180], [540, 820], [60, 820]], null, 8);
+  g.font = "900 44px Arial Black, Arial"; g.textAlign = "center"; g.textBaseline = "middle";
+  g.lineWidth = 9; g.lineJoin = "round"; g.strokeStyle = "#241726";
+  g.strokeText("HAPPINESS vs", 300, 250); g.fillStyle = "#2b2b33"; g.fillText("HAPPINESS vs", 300, 250);
+  g.strokeText("INCOME", 300, 305); g.fillStyle = "#a32e2e"; g.fillText("INCOME", 300, 305);
+  // axes
+  g.strokeStyle = "#2b2b33"; g.lineWidth = 6; g.lineCap = "round";
+  g.beginPath(); g.moveTo(120, 360); g.lineTo(120, 700); g.lineTo(480, 700); g.stroke();
+  const x1 = 120 + 360 * k;
+  // income line (green, rising)
+  g.strokeStyle = "#3f8a4a"; g.lineWidth = 11; g.lineJoin = "round";
+  g.beginPath(); g.moveTo(120, 680); g.lineTo(x1, 680 - 260 * k); g.stroke();
+  // happiness line (blue, flat)
+  g.strokeStyle = "#4f7fb8"; g.lineWidth = 11;
+  g.beginPath(); g.moveTo(120, 610); g.lineTo(x1, 610); g.stroke();
+  g.font = "900 34px Arial Black, Arial";
+  g.strokeText("INCOME", 380, 380); g.fillStyle = "#3f8a4a"; g.fillText("INCOME", 380, 380);
+  g.strokeText("HAPPINESS", 350, 585); g.fillStyle = "#4f7fb8"; g.fillText("HAPPINESS", 350, 585);
+  g.font = "900 36px Arial Black, Arial";
+  g.strokeText("FLAT. DESPITE MORE.", 300, 775); g.fillStyle = "#a32e2e"; g.fillText("FLAT. DESPITE MORE.", 300, 775);
+  g.restore();
+};
+/** two bars: "MORE MONEY" tall green (grows with k) vs "SAME HAPPINESS" short blue. */
+export const fxMoneyBars = (p, k = 1) => {
+  const g = p.g; g.save();
+  p.poly([[60, 180], [540, 180], [540, 820], [60, 820]], "#f7f1de", 12);
+  p.poly([[60, 180], [540, 180], [540, 820], [60, 820]], null, 8);
+  g.font = "900 46px Arial Black, Arial"; g.textAlign = "center"; g.textBaseline = "middle";
+  g.lineWidth = 9; g.lineJoin = "round"; g.strokeStyle = "#241726";
+  g.strokeText("MORE MONEY.", 300, 250); g.fillStyle = "#2b2b33"; g.fillText("MORE MONEY.", 300, 250);
+  g.strokeText("SAME HAPPINESS.", 300, 310); g.fillStyle = "#4f7fb8"; g.fillText("SAME HAPPINESS.", 300, 310);
+  g.fillStyle = "#3f8a4a"; const mh = 40 + 240 * k; g.fillRect(150, 660 - mh, 110, mh);
+  g.fillStyle = "#4f7fb8"; g.fillRect(340, 580, 110, 80);
+  g.strokeStyle = "#241726"; g.lineWidth = 7; g.strokeRect(150, 660 - mh, 110, mh); g.strokeRect(340, 580, 110, 80);
+  g.font = "900 32px Arial Black, Arial";
+  g.strokeText("MONEY", 205, 700); g.fillStyle = "#3f8a4a"; g.fillText("MONEY", 205, 700);
+  g.strokeText("HAPPY", 395, 700); g.fillStyle = "#4f7fb8"; g.fillText("HAPPY", 395, 700);
+  g.restore();
+};
+/** wooden sign: "EASTERLIN" / "PARADOX". Drawn centred at design (300, 500). */
+export const fxParadoxSign = (p) => {
+  const g = p.g; g.save();
+  p.poly([[80, 400], [520, 400], [520, 620], [80, 620]], "#7a5434", 12);
+  p.poly([[80, 400], [520, 400], [520, 620], [80, 620]], null, 8);
+  g.font = "900 52px Arial Black, Arial"; g.textAlign = "center"; g.textBaseline = "middle";
+  g.lineWidth = 9; g.lineJoin = "round"; g.strokeStyle = "#241726";
+  g.strokeText("EASTERLIN", 300, 465); g.fillStyle = "#ffe98a"; g.fillText("EASTERLIN", 300, 465);
+  g.strokeText("PARADOX", 300, 545); g.fillStyle = "#ffffff"; g.fillText("PARADOX", 300, 545);
+  g.restore();
+};
+/** thought bubble with two lines of text. Drawn centred at design (300, 450). */
+export const fxThought = (p, line1, line2) => {
+  const g = p.g; g.save();
+  p.ell(300, 440, 210, 120, "#ffffff", 8);
+  p.ell(190, 600, 26, 26, "#ffffff", 6);
+  p.ell(150, 660, 16, 16, "#ffffff", 6);
+  g.font = "900 42px Arial Black, Arial"; g.textAlign = "center"; g.textBaseline = "middle";
+  g.lineWidth = 8; g.lineJoin = "round"; g.strokeStyle = "#241726";
+  g.strokeText(line1, 300, 415); g.fillStyle = "#2b2b33"; g.fillText(line1, 300, 415);
+  g.strokeText(line2, 300, 475); g.fillStyle = "#a32e2e"; g.fillText(line2, 300, 475);
+  g.restore();
+};
+/** wooden sign: "SOCIAL" / "COMPARISON". Drawn centred at design (300, 500). */
+export const fxSocialSign = (p) => {
+  const g = p.g; g.save();
+  p.poly([[80, 400], [520, 400], [520, 620], [80, 620]], "#7a5434", 12);
+  p.poly([[80, 400], [520, 400], [520, 620], [80, 620]], null, 8);
+  g.font = "900 56px Arial Black, Arial"; g.textAlign = "center"; g.textBaseline = "middle";
+  g.lineWidth = 9; g.lineJoin = "round"; g.strokeStyle = "#241726";
+  g.strokeText("SOCIAL", 300, 465); g.fillStyle = "#ffe98a"; g.fillText("SOCIAL", 300, 465);
+  g.font = "900 48px Arial Black, Arial";
+  g.strokeText("COMPARISON", 300, 545); g.fillStyle = "#ffffff"; g.fillText("COMPARISON", 300, 545);
+  g.restore();
+};
+/** plateau chart: happiness curve rises then flattens at the dashed $75,000 line.
+ * k 0..1 draws the curve; hi20 highlights the flat part for the unhappiest 20%. */
+export const fxPlateauChart = (p, k = 1, hi20 = 0) => {
+  const g = p.g; g.save();
+  p.poly([[60, 180], [540, 180], [540, 820], [60, 820]], "#f7f1de", 12);
+  p.poly([[60, 180], [540, 180], [540, 820], [60, 820]], null, 8);
+  g.font = "900 42px Arial Black, Arial"; g.textAlign = "center"; g.textBaseline = "middle";
+  g.lineWidth = 9; g.lineJoin = "round"; g.strokeStyle = "#241726";
+  g.strokeText("HAPPINESS vs INCOME", 300, 250); g.fillStyle = "#2b2b33"; g.fillText("HAPPINESS vs INCOME", 300, 250);
+  // axes
+  g.strokeStyle = "#2b2b33"; g.lineWidth = 6; g.lineCap = "round";
+  g.beginPath(); g.moveTo(120, 360); g.lineTo(120, 700); g.lineTo(480, 700); g.stroke();
+  // dashed $75,000 line at x=300
+  g.strokeStyle = "#a32e2e"; g.lineWidth = 6; g.setLineDash([14, 10]);
+  g.beginPath(); g.moveTo(300, 380); g.lineTo(300, 700); g.stroke(); g.setLineDash([]);
+  // curve: rises to x=300, then flat (drawn up to k)
+  const x1 = 120 + 360 * k;
+  g.strokeStyle = "#3f8a4a"; g.lineWidth = 11; g.lineJoin = "round"; g.lineCap = "round";
+  g.beginPath(); g.moveTo(120, 680);
+  if (x1 <= 300) { const t = (x1 - 120) / 180; g.lineTo(x1, 680 - 220 * t * t); }
+  else { g.lineTo(300, 460); g.lineTo(x1, 460); }
+  g.stroke();
+  if (hi20 > 0) {
+    g.save(); g.globalAlpha = hi20; g.strokeStyle = "#a32e2e"; g.lineWidth = 14;
+    g.beginPath(); g.moveTo(300, 460); g.lineTo(480, 460); g.stroke(); g.restore();
+    g.font = "900 34px Arial Black, Arial";
+    g.strokeText("PLATEAU IS REAL HERE", 300, 770); g.fillStyle = "#a32e2e"; g.fillText("PLATEAU IS REAL HERE", 300, 770);
+  }
+  g.font = "900 36px Arial Black, Arial";
+  g.strokeText("$75,000", 300, 740); g.fillStyle = "#a32e2e"; g.fillText("$75,000", 300, 740);
+  g.restore();
+};
+/** cracked gold coin: "MONEY CAN'T" / "FIX THIS". Drawn at design (300, 500). */
+export const fxCantFix = (p) => {
+  const g = p.g; g.save();
+  p.ell(300, 440, 120, 120, "#e8c25a", 10);
+  g.strokeStyle = "#8a6a1a"; g.lineWidth = 8; g.lineCap = "round"; g.lineJoin = "round";
+  g.beginPath(); g.moveTo(300, 330); g.lineTo(280, 400); g.lineTo(315, 450); g.lineTo(290, 520); g.lineTo(305, 555); g.stroke();
+  g.font = "900 90px Arial Black, Arial"; g.textAlign = "center"; g.textBaseline = "middle";
+  g.fillStyle = "#8a6a1a"; g.fillText("$", 300, 445);
+  g.font = "900 44px Arial Black, Arial"; g.lineWidth = 9; g.lineJoin = "round"; g.strokeStyle = "#241726";
+  g.strokeText("MONEY CAN'T", 300, 620); g.fillStyle = "#2b2b33"; g.fillText("MONEY CAN'T", 300, 620);
+  g.strokeText("FIX THIS", 300, 680); g.fillStyle = "#a32e2e"; g.fillText("FIX THIS", 300, 680);
+  g.restore();
+};
+/** small flag on a pole: "YOUR" / "FINISH LINE". Drawn at design (300, 550). */
+export const fxFlag = (p) => {
+  const g = p.g; g.save();
+  g.strokeStyle = "#5a3b2a"; g.lineWidth = 10; g.lineCap = "round";
+  g.beginPath(); g.moveTo(300, 820); g.lineTo(300, 380); g.stroke();
+  p.poly([[300, 380], [520, 440], [300, 500]], "#c0302c", 8);
+  p.poly([[300, 380], [520, 440], [300, 500]], null, 6);
+  g.font = "900 40px Arial Black, Arial"; g.textAlign = "center"; g.textBaseline = "middle";
+  g.lineWidth = 8; g.lineJoin = "round"; g.strokeStyle = "#241726";
+  g.strokeText("YOUR", 370, 420); g.fillStyle = "#ffffff"; g.fillText("YOUR", 370, 420);
+  g.font = "900 30px Arial Black, Arial";
+  g.strokeText("FINISH LINE", 370, 465); g.fillStyle = "#ffe98a"; g.fillText("FINISH LINE", 370, 465);
+  g.restore();
+};
+/** phone showing the bigger raise: "PAY RISE" + big gold "x3". Drawn at design (300, 650). */
+export const fxPayRiseBig = (p) => {
+  const g = p.g; g.save();
+  p.poly([[230, 540], [370, 540], [370, 800], [230, 800]], "#1e2430", 10);
+  p.poly([[230, 540], [370, 540], [370, 800], [230, 800]], null, 6);
+  p.poly([[242, 560], [358, 560], [358, 780], [242, 780]], "#dceaf4", 4);
+  g.font = "900 34px Arial Black, Arial"; g.textAlign = "center"; g.textBaseline = "middle";
+  g.lineWidth = 7; g.lineJoin = "round"; g.strokeStyle = "#241726";
+  g.strokeText("PAY RISE", 300, 610); g.fillStyle = "#2b2b33"; g.fillText("PAY RISE", 300, 610);
+  g.font = "900 92px Arial Black, Arial";
+  g.strokeText("x3", 300, 700); g.fillStyle = "#c9a227"; g.fillText("x3", 300, 700);
   g.restore();
 };
