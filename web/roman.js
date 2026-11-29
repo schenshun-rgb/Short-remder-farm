@@ -25,6 +25,11 @@ export const OUTFITS = {
   diplomat: { tunic: "#2e3a5a", skin: "#e8c9a0", hair: "#3b2a20" }, // UN diplomat: dark navy suit
   // --- English (#13) cast (our own designs) ---
   sailor: { tunic: "#2e4a7a", skin: "#e8c9a0", hair: "#3b2a20", cap: "#f2f2f2" }, // harbour sailor: navy shirt + white cap
+  // --- Negativity bias (#16) cast (our own designs) ---
+  caveman: { tunic: "#8a5d3b", skin: "#c99067", hair: "#1e1714", headband: "#d9a845", stout: true }, // ancient hero: fur tunic + gold headband
+  critic: { tunic: "#2e3a5a", skin: "#e8c9a0", hair: "#3b2a20", stout: true }, // the one critic: dark suit, stern
+  fanwin: { tunic: "#b8322f", skin: "#f5c9a0", hair: "#5a3b2a", cap: "#c0302c" }, // winning fan: red shirt + red cap
+  fanlose: { tunic: "#2e4a7a", skin: "#e8c9a0", hair: "#3b2a20", cap: "#2b4a8a" }, // losing fan: navy shirt + blue cap
 };
 
 /** galea: iron bowl, brass brow band, cheek guards, transverse red crest */
