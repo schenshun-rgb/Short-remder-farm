@@ -1,64 +1,60 @@
-// Shot plan for "Why Were the Pyramids Built, and Who Built Them?" (#11) — timed to voice.mp3 (88.932 s, 30 fps).
-// Narration: Brian, 235 words, 38 phrases, TOTAL = 2668 frames (30 fps).
-// Phrases: 0 "Four thousand, five hundred years ago," 0.00-2.36 | 1 "Egyptians stacked more than two million stone blocks into a mountain." 2.68-6.25 |
-// 2 "And it is still standing." 6.79-7.88 | 3 "Those are the Pyramids of Giza." 8.45-9.92 |
-// 4 "Three giant tombs," 10.37-11.54 | 5 "built for three kings." 11.85-12.85 |
-// 6 "Khufu," 13.39-13.95 | 7 "Khafre, and Menkaure." 14.28-15.75 |
-// 8 "The biggest one," 16.53-17.25 | 9 "the Great Pyramid of Khufu," 17.66-19.24 |
-// 10 "was once 147 metres tall." 19.64-22.15 | 11 "It stayed the tallest human-made building for four thousand years." 22.69-26.24 |
-// 12 "But why build a mountain for a dead king?" 26.85-28.86 | 13 "Because Egyptians believed their king became a god after death." 29.47-32.99 |
-// 14 "The pyramid was his staircase to the sky." 33.65-36.04 | 15 "Its shape may copy the first mound of land that rose from the sea." 36.56-39.96 |
-// 16 "And here is the part most people get wrong." 40.57-42.58 | 17 "Slaves did not build it." 43.37-44.65 |
-// 18 "Archaeologists found the workers' town," 45.23-47.26 | 19 "with bakeries and cattle bones." 47.64-49.14 |
-// 20 "These were skilled Egyptian workers," 49.64-51.45 | 21 "paid in bread and beer." 51.87-52.83 |
-// 22 "They worked in rotating crews, mostly farmers," 53.38-55.73 | 23 "while the Nile flooded their fields." 56.13-57.75 |
-// 24 "They dragged each block on a wooden sledge," 58.27-60.41 | 25 "over wet sand." 60.75-61.62 |
-// 26 "They floated stone down the Nile on boats." 62.26-64.31 | 27 "We even have a diary." 64.87-65.94 |
-// 28 "An inspector named Merer logged his limestone deliveries, day by day." 66.40-69.86 |
-// 29 "How they lifted the topmost blocks, we still do not know." 70.35-73.13 |
-// 30 "Ramps, levers," 73.76-74.91 | 31 "maybe both." 75.07-75.64 |
-// 32 "But here is the twist..." 76.25-77.51 | 33 "The pyramid was never about the stone." 78.18-79.95 |
-// 34 "It was about a promise." 80.53-81.65 | 35 "That a king would never be forgotten." 82.23-83.86 |
-// 36 "Four thousand, five hundred years later," 84.58-86.69 | 37 "the promise is still standing." 87.02-88.51
+// Shot plan for "Why Do Countries Have Flags That Look Alike?" (#12) — timed to voice.mp3 (80.527 s, 30 fps).
+// Narration: Brian, 194 words, 43 phrases, TOTAL = 2416 frames (30 fps).
+// Phrases: 0 "Two countries." 0.00-0.66 | 1 "One flag." 0.82-1.44 | 2 "And neither one is copying the other." 1.85-3.65 |
+// 3 "Chad and Romania fly the same flag." 4.06-6.08 | 4 "Blue, yellow, red," 6.59-7.66 | 5 "in three vertical stripes." 8.00-9.34 |
+// 6 "Side by side, almost nobody can tell them apart." 9.83-12.15 | 7 "Only the shade of blue differs." 12.73-14.34 |
+// 8 "Chad's is darker." 14.82-15.80 | 9 "And it is pure coincidence." 16.30-17.73 | 10 "Romania's is from 1848." 18.23-20.24 |
+// 11 "Chad's, from 1959." 20.73-22.37 | 12 "Chad even complained to the United Nations, in 2004." 23.08-26.07 |
+// 13 "Romania said no." 26.49-27.54 | 14 "Indonesia and Monaco," 28.02-29.37 | 15 "same story." 29.51-30.30 |
+// 16 "Red over white." 30.68-31.43 | 17 "Only the shape differs." 31.85-32.98 | 18 "Ireland and Ivory Coast," 33.39-34.75 |
+// 19 "same colours." 34.96-35.68 | 20 "Just flipped." 36.53-37.24 | 21 "So why does this keep happening?" 38.10-39.43 |
+// 22 "Three reasons." 39.78-40.48 | 23 "First, only so many colours work on a flag." 41.02-43.45 |
+// 24 "Only so many shapes." 44.06-45.33 | 25 "Three stripes," 45.82-46.57 | 26 "a cross," 46.91-47.58 |
+// 27 "a star." 47.78-48.33 | 28 "Sooner or later, two countries land on the same one." 49.00-51.76 |
+// 29 "Second, flags come in families." 52.39-54.15 | 30 "The red, gold, and green of Africa." 54.63-56.65 |
+// 31 "The white, blue, and red of the Slavic nations." 57.29-59.74 | 32 "Join the family," 60.28-61.15 |
+// 33 "wear the family colours." 61.50-62.61 | 34 "Third, history." 63.22-64.12 | 35 "The French tricolour, from 1794," 64.64-67.16 |
+// 36 "became the model for republics." 67.53-69.10 | 37 "So next time two flags look the same..." 69.63-71.70 |
+// 38 "do not call it a copy." 72.43-73.69 | 39 "It is a clue." 74.03-74.79 | 40 "A shared revolution." 75.34-76.43 |
+// 41 "A shared family." 76.82-77.74 | 42 "Or just a very old coincidence." 78.23-80.19
+// FLAG COLOURS (exact — a wrong colour/order is a factual error):
+// Chad = navy #002654 + yellow #FECB00 + red #C60C30 (vertical). Romania = cobalt #002B7F + yellow #FCD116 + red #CE1126 (vertical).
+// Indonesia = red #FF0000 over white (long 2:3). Monaco = red #CE1126 over white (squarer 4:5).
+// Ireland = green #169B62 + white + orange #FF883E (vertical). Ivory Coast = orange #F77F00 + white + green #009E60 (vertical, flipped).
+// Pan-African = red #CE1126 / gold #FCD116 / green #009E60. Pan-Slavic = white / blue #0039A6 / red #CE1126. France = blue #002654 / white / red #ED2939.
 import { camFromKeys, idle, blinkAt, walk, q } from './motion.js';
 
-export const FPS = 30, TOTAL = 2668, DECK = 0;
+export const FPS = 30, TOTAL = 2416, DECK = 0;
 export const SHOTS = [
-  { id: 'hook', a: 0, b: 79, light: 'day' },
-  { id: 'haul', a: 80, b: 203, light: 'day' },
-  { id: 'standing', a: 204, b: 253, light: 'day' },
-  { id: 'giza', a: 254, b: 310, light: 'day' },
-  { id: 'threekings', a: 311, b: 401, light: 'day' },
-  { id: 'names', a: 402, b: 495, light: 'day' },
-  { id: 'biggest', a: 496, b: 529, light: 'day' },
-  { id: 'blockcu', a: 530, b: 588, light: 'day' },
-  { id: 'tall147', a: 589, b: 680, light: 'day' },
-  { id: 'tallest', a: 681, b: 804, light: 'day' },
-  { id: 'why', a: 805, b: 883, light: 'torch' },
-  { id: 'god', a: 884, b: 1008, light: 'torch' },
-  { id: 'staircase', a: 1009, b: 1096, light: 'day' },
-  { id: 'mound', a: 1097, b: 1216, light: 'golden' },
-  { id: 'wrong', a: 1217, b: 1300, light: 'day' },
-  { id: 'slaves', a: 1301, b: 1356, light: 'day' },
-  { id: 'town', a: 1357, b: 1428, light: 'evening' },
-  { id: 'bakery', a: 1429, b: 1488, light: 'evening' },
-  { id: 'skilled', a: 1489, b: 1555, light: 'day' },
-  { id: 'breadbeer', a: 1556, b: 1600, light: 'evening' },
-  { id: 'crews', a: 1601, b: 1683, light: 'day' },
-  { id: 'nileflood', a: 1684, b: 1747, light: 'golden' },
-  { id: 'sledge', a: 1748, b: 1821, light: 'day' },
-  { id: 'wetsand', a: 1822, b: 1867, light: 'day' },
-  { id: 'boats', a: 1868, b: 1945, light: 'golden' },
-  { id: 'diary', a: 1946, b: 1991, light: 'evening' },
-  { id: 'merer', a: 1992, b: 2109, light: 'evening' },
-  { id: 'topmost', a: 2110, b: 2212, light: 'day' },
-  { id: 'ramps', a: 2213, b: 2287, light: 'day' },
-  { id: 'twist', a: 2288, b: 2344, light: 'night' },
-  { id: 'stone', a: 2345, b: 2415, light: 'night' },
-  { id: 'promise', a: 2416, b: 2466, light: 'night' },
-  { id: 'cartouche', a: 2467, b: 2537, light: 'night' },
-  { id: 'timelapse', a: 2538, b: 2610, light: 'sunset' },
-  { id: 'payoff', a: 2611, b: 2667, light: 'sunset' },
+  { id: 'hook', a: 0, b: 109, light: 'day' },
+  { id: 'chadrom', a: 121, b: 182, light: 'day' },
+  { id: 'stripes', a: 197, b: 280, light: 'day' },
+  { id: 'sidebyside', a: 294, b: 364, light: 'day' },
+  { id: 'shade', a: 381, b: 474, light: 'day' },
+  { id: 'coincidence', a: 488, b: 607, light: 'day' },
+  { id: 'chad1959', a: 621, b: 671, light: 'golden' },
+  { id: 'un', a: 692, b: 782, light: 'day' },
+  { id: 'romaniano', a: 794, b: 826, light: 'day' },
+  { id: 'indomon', a: 840, b: 942, light: 'day' },
+  { id: 'shape', a: 955, b: 989, light: 'day' },
+  { id: 'ireland', a: 1001, b: 1117, light: 'day' },
+  { id: 'why', a: 1142, b: 1214, light: 'museum' },
+  { id: 'first', a: 1230, b: 1303, light: 'museum' },
+  { id: 'shapes', a: 1321, b: 1396, light: 'museum' },
+  { id: 'crossstar', a: 1407, b: 1449, light: 'museum' },
+  { id: 'sooner', a: 1470, b: 1552, light: 'museum' },
+  { id: 'families', a: 1571, b: 1624, light: 'museum' },
+  { id: 'panafrican', a: 1638, b: 1699, light: 'museum' },
+  { id: 'slavic', a: 1718, b: 1792, light: 'museum' },
+  { id: 'join', a: 1808, b: 1878, light: 'museum' },
+  { id: 'french', a: 1896, b: 2014, light: 'museum' },
+  { id: 'model', a: 2025, b: 2073, light: 'museum' },
+  { id: 'twist', a: 2088, b: 2150, light: 'day' },
+  { id: 'copy', a: 2172, b: 2210, light: 'day' },
+  { id: 'clue', a: 2220, b: 2243, light: 'day' },
+  { id: 'revolution', a: 2260, b: 2292, light: 'museum' },
+  { id: 'family', a: 2304, b: 2332, light: 'museum' },
+  { id: 'payoff', a: 2347, b: 2415, light: 'day' },
 ];
 export const shotAt = (f) => SHOTS.find((s) => f >= s.a && f <= s.b) || SHOTS[SHOTS.length - 1];
 
@@ -67,7 +63,7 @@ const lerp = (a, b, t) => a + (b - a) * t;
 const ramp = (f, a, b) => clamp((f - a) / (b - a));
 const smooth = (t) => { t = clamp(t); return t * t * t * (t * (t * 6 - 15) + 10); };
 
-// ---------- lights (sat 1.0 + S-curve/split-tone grade, per RicksClips upgrade 2026-11-28) ----------
+// ---------- lights ----------
 export const LIGHTS = {
   day: { az: 140, el: 46, sky: '#c4d6f2', ground: '#8a8262', hemi: 1.15, sun: '#fff1dc', sunI: 2.5, fog: '#cadcf0', fogNear: 70, fogFar: 900,
     skyTop: '#3f80d4', skyHor: '#c3daf2', sat: 1.0, contrast: 1.08, glint: '#effaff', vig: 0.2, shadowExt: 18 },
@@ -85,92 +81,89 @@ export const LIGHTS = {
   sunset: { az: 120, el: 7, sky: '#7a6ab0', ground: '#5a4038', hemi: 1.1, sun: '#ff9a4c', sunI: 3.1, fog: '#f0a878', fogNear: 55, fogFar: 650,
     skyTop: '#4a4a8a', skyHor: '#ffb27e', sunDisc: '#fff0c8', sunSize: 0.005, sat: 1.02, contrast: 1.1, gain: '#ffe8d2', warm: '#ffe8c8', cool: '#e8e4ff',
     glint: '#ffe2a8', vig: 0.26, shadowExt: 18 },
+  museum: { az: 140, el: 38, sky: '#7a86b0', ground: '#5a5478', hemi: 2.2, sun: '#ffe8c8', sunI: 2.8, fog: '#4a5478', fogNear: 45, fogFar: 600,
+    skyTop: '#3a4468', skyHor: '#7a86b0', sat: 1.0, contrast: 1.08, glint: '#ffe2a8', vig: 0.26, shadowExt: 14 },
 };
 export const lightFor = (S, f) => {
   const L = { ...LIGHTS[S.light] };
-  if (S.id === 'hook' || S.id === 'threekings' || S.id === 'payoff') L.shadowExt = 30;
+  if (S.id === 'hook' || S.id === 'families' || S.id === 'payoff') L.shadowExt = 30;
   return L;
 };
 
 // ---------- cameras ----------
 // K(f, cx, cz, d, y, ly, lz, fov): camera at (cx, y, cz+d), looking at (cx, ly, lz).
 // MS ~4.8 m @ fov 34 (hero ~60%), CU ~3.2-3.6 m @ fov 30 (face 80%+), WS ~8.8 m @ fov 42.
-// GIZA (0,0,0): worker (0,0,0.5), pharaoh (1.2,0,-0.3), sledge (-2.5,0,-2), stele (-3.2,0,-3.2),
-//   ramp base (-12,0,-22), Khufu apex (0,28,-45), sphinx (2.5,0,-13), top platform (0,24,-41.5),
-//   Khafre (-10,0,-50) h20, Menkaure (-15,0,-54) h13, stairs (0,0,-2)->(0,2.7,-8.6).
-// QUARRY (-45,0,0): workers (0,0,0.5) local, quarry wall (0,4,-9), ramp (-3,0,-4), blocks scattered.
-// TOWN (45,0,0): archaeologist/Merer (0,0,0.5) local, bakery oven (-2.5,0,-2), scribe board (0,1.9,-2.6).
-// NILE (-90,0,0): worker (-90,0,-2), water (-90,0.06,-18), boats (-92,0,-16) (-86,0,-20), mound (-86,0,-18).
-// TOMB (90,0,0): pharaoh (0,0,0.5) local, priest (1.5,0,0.2), sarcophagus (0,0,-2.5).
+// Flag-pair shots need d 8.5-10.5 @ fov 42 (flags span ~4 m wide; narrow frame!).
+// QUIZ (0,0,0): traveller (0,0,0.5), Chad pole (-1.6,0,-2.5), Romania pole (1.6,0,-2.5),
+//   flags 1.5w x 1.0h centre y 2.9 flying INWARD, quiz easel (0,0,-4.2), shade boards (+-0.55,1.2,-1.5, 'shade' only).
+// DESERT (-45,0,0): traveller (-45,0,0.5), Chad pole (-43.7,0,-2.5), 1959 easel (-46.3,0,-2.2), palm (-48,0,-6).
+// STREET (45,0,0): traveller (45,0,0.5), Romania pole (46.3,0,-2.5), 1848 easel (44.3,0,-2.2), houses (42..48,0,-7).
+// BEACH (-90,0,0): traveller (-90,0,0.5), Indonesia pole (-91.7,0,-2.5) flag 2.0x1.33, Monaco pole (-88.3,0,-2.5) flag 1.4x1.75, sea z -12..-30.
+// FIELDS (90,0,0): traveller (90,0,0.5), Ireland pole (88.4,0,-2.5), Ivory Coast pole (91.6,0,-2.5), flags 1.5w x 1.0h.
+// MUSEUM (-135,0,0): traveller (-135,0,0.5), chart board (-135,0,-4) centre y 2.0, palette board (-136.5,0,-2.5),
+//   cross easel (-135.6,0,-2.8) + star easel (-134.4,0,-2.8) visible in 'crossstar' ONLY,
+//   French tricolour (world -131.5,0,-3) centre y 2.6, mini tricolours (world -132.8/-131.5/-130.2,0,-3.5),
+//   1794 label FX at (-130.3,1.15,-2.3) — no easel (it would occlude the flag).
+// UNHALL (135,0,0): traveller (134.5,0,0.5), diplomat (135.5,0,0.5), table (135,0,-1.5),
+//   Chad pole (133.4,0,-3), Romania pole (136.6,0,-3), document (135,1.18,-1.3).
 const K = (f, cx, cz, d, y, ly, lz, fov) => ({ f, pos: [cx, y, cz + d], look: [cx, ly, lz], fov });
 const CAMS = {
-  hook: [K(0, -2, 0.5, 13, 2.2, 5.0, -22, 48), K(79, -2, 0.5, 12.5, 2.2, 5.0, -22, 48)],
-  haul: [K(80, -11.6, -20, 6.5, 1.7, 1.5, -20, 40), K(203, -11.6, -20, 6.3, 1.7, 1.5, -20, 40)],
-  standing: [K(204, 0, 0.5, 8.8, 2.2, 3.0, -12, 44), K(253, 0, 0.5, 8.4, 2.2, 3.0, -12, 44)],
-  giza: [
-    { f: 254, pos: [0, 22, -31], look: [0, 28.3, -45], fov: 30 },
-    { f: 310, pos: [0, 22, -30.8], look: [0, 28.3, -45], fov: 30 },
+  hook: [K(0, 0, 0.5, 8.8, 2.6, 2.2, -3.5, 44), K(109, 0, 0.5, 8.4, 2.6, 2.2, -3.5, 44)],
+  chadrom: [K(121, 0, 0.5, 4.8, 1.7, 1.3, 0.5, 34), K(182, 0, 0.5, 4.6, 1.7, 1.3, 0.5, 34)],
+  stripes: [K(197, 0, -2.5, 12.0, 2.9, 2.9, -2.5, 44), K(280, 0, -2.5, 11.8, 2.9, 2.9, -2.5, 44)],
+  sidebyside: [K(294, 0, 0.5, 5.6, 1.7, 1.3, 0.5, 38), K(364, 0, 0.5, 5.4, 1.7, 1.3, 0.5, 38)],
+  shade: [K(381, 0, -1.5, 5.4, 1.7, 1.3, -1.5, 38), K(474, 0, -1.5, 5.2, 1.7, 1.3, -1.5, 38)],
+  coincidence: [
+    { f: 488, pos: [44.9, 1.6, 5.0], look: [44.9, 2.4, -2.5], fov: 34 },
+    { f: 607, pos: [44.9, 1.6, 4.8], look: [44.9, 2.4, -2.5], fov: 34 },
   ],
-  threekings: [K(311, -2, 0.5, 13, 2.2, 5.0, -22, 48), K(401, -2, 0.5, 12.5, 2.2, 5.0, -22, 48)],
-  names: [K(402, -3.2, -3.0, 3.6, 1.9, 1.9, -3.0, 30), K(495, -3.2, -3.0, 3.5, 1.9, 1.9, -3.0, 30)],
-  biggest: [
-    { f: 496, pos: [0, 0.8, 3.2], look: [0.3, 10, -35], fov: 30 },
-    { f: 529, pos: [0, 0.8, 3.0], look: [0.3, 10, -35], fov: 30 },
+  chad1959: [K(621, -45, 0.5, 5.6, 1.7, 1.3, 0.5, 38), K(671, -45, 0.5, 5.4, 1.7, 1.3, 0.5, 38)],
+  un: [K(692, 135, 0.5, 6.5, 1.7, 1.3, 0.5, 40), K(782, 135, 0.5, 6.3, 1.7, 1.3, 0.5, 40)],
+  romaniano: [K(794, 136, 0.5, 3.2, 1.6, 1.55, 0.5, 28), K(826, 136, 0.5, 3.0, 1.6, 1.55, 0.5, 28)],
+  indomon: [K(840, -90, 0.5, 6.5, 1.8, 1.6, 0.5, 40), K(942, -90, 0.5, 6.3, 1.8, 1.6, 0.5, 40)],
+  shape: [
+    { f: 955, pos: [-90, 8, 5], look: [-90, 3.1, -2.5], fov: 44 },
+    { f: 989, pos: [-90, 7.8, 4.8], look: [-90, 3.1, -2.5], fov: 44 },
   ],
-  blockcu: [K(530, -2.5, -2, 5.2, 1.5, 0.9, -2, 32), K(588, -2.5, -2, 5.0, 1.5, 0.9, -2, 32)],
-  tall147: [
-    { f: 589, pos: [0, 2, -8], look: [0, 10, -40], fov: 40 },
-    { f: 640, pos: [0, 10, -12], look: [0, 20, -44], fov: 38 },
-    { f: 680, pos: [0, 18, -16], look: [0, 27, -45], fov: 36 },
-  ],
-  tallest: [K(681, 0, 0.5, 5.6, 1.7, 1.3, 0.5, 38), K(804, 0, 0.5, 5.4, 1.7, 1.3, 0.5, 38)],
-  why: [K(805, 90.75, 0.5, 5.6, 1.7, 1.3, 0.5, 38), K(883, 90.75, 0.5, 5.4, 1.7, 1.3, 0.5, 38)],
-  god: [K(884, 90.75, 0.5, 5.6, 1.7, 1.3, 0.5, 38), K(1008, 90.75, 0.5, 5.4, 1.7, 1.3, 0.5, 38)],
-  staircase: [K(1009, 0, -3, 4.8, 2.4, 2.0, -3, 34), K(1096, 0, -3, 4.6, 2.4, 2.0, -3, 34)],
-  mound: [K(1097, -90, -2, 7.8, 2.2, 1.5, -18, 42), K(1216, -90, -2, 7.4, 2.2, 1.5, -18, 42)],
-  wrong: [K(1217, -45, 0.5, 4.8, 1.7, 1.3, 0.5, 34), K(1300, -45, 0.5, 4.6, 1.7, 1.3, 0.5, 34)],
-  slaves: [K(1301, -45, 0.5, 3.2, 1.6, 1.55, 0.5, 28), K(1356, -45, 0.5, 3.0, 1.6, 1.55, 0.5, 28)],
-  town: [K(1357, 45, 0.5, 7.8, 2.2, 2.0, -4, 42), K(1428, 45, 0.5, 7.4, 2.2, 2.0, -4, 42)],
-  bakery: [K(1429, 42.5, -2, 5.6, 2.4, 0.6, -2, 34), K(1488, 42.5, -2, 5.4, 2.4, 0.6, -2, 34)],
-  skilled: [K(1489, -45.5, 0.5, 5.6, 1.7, 1.3, 0.5, 38), K(1555, -45.5, 0.5, 5.4, 1.7, 1.3, 0.5, 38)],
-  breadbeer: [K(1556, 42.5, -1.85, 3.6, 1.8, 1.8, -1.85, 30), K(1600, 42.5, -1.85, 3.5, 1.8, 1.8, -1.85, 30)],
-  crews: [K(1601, -47.6, -3, 7.0, 1.7, 1.3, -3, 40), K(1683, -47.6, -3, 6.8, 1.7, 1.3, -3, 40)],
-  nileflood: [K(1684, -90, -2, 8.8, 2.2, 1.5, -18, 42), K(1747, -90, -2, 8.4, 2.2, 1.5, -18, 42)],
-  sledge: [K(1748, -2.5, -2, 5.2, 1.5, 0.9, -2, 32), K(1821, -2.5, -2, 5.0, 1.5, 0.9, -2, 32)],
-  wetsand: [K(1822, -1.9, -2, 5.6, 1.4, 0.9, -2, 34), K(1867, -1.9, -2, 5.4, 1.4, 0.9, -2, 34)],
-  boats: [K(1868, -90, -2, 7.8, 2.2, 1.5, -18, 42), K(1945, -90, -2, 7.4, 2.2, 1.5, -18, 42)],
-  diary: [K(1946, 45, -2.45, 3.6, 1.9, 1.9, -2.45, 30), K(1991, 45, -2.45, 3.5, 1.9, 1.9, -2.45, 30)],
-  merer: [K(1992, 45, 0.5, 4.8, 1.7, 1.3, 0.5, 34), K(2109, 45, 0.5, 4.6, 1.7, 1.3, 0.5, 34)],
-  topmost: [
-    { f: 2110, pos: [0, 26, -33], look: [0, 24.8, -41.5], fov: 36 },
-    { f: 2212, pos: [0, 26, -33.4], look: [0, 24.8, -41.5], fov: 36 },
-  ],
-  ramps: [
-    { f: 2213, pos: [-45.5, 2.2, 0.5], look: [-48, 1.2, -4.5], fov: 36 },
-    { f: 2287, pos: [-45.5, 2.2, 0.3], look: [-48, 1.2, -4.5], fov: 36 },
-  ],
-  twist: [K(2288, 1.2, 0.5, 4.8, 1.7, 1.3, 0.5, 34), K(2344, 1.2, 0.5, 4.6, 1.7, 1.3, 0.5, 34)],
-  stone: [K(2345, 0, 0.5, 8.8, 2.2, 3.0, -12, 44), K(2415, 0, 0.5, 8.4, 2.2, 3.0, -12, 44)],
-  promise: [K(2416, 0, 0.5, 6.0, 1.7, 1.3, 0.5, 40), K(2466, 0, 0.5, 5.8, 1.7, 1.3, 0.5, 40)],
-  cartouche: [K(2467, -3.2, -3.0, 3.6, 1.9, 1.9, -3.0, 30), K(2537, -3.2, -3.0, 3.5, 1.9, 1.9, -3.0, 30)],
-  timelapse: [K(2538, -2, 0.5, 13, 2.2, 5.0, -22, 48), K(2610, -2, 0.5, 12.5, 2.2, 5.0, -22, 48)],
-  payoff: [K(2611, 0, 0.5, 8.8, 2.2, 3.0, -12, 44), K(2667, 0, 0.5, 8.4, 2.2, 3.0, -12, 44)],
+  ireland: [K(1001, 90, 0.5, 6.5, 1.8, 1.5, 0.5, 40), K(1117, 90, -2.5, 9.5, 2.9, 2.9, -2.5, 42)],
+  why: [K(1142, -135, 0.5, 5.6, 1.7, 1.3, 0.5, 38), K(1214, -135, 0.5, 5.4, 1.7, 1.3, 0.5, 38)],
+  first: [K(1230, -135.5, 0.5, 5.6, 1.7, 1.3, 0.5, 38), K(1303, -135.5, 0.5, 5.4, 1.7, 1.3, 0.5, 38)],
+  shapes: [K(1321, -136.5, -2.5, 4.5, 1.7, 1.6, -2.5, 34), K(1396, -136.5, -2.5, 4.3, 1.7, 1.6, -2.5, 34)],
+  crossstar: [K(1407, -135, -2.8, 5.0, 1.7, 1.5, -2.8, 34), K(1449, -135, -2.8, 4.8, 1.7, 1.5, -2.8, 34)],
+  sooner: [K(1470, -135, 0.5, 5.6, 1.7, 1.3, 0.5, 38), K(1552, -135, 0.5, 5.2, 1.7, 1.3, 0.5, 38)],
+  families: [K(1571, -135, -4, 8.8, 2.4, 2.0, -4, 42), K(1624, -135, -4, 8.4, 2.4, 2.0, -4, 42)],
+  panafrican: [K(1638, -135, -4, 4.6, 2.6, 2.6, -4, 32), K(1699, -135, -4, 4.4, 2.6, 2.6, -4, 32)],
+  slavic: [K(1718, -135, -4, 4.6, 1.4, 1.4, -4, 32), K(1792, -135, -4, 4.4, 1.4, 1.4, -4, 32)],
+  join: [K(1808, -135, 0.5, 5.6, 1.7, 1.3, 0.5, 38), K(1878, -135, 0.5, 5.4, 1.7, 1.3, 0.5, 38)],
+  french: [K(1896, -131.0, -2.0, 5.6, 1.7, 1.5, -2.0, 38), K(2014, -131.0, -2.0, 4.4, 1.7, 1.5, -2.0, 38)],
+  model: [K(2025, -131.5, -3.5, 7.8, 2.2, 1.8, -3.5, 42), K(2073, -131.5, -3.5, 7.4, 2.2, 1.8, -3.5, 42)],
+  twist: [K(2088, 135, 0.5, 4.8, 1.7, 1.3, 0.5, 34), K(2150, 135, 0.5, 4.6, 1.7, 1.3, 0.5, 34)],
+  copy: [K(2172, 135, 0.5, 3.2, 1.6, 1.55, 0.5, 28), K(2210, 135, 0.5, 3.0, 1.6, 1.55, 0.5, 28)],
+  clue: [K(2220, 135, 0.5, 3.6, 1.6, 1.55, 0.5, 30), K(2243, 135, 0.5, 3.4, 1.6, 1.55, 0.5, 30)],
+  revolution: [K(2260, -130.75, -3, 4.6, 2.6, 2.6, -3, 34), K(2292, -130.75, -3, 4.4, 2.6, 2.6, -3, 34)],
+  family: [K(2304, -135, 0.5, 5.6, 1.7, 1.3, 0.5, 38), K(2332, -135, 0.5, 5.4, 1.7, 1.3, 0.5, 38)],
+  payoff: [K(2347, 135, -2, 8.8, 2.4, 2.0, -2, 44), K(2415, 135, -2, 8.4, 2.4, 2.0, -2, 44)],
 };
-const KICKS = [{ f: 2288, a: 0.05 }];
+const KICKS = [{ f: 2088, a: 0.05 }];
 export const camAt = (f) => {
   const S = shotAt(f), c = camFromKeys(CAMS[S.id], f, { kicks: S.id === 'twist' ? KICKS : [] });
   // white flashes for the place jumps (set changes only)
   const flash = (a) => (f >= a && f < a + 6 ? (1 - (f - a) / 6) * 0.85 : 0);
-  c.flash = Math.max(flash(805), flash(1009), flash(1097), flash(1217), flash(1357), flash(1489), flash(1556), flash(1601), flash(1684), flash(1748), flash(1868), flash(1946), flash(2110), flash(2213), flash(2288), flash(2538));
-  const G = ['hook', 'haul', 'standing', 'giza', 'threekings', 'names', 'biggest', 'blockcu', 'tall147', 'tallest', 'staircase', 'sledge', 'wetsand', 'topmost', 'twist', 'stone', 'promise', 'cartouche', 'timelapse', 'payoff'];
-  const Q = ['wrong', 'slaves', 'skilled', 'crews', 'ramps'];
-  const T = ['town', 'bakery', 'breadbeer', 'diary', 'merer'];
-  const N = ['mound', 'nileflood', 'boats'];
-  if (G.includes(S.id)) c.shadowAt = [0, 1.5, 0];
-  if (Q.includes(S.id)) c.shadowAt = [-45, 1.5, 0];
-  if (T.includes(S.id)) c.shadowAt = [45, 1.5, 0];
-  if (N.includes(S.id)) c.shadowAt = [-90, 1.5, 0];
-  if (S.id === 'why' || S.id === 'god') c.shadowAt = [90, 1.5, 0];
+  c.flash = Math.max(flash(488), flash(621), flash(692), flash(840), flash(1001), flash(1142), flash(2088), flash(2260), flash(2347));
+  const QZ = ['hook', 'chadrom', 'stripes', 'sidebyside', 'shade'];
+  const DS = ['chad1959'];
+  const ST = ['coincidence'];
+  const BC = ['indomon', 'shape'];
+  const FL = ['ireland'];
+  const MU = ['why', 'first', 'shapes', 'crossstar', 'sooner', 'families', 'panafrican', 'slavic', 'join', 'french', 'model', 'revolution', 'family'];
+  const UN = ['un', 'romaniano', 'twist', 'copy', 'clue', 'payoff'];
+  if (QZ.includes(S.id)) c.shadowAt = [0, 1.5, 0];
+  if (DS.includes(S.id)) c.shadowAt = [-45, 1.5, 0];
+  if (ST.includes(S.id)) c.shadowAt = [45, 1.5, 0];
+  if (BC.includes(S.id)) c.shadowAt = [-90, 1.5, 0];
+  if (FL.includes(S.id)) c.shadowAt = [90, 1.5, 0];
+  if (MU.includes(S.id)) c.shadowAt = [-135, 1.5, 0];
+  if (UN.includes(S.id)) c.shadowAt = [135, 1.5, 0];
   return c;
 };
 
@@ -178,25 +171,16 @@ export const camAt = (f) => {
 const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
 export const dofAt = (f) => {
   const S = shotAt(f), C = camAt(f);
-  const WS = ['hook', 'threekings', 'standing', 'stone', 'payoff', 'timelapse', 'mound', 'nileflood', 'boats', 'town'];
+  const WS = ['hook', 'families', 'model', 'payoff'];
   const cinf = WS.includes(S.id) ? 0 : 11;
   return { focus: dist(C.pos, C.look), cinf };
 };
 
 // ---------- world state ----------
-// sledgeK: 0..1 sledge progress up the ramp (shots haul, crews; 0.5 static in sledge CU).
-// moundK: 0..1 primeval mound rising from the Nile (shot mound).
-// ascendK: 0..1 pharaoh climbing the staircase to the sun (shot staircase).
-// sunK: 0..1 sun disc crossing the sky (shot timelapse); moonK: 0..1 moon rising at the end.
+// wave: frame number — flags sway gently (main.js: rotation.y = 0.05*sin(f*0.12 + phase)).
 export const worldAt = (f) => {
   const S = shotAt(f);
-  let sledgeK = 0.5, moundK = 0, ascendK = 0, sunK = 0, moonK = 0;
-  if (S.id === 'haul') sledgeK = smooth(ramp(f, S.a, S.b));
-  if (S.id === 'crews') sledgeK = 0.3 + 0.7 * smooth(ramp(f, S.a, S.b));
-  if (S.id === 'mound') moundK = smooth(ramp(f, S.a, S.b));
-  if (S.id === 'staircase') ascendK = smooth(ramp(f, S.a, S.b));
-  if (S.id === 'timelapse') { sunK = smooth(ramp(f, S.a, S.b)); moonK = smooth(ramp(f, S.a + 55, S.b)); }
-  return { sledgeK, moundK, ascendK, sunK, moonK };
+  return { wave: f };
 };
 
 // ---------- actors ----------
@@ -204,141 +188,104 @@ const R = (T, who, o, pos, extra = {}) => ({ key: who + JSON.stringify(o), draw:
 
 export const actorsAt = (f, T) => {
   const S = shotAt(f), out = [];
-  const tint = S.light === 'golden' ? '#ffe2c8' : S.light === 'night' ? '#c8d4ff' : S.light === 'torch' ? '#ffd9a0' : S.light === 'evening' ? '#ffd9a8' : S.light === 'sunset' ? '#ffd9a8' : '#ffffff';
-  const worker = (o, pos = [0, 0, 0.5], extra = {}) => out.push(R(T, 'worker', { seed: 3, blink: blinkAt(f, 3), ...idle(f, 3), ...o }, pos, { tint, ...extra }));
-  const worker2 = (o, pos = [-1.5, 0, 0.5], extra = {}) => out.push(R(T, 'worker2', { seed: 7, blink: blinkAt(f, 7), ...idle(f, 7), ...o }, pos, { tint, ...extra }));
-  const pharaoh = (o, pos = [1.2, 0, -0.3], extra = {}) => out.push(R(T, 'pharaoh', { seed: 5, blink: blinkAt(f, 5), ...idle(f, 5), ...o }, pos, { tint, ...extra }));
-  const priest = (o, pos = [2.6, 0, -0.5], extra = {}) => out.push(R(T, 'priest', { seed: 9, blink: blinkAt(f, 9), ...idle(f, 9), ...o }, pos, { tint, ...extra }));
-  const merer = (o, pos = [45, 0, 0.5], extra = {}) => out.push(R(T, 'merer', { seed: 11, blink: blinkAt(f, 11), ...idle(f, 11), ...o }, pos, { tint, ...extra }));
-  const archaeologist = (o, pos = [45, 0, 0.5], extra = {}) => out.push(R(T, 'archaeologist', { seed: 13, blink: blinkAt(f, 13), ...idle(f, 13), ...o }, pos, { tint, ...extra }));
-  const W_ = worldAt(f);
+  const tint = S.light === 'golden' ? '#ffe2c8' : S.light === 'museum' ? '#dfe8ff' : S.light === 'night' ? '#c8d4ff' : S.light === 'torch' ? '#ffd9a0' : S.light === 'evening' ? '#ffd9a8' : S.light === 'sunset' ? '#ffd9a8' : '#ffffff';
+  const traveller = (o, pos = [0, 0, 0.5], extra = {}) => out.push(R(T, 'traveller', { seed: 3, blink: blinkAt(f, 3), ...idle(f, 3), ...o }, pos, { tint, ...extra }));
+  const diplomat = (o, pos = [136, 0, 0.5], extra = {}) => out.push(R(T, 'diplomat', { seed: 5, blink: blinkAt(f, 5), ...idle(f, 5), ...o }, pos, { tint, ...extra }));
   switch (S.id) {
     case 'hook': {
-      worker({ expr: 'grin', R: 'wave', L: 'hang', look: 0.3, wv: f * 0.15 });
-      pharaoh({ expr: 'smile', R: 'hang', L: 'hang', look: 0.3 });
+      traveller({ expr: 'grin', R: 'wave', L: 'hang', look: 0.3, wv: f * 0.15 });
       break;
     }
-    case 'haul': {
-      // three workers in a line, leaning into the rope up the ramp
-      const lean = q(6 * Math.sin(f * 0.25), 1);
-      worker({ expr: 'neutral', R: 'reach', L: 'reach', look: 0.4, tilt: lean }, [-12.1, 0, -19.2]);
-      worker2({ expr: 'neutral', R: 'reach', L: 'reach', look: 0.4, tilt: lean }, [-11.6, 0, -18.6]);
-      out.push(R(T, 'worker2', { seed: 17, blink: blinkAt(f, 17), ...idle(f, 17), expr: 'neutral', R: 'reach', L: 'reach', look: 0.4, tilt: lean }, [-11.1, 0, -18.0], { tint }));
+    case 'chadrom': {
+      traveller({ expr: 'smile', R: 'point', L: 'hang', look: 0.4 });
       break;
     }
-    case 'standing': {
-      worker({ expr: 'grin', R: 'wave', L: 'hang', look: 0.4, wv: f * 0.15 });
+    case 'stripes': break; // prop only: CHAD + ROMANIA flags CU
+    case 'sidebyside': {
+      const shake = f >= 320 && f <= 350 ? 7 * Math.sin((f - 320) / 30 * Math.PI * 3) : 0;
+      traveller({ expr: 'squint', R: 'up', L: 'up', look: 0.3, headTilt: q(shake, 1) });
       break;
     }
-    case 'giza': break; // prop only: gold capstone CU
-    case 'threekings': {
-      pharaoh({ expr: 'smile', R: 'up', L: 'hang', look: 0.4 });
-      worker({ expr: 'neutral', R: 'hang', L: 'hang', look: 0.3 });
-      worker2({ expr: 'neutral', R: 'hang', L: 'hang', look: 0.3 }, [-1.5, 0, 0.8]);
+    case 'shade': break; // prop only: blue shade boards ECU
+    case 'coincidence': {
+      traveller({ expr: 'grin', R: 'point', L: 'hang', look: 0.5, headTilt: -8 }, [45, 0, 0.5]);
       break;
     }
-    case 'names': break; // prop only: cartouche FX
-    case 'biggest': {
-      worker({ expr: 'grin', R: 'hang', L: 'hang', look: 0.5, headTilt: -8 });
+    case 'chad1959': {
+      traveller({ expr: 'smile', R: 'point', L: 'hang', look: 0.4 }, [-45, 0, 0.5]);
       break;
     }
-    case 'blockcu': break; // prop only: limestone block on sledge CU
-    case 'tall147': break; // prop only: crane up the pyramid face
-    case 'tallest': {
-      worker({ expr: 'smile', R: 'point', L: 'hang', look: 0.4 }, [-0.7, 0, 0.5]);
+    case 'un': {
+      traveller({ expr: 'neutral', R: 'point', L: 'hang', look: 0.4 }, [134.5, 0, 0.5]);
+      diplomat({ expr: 'neutral', R: 'hang', L: 'hang', look: 0.3 }, [135.5, 0, 0.5]);
+      break;
+    }
+    case 'romaniano': {
+      // hard face edge-crop: head shake, "no"
+      const shake = f >= 800 && f <= 822 ? 7 * Math.sin((f - 800) / 22 * Math.PI * 3) : 0;
+      diplomat({ expr: 'stubborn', R: 'hang', L: 'hang', look: 0.4, headTilt: q(shake, 1) });
+      break;
+    }
+    case 'indomon': {
+      traveller({ expr: 'grin', R: 'point', L: 'hang', look: 0.4 }, [-90, 0, 0.5]);
+      break;
+    }
+    case 'shape': break; // prop only: long vs square flags from above
+    case 'ireland': {
+      traveller({ expr: 'smile', R: 'point', L: 'hang', look: 0.4 }, [90, 0, 0.5]);
       break;
     }
     case 'why': {
-      pharaoh({ expr: 'squint', R: 'up', L: 'up', look: 0.3 }, [90, 0, 0.5]);
-      priest({ expr: 'neutral', R: 'hang', L: 'hang', look: 0.3 }, [91.5, 0, 0.2]);
+      traveller({ expr: 'squint', R: 'up', L: 'up', look: 0.3 }, [-135, 0, 0.5]);
       break;
     }
-    case 'god': {
-      pharaoh({ expr: 'grin', R: 'up', L: 'up', look: 0.5, headTilt: -4 }, [90, 0, 0.5]);
-      priest({ expr: 'smile', R: 'hang', L: 'belly', look: 0.3, headTilt: 6 }, [91.5, 0, 0.2]);
+    case 'first': {
+      traveller({ expr: 'smile', R: 'point', L: 'hang', look: 0.4 }, [-135, 0, 0.5]);
       break;
     }
-    case 'staircase': {
-      // pharaoh climbs the staircase toward the sun disc
-      const k = W_.ascendK;
-      pharaoh({ expr: 'smile', R: 'up', L: 'hang', look: 0.5 }, [0, k * 2.4, -1.5 - k * 6], { blob: false });
+    case 'shapes': break; // prop only: palette board CU
+    case 'crossstar': break; // prop only: cross + star flag cards
+    case 'sooner': {
+      traveller({ expr: 'grin', R: 'point', L: 'hang', look: 0.4 }, [-135, 0, 0.5]);
       break;
     }
-    case 'mound': {
-      worker({ expr: 'grin', R: 'point', L: 'hang', look: 0.4 }, [-90, 0, -2]);
+    case 'families': {
+      traveller({ expr: 'grin', R: 'point', L: 'hang', look: 0.4 }, [-136.2, 0, -2.0]);
       break;
     }
-    case 'wrong': {
-      worker({ expr: 'squint', R: 'up', L: 'up', look: 0.3 }, [-45, 0, 0.5]);
+    case 'panafrican': break; // prop only: Pan-African row CU
+    case 'slavic': break; // prop only: Pan-Slavic row CU
+    case 'join': {
+      traveller({ expr: 'grin', R: 'wave', L: 'hang', look: 0.4, wv: f * 0.15 }, [-135, 0, 0.5]);
       break;
     }
-    case 'slaves': {
-      // hard face edge-crop: head shake, "no"
-      const shake = f >= 1310 && f <= 1340 ? 7 * Math.sin((f - 1310) / 30 * Math.PI * 3) : 0;
-      worker({ expr: 'stubborn', R: 'hang', L: 'hang', look: 0.4, headTilt: q(shake, 1) }, [-45, 0, 0.5]);
+    case 'french': {
+      traveller({ expr: 'smile', R: 'point', L: 'hang', look: 0.5 }, [-131.5, 0, -1.2]);
       break;
     }
-    case 'town': {
-      archaeologist({ expr: 'grin', R: 'point', L: 'hang', look: 0.4 });
-      break;
-    }
-    case 'bakery': break; // prop only: bread oven CU
-    case 'skilled': {
-      worker({ expr: 'neutral', R: 'lift', L: 'hang', look: 0.4 }, [-45, 0, 0.5]);
-      worker2({ expr: 'neutral', R: 'point', L: 'hang', look: 0.4 }, [-46.2, 0, 0.8]);
-      break;
-    }
-    case 'breadbeer': break; // prop only: bread + beer jars FX
-    case 'crews': {
-      const lean = q(6 * Math.sin(f * 0.25), 1);
-      worker({ expr: 'neutral', R: 'reach', L: 'reach', look: 0.4, tilt: lean }, [-48.1, 0, -2.2]);
-      worker2({ expr: 'neutral', R: 'reach', L: 'reach', look: 0.4, tilt: lean }, [-47.6, 0, -1.6]);
-      out.push(R(T, 'worker2', { seed: 17, blink: blinkAt(f, 17), ...idle(f, 17), expr: 'neutral', R: 'reach', L: 'reach', look: 0.4, tilt: lean }, [-47.1, 0, -1.0], { tint }));
-      break;
-    }
-    case 'nileflood': {
-      worker({ expr: 'grin', R: 'wave', L: 'hang', look: 0.4, wv: f * 0.15 }, [-90, 0, -2]);
-      break;
-    }
-    case 'sledge': break; // prop only: sledge + ropes CU
-    case 'wetsand': {
-      worker({ expr: 'neutral', R: 'reach', L: 'hang', look: 0.4 }, [-1.2, 0, -1.2]);
-      break;
-    }
-    case 'boats': {
-      worker({ expr: 'grin', R: 'wave', L: 'hang', look: 0.4, wv: f * 0.15 }, [-92, 0.2, -15.2]);
-      break;
-    }
-    case 'diary': break; // prop only: Merer's papyrus FX
-    case 'merer': {
-      merer({ expr: 'neutral', R: 'reach', L: 'hang', look: 0.4, headTilt: 4 });
-      break;
-    }
-    case 'topmost': {
-      worker({ expr: 'squint', R: 'up', L: 'hang', look: 0.5, headTilt: -6 }, [-0.8, 24, -41.5]);
-      worker2({ expr: 'squint', R: 'up', L: 'up', look: 0.5, headTilt: -4 }, [0.9, 24, -41.8]);
-      break;
-    }
-    case 'ramps': break; // prop only: ramp + lever CU
+    case 'model': break; // prop only: three mini tricolours + big French flag behind (hero would occlude the middle mini)
     case 'twist': {
-      pharaoh({ expr: 'squint', R: 'up', L: 'hang', look: 0.4, headTilt: 3 });
+      traveller({ expr: 'squint', R: 'up', L: 'hang', look: 0.4, headTilt: 3 }, [135, 0, 0.5]);
       break;
     }
-    case 'stone': {
-      worker({ expr: 'smile', R: 'hang', L: 'hang', look: 0.3 });
-      pharaoh({ expr: 'smile', R: 'hang', L: 'hang', look: 0.3 });
+    case 'copy': {
+      // hard face edge-crop: head shake, "do not call it a copy"
+      const shake = f >= 2180 && f <= 2200 ? 7 * Math.sin((f - 2180) / 20 * Math.PI * 3) : 0;
+      traveller({ expr: 'stubborn', R: 'hang', L: 'hang', look: 0.4, headTilt: q(shake, 1) }, [135, 0, 0.5]);
       break;
     }
-    case 'promise': {
-      pharaoh({ expr: 'smile', R: 'hang', L: 'hang', look: 0.4 }, [0.9, 0, -0.3]);
-      worker({ expr: 'grin', R: 'wave', L: 'hang', look: 0.4, wv: f * 0.15 }, [-0.9, 0, 0.8]);
+    case 'clue': {
+      traveller({ expr: 'grin', R: 'up', L: 'hang', look: 0.5, headTilt: -4 }, [135, 0, 0.5]);
       break;
     }
-    case 'cartouche': break; // prop only: cartouche FX at night
-    case 'timelapse': break; // prop only: sun/moon time-lapse over Giza
+    case 'revolution': break; // prop only: French tricolour CU
+    case 'family': {
+      traveller({ expr: 'grin', R: 'point', L: 'hang', look: 0.4 }, [-135, 0, 0.5]);
+      break;
+    }
     case 'payoff': {
-      worker({ expr: 'grin', R: 'wave', L: 'hang', look: 0.4, wv: f * 0.15 });
-      pharaoh({ expr: 'smile', R: 'wave', L: 'hang', look: 0.4, wv: f * 0.12 });
+      traveller({ expr: 'grin', R: 'wave', L: 'hang', look: 0.4, wv: f * 0.15 }, [134.5, 0, 0.5]);
+      diplomat({ expr: 'smile', R: 'wave', L: 'hang', look: 0.4, wv: f * 0.12 }, [135.5, 0, 0.5]);
       break;
     }
   }
@@ -346,40 +293,51 @@ export const actorsAt = (f, T) => {
 };
 
 // ---------- 2D effects ----------
-// FX Y rule (learned on #8/#10): design centre (dy 500) lands at mesh.y + scale*1.065,
-// so every FX y = targetCentreY - scale*1.065. Easel/board charts: centre 1.9, s 0.7 -> y 1.30.
+// FX Y rule: design centre (dy 500) lands at mesh.y + scale*1.07,
+// so every FX y = targetCentreY - scale*1.07.
 const FX = (key, draw, pos, s, extra = {}) => ({ key, draw, x: pos[0], y: pos[1], z: pos[2], s, blob: false, shadow: false, order: 5, ...extra });
 export const fxAt = (f, T) => {
   const S = shotAt(f), out = [];
-  const W_ = worldAt(f);
-  if (S.id === 'haul' || S.id === 'crews') {
-    const k = q(W_.sledgeK, 2);
-    const dpos = S.id === 'haul' ? [-11.6, 0.25, -20.5] : [-47.6, 0.25, -4.5];
-    out.push(FX('dust' + k, (p) => T.fxDust(p, Math.min(1, k + 0.2), '#e8dcc4'), dpos, 0.8));
+  if (S.id === 'hook') {
+    out.push(FX('quiz', (p) => T.fxQuiz(p), [0, 1.15, -4.0], 0.7));
   }
-  if (S.id === 'names') {
-    out.push(FX('cartouche', (p) => T.fxCartouche(p, 'KHUFU', 'KHAFRE', 'MENKAURE'), [-3.2, 1.30, -3.0], 0.7));
+  if (S.id === 'hook' || S.id === 'chadrom' || S.id === 'stripes' || S.id === 'sidebyside') {
+    out.push(FX('nameChad', (p) => T.fxFlagName(p, 'CHAD', 'DARKER BLUE'), [-1.6, 0.67, -2.2], 0.4));
+    out.push(FX('nameRom', (p) => T.fxFlagName(p, 'ROMANIA', 'LIGHTER BLUE'), [1.6, 0.67, -2.2], 0.4));
   }
-  if (S.id === 'tallest') {
-    out.push(FX('measure', (p) => T.fxMeasure(p), [0.65, 0.9, -0.6], 0.45));
+  if (S.id === 'shade') {
+    out.push(FX('shadeChad', (p) => T.fxFlagName(p, 'CHAD', 'DARKER'), [-0.55, 0.03, -1.2], 0.3));
+    out.push(FX('shadeRom', (p) => T.fxFlagName(p, 'ROMANIA', 'LIGHTER'), [0.55, 0.03, -1.2], 0.3));
   }
-  if (S.id === 'mound') {
-    const t = q((f - S.a) / 60, 2);
-    out.push(FX('splash' + t, (p) => { p.g.translate(0, 130); p.g.scale(0.75, 0.75); T.fxSplash(p, t); }, [-86, 0.1, -17], 1.6));
+  if (S.id === 'coincidence') {
+    out.push(FX('year1848', (p) => T.fxYear(p, '1848', 'ROMANIA'), [44.3, 1.15, -2.0], 0.7));
   }
-  if (S.id === 'breadbeer') {
-    out.push(FX('breadbeer', (p) => T.fxBreadBeer(p), [42.5, 1.15, -1.85], 0.6));
+  if (S.id === 'chad1959') {
+    out.push(FX('year1959', (p) => T.fxYear(p, '1959', 'CHAD'), [-46.3, 1.15, -2.0], 0.7));
   }
-  if (S.id === 'wetsand') {
-    const t = q(((f - S.a) / 30) % 1, 2);
-    out.push(FX('drip' + t, (p) => T.fxDrip(p), [-2.2, 1.6 - t * 0.9, -1.9], 0.18));
-    out.push(FX('splash2' + t, (p) => { p.g.translate(0, 130); p.g.scale(0.5, 0.5); T.fxSplash(p, t); }, [-2.5, 0.1, -2], 1.0));
+  if (S.id === 'un') {
+    out.push(FX('doc2004', (p) => T.fxDoc(p), [135, 1.18, -1.3], 0.65));
   }
-  if (S.id === 'diary') {
-    out.push(FX('papyrus', (p) => T.fxPapyrus(p), [45, 1.30, -2.45], 0.7));
+  if (S.id === 'indomon' || S.id === 'shape') {
+    out.push(FX('nameIndo', (p) => T.fxFlagName(p, 'INDONESIA', 'LONG 2:3'), [-91.7, 0.67, -2.2], 0.4));
+    out.push(FX('nameMon', (p) => T.fxFlagName(p, 'MONACO', 'SQUARE 4:5'), [-88.3, 0.67, -2.2], 0.4));
   }
-  if (S.id === 'cartouche') {
-    out.push(FX('cartoucheN', (p) => T.fxCartouche(p, 'KHUFU', '', ''), [-3.2, 1.30, -3.0], 0.7));
+  if (S.id === 'ireland') {
+    out.push(FX('nameIre', (p) => T.fxFlagName(p, 'IRELAND', 'GREEN FIRST'), [88.4, 0.67, -2.2], 0.4));
+    out.push(FX('nameIvo', (p) => T.fxFlagName(p, 'IVORY COAST', 'ORANGE FIRST'), [91.6, 0.67, -2.2], 0.4));
+  }
+  if (S.id === 'first' || S.id === 'shapes') {
+    out.push(FX('palette', (p) => T.fxPalette(p), [-136.5, 1.14, -2.3], 0.8));
+  }
+  if (S.id === 'crossstar') {
+    out.push(FX('cross', (p) => T.fxCross(p), [-135.6, 1.15, -2.6], 0.7));
+    out.push(FX('star', (p) => T.fxStar(p), [-134.4, 1.15, -2.6], 0.7));
+  }
+  if (S.id === 'why' || S.id === 'sooner' || S.id === 'families' || S.id === 'panafrican' || S.id === 'slavic' || S.id === 'join' || S.id === 'family') {
+    out.push(FX('chart', (p) => T.fxChart(p), [-135, 0.4, -3.8], 1.5));
+  }
+  if (S.id === 'french' || S.id === 'revolution') {
+    out.push(FX('year1794', (p) => T.fxYear(p, '1794', 'FRANCE'), [-130.3, 1.15, -2.3], 0.55));
   }
   return out;
 };

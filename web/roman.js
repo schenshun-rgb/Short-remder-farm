@@ -20,6 +20,9 @@ export const OUTFITS = {
   priest: { tunic: "#ffffff", skin: "#c99067", collar: "#d9a845" }, // shaved head, white robe, gold collar
   merer: { tunic: "#f2ead8", skin: "#b57a4a", hair: "#1e1714", headband: "#ffffff" }, // inspector Merer, the scribe
   archaeologist: { tunic: "#c9b896", skin: "#f5c9a0", hair: "#5a3b2a", cap: "#8a6a3a" }, // modern digger, khaki shirt + pith cap
+  // --- Flags (#12) cast (our own designs) ---
+  traveller: { tunic: "#4f7fb8", skin: "#f5c9a0", hair: "#5a3b2a", cap: "#c2733a" }, // curious hero: blue shirt + orange cap
+  diplomat: { tunic: "#2e3a5a", skin: "#e8c9a0", hair: "#3b2a20" }, // UN diplomat: dark navy suit
 };
 
 /** galea: iron bowl, brass brow band, cheek guards, transverse red crest */
@@ -384,6 +387,142 @@ export const fxMeasure = (p) => {
   g.beginPath(); g.moveTo(300, 200); g.lineTo(300, 160); g.lineTo(288, 176); g.moveTo(300, 160); g.lineTo(312, 176); g.stroke();
   g.font = "900 34px Arial Black, Arial"; g.lineWidth = 7;
   g.strokeText("METRES TALL", 300, 890); g.fillStyle = "#2b2b33"; g.fillText("METRES TALL", 300, 890);
+  g.restore();
+};
+
+// ---------------- Flags (#12) FX cards (our own designs) ----------------
+/** flag name label: big country name + small note underneath. Text drawn raw so it reads correctly. */
+export const fxFlagName = (p, name, sub = "") => {
+  const g = p.g; g.save();
+  p.poly([[40, 380], [560, 380], [560, 620], [40, 620]], "#f7f1de", 12);
+  p.poly([[40, 380], [560, 380], [560, 620], [40, 620]], null, 8);
+  g.textAlign = "center"; g.textBaseline = "middle"; g.lineJoin = "round"; g.strokeStyle = "#241726";
+  const fs = name.length > 9 ? 44 : 56;
+  g.font = `900 ${fs}px Arial Black, Arial`; g.lineWidth = 9;
+  g.strokeText(name, 300, 470); g.fillStyle = "#2b2b33"; g.fillText(name, 300, 470);
+  if (sub) {
+    g.font = "900 30px Arial Black, Arial"; g.lineWidth = 7;
+    g.strokeText(sub, 300, 545); g.fillStyle = "#a32e2e"; g.fillText(sub, 300, 545);
+  }
+  g.restore();
+};
+/** quiz card: "SAME FLAG?" — the hook question. */
+export const fxQuiz = (p) => {
+  const g = p.g; g.save();
+  p.poly([[60, 220], [540, 220], [540, 780], [60, 780]], "#f7f1de", 12);
+  p.poly([[60, 220], [540, 220], [540, 780], [60, 780]], null, 8);
+  g.textAlign = "center"; g.textBaseline = "middle"; g.lineJoin = "round"; g.strokeStyle = "#241726";
+  g.font = "900 84px Arial Black, Arial"; g.lineWidth = 10;
+  g.strokeText("SAME", 300, 380); g.fillStyle = "#2b2b33"; g.fillText("SAME", 300, 380);
+  g.strokeText("FLAG?", 300, 490); g.fillStyle = "#a32e2e"; g.fillText("FLAG?", 300, 490);
+  g.font = "900 34px Arial Black, Arial"; g.lineWidth = 7;
+  g.strokeText("GUESS WHICH", 300, 610); g.fillStyle = "#2b2b33"; g.fillText("GUESS WHICH", 300, 610);
+  g.strokeText("IS WHICH", 300, 660); g.fillStyle = "#2b2b33"; g.fillText("IS WHICH", 300, 660);
+  g.restore();
+};
+/** year card: big year + country underneath (1848 ROMANIA / 1959 CHAD / 1794 FRANCE). */
+export const fxYear = (p, year, country) => {
+  const g = p.g; g.save();
+  p.poly([[60, 220], [540, 220], [540, 780], [60, 780]], "#f7f1de", 12);
+  p.poly([[60, 220], [540, 220], [540, 780], [60, 780]], null, 8);
+  g.textAlign = "center"; g.textBaseline = "middle"; g.lineJoin = "round"; g.strokeStyle = "#241726";
+  g.font = "900 96px Arial Black, Arial"; g.lineWidth = 10;
+  g.strokeText(year, 300, 420); g.fillStyle = "#a32e2e"; g.fillText(year, 300, 420);
+  g.font = "900 44px Arial Black, Arial"; g.lineWidth = 8;
+  g.strokeText(country, 300, 560); g.fillStyle = "#2b2b33"; g.fillText(country, 300, 560);
+  g.restore();
+};
+/** UN document: the 2004 complaint. */
+export const fxDoc = (p) => {
+  const g = p.g; g.save();
+  p.poly([[90, 180], [510, 180], [510, 820], [90, 820]], "#e8d9a8", 12);
+  p.poly([[90, 180], [510, 180], [510, 820], [90, 820]], null, 8);
+  g.textAlign = "center"; g.textBaseline = "middle"; g.lineJoin = "round"; g.strokeStyle = "#241726";
+  g.font = "900 88px Arial Black, Arial"; g.lineWidth = 10;
+  g.strokeText("2004", 300, 300); g.fillStyle = "#a32e2e"; g.fillText("2004", 300, 300);
+  g.font = "900 32px Arial Black, Arial"; g.lineWidth = 7;
+  g.strokeText("UNITED NATIONS", 300, 400); g.fillStyle = "#2b2b33"; g.fillText("UNITED NATIONS", 300, 400);
+  g.font = "900 30px Arial Black, Arial"; g.lineWidth = 6;
+  g.strokeText("CHAD COMPLAINS:", 300, 480); g.fillStyle = "#2b2b33"; g.fillText("CHAD COMPLAINS:", 300, 480);
+  g.strokeText("OUR FLAG IS", 300, 540); g.fillStyle = "#2b2b33"; g.fillText("OUR FLAG IS", 300, 540);
+  g.strokeText("TOO SIMILAR!", 300, 590); g.fillStyle = "#a32e2e"; g.fillText("TOO SIMILAR!", 300, 590);
+  // fake typed lines
+  g.strokeStyle = "#5a3b22"; g.lineWidth = 5;
+  for (let r = 0; r < 3; r++) { const y = 660 + r * 40; g.beginPath(); g.moveTo(150, y); g.lineTo(450, y); g.stroke(); }
+  g.restore();
+};
+/** palette board: the few colours that work on flags + three shape examples. */
+export const fxPalette = (p) => {
+  const g = p.g; g.save();
+  p.poly([[60, 180], [540, 180], [540, 820], [60, 820]], "#f7f1de", 12);
+  p.poly([[60, 180], [540, 180], [540, 820], [60, 820]], null, 8);
+  g.textAlign = "center"; g.textBaseline = "middle"; g.lineJoin = "round"; g.strokeStyle = "#241726";
+  g.font = "900 34px Arial Black, Arial"; g.lineWidth = 7;
+  g.strokeText("ONLY SO MANY", 300, 240); g.fillStyle = "#2b2b33"; g.fillText("ONLY SO MANY", 300, 240);
+  g.strokeText("COLOURS", 300, 285); g.fillStyle = "#a32e2e"; g.fillText("COLOURS", 300, 285);
+  // six colour swatches
+  const cols = ["#c60c30", "#fecb00", "#002b7f", "#169b62", "#ffffff", "#2b2b33"];
+  cols.forEach((c, i) => {
+    const x = 100 + i * 68;
+    p.poly([[x, 330], [x + 56, 330], [x + 56, 400], [x, 400]], c, 6);
+  });
+  g.font = "900 34px Arial Black, Arial"; g.lineWidth = 7;
+  g.strokeText("ONLY SO MANY", 300, 470); g.fillStyle = "#2b2b33"; g.fillText("ONLY SO MANY", 300, 470);
+  g.strokeText("SHAPES", 300, 515); g.fillStyle = "#a32e2e"; g.fillText("SHAPES", 300, 515);
+  // three stripes mini flag
+  const stripes = ["#002b7f", "#fcd116", "#ce1126"];
+  stripes.forEach((c, i) => p.poly([[120 + i * 44, 560], [120 + (i + 1) * 44, 560], [120 + (i + 1) * 44, 660], [120 + i * 44, 660]], c, 4));
+  // cross mini flag
+  p.poly([[240, 560], [360, 560], [360, 660], [240, 660]], "#ffffff", 4);
+  p.poly([[288, 570], [312, 570], [312, 650], [288, 650]], "#c0302c", 0);
+  p.poly([[250, 598], [350, 598], [350, 622], [250, 622]], "#c0302c", 0);
+  // star mini flag
+  p.poly([[390, 560], [480, 560], [480, 660], [390, 660]], "#002b7f", 4);
+  const star = [];
+  for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? 14 : 32; star.push([435 + Math.cos(a) * r, 610 + Math.sin(a) * r]); }
+  p.poly(star, "#fcd116", 4);
+  g.font = "900 26px Arial Black, Arial"; g.lineWidth = 6;
+  g.strokeText("STRIPES  CROSS  STAR", 300, 720); g.fillStyle = "#2b2b33"; g.fillText("STRIPES  CROSS  STAR", 300, 720);
+  g.restore();
+};
+/** cross flag card: white field, red cross. */
+export const fxCross = (p) => {
+  const g = p.g; g.save();
+  p.poly([[60, 220], [540, 220], [540, 780], [60, 780]], "#ffffff", 12);
+  p.poly([[60, 220], [540, 220], [540, 780], [60, 780]], null, 8);
+  p.poly([[260, 260], [340, 260], [340, 740], [260, 740]], "#c0302c", 0);
+  p.poly([[100, 460], [500, 460], [500, 540], [100, 540]], "#c0302c", 0);
+  g.restore();
+};
+/** star flag card: blue field, gold five-point star. */
+export const fxStar = (p) => {
+  const g = p.g; g.save();
+  p.poly([[60, 220], [540, 220], [540, 780], [60, 780]], "#002b7f", 12);
+  p.poly([[60, 220], [540, 220], [540, 780], [60, 780]], null, 8);
+  const star = [];
+  for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? 62 : 150; star.push([300 + Math.cos(a) * r, 500 + Math.sin(a) * r]); }
+  p.poly(star, "#fcd116", 6);
+  g.restore();
+};
+/** family chart: two rows of mini flags — Pan-African (red/gold/green) above, Pan-Slavic (white/blue/red) below. */
+export const fxChart = (p) => {
+  const g = p.g; g.save();
+  p.poly([[40, 120], [560, 120], [560, 880], [40, 880]], "#f7f1de", 12);
+  p.poly([[40, 120], [560, 120], [560, 880], [40, 880]], null, 8);
+  g.textAlign = "center"; g.textBaseline = "middle"; g.lineJoin = "round"; g.strokeStyle = "#241726";
+  g.font = "900 40px Arial Black, Arial"; g.lineWidth = 8;
+  g.strokeText("FLAG FAMILIES", 300, 180); g.fillStyle = "#2b2b33"; g.fillText("FLAG FAMILIES", 300, 180);
+  const row = (y, label, cols, labelCol) => {
+    g.font = "900 32px Arial Black, Arial"; g.lineWidth = 7;
+    g.strokeText(label, 300, y - 55); g.fillStyle = labelCol; g.fillText(label, 300, y - 55);
+    // three mini horizontal tricolours in the row
+    for (let k = 0; k < 3; k++) {
+      const x0 = 110 + k * 140;
+      cols.forEach((c, i) => p.poly([[x0, y + i * 26], [x0 + 120, y + i * 26], [x0 + 120, y + (i + 1) * 26], [x0, y + (i + 1) * 26]], c, 4));
+    }
+  };
+  row(330, "PAN-AFRICAN", ["#ce1126", "#fcd116", "#009e60"], "#a32e2e");
+  row(700, "PAN-SLAVIC", ["#ffffff", "#0039a6", "#ce1126"], "#2b4a8a");
   g.restore();
 };
 
