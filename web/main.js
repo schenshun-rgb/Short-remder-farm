@@ -88,189 +88,179 @@ scene.add(sun); scene.add(sun.target);
 scene.fog = new THREE.Fog('#ffffff', 40, 600);
 
 // ---------- world ----------
-// Four sets, one world. BEDROOM (0,0,0) — night: bed, nightstand + lamp, moon window,
-//   wall clock (fades out in 'ignorevanish'), rug, phone prop with a glowing feed screen.
-// STUDY (45,0,0) — day: desk, chair, wall clock with a ticking second hand, day window,
-//   bookshelf, open book with a "PAGE 1" page, kitchen timer ('bursts' only), rug.
-// CLOCKWORK (-45,0,0) — night: the inside of the head — a giant clock face, three brass
-//   gears that spin, a swinging pendulum, brass floor, drifting feed cards ('nothingstuck').
-// PARK (90,0,0) — golden -> sunset: bench, path, trees, bushes, flowers, landmark map
-//   on an easel (blank in 'landmark', landmarks appear in 'fix').
-// FACTS the pictures must get right: the brain has no time organ; the internal clock ticks
-// only while attention watches it; in the lab a 60 s scrolling block felt like ~28 s,
-// passive watching ~31 s, a static image ~39 s; studying leaves attention free to watch
-// the clock; in retrospect scrolling leaves no memory landmarks, so the hour collapses
-// twice — in the moment and in memory.
+// Five sets, one world. LIVING (0,0,0) — night: sofa, coffee table, lamp, moon window,
+//   rug, phone prop with a glowing "GREAT JOB!" screen.
+// SAVANNA (45,0,0) — day: dry grass, acacia trees, rocks, a dark cave mouth with glowing
+//   eyes, a berry bush with red berries.
+// BRAIN (90,0,0) — night-blue: the inside of the head — a giant pink brain cluster, a
+//   glowing amber amygdala almond with a brass bell, a pink hippocampus tube, an ink
+//   bottle + quill and a glue bottle on side tables.
+// STADIUM (-45,0,0) — golden: green field, dirt diamond, tiered stands with a crowd,
+//   a big scoreboard reading "FINAL / RED SOX 4 / YANKEES 3", floodlights.
+// PARK (135,0,0) — golden -> sunset: bench, path, trees, bushes, flowers, a notebook
+//   prop ("3 GOOD THINGS") on an easel, an ice cream cone on the bench.
+// FACTS the pictures must get right: the brain weights bad news more heavily than good
+// (negativity bias); the amygdala is a small almond-shaped alarm that tells the
+// hippocampus to write bad moments down in ink, not pencil; stress hormones act like
+// glue; in Kensinger & Schacter 2006, fans of the LOSING team remembered more detail
+// than fans of the winners; the payoff is a guard dog barking at shadows — pause, name
+// three good things, let the guard dog rest.
 const DECK = 0;
 const world = new THREE.Group(); scene.add(world);
 // shared ground: one big grass plane under every set (each set adds its own floor on top)
 const ground = add(new THREE.PlaneGeometry(400, 260), texM(P.plaster(8), 30, 20, '#7a9a5a'), 0, -0.02, 0, world, { cast: false }); ground.rotation.x = -Math.PI / 2;
 
-// extra materials for the #15 sets
+// extra materials for the #16 sets
 const M2 = {
   pole: toon({ color: '#6a6a6a' }),
   fieldGreen: texM(P.grass(6), 10, 10, '#7aa64c'),
+  savannaGrass: texM(P.grass(6), 10, 10, '#b8a44a'),
+  dryDirt: texM(P.dirt(7), 6, 6, '#c09a5a'),
   plankFloor: texM(P.planks(1), 2, 2),
   boardCream: texM(P.plaster(8), 1, 1, '#e8dcb8'),
   boardDark: texM(P.plaster(8), 1, 1, '#4a4468'),
   woodDark: toon({ color: '#7a5434' }),
   woodLight: toon({ color: '#a8763e' }),
   bush: texM(P.grass(28), 2, 2),
+  acaciaTop: texM(P.grass(6), 4, 4, '#5d8a3a'),
   palmTrunk: texM(P.texFlat('#6a4a32', 29), 1, 1),
   stone: texM(P.stone(4, 40, 14, 72), 1, 1, '#d8c9a6'),
+  mtnTan: texM(P.stone(4, 36, 20, 62), 1, 1, '#b08a5a'),
+  rockGrey: texM(P.stone(4, 30, 8, 40), 1, 1, '#6a5a48'),
   lampGlow: toon({ color: '#ffe2a8' }),
   flowerRed: toon({ color: '#c0302c' }),
   flowerYellow: toon({ color: '#f2c230' }),
   hedge: texM(P.grass(6), 4, 4, '#4a7a3a'),
   dirt: texM(P.dirt(7), 6, 6),
   wallCream: texM(P.plaster(8), 3, 2, '#d8cbb0'),
-  wallBlue: texM(P.plaster(8), 3, 2, '#7a8698'),
   wallDark: texM(P.plaster(8), 3, 2, '#3a3450'),
+  brainWall: texM(P.plaster(8), 3, 2, '#2e2448'),
   sofaRed: texM(P.plaster(8), 2, 2, '#a85a4a'),
   sofaCushion: texM(P.plaster(8), 2, 2, '#c0785a'),
   labWhite: texM(P.plaster(8), 1, 1, '#e8e8ea'),
   labFloor: texM(P.cobble(12), 4, 4, '#8a8a9a'),
-  brainPink: texM(P.mottle(P.texFlat('#e88a9a'), 41, 1.4), 1, 1),
+  brainFloor: texM(P.cobble(12), 4, 4, '#4a3a5a'),
+  brainPink: texM(P.mottle(P.texFlat('#f2a8b8'), 41, 1.4), 1, 1),
+  brainPink2: texM(P.mottle(P.texFlat('#e89a9a'), 42, 1.4), 1, 1),
+  hippocPink: texM(P.mottle(P.texFlat('#f2a8b8'), 43, 1.3), 1, 1),
   windowGlow: texM(P.mottle(P.texFlat('#a8d0e8'), 31, 1.2), 1, 1),
   moonGlow: texM(P.mottle(P.texFlat('#d8d8f0'), 31, 1.2), 1, 1),
   rugRed: texM(P.mottle(P.texFlat('#a85a4a'), 32, 1.3), 2, 2),
   rugBlue: texM(P.mottle(P.texFlat('#4a6a8a'), 33, 1.3), 2, 2),
   bedBlue: texM(P.plaster(8), 2, 2, '#4a5a8a'),
-  blanket: texM(P.plaster(8), 2, 2, '#c25a7a'),
   pillow: texM(P.plaster(8), 1, 1, '#f7f1de'),
   phoneDark: toon({ color: '#1e1e28' }),
   screenGlow: toon({ color: '#bfe8ff' }),
   brass: toon({ color: '#b08a4a' }),
-  gearIron: toon({ color: '#5c5a57' }),
-  clockCream: texM(P.plaster(8), 1, 1, '#f7f1de'),
-  mapCream: texM(P.plaster(8), 1, 1, '#f2e8c8'),
-  timerRed: toon({ color: '#c0302c' }),
+  almond: toon({ color: '#d9a845' }),
+  almondGlow: new THREE.MeshBasicMaterial({ color: '#ffd94a' }),
+  eyeGlow: new THREE.MeshBasicMaterial({ color: '#ffe94a' }),
+  caveDark: toon({ color: '#1a1218' }),
+  berryRed: toon({ color: '#c0302c' }),
+  berryLeaf: texM(P.grass(28), 2, 2, '#3a6a2a'),
+  inkBlue: toon({ color: '#2b2b6a' }),
+  glueWhite: toon({ color: '#f2f2f2' }),
+  glueOrange: toon({ color: '#d97a2a' }),
+  scoreGreen: texM(P.plaster(8), 1, 1, '#1e4a2e'),
+  standGrey: texM(P.plaster(8), 2, 2, '#8a8a9a'),
+  standGrey2: texM(P.plaster(8), 2, 2, '#6a6a7a'),
+  crowdRed: toon({ color: '#b8322f' }),
+  crowdBlue: toon({ color: '#2e4a7a' }),
+  crowdYellow: toon({ color: '#d9a441' }),
+  crowdWhite: toon({ color: '#f2f2f2' }),
+  coneTan: toon({ color: '#d9a441' }),
+  icePink: toon({ color: '#f2a8c8' }),
+  notebookBlue: texM(P.plaster(8), 1, 1, '#f7f1de'),
+  quillWhite: toon({ color: '#f7f1de' }),
 };
 
-// clock face: white dial, ticks, 12/3/6/9. hands=false leaves a bare dial (study clock gets
-// separate 3D hands); hands=true draws hour+minute near 12 and a red second hand at 10 s.
-function clockFaceCanvas(withHands = true) {
-  const c = document.createElement('canvas'); c.width = 512; c.height = 512;
-  const g = c.getContext('2d');
-  g.fillStyle = '#f7f1de'; g.beginPath(); g.arc(256, 256, 250, 0, Math.PI * 2); g.fill();
-  g.strokeStyle = '#2b2b33'; g.lineWidth = 10; g.beginPath(); g.arc(256, 256, 244, 0, Math.PI * 2); g.stroke();
-  for (let i = 0; i < 12; i++) {
-    const a = i / 12 * Math.PI * 2;
-    g.lineWidth = i % 3 === 0 ? 10 : 5;
-    g.beginPath();
-    g.moveTo(256 + Math.sin(a) * 210, 256 - Math.cos(a) * 210);
-    g.lineTo(256 + Math.sin(a) * 232, 256 - Math.cos(a) * 232);
-    g.stroke();
-  }
-  g.font = '900 44px Arial'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#2b2b33';
-  g.fillText('12', 256, 62); g.fillText('6', 256, 450); g.fillText('3', 450, 256); g.fillText('9', 62, 256);
-  if (withHands) {
-    const hand = (a, len, w, col) => { g.strokeStyle = col; g.lineWidth = w; g.beginPath(); g.moveTo(256, 256); g.lineTo(256 + Math.sin(a) * len, 256 - Math.cos(a) * len); g.stroke(); };
-    hand(0, 120, 16, '#2b2b33');
-    hand(0.1, 180, 10, '#2b2b33');
-    hand(Math.PI / 3, 200, 6, '#c0302c');
-  }
-  g.fillStyle = '#c0302c'; g.beginPath(); g.arc(256, 256, 14, 0, Math.PI * 2); g.fill();
-  return c;
-}
-// phone feed screen: dark card, a big readable label, and a simple doodle per feed type.
-function feedCanvas(label, kind) {
+// phone praise screen: dark card, a big smiling face + stars, and "GREAT JOB!".
+function praiseCanvas() {
   const c = document.createElement('canvas'); c.width = 512; c.height = 640;
   const g = c.getContext('2d');
   g.fillStyle = '#14141e'; g.fillRect(0, 0, 512, 640);
   g.fillStyle = '#2b2b3a'; g.fillRect(24, 24, 464, 420);
-  g.strokeStyle = '#f7f1de'; g.lineWidth = 6; g.beginPath(); g.arc(256, 230, 110, 0, Math.PI * 2); g.stroke();
-  g.fillStyle = '#f7f1de';
-  if (kind === 'joke') { // laughing face: closed happy eyes + big open mouth
-    g.beginPath(); g.arc(216, 200, 14, Math.PI, 0); g.fill();
-    g.beginPath(); g.arc(296, 200, 14, Math.PI, 0); g.fill();
-    g.beginPath(); g.arc(256, 260, 55, 0, Math.PI); g.fill();
-  } else if (kind === 'dance') { // dancing figure: head + arms up + legs apart
-    g.beginPath(); g.arc(256, 150, 34, 0, Math.PI * 2); g.fill();
-    g.fillRect(238, 190, 36, 90);
-    g.save(); g.translate(256, 200); g.rotate(0.7); g.fillRect(-14, -70, 28, 70); g.restore();
-    g.save(); g.translate(256, 200); g.rotate(-0.7); g.fillRect(-14, -70, 28, 70); g.restore();
-    g.save(); g.translate(246, 280); g.rotate(0.5); g.fillRect(-13, 0, 26, 80); g.restore();
-    g.save(); g.translate(266, 280); g.rotate(-0.5); g.fillRect(-13, 0, 26, 80); g.restore();
-  } else if (kind === 'cat') { // cat face: ears + eyes + whiskers
-    g.beginPath(); g.moveTo(160, 190); g.lineTo(190, 110); g.lineTo(230, 170); g.fill();
-    g.beginPath(); g.moveTo(352, 190); g.lineTo(322, 110); g.lineTo(282, 170); g.fill();
-    g.beginPath(); g.arc(226, 220, 12, 0, Math.PI * 2); g.fill();
-    g.beginPath(); g.arc(286, 220, 12, 0, Math.PI * 2); g.fill();
-    g.strokeStyle = '#f7f1de'; g.lineWidth = 5;
-    for (const s of [-1, 1]) { g.beginPath(); g.moveTo(150, 250 + s * 8); g.lineTo(230, 250); g.stroke(); g.beginPath(); g.moveTo(362, 250 + s * 8); g.lineTo(282, 250); g.stroke(); }
-  } else { // ad: red "AD" badge + product box
-    g.fillStyle = '#c0302c'; g.fillRect(180, 120, 152, 90);
-    g.fillStyle = '#ffffff'; g.font = '900 64px Arial'; g.textAlign = 'center'; g.textBaseline = 'middle';
-    g.fillText('AD', 256, 168);
-    g.fillStyle = '#d9a441'; g.fillRect(196, 260, 120, 110);
-    g.fillStyle = '#2b2b33'; g.fillRect(216, 240, 80, 20);
+  // smiling face: round head + two happy eyes + big open smile
+  g.fillStyle = '#fcd116';
+  g.beginPath(); g.arc(256, 230, 105, 0, Math.PI * 2); g.fill();
+  g.strokeStyle = '#2b2b33'; g.lineWidth = 8;
+  g.beginPath(); g.arc(256, 230, 105, 0, Math.PI * 2); g.stroke();
+  g.fillStyle = '#2b2b33';
+  g.beginPath(); g.arc(218, 205, 13, 0, Math.PI * 2); g.fill();
+  g.beginPath(); g.arc(294, 205, 13, 0, Math.PI * 2); g.fill();
+  g.beginPath(); g.arc(256, 265, 42, 0.15 * Math.PI, 0.85 * Math.PI); g.fill();
+  // little stars around the face
+  g.fillStyle = '#ffffff';
+  for (const [sx, sy, sr] of [[120, 140, 14], [392, 140, 14], [120, 330, 11], [392, 330, 11]]) {
+    g.beginPath();
+    for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? sr * 0.45 : sr; const px = sx + Math.cos(a) * rr, py = sy + Math.sin(a) * rr; i === 0 ? g.moveTo(px, py) : g.lineTo(px, py); }
+    g.closePath(); g.fill();
   }
-  g.font = '900 64px Arial'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.font = '900 62px Arial'; g.textAlign = 'center'; g.textBaseline = 'middle';
   g.lineWidth = 10; g.strokeStyle = '#14141e';
-  g.strokeText(label, 256, 520); g.fillStyle = '#ffffff'; g.fillText(label, 256, 520);
+  g.strokeText('GREAT JOB!', 256, 520); g.fillStyle = '#ffffff'; g.fillText('GREAT JOB!', 256, 520);
   g.font = '900 28px Arial'; g.fillStyle = '#8a8a9a';
-  g.fillText('♥ 12.4K   💬 318', 256, 590);
+  g.fillText('♥ 10 PEOPLE   💬 42', 256, 590);
   return c;
 }
-// hand-drawn landmark map: winding path, trees, labelled spots. landmarks=true adds red X marks.
-function mapCanvas(withLandmarks) {
-  const c = document.createElement('canvas'); c.width = 512; c.height = 640;
-  const g = c.getContext('2d');
-  g.fillStyle = '#f2e8c8'; g.fillRect(0, 0, 512, 640);
-  g.strokeStyle = '#8a8078'; g.lineWidth = 3; g.strokeRect(14, 14, 484, 612);
-  // winding path
-  g.strokeStyle = '#b08a4a'; g.lineWidth = 26; g.lineCap = 'round';
-  g.beginPath(); g.moveTo(60, 580); g.bezierCurveTo(180, 480, 120, 380, 260, 320);
-  g.bezierCurveTo(380, 270, 300, 160, 430, 90); g.stroke();
-  // trees
-  g.fillStyle = '#5d8a3a';
-  for (const [tx, ty] of [[90, 140], [400, 420], [430, 200], [150, 480]]) {
-    g.beginPath(); g.arc(tx, ty, 34, 0, Math.PI * 2); g.fill();
-    g.fillStyle = '#6a4a32'; g.fillRect(tx - 6, ty + 28, 12, 26); g.fillStyle = '#5d8a3a';
-  }
-  g.font = '900 40px Arial'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#2b2b33';
-  g.lineWidth = 7; g.strokeStyle = '#f2e8c8';
-  const label = (t, x, y) => { g.strokeText(t, x, y); g.fillText(t, x, y); };
-  label('HOME', 110, 540); label('PARK', 330, 330); label('CAFE', 420, 60);
-  if (withLandmarks) {
-    g.strokeStyle = '#c0302c'; g.lineWidth = 10; g.lineCap = 'round';
-    for (const [mx, my] of [[110, 500], [330, 290], [420, 100]]) {
-      g.beginPath(); g.moveTo(mx - 22, my - 22); g.lineTo(mx + 22, my + 22); g.stroke();
-      g.beginPath(); g.moveTo(mx + 22, my - 22); g.lineTo(mx - 22, my + 22); g.stroke();
-    }
-    g.font = '900 34px Arial'; g.fillStyle = '#c0302c';
-    g.fillText('YOU WERE HERE', 256, 610);
-  } else {
-    g.font = '900 34px Arial'; g.fillStyle = '#8a8078';
-    g.fillText('NOTHING HERE', 256, 610);
-  }
-  return c;
-}
-// open-book page: "PAGE 1" in big type with ruled lines.
-function bookPageCanvas() {
+// stadium scoreboard: dark green board, "FINAL" + the 2004 result.
+function scoreboardCanvas() {
   const c = document.createElement('canvas'); c.width = 512; c.height = 384;
   const g = c.getContext('2d');
-  g.fillStyle = '#f7f1de'; g.fillRect(0, 0, 512, 384);
-  g.strokeStyle = '#b8b0a0'; g.lineWidth = 2;
-  for (let y = 60; y < 384; y += 48) { g.beginPath(); g.moveTo(30, y); g.lineTo(482, y); g.stroke(); }
-  g.font = '900 84px Arial'; g.textAlign = 'center'; g.textBaseline = 'middle';
-  g.fillStyle = '#2b2b33'; g.fillText('PAGE 1', 256, 190);
-  g.strokeStyle = '#c0302c'; g.lineWidth = 5;
-  g.beginPath(); g.moveTo(110, 250); g.lineTo(400, 242); g.stroke();
+  g.fillStyle = '#1e4a2e'; g.fillRect(0, 0, 512, 384);
+  g.strokeStyle = '#f2e8c8'; g.lineWidth = 6; g.strokeRect(10, 10, 492, 364);
+  g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
+  g.font = '900 56px Arial Black, Arial'; g.lineWidth = 8; g.strokeStyle = '#14141e';
+  g.strokeText('FINAL', 256, 62); g.fillStyle = '#fcd116'; g.fillText('FINAL', 256, 62);
+  g.font = '900 64px Arial Black, Arial'; g.lineWidth = 9;
+  g.strokeText('RED SOX 4', 256, 160); g.fillStyle = '#ffffff'; g.fillText('RED SOX 4', 256, 160);
+  g.strokeText('YANKEES 3', 256, 250); g.fillStyle = '#ffffff'; g.fillText('YANKEES 3', 256, 250);
+  g.font = '900 30px Arial Black, Arial'; g.lineWidth = 7;
+  g.strokeText('2004', 256, 330); g.fillStyle = '#fcd116'; g.fillText('2004', 256, 330);
+  return c;
+}
+// notebook page: "3 GOOD THINGS" + three ruled lines; checks appear one by one (n = 0..3).
+function notebookCanvas(n) {
+  const c = document.createElement('canvas'); c.width = 512; c.height = 640;
+  const g = c.getContext('2d');
+  g.fillStyle = '#f7f1de'; g.fillRect(0, 0, 512, 640);
+  g.strokeStyle = '#b8b0a0'; g.lineWidth = 3; g.strokeRect(14, 14, 484, 612);
+  g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round'; g.strokeStyle = '#241726';
+  g.font = '900 52px Arial Black, Arial'; g.lineWidth = 8;
+  g.strokeText('3 GOOD', 256, 100); g.fillStyle = '#2b2b33'; g.fillText('3 GOOD', 256, 100);
+  g.strokeText('THINGS', 256, 165); g.fillStyle = '#a32e2e'; g.fillText('THINGS', 256, 165);
+  const lines = ['SUNSHINE', 'A KIND WORD', 'GOOD COFFEE'];
+  lines.forEach((t, i) => {
+    const y = 280 + i * 110;
+    g.strokeStyle = '#b8b0a0'; g.lineWidth = 3;
+    g.beginPath(); g.moveTo(90, y + 30); g.lineTo(430, y + 30); g.stroke();
+    g.font = '900 40px Arial Black, Arial'; g.lineWidth = 7; g.strokeStyle = '#241726';
+    g.textAlign = 'left'; g.strokeText(t, 110, y); g.fillStyle = '#2b2b33'; g.fillText(t, 110, y);
+    g.textAlign = 'center';
+    if (i < n) { // green check mark in the box
+      g.strokeStyle = '#2e8a3a'; g.lineWidth = 10; g.lineCap = 'round';
+      g.beginPath(); g.moveTo(52, y - 4); g.lineTo(66, y + 12); g.lineTo(92, y - 16); g.stroke();
+    } else {
+      g.strokeStyle = '#b8b0a0'; g.lineWidth = 4;
+      g.strokeRect(48, y - 22, 40, 40);
+    }
+  });
+  return c;
+}
+// small bottle label: one word, coloured band.
+function labelCanvas(text, bg, fg) {
+  const c = document.createElement('canvas'); c.width = 256; c.height = 128;
+  const g = c.getContext('2d');
+  g.fillStyle = bg; g.fillRect(0, 0, 256, 128);
+  g.strokeStyle = '#241726'; g.lineWidth = 6; g.strokeRect(4, 4, 248, 120);
+  g.font = '900 56px Arial Black, Arial'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.lineJoin = 'round'; g.lineWidth = 8; g.strokeStyle = '#241726';
+  g.strokeText(text, 128, 66); g.fillStyle = fg; g.fillText(text, 128, 66);
   return c;
 }
 
-// easel board (wood frame + cream panel) for FX cards; board centre y = cy.
-const easel = (parent, x, z, w, h, cy, mat = M2.boardCream) => {
-  const g = new THREE.Group(); g.position.set(x, 0, z); parent.add(g);
-  add(tbox(w + 0.15, h + 0.15, 0.08, 1), M2.woodDark, 0, cy, -0.06, g);
-  add(tbox(w, h, 0.1, 1), mat, 0, cy, 0, g);
-  for (const s of [-1, 1]) { const leg = add(tbox(0.1, cy - h / 2 + 0.4, 0.1, 1), M2.woodDark, s * (w / 2 - 0.15), (cy - h / 2 + 0.4) / 2, 0.12, g, { cast: false }); leg.rotation.x = 0.12; }
-  return g;
-};
-const bushAt = (parent, x, z, s = 1) => {
-  const b = add(new THREE.SphereGeometry(0.7 * s, 10, 8), M2.bush, x, 0.35 * s, z, parent, { cast: false }); b.scale.y = 0.7; return b;
+const bushAt = (parent, x, z, s = 1, mat = null) => {
+  const b = add(new THREE.SphereGeometry(0.7 * s, 10, 8), mat || M2.bush, x, 0.35 * s, z, parent, { cast: false }); b.scale.y = 0.7; return b;
 };
 const tree = (parent, x, z) => {
   const g = new THREE.Group(); g.position.set(x, 0, z); parent.add(g);
@@ -279,185 +269,219 @@ const tree = (parent, x, z) => {
   const c2 = add(new THREE.ConeGeometry(0.7, 1.6, 8), M2.hedge, 0, 3.6, 0, g); c2.scale.y = 1.2;
   return g;
 };
-// desk chair: seat + back + 4 legs, facing +z (ry to turn).
-const chair = (parent, x, z, ry = 0) => {
-  const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = ry; parent.add(g);
-  add(tbox(0.55, 0.08, 0.55, 1), M2.woodDark, 0, 0.45, 0, g);
-  add(tbox(0.55, 0.65, 0.08, 1), M2.woodDark, 0, 0.8, -0.26, g);
-  for (const [lx, lz] of [[-0.22, -0.22], [0.22, -0.22], [-0.22, 0.22], [0.22, 0.22]])
-    add(tbox(0.07, 0.45, 0.07, 1), M2.woodDark, lx, 0.22, lz, g, { cast: false });
-  return g;
-};
-// tall bookshelf: side boards + 4 shelves of coloured book boxes.
-const bookMats = ['#b8322f', '#2e5a8a', '#5d8a3a', '#d9a441', '#6b3c8f', '#c25a7a'].map((c, i) => texM(P.mottle(P.texFlat(c), 50 + i, 1.1), 1, 1));
-const shelfUnit = (parent, x, z) => {
-  const g = new THREE.Group(); g.position.set(x, 0, z); parent.add(g);
-  add(tbox(0.25, 3.2, 1.0, 1), M2.woodDark, -1.1, 1.6, 0, g);
-  add(tbox(0.25, 3.2, 1.0, 1), M2.woodDark, 1.1, 1.6, 0, g);
-  for (let s = 0; s < 4; s++) {
-    const y = 0.35 + s * 0.8;
-    add(tbox(2.2, 0.08, 0.95, 1), M2.woodLight, 0, y, 0, g);
-    for (let b = 0; b < 8; b++) {
-      const bw = 0.2 + ((b * 7 + s * 3) % 3) * 0.03;
-      add(tbox(bw, 0.55 + ((b + s) % 3) * 0.06, 0.7, 1), bookMats[(b + s) % bookMats.length], -0.95 + b * 0.26, y + 0.32, 0, g, { cast: false });
-    }
-  }
-  add(tbox(2.4, 0.1, 1.1, 1), M2.woodDark, 0, 3.25, 0, g);
-  return g;
-};
-// brass gear: toothed wheel in the XY plane (rotation.z spins it).
-const gear = (parent, x, y, z, r) => {
-  const g = new THREE.Group(); g.position.set(x, y, z); parent.add(g);
-  add(new THREE.CylinderGeometry(r, r, 0.12, 24), M2.brass, 0, 0, 0, g).rotation.x = Math.PI / 2;
-  for (let i = 0; i < 8; i++) {
-    const a = i / 8 * Math.PI * 2;
-    const tooth = add(tbox(0.14, 0.16, 0.12, 1), M2.brass, Math.cos(a) * (r + 0.05), Math.sin(a) * (r + 0.05), 0, g, { cast: false });
-    tooth.rotation.z = a;
-  }
-  add(new THREE.CylinderGeometry(r * 0.25, r * 0.25, 0.2, 12), M2.gearIron, 0, 0, 0, g, { cast: false }).rotation.x = Math.PI / 2;
+// flat-top acacia: trunk + wide flat canopy disc.
+const acacia = (parent, x, z, s = 1) => {
+  const g = new THREE.Group(); g.position.set(x, 0, z); g.scale.setScalar(s); parent.add(g);
+  add(new THREE.CylinderGeometry(0.14, 0.24, 2.2, 6), M2.palmTrunk, 0, 1.1, 0, g);
+  const top = add(new THREE.SphereGeometry(1.5, 12, 8), M2.acaciaTop, 0, 2.5, 0, g); top.scale.y = 0.35;
+  const top2 = add(new THREE.SphereGeometry(0.9, 10, 8), M2.acaciaTop, 0.9, 2.7, 0.3, g); top2.scale.y = 0.35;
   return g;
 };
 
-// ---------- BEDROOM (0,0,0) — night ----------
-// local coords: bed (0,0,-1.2), nightstand (-2.2,0,-1.5) + lamp, moon window (-2.8,2.3,-4.4),
-// wall clock (2.2,2.0,-4.4, fades in 'ignorevanish'), rug (0,0,0.8), phone prop (0.15,1.15,0.2).
-const bedroom = new THREE.Group(); bedroom.position.set(0, 0, 0); world.add(bedroom);
-const bedFloor = add(new THREE.PlaneGeometry(14, 12), M2.plankFloor, 0, 0.01, -2, bedroom, { cast: false }); bedFloor.rotation.x = -Math.PI / 2;
-add(tbox(14, 7.0, 0.2, 2), M2.wallDark, 0, 3.5, -4.5, bedroom, { cast: false });
+// ---------- LIVING (0,0,0) — night ----------
+// local coords: sofa (0,0,-1.2), coffee table (1.2,0,-0.2), side table + lamp (-2.2,0,-1.5),
+// moon window (-2.8,2.3,-4.4), rug (0,0,0.8), phone prop "GREAT JOB!" (0.35,1.05,0.85).
+const living = new THREE.Group(); living.position.set(0, 0, 0); world.add(living);
+const livingFloor = add(new THREE.PlaneGeometry(14, 12), M2.plankFloor, 0, 0.01, -2, living, { cast: false }); livingFloor.rotation.x = -Math.PI / 2;
+add(tbox(14, 7.0, 0.2, 2), M2.wallDark, 0, 3.5, -4.5, living, { cast: false });
 // moon window (pale blue glass, wood frame + cross bars, crescent moon)
-add(new THREE.PlaneGeometry(1.6, 1.4), M2.moonGlow, -2.8, 2.3, -4.36, bedroom, { cast: false });
+add(new THREE.PlaneGeometry(1.6, 1.4), M2.moonGlow, -2.8, 2.3, -4.36, living, { cast: false });
 for (const [wx, wy, ww, wh] of [[-2.8, 3.05, 1.8, 0.1], [-2.8, 1.55, 1.8, 0.1], [-3.65, 2.3, 0.1, 1.6], [-1.95, 2.3, 0.1, 1.6]])
-  add(tbox(ww, wh, 0.06, 1), M2.woodDark, wx, wy, -4.34, bedroom, { cast: false });
-add(tbox(0.06, 1.4, 0.05, 1), M2.woodDark, -2.8, 2.3, -4.33, bedroom, { cast: false });
-add(tbox(1.6, 0.06, 0.05, 1), M2.woodDark, -2.8, 2.3, -4.33, bedroom, { cast: false });
-const moon = add(new THREE.CircleGeometry(0.22, 20), toon({ color: '#f4f6fa' }), -2.5, 2.6, -4.34, bedroom, { cast: false });
-moon.rotation.y = 0;
-// bed: frame + mattress + pillow + blanket
-add(tbox(1.6, 0.35, 2.2, 1), M2.woodDark, 0, 0.18, -1.2, bedroom);
-add(tbox(1.5, 0.18, 2.1, 1), M2.bedBlue, 0, 0.44, -1.2, bedroom);
-add(tbox(1.5, 0.12, 1.1, 1), M2.blanket, 0, 0.55, -0.75, bedroom, { cast: false });
-add(tbox(0.7, 0.14, 0.45, 1), M2.pillow, -0.35, 0.58, -2.0, bedroom, { cast: false });
-add(tbox(0.7, 0.14, 0.45, 1), M2.pillow, 0.35, 0.58, -2.0, bedroom, { cast: false });
-// nightstand + lamp + book stack + mug
-add(tbox(0.7, 0.55, 0.5, 1), M2.woodLight, -2.2, 0.28, -1.5, bedroom);
-add(new THREE.CylinderGeometry(0.05, 0.07, 0.5, 8), M2.pole, -2.2, 0.8, -1.5, bedroom, { cast: false });
-add(new THREE.ConeGeometry(0.22, 0.28, 10, 1, true), M2.lampGlow, -2.2, 1.15, -1.5, bedroom, { cast: false });
-add(new THREE.SphereGeometry(0.08, 8, 6), M2.lampGlow, -2.2, 1.02, -1.5, bedroom, { cast: false });
-add(tbox(0.4, 0.07, 0.3, 1), bookMats[1], -2.2, 0.59, -1.35, bedroom, { cast: false });
-add(tbox(0.35, 0.06, 0.28, 1), bookMats[3], -2.18, 0.65, -1.36, bedroom, { cast: false });
-add(new THREE.CylinderGeometry(0.08, 0.07, 0.14, 10), M2.sofaCushion, -1.95, 0.62, -1.6, bedroom, { cast: false });
-// bedroom wall clock (small, fades out in 'ignorevanish' — the clock goes quiet)
-const bedroomClock = new THREE.Group(); bedroomClock.position.set(2.2, 2.0, -4.4); bedroom.add(bedroomClock);
-add(new THREE.CylinderGeometry(0.35, 0.35, 0.06, 24), M2.woodDark, 0, 0, 0, bedroomClock, { cast: false }).rotation.x = Math.PI / 2;
-const bedroomClockFace = new THREE.Mesh(new THREE.CircleGeometry(0.34, 24), toon({ map: P.tex(clockFaceCanvas(true)) }));
-bedroomClockFace.position.set(0, 0, 0.04); bedroomClockFace.castShadow = true; bedroomClock.add(bedroomClockFace);
+  add(tbox(ww, wh, 0.06, 1), M2.woodDark, wx, wy, -4.34, living, { cast: false });
+add(tbox(0.06, 1.4, 0.05, 1), M2.woodDark, -2.8, 2.3, -4.33, living, { cast: false });
+add(tbox(1.6, 0.06, 0.05, 1), M2.woodDark, -2.8, 2.3, -4.33, living, { cast: false });
+add(new THREE.CircleGeometry(0.22, 20), toon({ color: '#f4f6fa' }), -2.5, 2.6, -4.34, living, { cast: false });
+// framed picture on the wall (sunset hills) + potted plant — breaks the flat dark wall
+{
+  const pc = document.createElement('canvas'); pc.width = 256; pc.height = 192;
+  const pg = pc.getContext('2d');
+  pg.fillStyle = '#ffbe8e'; pg.fillRect(0, 0, 256, 192);
+  pg.fillStyle = '#fff0c8'; pg.beginPath(); pg.arc(180, 60, 34, 0, Math.PI * 2); pg.fill();
+  pg.fillStyle = '#5d8a3a'; pg.beginPath(); pg.moveTo(0, 192); pg.lineTo(0, 130); pg.lineTo(128, 90); pg.lineTo(256, 140); pg.lineTo(256, 192); pg.fill();
+  pg.fillStyle = '#3a6a2a'; pg.beginPath(); pg.moveTo(0, 192); pg.lineTo(0, 160); pg.lineTo(90, 120); pg.lineTo(200, 165); pg.lineTo(256, 150); pg.lineTo(256, 192); pg.fill();
+  add(tbox(1.15, 0.9, 0.06, 1), M2.woodDark, 1.8, 2.6, -4.38, living, { cast: false });
+  const pic = new THREE.Mesh(new THREE.PlaneGeometry(1.0, 0.75), toon({ map: P.tex(pc) }));
+  pic.position.set(1.8, 2.6, -4.34); pic.castShadow = true; living.add(pic);
+}
+add(new THREE.CylinderGeometry(0.22, 0.17, 0.35, 10), M2.sofaRed, 2.8, 0.18, -3.0, living, { cast: false });
+{
+  const pl1 = add(new THREE.SphereGeometry(0.35, 10, 8), M2.berryLeaf, 2.8, 0.65, -3.0, living, { cast: false }); pl1.scale.y = 1.3;
+  const pl2 = add(new THREE.SphereGeometry(0.25, 10, 8), M2.berryLeaf, 2.6, 0.95, -3.0, living, { cast: false }); pl2.scale.y = 1.2;
+}
+// sofa: base + back + arms + two cushions + two pillows
+add(tbox(2.2, 0.35, 1.0, 1), M2.sofaRed, 0, 0.28, -1.2, living);
+add(tbox(2.2, 0.75, 0.25, 1), M2.sofaRed, 0, 0.65, -1.65, living);
+for (const s of [-1, 1]) add(tbox(0.25, 0.5, 1.0, 1), M2.sofaRed, s * 1.0, 0.45, -1.2, living, { cast: false });
+add(tbox(1.0, 0.14, 0.85, 1), M2.sofaCushion, -0.5, 0.52, -1.15, living, { cast: false });
+add(tbox(1.0, 0.14, 0.85, 1), M2.sofaCushion, 0.5, 0.52, -1.15, living, { cast: false });
+add(tbox(0.45, 0.4, 0.15, 1), M2.pillow, -0.8, 0.7, -1.5, living, { cast: false });
+add(tbox(0.45, 0.4, 0.15, 1), M2.pillow, 0.8, 0.7, -1.5, living, { cast: false });
+// side table + lamp + book stack + mug
+add(tbox(0.7, 0.55, 0.5, 1), M2.woodLight, -2.2, 0.28, -1.5, living);
+add(new THREE.CylinderGeometry(0.05, 0.07, 0.5, 8), M2.pole, -2.2, 0.8, -1.5, living, { cast: false });
+add(new THREE.ConeGeometry(0.22, 0.28, 10, 1, true), M2.lampGlow, -2.2, 1.15, -1.5, living, { cast: false });
+add(new THREE.SphereGeometry(0.08, 8, 6), M2.lampGlow, -2.2, 1.02, -1.5, living, { cast: false });
+// coffee table + mug + book
+add(tbox(1.2, 0.1, 0.6, 1), M2.woodLight, 1.2, 0.45, -0.2, living);
+for (const [lx, lz] of [[0.7, -0.45], [1.7, -0.45], [0.7, 0.05], [1.7, 0.05]])
+  add(tbox(0.08, 0.45, 0.08, 1), M2.woodDark, lx, 0.22, lz, living, { cast: false });
+add(new THREE.CylinderGeometry(0.08, 0.07, 0.14, 10), M2.sofaCushion, 1.0, 0.57, -0.2, living, { cast: false });
+add(tbox(0.35, 0.06, 0.28, 1), M2.boardCream, 1.5, 0.53, -0.25, living, { cast: false });
 // rug + slippers
-const bedRug = add(new THREE.PlaneGeometry(3.2, 2.2), M2.rugBlue, 0, 0.02, 0.8, bedroom, { cast: false }); bedRug.rotation.x = -Math.PI / 2;
-add(tbox(0.28, 0.08, 0.12, 1), M2.sofaRed, -0.9, 0.05, 0.2, bedroom, { cast: false });
-add(tbox(0.28, 0.08, 0.12, 1), M2.sofaRed, -0.55, 0.05, 0.25, bedroom, { cast: false });
-// HERO PROP — the phone: dark rounded slab + glowing feed screen (texture swapped per shot).
-// The screen faces +z (toward the camera); the hero sits behind it at z 0.5.
-const phoneProp = new THREE.Group(); phoneProp.position.set(0.35, 1.05, 0.85); phoneProp.rotation.x = -0.15; bedroom.add(phoneProp);
-add(tbox(0.42, 0.78, 0.05, 1), M2.phoneDark, 0, 0, 0, phoneProp);
-const feedTex = {
-  joke: P.tex(feedCanvas('A JOKE', 'joke')),
-  dance: P.tex(feedCanvas('A DANCE', 'dance')),
-  cat: P.tex(feedCanvas('A CAT', 'cat')),
-  ad: P.tex(feedCanvas('AN AD', 'ad')),
-};
-const phoneScreen = new THREE.Mesh(new THREE.PlaneGeometry(0.38, 0.48), new THREE.MeshBasicMaterial({ map: feedTex.joke }));
-phoneScreen.position.set(0, 0.06, 0.03); phoneProp.add(phoneScreen);
-add(new THREE.CircleGeometry(0.02, 10), M2.phoneDark, 0, -0.34, 0.03, phoneProp, { cast: false });
+const livingRug = add(new THREE.PlaneGeometry(3.2, 2.2), M2.rugBlue, 0, 0.02, 0.8, living, { cast: false }); livingRug.rotation.x = -Math.PI / 2;
+add(tbox(0.28, 0.08, 0.12, 1), M2.sofaRed, -0.9, 0.05, 0.2, living, { cast: false });
+add(tbox(0.28, 0.08, 0.12, 1), M2.sofaRed, -0.55, 0.05, 0.25, living, { cast: false });
+// HERO PROP — the phone: dark slab + glowing "GREAT JOB!" screen (faces +z, hero behind at z 0.5).
+// Small and off to the hero's side so it never covers his face or torso.
+const phoneProp = new THREE.Group(); phoneProp.position.set(0.55, 0.95, 0.7); phoneProp.rotation.x = -0.15; living.add(phoneProp);
+add(tbox(0.36, 0.66, 0.05, 1), M2.phoneDark, 0, 0, 0, phoneProp);
+const phoneScreen = new THREE.Mesh(new THREE.PlaneGeometry(0.32, 0.4), new THREE.MeshBasicMaterial({ map: P.tex(praiseCanvas()) }));
+phoneScreen.position.set(0, 0.05, 0.03); phoneProp.add(phoneScreen);
+add(new THREE.CircleGeometry(0.018, 10), M2.phoneDark, 0, -0.29, 0.03, phoneProp, { cast: false });
 
-// ---------- STUDY (45,0,0) — day ----------
-// local coords: desk (0,0.78,-0.8), chair (0,0,-0.1), wall clock (0,2.0,-4.4) + second hand,
-// day window (-2.8,2.3,-4.4), bookshelf (2.6,0,-3.6), open book "PAGE 1" (0,1.03,-1.5),
-// kitchen timer (0.6,0.9,-0.7, 'bursts' only), rug (0,0,0.8).
-const study = new THREE.Group(); study.position.set(45, 0, 0); world.add(study);
-const studyFloor = add(new THREE.PlaneGeometry(14, 12), M2.plankFloor, 0, 0.01, -2, study, { cast: false }); studyFloor.rotation.x = -Math.PI / 2;
-add(tbox(14, 7.0, 0.2, 2), M2.wallCream, 0, 3.5, -4.5, study, { cast: false });
-add(new THREE.PlaneGeometry(1.6, 1.4), M2.windowGlow, -2.8, 2.3, -4.36, study, { cast: false });
-for (const [wx, wy, ww, wh] of [[-2.8, 3.05, 1.8, 0.1], [-2.8, 1.55, 1.8, 0.1], [-3.65, 2.3, 0.1, 1.6], [-1.95, 2.3, 0.1, 1.6]])
-  add(tbox(ww, wh, 0.06, 1), M2.woodDark, wx, wy, -4.34, study, { cast: false });
-add(tbox(0.06, 1.4, 0.05, 1), M2.woodDark, -2.8, 2.3, -4.33, study, { cast: false });
-add(tbox(1.6, 0.06, 0.05, 1), M2.woodDark, -2.8, 2.3, -4.33, study, { cast: false });
-// study wall clock: bare dial + separate 3D hands (second hand ticks once a second)
-const studyClock = new THREE.Group(); studyClock.position.set(0, 2.0, -4.4); study.add(studyClock);
-add(new THREE.CylinderGeometry(0.55, 0.55, 0.08, 28), M2.woodDark, 0, 0, 0, studyClock, { cast: false }).rotation.x = Math.PI / 2;
-const studyClockFace = new THREE.Mesh(new THREE.CircleGeometry(0.54, 28), toon({ map: P.tex(clockFaceCanvas(false)) }));
-studyClockFace.position.set(0, 0, 0.05); studyClockFace.castShadow = true; studyClock.add(studyClockFace);
-const studyHourHand = add(tbox(0.05, 0.28, 0.02, 1), M2.phoneDark, 0, 0.14, 0.06, studyClock, { cast: false });
-const studyMinHand = add(tbox(0.04, 0.42, 0.02, 1), M2.phoneDark, 0.02, 0.2, 0.06, studyClock, { cast: false });
-const studySecHand = new THREE.Group(); studySecHand.position.set(0, 0, 0.07); studyClock.add(studySecHand);
-add(tbox(0.025, 0.48, 0.015, 1), M2.timerRed, 0, 0.2, 0, studySecHand, { cast: false });
-add(new THREE.SphereGeometry(0.04, 8, 6), M2.timerRed, 0, 0, 0.01, studyClock, { cast: false });
-// desk + papers + chair + pencil cup + mug
-add(tbox(2.2, 0.12, 1.0, 1), M2.woodLight, 0, 0.78, -0.8, study);
-for (const [lx, lz] of [[-1.0, -1.2], [1.0, -1.2], [-1.0, -0.4], [1.0, -0.4]])
-  add(tbox(0.1, 0.78, 0.1, 1), M2.woodDark, lx, 0.39, lz, study, { cast: false });
-add(tbox(0.5, 0.02, 0.35, 1), M2.boardCream, -0.5, 0.85, -0.8, study, { cast: false });
-add(tbox(0.4, 0.02, 0.3, 1), M2.boardCream, 0.45, 0.85, -0.7, study, { cast: false });
-chair(study, -1.2, -0.1, 0.15);
-add(new THREE.CylinderGeometry(0.09, 0.08, 0.16, 10), M2.timerRed, 0.85, 0.92, -1.05, study, { cast: false });
-add(new THREE.CylinderGeometry(0.08, 0.07, 0.14, 10), M2.sofaCushion, -0.9, 0.91, -1.0, study, { cast: false });
-// bookshelf with coloured books
-shelfUnit(study, 2.6, -3.6);
-// big open book with the "PAGE 1" page (desk, tilted up toward the camera)
-const studyBook = new THREE.Group(); studyBook.position.set(0, 1.03, -1.5); studyBook.rotation.x = 0.45; study.add(studyBook);
-add(tbox(1.5, 0.06, 0.62, 1), M2.woodDark, 0, -0.03, 0, studyBook, { cast: false });
-const pageL = new THREE.Mesh(new THREE.PlaneGeometry(0.72, 0.55), M2.boardCream);
-pageL.rotation.x = -Math.PI / 2; pageL.rotation.z = 0.06; pageL.position.set(-0.37, 0.02, 0); pageL.receiveShadow = true; studyBook.add(pageL);
-const pageR = new THREE.Mesh(new THREE.PlaneGeometry(0.72, 0.55), toon({ map: P.tex(bookPageCanvas()) }));
-pageR.rotation.x = -Math.PI / 2; pageR.rotation.z = -0.06; pageR.position.set(0.37, 0.02, 0); pageR.receiveShadow = true; studyBook.add(pageR);
-// kitchen timer ('bursts' only): red cylinder + white dial + bell
-const timerProp = new THREE.Group(); timerProp.position.set(0.6, 0.9, -0.7); study.add(timerProp);
-add(new THREE.CylinderGeometry(0.16, 0.16, 0.1, 20), M2.timerRed, 0, 0, 0, timerProp, { cast: false }).rotation.x = Math.PI / 2;
-const timerFace = new THREE.Mesh(new THREE.CircleGeometry(0.14, 20), toon({ map: P.tex(clockFaceCanvas(false)) }));
-timerFace.position.set(0, 0, 0.06); timerProp.add(timerFace);
-add(new THREE.SphereGeometry(0.05, 8, 6), M2.brass, 0, 0.2, 0, timerProp, { cast: false });
-const studyRug = add(new THREE.PlaneGeometry(3.2, 2.2), M2.rugRed, 0, 0.02, 0.8, study, { cast: false }); studyRug.rotation.x = -Math.PI / 2;
-
-// ---------- CLOCKWORK (-45,0,0) — night ----------
-// local coords: giant clock face (0,2.2,-3.5) r1.3, gears (-0.9,1.6,-3.2) / (0.9,1.5,-3.2) /
-// (0,0.9,-3.0), pendulum (0,0,-2.6) swings, brass floor, drifting feed cards ('nothingstuck').
-const clockwork = new THREE.Group(); clockwork.position.set(-45, 0, 0); world.add(clockwork);
-const cwFloor = add(new THREE.PlaneGeometry(14, 12), M2.labFloor, 0, 0.01, -2, clockwork, { cast: false }); cwFloor.rotation.x = -Math.PI / 2;
-add(tbox(14, 7.0, 0.2, 2), M2.wallDark, 0, 3.5, -4.5, clockwork, { cast: false });
-// brass pipes along the back wall + rivet dots
-for (const px of [-2.5, 2.5]) add(new THREE.CylinderGeometry(0.09, 0.09, 6.5, 8), M2.brass, px, 3.25, -4.35, clockwork, { cast: false });
-add(tbox(6.0, 0.18, 0.18, 1), M2.brass, 0, 4.6, -4.35, clockwork, { cast: false });
-// GIANT CLOCK — the clock inside the head (shrinks in 'collapses')
-const clockGroup = new THREE.Group(); clockGroup.position.set(0, 2.2, -3.5); clockwork.add(clockGroup);
-add(new THREE.CylinderGeometry(1.35, 1.35, 0.14, 36), M2.brass, 0, 0, 0, clockGroup, { cast: false }).rotation.x = Math.PI / 2;
-const giantFace = new THREE.Mesh(new THREE.CircleGeometry(1.3, 36), toon({ map: P.tex(clockFaceCanvas(true)) }));
-giantFace.position.set(0, 0, 0.08); giantFace.castShadow = true; clockGroup.add(giantFace);
-add(new THREE.TorusGeometry(1.32, 0.07, 8, 36), M2.woodDark, 0, 0, 0.08, clockGroup, { cast: false });
-// three brass gears in front of the giant clock
-const gearA = gear(clockwork, -1.3, 1.6, -3.2, 0.5);
-const gearB = gear(clockwork, 0.9, 1.5, -3.2, 0.4);
-const gearC = gear(clockwork, 0, 0.9, -3.0, 0.35);
-// pendulum: rod + bob, pivoting at the top (y 2.6), swings in front of the clock
-const pendulum = new THREE.Group(); pendulum.position.set(0, 2.6, -2.6); clockwork.add(pendulum);
-add(tbox(0.06, 1.9, 0.06, 1), M2.brass, 0, -0.95, 0, pendulum, { cast: false });
-add(new THREE.CylinderGeometry(0.28, 0.28, 0.08, 20), M2.brass, 0, -1.9, 0, pendulum, { cast: false }).rotation.x = Math.PI / 2;
-add(new THREE.SphereGeometry(0.08, 8, 6), M2.brass, 0, 0, 0, pendulum, { cast: false });
-// small gears + chains on the floor (detail props)
-gear(clockwork, -2.2, 0.15, -1.0, 0.22); gear(clockwork, 2.3, 0.15, -0.8, 0.18);
-add(new THREE.CylinderGeometry(0.03, 0.03, 2.2, 6), M2.gearIron, -2.8, 1.1, -4.3, clockwork, { cast: false });
-add(new THREE.CylinderGeometry(0.03, 0.03, 2.2, 6), M2.gearIron, 2.8, 1.1, -4.3, clockwork, { cast: false });
-// drifting feed cards ('nothingstuck' only): they fade and drift away
-const feedDrift = new THREE.Group(); feedDrift.position.set(0, 0, 0); clockwork.add(feedDrift);
-const driftCards = [];
-for (let i = 0; i < 3; i++) {
-  const tex = [feedTex.joke, feedTex.dance, feedTex.cat][i];
-  const m = new THREE.Mesh(new THREE.PlaneGeometry(0.5, 0.62), new THREE.MeshBasicMaterial({ map: tex, transparent: true, opacity: 0.9 }));
-  m.position.set(-0.9 + i * 0.9, 1.6 + (i % 2) * 0.4, -1.2 - i * 0.3);
-  m.rotation.z = (i - 1) * 0.15; feedDrift.add(m); driftCards.push(m);
+// ---------- SAVANNA (45,0,0) — day ----------
+// local coords: cave mouth (0,0,-3.0) with glowing eyes, berry bush (-1.2,0.6,-1.5),
+// acacia trees (+-3.5,0,-4.5), rocks, distant mountains, grass tufts.
+const savanna = new THREE.Group(); savanna.position.set(45, 0, 0); world.add(savanna);
+const savFloor = add(new THREE.PlaneGeometry(16, 14), M2.savannaGrass, 0, 0.01, -2, savanna, { cast: false }); savFloor.rotation.x = -Math.PI / 2;
+const savDirt = add(new THREE.PlaneGeometry(6, 8), M2.dryDirt, 0, 0.02, -1.5, savanna, { cast: false }); savDirt.rotation.x = -Math.PI / 2;
+// distant mountains (tan/brown cones — savanna, not grey tents)
+for (const [mx, mz, ms] of [[-8, -9, 3.2], [-3, -10, 4.0], [3, -9.5, 3.6], [8, -9, 3.0]]) {
+  const mtn = add(new THREE.ConeGeometry(ms, ms * 1.1, 7), M2.mtnTan, mx, ms * 0.5, mz, savanna, { cast: false });
+  mtn.scale.y = 1.0;
+}
+// acacia trees + bushes + rocks + grass tufts (trees close enough to show in WS shots)
+acacia(savanna, -1.9, -4.2, 1.0); acacia(savanna, 1.9, -4.2, 0.9); acacia(savanna, 3.2, -1.0, 0.7);
+bushAt(savanna, -4.5, -2, 1.0); bushAt(savanna, 5, -2.5, 1.1); bushAt(savanna, -3.5, 1.5, 0.9);
+for (const [rx, rz, rs] of [[-2.2, -3.8, 0.5], [2.4, -3.6, 0.4], [-4.2, 0.5, 0.35]]) {
+  const rock = add(new THREE.SphereGeometry(rs, 8, 6), M2.rockGrey, rx, rs * 0.5, rz, savanna, { cast: false }); rock.scale.y = 0.7;
+}
+{
+  const r = P.rng(61);
+  for (let i = 0; i < 10; i++) {
+    const x = -6 + r() * 12, z = -1 - r() * 5;
+    if (Math.abs(x) < 2.2 && z > -4) continue;
+    add(new THREE.ConeGeometry(0.09, 0.4, 5), M2.hedge, x, 0.2, z, savanna, { cast: false });
+  }
+}
+// CAVE MOUTH — angular rock pillars + lintel + a wide dark opening; glowing eyes inside (danger shots).
+const caveGroup = new THREE.Group(); caveGroup.position.set(0, 0, -3.0); savanna.add(caveGroup);
+for (const s of [-1, 1]) add(tbox(0.55, 2.3, 0.7, 1), M2.rockGrey, s * 1.0, 1.15, 0, caveGroup);
+add(tbox(2.6, 0.55, 0.7, 1), M2.rockGrey, 0, 2.4, 0, caveGroup);
+add(new THREE.PlaneGeometry(1.7, 2.1), M2.caveDark, 0, 1.05, -0.2, caveGroup, { cast: false });
+const caveEyes = new THREE.Group(); caveEyes.position.set(0, 1.35, 0.0); caveGroup.add(caveEyes);
+for (const s of [-1, 1]) add(new THREE.SphereGeometry(0.09, 8, 6), M2.eyeGlow, s * 0.3, 0, 0.02, caveEyes, { cast: false });
+caveEyes.visible = false;
+// HERO PROP — berry bush: leafy cluster + red berries (kept small: a CU frame is only ~1.3 m wide).
+const berryBush = new THREE.Group(); berryBush.position.set(-1.2, 0, -1.5); berryBush.scale.setScalar(0.6); savanna.add(berryBush);
+{
+  const b1 = add(new THREE.SphereGeometry(0.55, 10, 8), M2.berryLeaf, 0, 0.55, 0, berryBush, { cast: false }); b1.scale.y = 0.85;
+  const b2 = add(new THREE.SphereGeometry(0.4, 10, 8), M2.berryLeaf, 0.35, 0.75, 0.15, berryBush, { cast: false }); b2.scale.y = 0.85;
+  const b3 = add(new THREE.SphereGeometry(0.35, 10, 8), M2.berryLeaf, -0.35, 0.7, -0.1, berryBush, { cast: false }); b3.scale.y = 0.85;
+  const r = P.rng(16);
+  for (let i = 0; i < 9; i++) {
+    const a = r() * Math.PI * 2, rr = 0.3 + r() * 0.35;
+    add(new THREE.SphereGeometry(0.07, 8, 6), M2.berryRed, Math.cos(a) * rr, 0.55 + r() * 0.5, Math.sin(a) * rr * 0.6, berryBush, { cast: false });
+  }
 }
 
-// ---------- PARK (90,0,0) — golden -> sunset ----------
-// local coords: bench (-2,0,-1.5), path (0,0,-2), trees (+-4,0,-5), landmark map easel (0,0,-2.2).
-const park = new THREE.Group(); park.position.set(90, 0, 0); world.add(park);
+// ---------- BRAIN (90,0,0) — night-blue ----------
+// local coords: giant brain cluster (0,2.4,-3.5), amygdala almond (0.9,1.7,-2.2) + bell,
+// hippocampus tube (-0.9,1.6,-2.2), ink table (-0.9,0,-1.0), glue table (0.9,0,-1.0).
+const brain = new THREE.Group(); brain.position.set(90, 0, 0); world.add(brain);
+const brainFloor = add(new THREE.PlaneGeometry(14, 12), M2.brainFloor, 0, 0.01, -2, brain, { cast: false }); brainFloor.rotation.x = -Math.PI / 2;
+add(tbox(14, 7.0, 0.2, 2), M2.brainWall, 0, 3.5, -4.5, brain, { cast: false });
+// GIANT BRAIN — a cluster of pink lumps with squiggle tubes on top (kept compact so it
+// does not loom over the hero in MS shots).
+const brainGroup = new THREE.Group(); brainGroup.position.set(0, 2.7, -3.8); brainGroup.scale.setScalar(0.72); brain.add(brainGroup);
+{
+  const lumps = [[0, 0, 0, 1.1], [-0.9, -0.2, 0.1, 0.8], [0.9, -0.15, 0.1, 0.8], [0, 0.7, 0, 0.85], [-0.5, 0.5, -0.3, 0.6], [0.5, 0.45, -0.3, 0.6]];
+  lumps.forEach(([lx, ly, lz, lr], i) => {
+    const lump = add(new THREE.SphereGeometry(lr, 14, 12), i % 2 ? M2.brainPink2 : M2.brainPink, lx, ly, lz, brainGroup, { cast: false });
+    lump.scale.y = 0.85;
+  });
+  for (let i = 0; i < 3; i++) {
+    const sq = add(new THREE.TorusGeometry(0.5, 0.09, 8, 16, Math.PI * 1.3), M2.brainPink2, -0.7 + i * 0.7, 0.95, 0.3, brainGroup, { cast: false });
+    sq.rotation.set(0.4, 0.3 * i, 0.6 * i);
+  }
+}
+// AMYGDALA — glowing amber almond on a small pedestal, with a brass bell on top.
+const amygdalaGroup = new THREE.Group(); amygdalaGroup.position.set(0.55, 1.7, -2.2); brain.add(amygdalaGroup);
+add(new THREE.CylinderGeometry(0.16, 0.22, 0.5, 10), M2.woodDark, 0, -0.85, 0, amygdalaGroup, { cast: false });
+const almond = add(new THREE.SphereGeometry(0.28, 14, 12), M2.almond, 0, 0, 0, amygdalaGroup);
+almond.scale.set(1, 0.62, 0.45); almond.rotation.z = 0.5;
+const almondGlow = add(new THREE.SphereGeometry(0.34, 14, 12), M2.almondGlow, 0, 0, -0.02, amygdalaGroup, { cast: false });
+almondGlow.scale.set(1, 0.62, 0.3); almondGlow.material.transparent = true; almondGlow.material.opacity = 0.25;
+const bellGroup = new THREE.Group(); bellGroup.position.set(0, 0.28, 0); amygdalaGroup.add(bellGroup);
+add(new THREE.ConeGeometry(0.10, 0.12, 12, 1, true), M2.brass, 0, 0.04, 0, bellGroup, { cast: false });
+add(new THREE.SphereGeometry(0.05, 8, 6), M2.brass, 0, -0.04, 0, bellGroup, { cast: false });
+add(new THREE.SphereGeometry(0.02, 6, 4), M2.brass, 0, 0.15, 0, bellGroup, { cast: false });
+// HIPPOCAMPUS — a pink curved tube (a seahorse-shaped memory centre).
+const hippocampus = add(new THREE.TorusGeometry(0.35, 0.13, 10, 18, Math.PI * 1.25), M2.hippocPink, -0.9, 1.6, -2.2, brain, { cast: false });
+hippocampus.rotation.set(0.2, 0.3, 2.2);
+// side tables with the ink bottle and the glue bottle
+const inkTable = new THREE.Group(); inkTable.position.set(-0.9, 0, -1.0); brain.add(inkTable);
+add(tbox(0.7, 0.08, 0.5, 1), M2.woodDark, 0, 0.78, 0, inkTable);
+for (const [lx, lz] of [[-0.3, -0.2], [0.3, -0.2], [-0.3, 0.2], [0.3, 0.2]])
+  add(tbox(0.06, 0.78, 0.06, 1), M2.woodDark, lx, 0.39, lz, inkTable, { cast: false });
+const inkBottle = new THREE.Group(); inkBottle.position.set(0, 0.95, 0); inkTable.add(inkBottle);
+add(new THREE.CylinderGeometry(0.11, 0.12, 0.22, 12), M2.inkBlue, 0, 0.05, 0, inkBottle, { cast: false });
+add(new THREE.CylinderGeometry(0.04, 0.05, 0.08, 8), M2.inkBlue, 0, 0.2, 0, inkBottle, { cast: false });
+const inkLabel = new THREE.Mesh(new THREE.PlaneGeometry(0.2, 0.1), toon({ map: P.tex(labelCanvas('INK', '#f7f1de', '#2b2b6a')) }));
+inkLabel.position.set(0, 0.05, 0.13); inkBottle.add(inkLabel);
+// quill: white feather (thin tilted box + tip) lying on the table
+const quill = add(tbox(0.05, 0.4, 0.02, 1), M2.quillWhite, 0.25, 0.86, 0.05, inkTable, { cast: false });
+quill.rotation.z = 0.9; quill.rotation.y = 0.4;
+const glueTable = new THREE.Group(); glueTable.position.set(0.9, 0, -1.0); brain.add(glueTable);
+add(tbox(0.7, 0.08, 0.5, 1), M2.woodDark, 0, 0.78, 0, glueTable);
+for (const [lx, lz] of [[-0.3, -0.2], [0.3, -0.2], [-0.3, 0.2], [0.3, 0.2]])
+  add(tbox(0.06, 0.78, 0.06, 1), M2.woodDark, lx, 0.39, lz, glueTable, { cast: false });
+const glueBottle = new THREE.Group(); glueBottle.position.set(0, 0.98, 0); glueTable.add(glueBottle);
+add(new THREE.CylinderGeometry(0.12, 0.13, 0.3, 12), M2.glueWhite, 0, 0.1, 0, glueBottle, { cast: false });
+add(new THREE.CylinderGeometry(0.05, 0.07, 0.1, 8), M2.glueOrange, 0, 0.3, 0, glueBottle, { cast: false });
+const glueLabel = new THREE.Mesh(new THREE.PlaneGeometry(0.2, 0.1), toon({ map: P.tex(labelCanvas('GLUE', '#f2c230', '#2b2b33')) }));
+glueLabel.position.set(0, 0.1, 0.14); glueBottle.add(glueLabel);
+// sticky glue strands (visible in glue-a / glue-b, grow with the squeeze)
+const glueStrands = new THREE.Group(); glueStrands.position.set(0, 0.82, 0.1); glueTable.add(glueStrands);
+for (let i = 0; i < 3; i++) {
+  const s = add(new THREE.CylinderGeometry(0.015, 0.02, 0.3, 6), M2.glueWhite, -0.08 + i * 0.08, -0.1, 0, glueStrands, { cast: false });
+  s.rotation.z = (i - 1) * 0.15;
+}
+glueStrands.visible = false;
+
+// ---------- STADIUM (-45,0,0) — golden ----------
+// local coords: scoreboard (0,2.2,-3.5), stands (0,0,-5.5), field, floodlights (+-4,0,-4).
+const stadium = new THREE.Group(); stadium.position.set(-45, 0, 0); world.add(stadium);
+const field = add(new THREE.PlaneGeometry(20, 14), M2.fieldGreen, 0, 0.01, -2, stadium, { cast: false }); field.rotation.x = -Math.PI / 2;
+const diamond = add(new THREE.CircleGeometry(2.2, 24), M2.dirt, 0, 0.02, -1.5, stadium, { cast: false }); diamond.rotation.x = -Math.PI / 2;
+add(new THREE.CircleGeometry(0.5, 16), M2.dirt, 0, 0.03, -1.5, stadium, { cast: false }).rotation.x = -Math.PI / 2;
+// tiered stands behind the field + a crowd of coloured dots
+for (let t = 0; t < 3; t++) {
+  add(tbox(12, 0.9, 1.2, 1), t % 2 ? M2.standGrey2 : M2.standGrey, 0, 0.45 + t * 0.9, -5.5 - t * 1.1, stadium, { cast: false });
+}
+{
+  const r = P.rng(24), mats = [M2.crowdRed, M2.crowdBlue, M2.crowdYellow, M2.crowdWhite];
+  for (let t = 0; t < 3; t++) for (let i = 0; i < 22; i++) {
+    const x = -5.5 + (i % 11) * 1.1 + (t % 2) * 0.5;
+    add(new THREE.SphereGeometry(0.16, 6, 5), mats[(i + t * 3) % 4], x, 1.0 + t * 0.9, -5.5 - t * 1.1, stadium, { cast: false });
+  }
+}
+// HERO PROP — the scoreboard: dark green board with the 2004 result.
+const scoreboard = new THREE.Group(); scoreboard.position.set(0, 2.2, -3.5); stadium.add(scoreboard);
+add(tbox(2.6, 1.9, 0.12, 1), M2.woodDark, 0, 0, 0, scoreboard, { cast: false });
+const scoreFace = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 1.8), toon({ map: P.tex(scoreboardCanvas()) }));
+scoreFace.position.set(0, 0, 0.07); scoreFace.castShadow = true; scoreboard.add(scoreFace);
+for (const s of [-1, 1]) add(tbox(0.12, 2.2, 0.12, 1), M2.pole, s * 1.1, -1.9, 0, scoreboard, { cast: false });
+// floodlight poles
+for (const s of [-1, 1]) {
+  add(new THREE.CylinderGeometry(0.09, 0.12, 5.5, 8), M2.pole, s * 4, 2.75, -4, stadium, { cast: false });
+  add(tbox(0.9, 0.5, 0.15, 1), M2.lampGlow, s * 4, 5.6, -4, stadium, { cast: false });
+}
+
+// ---------- PARK (135,0,0) — golden -> sunset ----------
+// local coords: bench (-2,0,-1.5), path (0,0,-2), trees (+-4,0,-5), notebook easel (0,0,-1.5),
+// ice cream cone on the bench (0.4,0.9,-1.3).
+const park = new THREE.Group(); park.position.set(135, 0, 0); world.add(park);
 const parkGrass = add(new THREE.PlaneGeometry(20, 14), M2.fieldGreen, 0, 0.01, -2, park, { cast: false }); parkGrass.rotation.x = -Math.PI / 2;
 const parkPath = add(new THREE.PlaneGeometry(2.2, 10), M2.dirt, 0, 0.02, -2, park, { cast: false }); parkPath.rotation.x = -Math.PI / 2;
 // park bench: seat + back + legs
@@ -476,12 +500,20 @@ bushAt(park, -5, -2, 1.0); bushAt(park, 5, -2.5, 1.1); bushAt(park, -3.5, 1.5, 0
     add(new THREE.CylinderGeometry(0.02, 0.02, 0.35, 4), M2.hedge, x, 0.17, z, park, { cast: false });
   }
 }
-// HERO PROP — landmark map on an easel (blank in 'landmark', landmarks appear in 'fix')
-const mapEasel = easel(park, 0, -2.2, 1.6, 2.0, 1.7);
-const mapTexBlank = P.tex(mapCanvas(false));
-const mapTexMarks = P.tex(mapCanvas(true));
-const mapBoard = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 1.9), toon({ map: mapTexBlank }));
-mapBoard.position.set(0, 1.7, 0.07); mapBoard.castShadow = true; mapBoard.receiveShadow = true; mapEasel.add(mapBoard);
+// HERO PROP — notebook "3 GOOD THINGS" on a small easel (checks appear one by one).
+const notebookEasel = new THREE.Group(); notebookEasel.position.set(0, 0, -1.5); park.add(notebookEasel);
+add(tbox(0.9, 1.15, 0.06, 1), M2.woodDark, 0, 1.05, -0.06, notebookEasel, { cast: false });
+for (const s of [-1, 1]) { const leg = add(tbox(0.08, 0.7, 0.08, 1), M2.woodDark, s * 0.3, 0.35, 0.1, notebookEasel, { cast: false }); leg.rotation.x = 0.12; }
+const notebookTex = [0, 1, 2, 3].map((n) => P.tex(notebookCanvas(n)));
+const notebookBoard = new THREE.Mesh(new THREE.PlaneGeometry(0.8, 1.0), toon({ map: notebookTex[0] }));
+notebookBoard.position.set(0, 1.05, 0.0); notebookBoard.castShadow = true; notebookBoard.receiveShadow = true; notebookEasel.add(notebookBoard);
+notebookEasel.visible = false;
+// ice cream cone on the bench (summer shots only)
+const iceCream = new THREE.Group(); iceCream.position.set(-1.6, 0.62, -1.3); park.add(iceCream);
+add(new THREE.ConeGeometry(0.09, 0.22, 10), M2.coneTan, 0, 0, 0, iceCream, { cast: false }).rotation.x = Math.PI;
+add(new THREE.SphereGeometry(0.1, 10, 8), M2.icePink, 0, 0.16, 0, iceCream, { cast: false });
+add(new THREE.SphereGeometry(0.03, 6, 5), M2.berryRed, 0, 0.26, 0, iceCream, { cast: false });
+iceCream.visible = false;
 
 const clouds = [];
 { const r = P.rng(90);
@@ -492,6 +524,7 @@ const clouds = [];
     const a = r() * Math.PI * 2, d = 650 + r() * 250; m.position.set(Math.cos(a) * d, 120 + r() * 160, Math.sin(a) * d); m.scale.setScalar(160 + r() * 140);
     m.userData.ndSkip = true; m.renderOrder = -1; scene.add(m); clouds.push(m);
   } }
+
 
 // ---------- cards ----------
 
@@ -602,44 +635,35 @@ const ramp01 = (f, a, b) => clamp01((f - a) / (b - a));
 const smooth01 = (t) => { t = clamp01(t); return t * t * t * (t * (t * 6 - 15) + 10); };
 function worldState(S, f) {
   const W_ = worldAt(f);
-  // ---- gears: spin slowly normally, FAST in 'brainbusy', slow in 'nothingleft',
-  // frozen from 'clockquiet' on (the clock goes quiet)
-  let gearAngle;
-  if (S.id === 'brainbusy') gearAngle = f * 0.12;
-  else if (S.id === 'nothingleft') gearAngle = 1193 * 0.03 + (f - 1193) * 0.008;
-  else if (['clockquiet', 'collapses', 'nevercounted', 'nothingstuck'].includes(S.id)) gearAngle = 1270 * 0.03;
-  else gearAngle = f * 0.03;
-  gearA.rotation.z = gearAngle; gearB.rotation.z = -gearAngle * 1.25; gearC.rotation.z = gearAngle * 1.6;
-  // ---- pendulum: swings until 'clockquiet', then eases to still over f1270-1300
-  const swingAmp = ['clockquiet', 'collapses', 'nevercounted', 'nothingstuck'].includes(S.id)
-    ? Math.max(0, 1 - (f - 1270) / 30) * 0.35 : 0.35;
-  pendulum.rotation.z = Math.sin(f * 0.12) * swingAmp;
-  // ---- giant clock shrinks in 'collapses' (1 -> 0.45) and stays small after
-  const shrink = S.id === 'collapses' ? 1 - 0.55 * smooth01(ramp01(f, 1324, 1386))
-    : (['nevercounted', 'nothingstuck'].includes(S.id) ? 0.45 : 1);
-  clockGroup.scale.setScalar(shrink);
-  // ---- bedroom wall clock fades out in 'ignorevanish' once the hours vanish (f >= 730)
-  bedroomClock.visible = !(S.id === 'ignorevanish' && f >= 730);
-  // ---- phone feed screen: JOKE / DANCE / CAT / AD by frame; fast cycle while swiping
-  let feed = 'joke';
-  if (S.id === 'jokedance') feed = f < 843 ? 'joke' : 'dance';
-  else if (S.id === 'catad') feed = f < 907 ? 'cat' : 'ad';
-  else if (['grabs', 'choosingswipe', 'dozens'].includes(S.id)) feed = ['joke', 'dance', 'cat', 'ad'][Math.floor(f / 12) % 4];
-  phoneScreen.material.map = feedTex[feed]; phoneScreen.material.needsUpdate = true;
-  phoneProp.visible = ['hook', 'ignorevanish', 'openphone', 'jokedance', 'catad', 'grabs', 'choosingswipe', 'dozens'].includes(S.id);
-  // ---- study second hand: one tick per second (discrete steps)
-  studySecHand.rotation.z = -Math.floor(f / 30) * (Math.PI * 2 / 60);
-  // ---- kitchen timer: 'bursts' only
-  timerProp.visible = (S.id === 'bursts');
-  // ---- landmark map: blank until the fix lands (f >= 2250), then red X marks appear
-  mapBoard.material.map = f >= 2250 ? mapTexMarks : mapTexBlank;
-  mapBoard.material.needsUpdate = true;
-  // ---- drifting feed cards: 'nothingstuck' only, fading and drifting away
-  feedDrift.visible = (S.id === 'nothingstuck');
-  if (feedDrift.visible) {
-    const u = ramp01(f, 2022, 2075);
-    driftCards.forEach((m, i) => { m.position.y = 1.6 + (i % 2) * 0.4 + u * 0.5; m.material.opacity = 0.9 * (1 - u * 0.8); m.rotation.z = (i - 1) * 0.15 + u * 0.4; });
+  const clamp01 = (x) => Math.max(0, Math.min(1, x));
+  const ramp01 = (f, a, b) => clamp01((f - a) / (b - a));
+  // ---- amygdala: gentle pulse always; stronger + bell rings in the alarm shots
+  const ringing = ['amygdala-a', 'amygdala-b'].includes(S.id) || (S.id === 'hurts' && f >= 1115) || S.id === 'careful';
+  const pulse = 1 + (ringing ? 0.10 : 0.05) * Math.sin(f * 0.25);
+  amygdalaGroup.scale.setScalar(pulse);
+  bellGroup.rotation.z = ringing ? Math.sin(f * 0.8) * 0.35 : 0;
+  almondGlow.material.opacity = ringing ? 0.35 + 0.15 * Math.sin(f * 0.4) : 0.25;
+  // ---- cave eyes: glow in the danger shots, brighter in the fear close-up
+  caveEyes.visible = ['danger-a', 'danger-b'].includes(S.id);
+  if (caveEyes.visible) caveEyes.scale.setScalar(S.id === 'danger-b' ? 1.4 : 1.0);
+  // ---- glue: bottle squeezes in 'glue-a', strands appear in 'glue-a'/'glue-b'
+  glueStrands.visible = ['glue-a', 'glue-b'].includes(S.id);
+  if (S.id === 'glue-a') {
+    const sq = Math.sin(ramp01(f, 1380, 1400) * Math.PI);
+    glueBottle.scale.set(1 + sq * 0.08, 1 - sq * 0.12, 1 + sq * 0.08);
+    glueStrands.scale.y = 0.4 + ramp01(f, 1380, 1425) * 0.6;
+  } else glueBottle.scale.set(1, 1, 1);
+  // ---- notebook: checks appear one by one as the three good things are named
+  notebookEasel.visible = (S.id === 'pause-three');
+  if (notebookEasel.visible) {
+    const n = f < 2425 ? 0 : f < 2435 ? 1 : f < 2445 ? 2 : 3;
+    notebookBoard.material.map = notebookTex[n];
+    notebookBoard.material.needsUpdate = true;
   }
+  // ---- phone: only the hook shot (the critic shot is about the one voice)
+  phoneProp.visible = (S.id === 'hook-ten');
+  // ---- ice cream: summer shots only
+  iceCream.visible = ['summer-a', 'summer-b'].includes(S.id);
 }
 
 function drawActors(list, cam) {
