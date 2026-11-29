@@ -609,6 +609,24 @@ export const fxBook = (p) => {
   p.poly([[140, 700], [460, 700], [460, 780], [140, 780]], "#f7f1de", 6);
   g.restore();
 };
+/** book cover: "INSINUATION ANXIETY" on a dark red cover (auto-fit like fxBig). */
+export const fxAnxiety = (p) => {
+  const g = p.g; g.save();
+  p.poly([[90, 180], [510, 180], [510, 820], [90, 820]], "#7a2a2a", 12);
+  p.poly([[90, 180], [510, 180], [510, 820], [90, 820]], null, 8);
+  g.textAlign = "center"; g.textBaseline = "middle"; g.lineJoin = "round"; g.strokeStyle = "#f7f1de";
+  const fit = (text, maxSize, y, col) => {
+    let fs = maxSize;
+    g.font = `900 ${fs}px Arial Black, Arial`;
+    while (fs > 20 && g.measureText(text).width > 380) { fs -= 4; g.font = `900 ${fs}px Arial Black, Arial`; }
+    g.lineWidth = Math.max(6, fs / 10);
+    g.strokeText(text, 300, y); g.fillStyle = col; g.fillText(text, 300, y);
+  };
+  fit("INSINUATION", 72, 420, "#ffffff");
+  fit("ANXIETY", 72, 560, "#fcd116");
+  p.poly([[140, 700], [460, 700], [460, 780], [140, 780]], "#f7f1de", 6);
+  g.restore();
+};
 /** cinema marquee: "HOLLYWOOD" in lights + "FILMS • SONGS • INTERNET". */
 export const fxMarquee = (p) => {
   const g = p.g; g.save();
