@@ -88,174 +88,222 @@ scene.add(sun); scene.add(sun.target);
 scene.fog = new THREE.Fog('#ffffff', 40, 600);
 
 // ---------- world ----------
-// Five sets, one world. LIVING (0,0,0) — night: sofa, coffee table, lamp, moon window,
-//   rug, phone prop with a glowing "GREAT JOB!" screen.
-// SAVANNA (45,0,0) — day: dry grass, acacia trees, rocks, a dark cave mouth with glowing
-//   eyes, a berry bush with red berries.
-// BRAIN (90,0,0) — night-blue: the inside of the head — a giant pink brain cluster, a
-//   glowing amber amygdala almond with a brass bell, a pink hippocampus tube, an ink
-//   bottle + quill and a glue bottle on side tables.
-// STADIUM (-45,0,0) — golden: green field, dirt diamond, tiered stands with a crowd,
-//   a big scoreboard reading "FINAL / RED SOX 4 / YANKEES 3", floodlights.
-// PARK (135,0,0) — golden -> sunset: bench, path, trees, bushes, flowers, a notebook
-//   prop ("3 GOOD THINGS") on an easel, an ice cream cone on the bench.
-// FACTS the pictures must get right: the brain weights bad news more heavily than good
-// (negativity bias); the amygdala is a small almond-shaped alarm that tells the
-// hippocampus to write bad moments down in ink, not pencil; stress hormones act like
-// glue; in Kensinger & Schacter 2006, fans of the LOSING team remembered more detail
-// than fans of the winners; the payoff is a guard dog barking at shadows — pause, name
-// three good things, let the guard dog rest.
+// Four sets, one world. LIVING (0,0,0) — night: sofa, coffee table, lamp, moon window,
+//   rug, phone prop (swappable screens: 100% / 60% / notifications / settings),
+//   phone resting on a tiny pillow on the coffee table (charger cable), living battery
+//   bar + brightness bar + three app icons for the turn-off shot.
+// PHONE (90,0,0) — night-blue: a GIANT glowing phone, three app-icon cards with open
+//   eyes (SOCIAL / MAIL / MAPS), a brightness bar, a big battery tank with a gauge
+//   ("500 CHARGES" -> "80%"), a small tank beside it, a pocket phone with little gears.
+// TOWER (-45,0,0) — golden: a hill with a tall cell tower mast + dish + blinking light,
+//   dirt path, grass tufts, distant hills, a draining battery bar.
+// PARK (135,0,0) — golden: bench, path, trees, bushes, flowers, a big low sun disc,
+//   heat-wave cards, a steaming park phone.
+// FACTS the pictures must get right: the screen is the biggest power thief and full
+// brightness drinks the most; background apps drain even when the phone is idle; a weak
+// signal makes the phone shout louder; heat drains faster and ages the battery; after
+// ~500 full charges a lithium battery holds only ~80%; notifications wake the screen;
+// the payoff is that the phone is not broken — its tank got smaller, it is tired.
 const DECK = 0;
 const world = new THREE.Group(); scene.add(world);
 // shared ground: one big grass plane under every set (each set adds its own floor on top)
 const ground = add(new THREE.PlaneGeometry(400, 260), texM(P.plaster(8), 30, 20, '#7a9a5a'), 0, -0.02, 0, world, { cast: false }); ground.rotation.x = -Math.PI / 2;
 
-// extra materials for the #16 sets
+// extra materials for the #17 sets
 const M2 = {
   pole: toon({ color: '#6a6a6a' }),
   fieldGreen: texM(P.grass(6), 10, 10, '#7aa64c'),
-  savannaGrass: texM(P.grass(6), 10, 10, '#b8a44a'),
+  towerGrass: texM(P.grass(6), 10, 10, '#b8a44a'),
   dryDirt: texM(P.dirt(7), 6, 6, '#c09a5a'),
   plankFloor: texM(P.planks(1), 2, 2),
   boardCream: texM(P.plaster(8), 1, 1, '#e8dcb8'),
-  boardDark: texM(P.plaster(8), 1, 1, '#4a4468'),
   woodDark: toon({ color: '#7a5434' }),
   woodLight: toon({ color: '#a8763e' }),
   bush: texM(P.grass(28), 2, 2),
-  acaciaTop: texM(P.grass(6), 4, 4, '#5d8a3a'),
   palmTrunk: texM(P.texFlat('#6a4a32', 29), 1, 1),
   stone: texM(P.stone(4, 40, 14, 72), 1, 1, '#d8c9a6'),
-  mtnTan: texM(P.stone(4, 36, 20, 62), 1, 1, '#b08a5a'),
   rockGrey: texM(P.stone(4, 30, 8, 40), 1, 1, '#6a5a48'),
   lampGlow: toon({ color: '#ffe2a8' }),
   flowerRed: toon({ color: '#c0302c' }),
   flowerYellow: toon({ color: '#f2c230' }),
   hedge: texM(P.grass(6), 4, 4, '#4a7a3a'),
   dirt: texM(P.dirt(7), 6, 6),
-  wallCream: texM(P.plaster(8), 3, 2, '#d8cbb0'),
   wallDark: texM(P.plaster(8), 3, 2, '#3a3450'),
   brainWall: texM(P.plaster(8), 3, 2, '#2e2448'),
   sofaRed: texM(P.plaster(8), 2, 2, '#a85a4a'),
   sofaCushion: texM(P.plaster(8), 2, 2, '#c0785a'),
-  labWhite: texM(P.plaster(8), 1, 1, '#e8e8ea'),
-  labFloor: texM(P.cobble(12), 4, 4, '#8a8a9a'),
-  brainFloor: texM(P.cobble(12), 4, 4, '#4a3a5a'),
-  brainPink: texM(P.mottle(P.texFlat('#f2a8b8'), 41, 1.4), 1, 1),
-  brainPink2: texM(P.mottle(P.texFlat('#e89a9a'), 42, 1.4), 1, 1),
-  hippocPink: texM(P.mottle(P.texFlat('#f2a8b8'), 43, 1.3), 1, 1),
-  windowGlow: texM(P.mottle(P.texFlat('#a8d0e8'), 31, 1.2), 1, 1),
-  moonGlow: texM(P.mottle(P.texFlat('#d8d8f0'), 31, 1.2), 1, 1),
-  rugRed: texM(P.mottle(P.texFlat('#a85a4a'), 32, 1.3), 2, 2),
+  phoneFloor: texM(P.cobble(12), 4, 4, '#3a3450'),
+  moonGlow: texM(P.mottle(P.texFlat('#a8d0e8'), 31, 1.2), 1, 1),
   rugBlue: texM(P.mottle(P.texFlat('#4a6a8a'), 33, 1.3), 2, 2),
-  bedBlue: texM(P.plaster(8), 2, 2, '#4a5a8a'),
   pillow: texM(P.plaster(8), 1, 1, '#f7f1de'),
   phoneDark: toon({ color: '#1e1e28' }),
-  screenGlow: toon({ color: '#bfe8ff' }),
-  brass: toon({ color: '#b08a4a' }),
-  almond: toon({ color: '#d9a845' }),
-  almondGlow: new THREE.MeshBasicMaterial({ color: '#ffd94a' }),
-  eyeGlow: new THREE.MeshBasicMaterial({ color: '#ffe94a' }),
-  caveDark: toon({ color: '#1a1218' }),
-  berryRed: toon({ color: '#c0302c' }),
   berryLeaf: texM(P.grass(28), 2, 2, '#3a6a2a'),
-  inkBlue: toon({ color: '#2b2b6a' }),
-  glueWhite: toon({ color: '#f2f2f2' }),
-  glueOrange: toon({ color: '#d97a2a' }),
-  scoreGreen: texM(P.plaster(8), 1, 1, '#1e4a2e'),
-  standGrey: texM(P.plaster(8), 2, 2, '#8a8a9a'),
-  standGrey2: texM(P.plaster(8), 2, 2, '#6a6a7a'),
-  crowdRed: toon({ color: '#b8322f' }),
-  crowdBlue: toon({ color: '#2e4a7a' }),
-  crowdYellow: toon({ color: '#d9a441' }),
-  crowdWhite: toon({ color: '#f2f2f2' }),
-  coneTan: toon({ color: '#d9a441' }),
-  icePink: toon({ color: '#f2a8c8' }),
-  notebookBlue: texM(P.plaster(8), 1, 1, '#f7f1de'),
-  quillWhite: toon({ color: '#f7f1de' }),
+  berryRed: toon({ color: '#c0302c' }),
+  tankGlass: texM(P.mottle(P.texFlat('#6a9ab8'), 44, 1.3), 1, 1),
+  tankMetal: toon({ color: '#8a8a9a' }),
+  towerSteel: toon({ color: '#7a7a8a' }),
+  dishGrey: toon({ color: '#b8b8c8' }),
+  hillGold: texM(P.texFlat('#b8a44a', 23), 2, 2),
+  hillFar: texM(P.texFlat('#a88a4a', 24), 2, 2),
+  gearGrey: toon({ color: '#6a6a7a' }),
+  cableBlack: toon({ color: '#22222a' }),
+  barFrame: toon({ color: '#2b2b33' }),
+  brightFill: new THREE.MeshBasicMaterial({ color: '#f2c230' }),
+  battFill: new THREE.MeshBasicMaterial({ color: '#4a9a3a' }),
+  sunMat: new THREE.MeshBasicMaterial({ color: '#fff0c8', fog: false }),
+  towerLightMat: new THREE.MeshBasicMaterial({ color: '#ff5040' }),
+  screenGlow: new THREE.MeshBasicMaterial({ color: '#bfe8ff' }),
 };
 
-// phone praise screen: dark card, a big smiling face + stars, and "GREAT JOB!".
-function praiseCanvas() {
+// phone screen: one canvas per state — "100%", "60%", sleepy "Zzz", notifications, settings.
+function phoneScreenCanvas(kind) {
   const c = document.createElement('canvas'); c.width = 512; c.height = 640;
   const g = c.getContext('2d');
-  g.fillStyle = '#14141e'; g.fillRect(0, 0, 512, 640);
-  g.fillStyle = '#2b2b3a'; g.fillRect(24, 24, 464, 420);
-  // smiling face: round head + two happy eyes + big open smile
-  g.fillStyle = '#fcd116';
-  g.beginPath(); g.arc(256, 230, 105, 0, Math.PI * 2); g.fill();
-  g.strokeStyle = '#2b2b33'; g.lineWidth = 8;
-  g.beginPath(); g.arc(256, 230, 105, 0, Math.PI * 2); g.stroke();
-  g.fillStyle = '#2b2b33';
-  g.beginPath(); g.arc(218, 205, 13, 0, Math.PI * 2); g.fill();
-  g.beginPath(); g.arc(294, 205, 13, 0, Math.PI * 2); g.fill();
-  g.beginPath(); g.arc(256, 265, 42, 0.15 * Math.PI, 0.85 * Math.PI); g.fill();
-  // little stars around the face
-  g.fillStyle = '#ffffff';
-  for (const [sx, sy, sr] of [[120, 140, 14], [392, 140, 14], [120, 330, 11], [392, 330, 11]]) {
-    g.beginPath();
-    for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? sr * 0.45 : sr; const px = sx + Math.cos(a) * rr, py = sy + Math.sin(a) * rr; i === 0 ? g.moveTo(px, py) : g.lineTo(px, py); }
-    g.closePath(); g.fill();
-  }
-  g.font = '900 62px Arial'; g.textAlign = 'center'; g.textBaseline = 'middle';
-  g.lineWidth = 10; g.strokeStyle = '#14141e';
-  g.strokeText('GREAT JOB!', 256, 520); g.fillStyle = '#ffffff'; g.fillText('GREAT JOB!', 256, 520);
-  g.font = '900 28px Arial'; g.fillStyle = '#8a8a9a';
-  g.fillText('♥ 10 PEOPLE   💬 42', 256, 590);
-  return c;
-}
-// stadium scoreboard: dark green board, "FINAL" + the 2004 result.
-function scoreboardCanvas() {
-  const c = document.createElement('canvas'); c.width = 512; c.height = 384;
-  const g = c.getContext('2d');
-  g.fillStyle = '#1e4a2e'; g.fillRect(0, 0, 512, 384);
-  g.strokeStyle = '#f2e8c8'; g.lineWidth = 6; g.strokeRect(10, 10, 492, 364);
+  g.fillStyle = kind === 'zzz' ? '#1a2440' : '#14141e'; g.fillRect(0, 0, 512, 640);
   g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
-  g.font = '900 56px Arial Black, Arial'; g.lineWidth = 8; g.strokeStyle = '#14141e';
-  g.strokeText('FINAL', 256, 62); g.fillStyle = '#fcd116'; g.fillText('FINAL', 256, 62);
-  g.font = '900 64px Arial Black, Arial'; g.lineWidth = 9;
-  g.strokeText('RED SOX 4', 256, 160); g.fillStyle = '#ffffff'; g.fillText('RED SOX 4', 256, 160);
-  g.strokeText('YANKEES 3', 256, 250); g.fillStyle = '#ffffff'; g.fillText('YANKEES 3', 256, 250);
-  g.font = '900 30px Arial Black, Arial'; g.lineWidth = 7;
-  g.strokeText('2004', 256, 330); g.fillStyle = '#fcd116'; g.fillText('2004', 256, 330);
+  if (kind === '100' || kind === '60') {
+    const pct = kind === '100' ? '100%' : '60%';
+    const col = kind === '100' ? '#7ae8a0' : '#f2c230';
+    g.fillStyle = '#0a0a12'; g.fillRect(106, 120, 300, 150);
+    g.fillStyle = col; g.fillRect(116, 130, 280 * (kind === '100' ? 1 : 0.6), 130);
+    g.strokeStyle = '#f2e8c8'; g.lineWidth = 6; g.strokeRect(106, 120, 300, 150);
+    g.fillStyle = col; g.fillRect(406, 165, 16, 60);
+    g.font = '900 130px Arial Black, Arial'; g.lineWidth = 12; g.strokeStyle = '#14141e';
+    g.strokeText(pct, 256, 400); g.fillStyle = col; g.fillText(pct, 256, 400);
+    g.font = '900 34px Arial'; g.lineWidth = 7;
+    g.strokeText('BATTERY', 256, 520); g.fillStyle = '#c8c8d8'; g.fillText('BATTERY', 256, 520);
+  } else if (kind === 'zzz') {
+    // crescent moon + sleepy face (closed eyes, small smile) + "Zzz"
+    g.fillStyle = '#f4f6fa'; g.beginPath(); g.arc(380, 110, 46, 0, Math.PI * 2); g.fill();
+    g.fillStyle = '#1a2440'; g.beginPath(); g.arc(400, 95, 40, 0, Math.PI * 2); g.fill();
+    g.fillStyle = '#fcd116'; g.beginPath(); g.arc(256, 300, 120, 0, Math.PI * 2); g.fill();
+    g.strokeStyle = '#2b2b33'; g.lineWidth = 8; g.beginPath(); g.arc(256, 300, 120, 0, Math.PI * 2); g.stroke();
+    g.strokeStyle = '#2b2b33'; g.lineWidth = 10; g.lineCap = 'round';
+    g.beginPath(); g.arc(210, 280, 22, Math.PI * 1.15, Math.PI * 1.85); g.stroke();
+    g.beginPath(); g.arc(302, 280, 22, Math.PI * 1.15, Math.PI * 1.85); g.stroke();
+    g.beginPath(); g.arc(256, 340, 26, 0.15 * Math.PI, 0.85 * Math.PI); g.stroke();
+    g.font = '900 72px Arial Black, Arial'; g.lineWidth = 10; g.strokeStyle = '#14141e';
+    g.strokeText('Zzz', 256, 520); g.fillStyle = '#ffffff'; g.fillText('Zzz', 256, 520);
+  } else if (kind === 'notif') {
+    g.font = '900 72px Arial Black, Arial'; g.lineWidth = 10; g.strokeStyle = '#14141e';
+    g.strokeText('BUZZ!', 256, 90); g.fillStyle = '#ff5040'; g.fillText('BUZZ!', 256, 90);
+    const rows = ['NEW MESSAGE', 'NEW LIKE', 'NEW EMAIL'];
+    rows.forEach((t, i) => {
+      const y = 200 + i * 130;
+      g.fillStyle = '#2b2b3a'; g.fillRect(40, y, 432, 100);
+      g.fillStyle = '#ff5040'; g.beginPath(); g.arc(80, y + 50, 16, 0, Math.PI * 2); g.fill();
+      g.font = '900 36px Arial'; g.textAlign = 'left'; g.fillStyle = '#ffffff'; g.fillText(t, 115, y + 52); g.textAlign = 'center';
+    });
+  } else if (kind === 'settings') {
+    g.font = '900 52px Arial Black, Arial'; g.lineWidth = 8; g.strokeStyle = '#14141e';
+    g.strokeText('BATTERY USE', 256, 80); g.fillStyle = '#ffffff'; g.fillText('BATTERY USE', 256, 80);
+    const rows = [['SOCIAL', '42%', true], ['MAIL', '18%', false], ['MAPS', '12%', false]];
+    rows.forEach(([n, p, hi], i) => {
+      const y = 170 + i * 130;
+      g.fillStyle = hi ? '#f2a230' : '#2b2b3a'; g.fillRect(40, y, 432, 100);
+      g.font = '900 44px Arial'; g.textAlign = 'left'; g.fillStyle = hi ? '#2b2b33' : '#ffffff'; g.fillText(n, 70, y + 52);
+      g.textAlign = 'right'; g.fillText(p, 442, y + 52); g.textAlign = 'center';
+    });
+    g.font = '900 30px Arial'; g.fillStyle = '#8a8a9a'; g.fillText('LAST 24 HOURS', 256, 580);
+  }
   return c;
 }
-// notebook page: "3 GOOD THINGS" + three ruled lines; checks appear one by one (n = 0..3).
-function notebookCanvas(n) {
+// the GIANT phone's bright screen: pale gradient, sun rays, full battery, "100%".
+function giantScreenCanvas() {
+  const c = document.createElement('canvas'); c.width = 512; c.height = 1024;
+  const g = c.getContext('2d');
+  const grad = g.createLinearGradient(0, 0, 0, 1024);
+  grad.addColorStop(0, '#dff4ff'); grad.addColorStop(0.5, '#9fd4ff'); grad.addColorStop(1, '#5a9ad8');
+  g.fillStyle = grad; g.fillRect(0, 0, 512, 1024);
+  g.strokeStyle = 'rgba(255,255,255,0.5)'; g.lineWidth = 10;
+  for (let i = 0; i < 8; i++) {
+    const a = -Math.PI / 2 + (i - 3.5) * 0.35;
+    g.beginPath(); g.moveTo(256, 420); g.lineTo(256 + Math.cos(a) * 420, 420 + Math.sin(a) * 420); g.stroke();
+  }
+  g.fillStyle = '#0a2a3a'; g.fillRect(106, 300, 300, 140);
+  g.fillStyle = '#7ae8a0'; g.fillRect(116, 310, 280, 120);
+  g.strokeStyle = '#ffffff'; g.lineWidth = 8; g.strokeRect(106, 300, 300, 140);
+  g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
+  g.font = '900 150px Arial Black, Arial'; g.lineWidth = 14; g.strokeStyle = '#0a2a3a';
+  g.strokeText('100%', 256, 600); g.fillStyle = '#ffffff'; g.fillText('100%', 256, 600);
+  g.font = '900 44px Arial'; g.lineWidth = 8;
+  g.strokeText('FULL BRIGHTNESS', 256, 730); g.fillStyle = '#0a2a3a'; g.fillText('FULL BRIGHTNESS', 256, 730);
+  return c;
+}
+// battery tank gauge: "500 CHARGES" + a fill bar + "100%" (full) or "80%" (worn).
+function tankGaugeCanvas(state) {
   const c = document.createElement('canvas'); c.width = 512; c.height = 640;
   const g = c.getContext('2d');
-  g.fillStyle = '#f7f1de'; g.fillRect(0, 0, 512, 640);
-  g.strokeStyle = '#b8b0a0'; g.lineWidth = 3; g.strokeRect(14, 14, 484, 612);
-  g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round'; g.strokeStyle = '#241726';
-  g.font = '900 52px Arial Black, Arial'; g.lineWidth = 8;
-  g.strokeText('3 GOOD', 256, 100); g.fillStyle = '#2b2b33'; g.fillText('3 GOOD', 256, 100);
-  g.strokeText('THINGS', 256, 165); g.fillStyle = '#a32e2e'; g.fillText('THINGS', 256, 165);
-  const lines = ['SUNSHINE', 'A KIND WORD', 'GOOD COFFEE'];
-  lines.forEach((t, i) => {
-    const y = 280 + i * 110;
-    g.strokeStyle = '#b8b0a0'; g.lineWidth = 3;
-    g.beginPath(); g.moveTo(90, y + 30); g.lineTo(430, y + 30); g.stroke();
-    g.font = '900 40px Arial Black, Arial'; g.lineWidth = 7; g.strokeStyle = '#241726';
-    g.textAlign = 'left'; g.strokeText(t, 110, y); g.fillStyle = '#2b2b33'; g.fillText(t, 110, y);
-    g.textAlign = 'center';
-    if (i < n) { // green check mark in the box
-      g.strokeStyle = '#2e8a3a'; g.lineWidth = 10; g.lineCap = 'round';
-      g.beginPath(); g.moveTo(52, y - 4); g.lineTo(66, y + 12); g.lineTo(92, y - 16); g.stroke();
-    } else {
-      g.strokeStyle = '#b8b0a0'; g.lineWidth = 4;
-      g.strokeRect(48, y - 22, 40, 40);
-    }
-  });
+  g.fillStyle = '#1e2a3a'; g.fillRect(0, 0, 512, 640);
+  g.strokeStyle = '#f2e8c8'; g.lineWidth = 6; g.strokeRect(10, 10, 492, 620);
+  g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
+  g.font = '900 44px Arial Black, Arial'; g.lineWidth = 8; g.strokeStyle = '#14141e';
+  g.strokeText('500 CHARGES', 256, 70); g.fillStyle = '#ffffff'; g.fillText('500 CHARGES', 256, 70);
+  g.fillStyle = '#0a0a12'; g.fillRect(56, 140, 400, 120);
+  const frac = state === 'worn' || state === 'small' ? 0.8 : 1.0;
+  g.fillStyle = state === 'full' ? '#7ae8a0' : '#f2a230';
+  g.fillRect(62, 146, 388 * frac, 108);
+  g.strokeStyle = '#f2e8c8'; g.lineWidth = 5; g.strokeRect(56, 140, 400, 120);
+  g.font = '900 150px Arial Black, Arial'; g.lineWidth = 12;
+  const pct = state === 'full' ? '100%' : '80%';
+  g.strokeText(pct, 256, 420); g.fillStyle = state === 'full' ? '#7ae8a0' : '#f2a230'; g.fillText(pct, 256, 420);
+  g.font = '900 36px Arial'; g.lineWidth = 7;
+  const sub = state === 'full' ? 'FULL TANK' : state === 'small' ? 'SMALL TANK' : 'OF WHAT IT ONCE HELD';
+  g.strokeText(sub, 256, 540); g.fillStyle = '#c8c8d8'; g.fillText(sub, 256, 540);
   return c;
 }
-// small bottle label: one word, coloured band.
-function labelCanvas(text, bg, fg) {
-  const c = document.createElement('canvas'); c.width = 256; c.height = 128;
+// app icon face: coloured square, a symbol, two open eyes, the name at the bottom.
+function appIconCanvas(name, bg, kind) {
+  const c = document.createElement('canvas'); c.width = 256; c.height = 256;
   const g = c.getContext('2d');
-  g.fillStyle = bg; g.fillRect(0, 0, 256, 128);
-  g.strokeStyle = '#241726'; g.lineWidth = 6; g.strokeRect(4, 4, 248, 120);
+  g.fillStyle = bg; g.fillRect(0, 0, 256, 256);
+  g.strokeStyle = '#241726'; g.lineWidth = 8; g.strokeRect(6, 6, 244, 244);
+  if (kind === 'social') {
+    g.fillStyle = '#ffffff'; g.fillRect(58, 60, 140, 90);
+    g.beginPath(); g.moveTo(90, 150); g.lineTo(110, 180); g.lineTo(130, 150); g.closePath(); g.fill();
+    g.fillStyle = bg; g.beginPath(); g.arc(100, 105, 10, 0, Math.PI * 2); g.fill();
+    g.beginPath(); g.arc(156, 105, 10, 0, Math.PI * 2); g.fill();
+  } else if (kind === 'mail') {
+    g.fillStyle = '#ffffff'; g.fillRect(53, 70, 150, 100);
+    g.strokeStyle = '#241726'; g.lineWidth = 8;
+    g.beginPath(); g.moveTo(53, 70); g.lineTo(128, 135); g.lineTo(203, 70); g.stroke();
+  } else if (kind === 'maps') {
+    g.fillStyle = '#ff5040'; g.beginPath(); g.arc(128, 105, 42, 0, Math.PI * 2); g.fill();
+    g.beginPath(); g.moveTo(96, 130); g.lineTo(128, 190); g.lineTo(160, 130); g.closePath(); g.fill();
+    g.fillStyle = '#ffffff'; g.beginPath(); g.arc(128, 100, 16, 0, Math.PI * 2); g.fill();
+    g.strokeStyle = '#ffffff'; g.lineWidth = 6; g.setLineDash([8, 8]);
+    g.beginPath(); g.moveTo(40, 200); g.lineTo(216, 200); g.stroke(); g.setLineDash([]);
+  }
+  for (const ex of [88, 168]) {
+    g.fillStyle = '#ffffff'; g.beginPath(); g.arc(ex, 40, 14, 0, Math.PI * 2); g.fill();
+    g.fillStyle = '#241726'; g.beginPath(); g.arc(ex, 40, 6, 0, Math.PI * 2); g.fill();
+  }
+  g.font = '900 34px Arial Black, Arial'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round'; g.lineWidth = 7; g.strokeStyle = '#241726';
+  g.strokeText(name, 128, 222); g.fillStyle = '#ffffff'; g.fillText(name, 128, 222);
+  return c;
+}
+// small text plate (one word on a dark band).
+function textPlateCanvas(text, bg, fg, w = 512, h = 128) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  const g = c.getContext('2d');
+  g.fillStyle = bg; g.fillRect(0, 0, w, h);
+  g.strokeStyle = '#241726'; g.lineWidth = 6; g.strokeRect(4, 4, w - 8, h - 8);
   g.font = '900 56px Arial Black, Arial'; g.textAlign = 'center'; g.textBaseline = 'middle';
   g.lineJoin = 'round'; g.lineWidth = 8; g.strokeStyle = '#241726';
-  g.strokeText(text, 128, 66); g.fillStyle = fg; g.fillText(text, 128, 66);
+  g.strokeText(text, w / 2, h / 2 + 2); g.fillStyle = fg; g.fillText(text, w / 2, h / 2 + 2);
+  return c;
+}
+// heat waves: three wavy vertical lines on a transparent canvas.
+function heatWaveCanvas() {
+  const c = document.createElement('canvas'); c.width = 256; c.height = 512;
+  const g = c.getContext('2d');
+  g.clearRect(0, 0, 256, 512);
+  g.strokeStyle = 'rgba(255,255,255,0.85)'; g.lineWidth = 10; g.lineCap = 'round';
+  for (let k = 0; k < 3; k++) {
+    const x0 = 50 + k * 78; g.beginPath();
+    for (let y = 0; y <= 512; y += 16) { const x = x0 + 18 * Math.sin(y / 60 + k * 2); y === 0 ? g.moveTo(x, y) : g.lineTo(x, y); }
+    g.stroke();
+  }
   return c;
 }
 
@@ -269,18 +317,13 @@ const tree = (parent, x, z) => {
   const c2 = add(new THREE.ConeGeometry(0.7, 1.6, 8), M2.hedge, 0, 3.6, 0, g); c2.scale.y = 1.2;
   return g;
 };
-// flat-top acacia: trunk + wide flat canopy disc.
-const acacia = (parent, x, z, s = 1) => {
-  const g = new THREE.Group(); g.position.set(x, 0, z); g.scale.setScalar(s); parent.add(g);
-  add(new THREE.CylinderGeometry(0.14, 0.24, 2.2, 6), M2.palmTrunk, 0, 1.1, 0, g);
-  const top = add(new THREE.SphereGeometry(1.5, 12, 8), M2.acaciaTop, 0, 2.5, 0, g); top.scale.y = 0.35;
-  const top2 = add(new THREE.SphereGeometry(0.9, 10, 8), M2.acaciaTop, 0.9, 2.7, 0.3, g); top2.scale.y = 0.35;
-  return g;
-};
 
 // ---------- LIVING (0,0,0) — night ----------
 // local coords: sofa (0,0,-1.2), coffee table (1.2,0,-0.2), side table + lamp (-2.2,0,-1.5),
-// moon window (-2.8,2.3,-4.4), rug (0,0,0.8), phone prop "GREAT JOB!" (0.35,1.05,0.85).
+// moon window (-2.8,2.3,-4.4), rug (0,0,0.8), phone prop (0.55,0.95,0.7),
+// phone resting on a pillow on the coffee table (1.2,0.55,-0.2),
+// living battery bar (1.0,1.2,0.3), living brightness bar (0.95,1.35,0.2),
+// living app icons (-0.7/0/0.7, 1.8-2.0, -0.3).
 const living = new THREE.Group(); living.position.set(0, 0, 0); world.add(living);
 const livingFloor = add(new THREE.PlaneGeometry(14, 12), M2.plankFloor, 0, 0.01, -2, living, { cast: false }); livingFloor.rotation.x = -Math.PI / 2;
 add(tbox(14, 7.0, 0.2, 2), M2.wallDark, 0, 3.5, -4.5, living, { cast: false });
@@ -331,156 +374,160 @@ add(tbox(0.35, 0.06, 0.28, 1), M2.boardCream, 1.5, 0.53, -0.25, living, { cast: 
 const livingRug = add(new THREE.PlaneGeometry(3.2, 2.2), M2.rugBlue, 0, 0.02, 0.8, living, { cast: false }); livingRug.rotation.x = -Math.PI / 2;
 add(tbox(0.28, 0.08, 0.12, 1), M2.sofaRed, -0.9, 0.05, 0.2, living, { cast: false });
 add(tbox(0.28, 0.08, 0.12, 1), M2.sofaRed, -0.55, 0.05, 0.25, living, { cast: false });
-// HERO PROP — the phone: dark slab + glowing "GREAT JOB!" screen (faces +z, hero behind at z 0.5).
-// Small and off to the hero's side so it never covers his face or torso.
+// HERO PROP — the phone: dark slab + a swappable glowing screen ("100%" / "60%" /
+// notifications / "BATTERY USE" settings). Faces +z; hero stands beside it at z 0.7
+// in the CU shots so he is not hidden behind it.
+const phoneScreenTex = {
+  '100': P.tex(phoneScreenCanvas('100')),
+  '60': P.tex(phoneScreenCanvas('60')),
+  'notif': P.tex(phoneScreenCanvas('notif')),
+  'settings': P.tex(phoneScreenCanvas('settings')),
+};
+const zzzTex = P.tex(phoneScreenCanvas('zzz'));
 const phoneProp = new THREE.Group(); phoneProp.position.set(0.55, 0.95, 0.7); phoneProp.rotation.x = -0.15; living.add(phoneProp);
 add(tbox(0.36, 0.66, 0.05, 1), M2.phoneDark, 0, 0, 0, phoneProp);
-const phoneScreen = new THREE.Mesh(new THREE.PlaneGeometry(0.32, 0.4), new THREE.MeshBasicMaterial({ map: P.tex(praiseCanvas()) }));
+const phoneScreen = new THREE.Mesh(new THREE.PlaneGeometry(0.32, 0.4), new THREE.MeshBasicMaterial({ map: phoneScreenTex['100'] }));
 phoneScreen.position.set(0, 0.05, 0.03); phoneProp.add(phoneScreen);
 add(new THREE.CircleGeometry(0.018, 10), M2.phoneDark, 0, -0.29, 0.03, phoneProp, { cast: false });
+// PHONE AT REST — the phone lying on a tiny pillow on the coffee table, charger cable
+// running off the table edge (payoff shots only). The phone itself props up for the
+// sleepy-screen CU (worldState tilts restPhone).
+const phoneRest = new THREE.Group(); phoneRest.position.set(1.2, 0.53, -0.2); living.add(phoneRest);
+add(tbox(0.42, 0.05, 0.28, 1), M2.pillow, 0, 0, 0, phoneRest, { cast: false });
+const restPhone = new THREE.Group(); restPhone.position.set(0, 0.05, 0); restPhone.rotation.x = -Math.PI / 2; phoneRest.add(restPhone);
+add(tbox(0.36, 0.66, 0.05, 1), M2.phoneDark, 0, 0, 0, restPhone);
+const phoneRestScreen = new THREE.Mesh(new THREE.PlaneGeometry(0.32, 0.4), new THREE.MeshBasicMaterial({ map: phoneScreenTex['60'] }));
+phoneRestScreen.position.set(0, 0.05, 0.03); restPhone.add(phoneRestScreen);
+add(new THREE.CircleGeometry(0.018, 10), M2.phoneDark, 0, -0.29, 0.03, restPhone, { cast: false });
+add(new THREE.CylinderGeometry(0.015, 0.015, 0.5, 6), M2.cableBlack, 1.48, 0.25, -0.2, living, { cast: false });
+add(tbox(0.05, 0.02, 0.3, 1), M2.cableBlack, 1.48, 0.02, 0.05, living, { cast: false });
+add(tbox(0.06, 0.04, 0.08, 1), M2.cableBlack, 1.42, 0.5, -0.2, living, { cast: false });
+// LIVING BATTERY BAR — a vertical bar beside the hero that drops a notch per buzz
+// (wake-up-costs). Fill geometry is translated so scale.y drains it from the top.
+const livingBar = new THREE.Group(); livingBar.position.set(1.0, 1.2, 0.3); living.add(livingBar);
+add(tbox(0.28, 0.95, 0.08, 1), M2.barFrame, 0, 0, 0, livingBar);
+const livingBarFillGeo = new THREE.BoxGeometry(0.2, 0.85, 0.05); livingBarFillGeo.translate(0, -0.425, 0);
+const livingBarFill = new THREE.Mesh(livingBarFillGeo, M2.battFill);
+livingBarFill.position.set(0, 0.425, 0.03); livingBar.add(livingBarFill);
+// LIVING BRIGHTNESS BAR — a horizontal bar the hero slides down (lower-bright).
+// Fill geometry is translated so scale.x drains it from the left.
+const livingBright = new THREE.Group(); livingBright.position.set(0.95, 1.35, 0.2); living.add(livingBright);
+add(tbox(0.9, 0.16, 0.06, 1), M2.barFrame, 0, 0, 0, livingBright);
+const livingBrightFillGeo = new THREE.BoxGeometry(0.8, 0.1, 0.04); livingBrightFillGeo.translate(-0.4, 0, 0);
+const livingBrightFill = new THREE.Mesh(livingBrightFillGeo, M2.brightFill);
+livingBrightFill.position.set(0.4, 0, 0.02); livingBright.add(livingBrightFill);
+const livingBrightLabel = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 0.22), toon({ map: P.tex(textPlateCanvas('BRIGHTNESS', '#2b2b33', '#ffffff')) }));
+livingBrightLabel.position.set(0, 0.2, 0.04); livingBright.add(livingBrightLabel);
+// LIVING APP ICONS — three small icon boxes floating behind the hero (turn-off only);
+// the "Zzz" FX cards appear over them one by one.
+const livingApps = new THREE.Group(); living.add(livingApps);
+const livingAppDefs = [['SOCIAL', '#4f7fb8', 'social', -0.7, 1.8], ['MAIL', '#c25a7a', 'mail', 0, 2.0], ['MAPS', '#5d8a3a', 'maps', 0.7, 1.8]];
+for (const [nm, bg, kind, ax, ay] of livingAppDefs) {
+  const g = new THREE.Group(); g.position.set(ax, ay, -0.3); livingApps.add(g);
+  add(tbox(0.34, 0.34, 0.08, 1), toon({ color: bg }), 0, 0, 0, g, { cast: false });
+  const face = new THREE.Mesh(new THREE.PlaneGeometry(0.3, 0.3), toon({ map: P.tex(appIconCanvas(nm, bg, kind)) }));
+  face.position.set(0, 0, 0.05); g.add(face);
+}
 
-// ---------- SAVANNA (45,0,0) — day ----------
-// local coords: cave mouth (0,0,-3.0) with glowing eyes, berry bush (-1.2,0.6,-1.5),
-// acacia trees (+-3.5,0,-4.5), rocks, distant mountains, grass tufts.
-const savanna = new THREE.Group(); savanna.position.set(45, 0, 0); world.add(savanna);
-const savFloor = add(new THREE.PlaneGeometry(16, 14), M2.savannaGrass, 0, 0.01, -2, savanna, { cast: false }); savFloor.rotation.x = -Math.PI / 2;
-const savDirt = add(new THREE.PlaneGeometry(6, 8), M2.dryDirt, 0, 0.02, -1.5, savanna, { cast: false }); savDirt.rotation.x = -Math.PI / 2;
-// distant mountains (tan/brown cones — savanna, not grey tents)
-for (const [mx, mz, ms] of [[-8, -9, 3.2], [-3, -10, 4.0], [3, -9.5, 3.6], [8, -9, 3.0]]) {
-  const mtn = add(new THREE.ConeGeometry(ms, ms * 1.1, 7), M2.mtnTan, mx, ms * 0.5, mz, savanna, { cast: false });
-  mtn.scale.y = 1.0;
+// ---------- PHONE (90,0,0) — night-blue ----------
+// local coords: GIANT phone (0,0,-3.0, screen face z -2.9), app icons SOCIAL (-0.8,1.6,-2.85),
+// MAIL (0,1.9,-2.85), MAPS (0.8,1.6,-2.85), brightness bar (1.3,1.4,-2.6),
+// battery tank big (1.0,0,-2.9), small tank (0.35,0,-2.9), pocket phone + gears (0.35,0.9,-2.1).
+const phone = new THREE.Group(); phone.position.set(90, 0, 0); world.add(phone);
+const phoneFloor = add(new THREE.PlaneGeometry(14, 12), M2.phoneFloor, 0, 0.01, -2, phone, { cast: false }); phoneFloor.rotation.x = -Math.PI / 2;
+add(tbox(14, 7.0, 0.2, 2), M2.brainWall, 0, 3.5, -4.5, phone, { cast: false });
+// GIANT PHONE — a tall glowing rectangle standing in the dark room.
+const giantPhone = new THREE.Group(); giantPhone.position.set(0, 0, -3.0); phone.add(giantPhone);
+add(tbox(2.2, 4.4, 0.15, 1), M2.phoneDark, 0, 2.2, 0, giantPhone);
+const giantScreen = new THREE.Mesh(new THREE.PlaneGeometry(2.0, 4.0), new THREE.MeshBasicMaterial({ map: P.tex(giantScreenCanvas()) }));
+giantScreen.position.set(0, 2.2, 0.09); giantPhone.add(giantScreen);
+add(new THREE.CircleGeometry(0.05, 12), M2.phoneDark, 0, 0.25, 0.09, giantPhone, { cast: false });
+// a pool of blue screen-light on the floor in front of the giant phone
+const phoneGlow = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 1.6), new THREE.MeshBasicMaterial({ map: P.tex(P.radial('120,180,255', 0.5)), transparent: true, opacity: 0.55, depthWrite: false }));
+phoneGlow.rotation.x = -Math.PI / 2; phoneGlow.position.set(0, 0.03, -1.6); phone.add(phoneGlow);
+// APP ICONS — three floating icon boxes with open eyes (behind the hero at z -2.85).
+const appIcons = new THREE.Group(); phone.add(appIcons);
+const appIconGroups = {};
+for (const [nm, bg, kind, ax, ay] of [['SOCIAL', '#4f7fb8', 'social', -0.8, 1.6], ['MAIL', '#c25a7a', 'mail', 0, 2.05], ['MAPS', '#5d8a3a', 'maps', 0.8, 1.6]]) {
+  const g = new THREE.Group(); g.position.set(ax, ay, -2.85); appIcons.add(g);
+  add(tbox(0.55, 0.55, 0.1, 1), toon({ color: bg }), 0, 0, 0, g, { cast: false });
+  const face = new THREE.Mesh(new THREE.PlaneGeometry(0.5, 0.5), toon({ map: P.tex(appIconCanvas(nm, bg, kind)) }));
+  face.position.set(0, 0, 0.06); g.add(face);
+  appIconGroups[nm.toLowerCase()] = g;
 }
-// acacia trees + bushes + rocks + grass tufts (trees close enough to show in WS shots)
-acacia(savanna, -1.9, -4.2, 1.0); acacia(savanna, 1.9, -4.2, 0.9); acacia(savanna, 3.2, -1.0, 0.7);
-bushAt(savanna, -4.5, -2, 1.0); bushAt(savanna, 5, -2.5, 1.1); bushAt(savanna, -3.5, 1.5, 0.9);
-for (const [rx, rz, rs] of [[-2.2, -3.8, 0.5], [2.4, -3.6, 0.4], [-4.2, 0.5, 0.35]]) {
-  const rock = add(new THREE.SphereGeometry(rs, 8, 6), M2.rockGrey, rx, rs * 0.5, rz, savanna, { cast: false }); rock.scale.y = 0.7;
-}
+// MAIL flap: a small white envelope flap that flaps in the email shot.
+const mailFlap = add(tbox(0.4, 0.12, 0.02, 1), toon({ color: '#ffffff' }), 0, 0.18, 0.07, appIconGroups.mail, { cast: false });
+// PHONE BRIGHTNESS BAR — horizontal bar, full, beside the hero (full-bright only).
+const phoneBright = new THREE.Group(); phoneBright.position.set(1.3, 1.4, -2.6); phone.add(phoneBright);
+add(tbox(0.9, 0.16, 0.06, 1), M2.barFrame, 0, 0, 0, phoneBright);
+add(tbox(0.8, 0.1, 0.04, 1), M2.brightFill, 0, 0, 0.02, phoneBright, { cast: false });
+const phoneBrightLabel = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 0.22), toon({ map: P.tex(textPlateCanvas('BRIGHTNESS', '#2b2b33', '#ffffff')) }));
+phoneBrightLabel.position.set(0, 0.2, 0.04); phoneBright.add(phoneBrightLabel);
+// BATTERY TANK — a big vertical tank with a gauge ("500 CHARGES" -> "80%").
+const tankGroup = new THREE.Group(); tankGroup.position.set(1.0, 0, -2.9); phone.add(tankGroup);
+add(new THREE.CylinderGeometry(0.5, 0.5, 0.1, 16), M2.tankMetal, 0, 0.05, 0, tankGroup, { cast: false });
+add(new THREE.CylinderGeometry(0.45, 0.45, 1.4, 16), M2.tankGlass, 0, 0.75, 0, tankGroup);
+add(new THREE.CylinderGeometry(0.48, 0.48, 0.08, 16), M2.tankMetal, 0, 1.48, 0, tankGroup, { cast: false });
+const gaugeTex = { full: P.tex(tankGaugeCanvas('full')), worn: P.tex(tankGaugeCanvas('worn')) };
+const gaugeMesh = new THREE.Mesh(new THREE.PlaneGeometry(0.7, 0.9), toon({ map: gaugeTex.full }));
+gaugeMesh.position.set(0, 0.85, 0.46); tankGroup.add(gaugeMesh);
+// SMALL TANK — beside the big tank, side by side (tank-smaller only).
+const tankSmall = new THREE.Group(); tankSmall.position.set(0.35, 0, -2.9); phone.add(tankSmall);
+add(new THREE.CylinderGeometry(0.27, 0.27, 0.08, 14), M2.tankMetal, 0, 0.04, 0, tankSmall, { cast: false });
+add(new THREE.CylinderGeometry(0.25, 0.25, 0.7, 14), M2.tankGlass, 0, 0.39, 0, tankSmall);
+add(new THREE.CylinderGeometry(0.27, 0.27, 0.06, 14), M2.tankMetal, 0, 0.77, 0, tankSmall, { cast: false });
+const smallGauge = new THREE.Mesh(new THREE.PlaneGeometry(0.4, 0.5), toon({ map: P.tex(tankGaugeCanvas('small')) }));
+smallGauge.position.set(0, 0.39, 0.26); tankSmall.add(smallGauge);
+// POCKET PHONE + GEARS — a small glowing phone with two little turning gears (pocket only).
+const pocketGroup = new THREE.Group(); pocketGroup.position.set(0.35, 0.9, -2.1); pocketGroup.rotation.z = 0.15; phone.add(pocketGroup);
+add(tbox(0.3, 0.55, 0.05, 1), M2.phoneDark, 0, 0, 0, pocketGroup);
+const pocketScreen = new THREE.Mesh(new THREE.PlaneGeometry(0.26, 0.42), M2.screenGlow);
+pocketScreen.position.set(0, 0.02, 0.03); pocketGroup.add(pocketScreen);
+const gear1 = add(new THREE.TorusGeometry(0.09, 0.025, 6, 12), M2.gearGrey, 0.28, 0.15, 0, pocketGroup, { cast: false });
+const gear2 = add(new THREE.TorusGeometry(0.07, 0.022, 6, 12), M2.gearGrey, 0.45, -0.08, 0, pocketGroup, { cast: false });
+add(tbox(0.16, 0.02, 0.02, 1), M2.gearGrey, 0.28, 0.15, 0, pocketGroup, { cast: false });
+add(tbox(0.02, 0.12, 0.02, 1), M2.gearGrey, 0.45, -0.08, 0, pocketGroup, { cast: false });
+
+// ---------- TOWER (-45,0,0) — golden ----------
+// local coords: hill + cell tower mast + dish + blinking light (0,0,-4.5), dirt path,
+// grass tufts, distant hills, battery bar prop (0.5,1.2,-2.0).
+const tower = new THREE.Group(); tower.position.set(-45, 0, 0); world.add(tower);
+const towerGround = add(new THREE.PlaneGeometry(20, 14), M2.towerGrass, 0, 0.01, -2, tower, { cast: false }); towerGround.rotation.x = -Math.PI / 2;
+const towerPath = add(new THREE.PlaneGeometry(1.6, 6), M2.dirt, 0, 0.02, -1.5, tower, { cast: false }); towerPath.rotation.x = -Math.PI / 2;
+// hills: the tower hill in front, two distant hills behind
+const towerHill = add(new THREE.ConeGeometry(3.2, 1.4, 12), M2.hillGold, 0, 0.7, -4.5, tower, { cast: false });
+towerHill.scale.y = 1.0;
+add(new THREE.ConeGeometry(2.5, 1.0, 10), M2.hillFar, 5, 0.5, -7, tower, { cast: false });
+add(new THREE.ConeGeometry(2.2, 0.9, 10), M2.hillFar, -5.5, 0.45, -8, tower, { cast: false });
+// CELL TOWER — tall steel mast on the hill top, cross arms, a dish, a blinking red light.
+const mast = new THREE.Group(); mast.position.set(0, 0, -4.5); tower.add(mast);
+add(new THREE.CylinderGeometry(0.09, 0.14, 5.0, 8), M2.towerSteel, 0, 3.7, 0, mast);
+add(tbox(1.2, 0.08, 0.08, 1), M2.towerSteel, 0, 5.4, 0, mast, { cast: false });
+add(tbox(0.9, 0.08, 0.08, 1), M2.towerSteel, 0, 5.9, 0, mast, { cast: false });
+add(new THREE.CylinderGeometry(0.02, 0.02, 0.5, 6), M2.towerSteel, 0, 6.4, 0, mast, { cast: false });
+const dish = add(new THREE.CircleGeometry(0.35, 16), M2.dishGrey, 0.55, 5.5, 0.2, mast, { cast: false });
+dish.rotation.set(-0.3, 0.5, 0);
+add(new THREE.CylinderGeometry(0.03, 0.03, 0.5, 6), M2.towerSteel, 0.3, 5.5, 0.1, mast, { cast: false }).rotation.z = Math.PI / 2;
+const towerLight = add(new THREE.SphereGeometry(0.09, 10, 8), M2.towerLightMat, 0, 6.7, 0, mast, { cast: false });
+// grass tufts
 {
   const r = P.rng(61);
   for (let i = 0; i < 10; i++) {
     const x = -6 + r() * 12, z = -1 - r() * 5;
     if (Math.abs(x) < 2.2 && z > -4) continue;
-    add(new THREE.ConeGeometry(0.09, 0.4, 5), M2.hedge, x, 0.2, z, savanna, { cast: false });
+    add(new THREE.ConeGeometry(0.09, 0.4, 5), M2.hedge, x, 0.2, z, tower, { cast: false });
   }
 }
-// CAVE MOUTH — angular rock pillars + lintel + a wide dark opening; glowing eyes inside (danger shots).
-const caveGroup = new THREE.Group(); caveGroup.position.set(0, 0, -3.0); savanna.add(caveGroup);
-for (const s of [-1, 1]) add(tbox(0.55, 2.3, 0.7, 1), M2.rockGrey, s * 1.0, 1.15, 0, caveGroup);
-add(tbox(2.6, 0.55, 0.7, 1), M2.rockGrey, 0, 2.4, 0, caveGroup);
-add(new THREE.PlaneGeometry(1.7, 2.1), M2.caveDark, 0, 1.05, -0.2, caveGroup, { cast: false });
-const caveEyes = new THREE.Group(); caveEyes.position.set(0, 1.35, 0.0); caveGroup.add(caveEyes);
-for (const s of [-1, 1]) add(new THREE.SphereGeometry(0.09, 8, 6), M2.eyeGlow, s * 0.3, 0, 0.02, caveEyes, { cast: false });
-caveEyes.visible = false;
-// HERO PROP — berry bush: leafy cluster + red berries (kept small: a CU frame is only ~1.3 m wide).
-const berryBush = new THREE.Group(); berryBush.position.set(-1.2, 0, -1.5); berryBush.scale.setScalar(0.6); savanna.add(berryBush);
-{
-  const b1 = add(new THREE.SphereGeometry(0.55, 10, 8), M2.berryLeaf, 0, 0.55, 0, berryBush, { cast: false }); b1.scale.y = 0.85;
-  const b2 = add(new THREE.SphereGeometry(0.4, 10, 8), M2.berryLeaf, 0.35, 0.75, 0.15, berryBush, { cast: false }); b2.scale.y = 0.85;
-  const b3 = add(new THREE.SphereGeometry(0.35, 10, 8), M2.berryLeaf, -0.35, 0.7, -0.1, berryBush, { cast: false }); b3.scale.y = 0.85;
-  const r = P.rng(16);
-  for (let i = 0; i < 9; i++) {
-    const a = r() * Math.PI * 2, rr = 0.3 + r() * 0.35;
-    add(new THREE.SphereGeometry(0.07, 8, 6), M2.berryRed, Math.cos(a) * rr, 0.55 + r() * 0.5, Math.sin(a) * rr * 0.6, berryBush, { cast: false });
-  }
-}
+// TOWER BATTERY BAR — a vertical bar beside the hero that drains as he shouts.
+const towerBar = new THREE.Group(); towerBar.position.set(0.5, 1.2, -2.0); tower.add(towerBar);
+add(tbox(0.28, 0.95, 0.08, 1), M2.barFrame, 0, 0, 0, towerBar);
+const towerBarFillGeo = new THREE.BoxGeometry(0.2, 0.85, 0.05); towerBarFillGeo.translate(0, -0.425, 0);
+const towerBarFill = new THREE.Mesh(towerBarFillGeo, M2.battFill);
+towerBarFill.position.set(0, 0.425, 0.03); towerBar.add(towerBarFill);
 
-// ---------- BRAIN (90,0,0) — night-blue ----------
-// local coords: giant brain cluster (0,2.4,-3.5), amygdala almond (0.9,1.7,-2.2) + bell,
-// hippocampus tube (-0.9,1.6,-2.2), ink table (-0.9,0,-1.0), glue table (0.9,0,-1.0).
-const brain = new THREE.Group(); brain.position.set(90, 0, 0); world.add(brain);
-const brainFloor = add(new THREE.PlaneGeometry(14, 12), M2.brainFloor, 0, 0.01, -2, brain, { cast: false }); brainFloor.rotation.x = -Math.PI / 2;
-add(tbox(14, 7.0, 0.2, 2), M2.brainWall, 0, 3.5, -4.5, brain, { cast: false });
-// GIANT BRAIN — a cluster of pink lumps with squiggle tubes on top (kept compact so it
-// does not loom over the hero in MS shots).
-const brainGroup = new THREE.Group(); brainGroup.position.set(0, 2.7, -3.8); brainGroup.scale.setScalar(0.72); brain.add(brainGroup);
-{
-  const lumps = [[0, 0, 0, 1.1], [-0.9, -0.2, 0.1, 0.8], [0.9, -0.15, 0.1, 0.8], [0, 0.7, 0, 0.85], [-0.5, 0.5, -0.3, 0.6], [0.5, 0.45, -0.3, 0.6]];
-  lumps.forEach(([lx, ly, lz, lr], i) => {
-    const lump = add(new THREE.SphereGeometry(lr, 14, 12), i % 2 ? M2.brainPink2 : M2.brainPink, lx, ly, lz, brainGroup, { cast: false });
-    lump.scale.y = 0.85;
-  });
-  for (let i = 0; i < 3; i++) {
-    const sq = add(new THREE.TorusGeometry(0.5, 0.09, 8, 16, Math.PI * 1.3), M2.brainPink2, -0.7 + i * 0.7, 0.95, 0.3, brainGroup, { cast: false });
-    sq.rotation.set(0.4, 0.3 * i, 0.6 * i);
-  }
-}
-// AMYGDALA — glowing amber almond on a small pedestal, with a brass bell on top.
-const amygdalaGroup = new THREE.Group(); amygdalaGroup.position.set(0.55, 1.7, -2.2); brain.add(amygdalaGroup);
-add(new THREE.CylinderGeometry(0.16, 0.22, 0.5, 10), M2.woodDark, 0, -0.85, 0, amygdalaGroup, { cast: false });
-const almond = add(new THREE.SphereGeometry(0.28, 14, 12), M2.almond, 0, 0, 0, amygdalaGroup);
-almond.scale.set(1, 0.62, 0.45); almond.rotation.z = 0.5;
-const almondGlow = add(new THREE.SphereGeometry(0.34, 14, 12), M2.almondGlow, 0, 0, -0.02, amygdalaGroup, { cast: false });
-almondGlow.scale.set(1, 0.62, 0.3); almondGlow.material.transparent = true; almondGlow.material.opacity = 0.25;
-const bellGroup = new THREE.Group(); bellGroup.position.set(0, 0.28, 0); amygdalaGroup.add(bellGroup);
-add(new THREE.ConeGeometry(0.10, 0.12, 12, 1, true), M2.brass, 0, 0.04, 0, bellGroup, { cast: false });
-add(new THREE.SphereGeometry(0.05, 8, 6), M2.brass, 0, -0.04, 0, bellGroup, { cast: false });
-add(new THREE.SphereGeometry(0.02, 6, 4), M2.brass, 0, 0.15, 0, bellGroup, { cast: false });
-// HIPPOCAMPUS — a pink curved tube (a seahorse-shaped memory centre).
-const hippocampus = add(new THREE.TorusGeometry(0.35, 0.13, 10, 18, Math.PI * 1.25), M2.hippocPink, -0.9, 1.6, -2.2, brain, { cast: false });
-hippocampus.rotation.set(0.2, 0.3, 2.2);
-// side tables with the ink bottle and the glue bottle
-const inkTable = new THREE.Group(); inkTable.position.set(-0.9, 0, -1.0); brain.add(inkTable);
-add(tbox(0.7, 0.08, 0.5, 1), M2.woodDark, 0, 0.78, 0, inkTable);
-for (const [lx, lz] of [[-0.3, -0.2], [0.3, -0.2], [-0.3, 0.2], [0.3, 0.2]])
-  add(tbox(0.06, 0.78, 0.06, 1), M2.woodDark, lx, 0.39, lz, inkTable, { cast: false });
-const inkBottle = new THREE.Group(); inkBottle.position.set(0, 0.95, 0); inkTable.add(inkBottle);
-add(new THREE.CylinderGeometry(0.11, 0.12, 0.22, 12), M2.inkBlue, 0, 0.05, 0, inkBottle, { cast: false });
-add(new THREE.CylinderGeometry(0.04, 0.05, 0.08, 8), M2.inkBlue, 0, 0.2, 0, inkBottle, { cast: false });
-const inkLabel = new THREE.Mesh(new THREE.PlaneGeometry(0.2, 0.1), toon({ map: P.tex(labelCanvas('INK', '#f7f1de', '#2b2b6a')) }));
-inkLabel.position.set(0, 0.05, 0.13); inkBottle.add(inkLabel);
-// quill: white feather (thin tilted box + tip) lying on the table
-const quill = add(tbox(0.05, 0.4, 0.02, 1), M2.quillWhite, 0.25, 0.86, 0.05, inkTable, { cast: false });
-quill.rotation.z = 0.9; quill.rotation.y = 0.4;
-const glueTable = new THREE.Group(); glueTable.position.set(0.9, 0, -1.0); brain.add(glueTable);
-add(tbox(0.7, 0.08, 0.5, 1), M2.woodDark, 0, 0.78, 0, glueTable);
-for (const [lx, lz] of [[-0.3, -0.2], [0.3, -0.2], [-0.3, 0.2], [0.3, 0.2]])
-  add(tbox(0.06, 0.78, 0.06, 1), M2.woodDark, lx, 0.39, lz, glueTable, { cast: false });
-const glueBottle = new THREE.Group(); glueBottle.position.set(0, 0.98, 0); glueTable.add(glueBottle);
-add(new THREE.CylinderGeometry(0.12, 0.13, 0.3, 12), M2.glueWhite, 0, 0.1, 0, glueBottle, { cast: false });
-add(new THREE.CylinderGeometry(0.05, 0.07, 0.1, 8), M2.glueOrange, 0, 0.3, 0, glueBottle, { cast: false });
-const glueLabel = new THREE.Mesh(new THREE.PlaneGeometry(0.2, 0.1), toon({ map: P.tex(labelCanvas('GLUE', '#f2c230', '#2b2b33')) }));
-glueLabel.position.set(0, 0.1, 0.14); glueBottle.add(glueLabel);
-// sticky glue strands (visible in glue-a / glue-b, grow with the squeeze)
-const glueStrands = new THREE.Group(); glueStrands.position.set(0, 0.82, 0.1); glueTable.add(glueStrands);
-for (let i = 0; i < 3; i++) {
-  const s = add(new THREE.CylinderGeometry(0.015, 0.02, 0.3, 6), M2.glueWhite, -0.08 + i * 0.08, -0.1, 0, glueStrands, { cast: false });
-  s.rotation.z = (i - 1) * 0.15;
-}
-glueStrands.visible = false;
-
-// ---------- STADIUM (-45,0,0) — golden ----------
-// local coords: scoreboard (0,2.2,-3.5), stands (0,0,-5.5), field, floodlights (+-4,0,-4).
-const stadium = new THREE.Group(); stadium.position.set(-45, 0, 0); world.add(stadium);
-const field = add(new THREE.PlaneGeometry(20, 14), M2.fieldGreen, 0, 0.01, -2, stadium, { cast: false }); field.rotation.x = -Math.PI / 2;
-const diamond = add(new THREE.CircleGeometry(2.2, 24), M2.dirt, 0, 0.02, -1.5, stadium, { cast: false }); diamond.rotation.x = -Math.PI / 2;
-add(new THREE.CircleGeometry(0.5, 16), M2.dirt, 0, 0.03, -1.5, stadium, { cast: false }).rotation.x = -Math.PI / 2;
-// tiered stands behind the field + a crowd of coloured dots
-for (let t = 0; t < 3; t++) {
-  add(tbox(12, 0.9, 1.2, 1), t % 2 ? M2.standGrey2 : M2.standGrey, 0, 0.45 + t * 0.9, -5.5 - t * 1.1, stadium, { cast: false });
-}
-{
-  const r = P.rng(24), mats = [M2.crowdRed, M2.crowdBlue, M2.crowdYellow, M2.crowdWhite];
-  for (let t = 0; t < 3; t++) for (let i = 0; i < 22; i++) {
-    const x = -5.5 + (i % 11) * 1.1 + (t % 2) * 0.5;
-    add(new THREE.SphereGeometry(0.16, 6, 5), mats[(i + t * 3) % 4], x, 1.0 + t * 0.9, -5.5 - t * 1.1, stadium, { cast: false });
-  }
-}
-// HERO PROP — the scoreboard: dark green board with the 2004 result.
-const scoreboard = new THREE.Group(); scoreboard.position.set(0, 2.2, -3.5); stadium.add(scoreboard);
-add(tbox(2.6, 1.9, 0.12, 1), M2.woodDark, 0, 0, 0, scoreboard, { cast: false });
-const scoreFace = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 1.8), toon({ map: P.tex(scoreboardCanvas()) }));
-scoreFace.position.set(0, 0, 0.07); scoreFace.castShadow = true; scoreboard.add(scoreFace);
-for (const s of [-1, 1]) add(tbox(0.12, 2.2, 0.12, 1), M2.pole, s * 1.1, -1.9, 0, scoreboard, { cast: false });
-// floodlight poles
-for (const s of [-1, 1]) {
-  add(new THREE.CylinderGeometry(0.09, 0.12, 5.5, 8), M2.pole, s * 4, 2.75, -4, stadium, { cast: false });
-  add(tbox(0.9, 0.5, 0.15, 1), M2.lampGlow, s * 4, 5.6, -4, stadium, { cast: false });
-}
-
-// ---------- PARK (135,0,0) — golden -> sunset ----------
-// local coords: bench (-2,0,-1.5), path (0,0,-2), trees (+-4,0,-5), notebook easel (0,0,-1.5),
-// ice cream cone on the bench (0.4,0.9,-1.3).
+// ---------- PARK (135,0,0) — golden ----------
+// local coords: bench (-2,0,-1.5), path (0,0,-2), trees (+-4,0,-5),
+// big low sun disc (6,5,-14), heat-wave cards, park phone prop (0.55,0.95,0.35).
 const park = new THREE.Group(); park.position.set(135, 0, 0); world.add(park);
 const parkGrass = add(new THREE.PlaneGeometry(20, 14), M2.fieldGreen, 0, 0.01, -2, park, { cast: false }); parkGrass.rotation.x = -Math.PI / 2;
 const parkPath = add(new THREE.PlaneGeometry(2.2, 10), M2.dirt, 0, 0.02, -2, park, { cast: false }); parkPath.rotation.x = -Math.PI / 2;
@@ -500,20 +547,27 @@ bushAt(park, -5, -2, 1.0); bushAt(park, 5, -2.5, 1.1); bushAt(park, -3.5, 1.5, 0
     add(new THREE.CylinderGeometry(0.02, 0.02, 0.35, 4), M2.hedge, x, 0.17, z, park, { cast: false });
   }
 }
-// HERO PROP — notebook "3 GOOD THINGS" on a small easel (checks appear one by one).
-const notebookEasel = new THREE.Group(); notebookEasel.position.set(0, 0, -1.5); park.add(notebookEasel);
-add(tbox(0.9, 1.15, 0.06, 1), M2.woodDark, 0, 1.05, -0.06, notebookEasel, { cast: false });
-for (const s of [-1, 1]) { const leg = add(tbox(0.08, 0.7, 0.08, 1), M2.woodDark, s * 0.3, 0.35, 0.1, notebookEasel, { cast: false }); leg.rotation.x = 0.12; }
-const notebookTex = [0, 1, 2, 3].map((n) => P.tex(notebookCanvas(n)));
-const notebookBoard = new THREE.Mesh(new THREE.PlaneGeometry(0.8, 1.0), toon({ map: notebookTex[0] }));
-notebookBoard.position.set(0, 1.05, 0.0); notebookBoard.castShadow = true; notebookBoard.receiveShadow = true; notebookEasel.add(notebookBoard);
-notebookEasel.visible = false;
-// ice cream cone on the bench (summer shots only)
-const iceCream = new THREE.Group(); iceCream.position.set(-1.6, 0.62, -1.3); park.add(iceCream);
-add(new THREE.ConeGeometry(0.09, 0.22, 10), M2.coneTan, 0, 0, 0, iceCream, { cast: false }).rotation.x = Math.PI;
-add(new THREE.SphereGeometry(0.1, 10, 8), M2.icePink, 0, 0.16, 0, iceCream, { cast: false });
-add(new THREE.SphereGeometry(0.03, 6, 5), M2.berryRed, 0, 0.26, 0, iceCream, { cast: false });
-iceCream.visible = false;
+// BIG LOW SUN — a huge pale disc hanging low over the park (the heat shots).
+const sunDisc = new THREE.Mesh(new THREE.CircleGeometry(1.4, 32), M2.sunMat);
+sunDisc.position.set(6, 5, -14); park.add(sunDisc);
+// HEAT WAVES — three wavy translucent cards shimmering in the air (heat shots only).
+const heatWaves = new THREE.Group(); park.add(heatWaves);
+const heatWaveTex = P.tex(heatWaveCanvas());
+for (const [hx, hy, hz, hs] of [[-1.5, 1.2, -1.5, 1.0], [1.0, 1.4, -2.0, 1.2], [0.2, 1.0, -3.0, 0.9]]) {
+  const hw = new THREE.Mesh(new THREE.PlaneGeometry(0.4, 1.2), new THREE.MeshBasicMaterial({ map: heatWaveTex, transparent: true, opacity: 0.25, depthWrite: false }));
+  hw.position.set(hx, hy, hz); hw.scale.setScalar(hs); hw.userData.ndSkip = true; heatWaves.add(hw);
+}
+// PARK PHONE — the hero's phone, steaming in the heat (heat shots only).
+const parkPhone = new THREE.Group(); parkPhone.position.set(0.55, 0.95, 0.35); parkPhone.rotation.x = -0.15; park.add(parkPhone);
+add(tbox(0.36, 0.66, 0.05, 1), M2.phoneDark, 0, 0, 0, parkPhone);
+const parkPhoneScreen = new THREE.Mesh(new THREE.PlaneGeometry(0.32, 0.4), new THREE.MeshBasicMaterial({ map: phoneScreenTex['60'] }));
+parkPhoneScreen.position.set(0, 0.05, 0.03); parkPhone.add(parkPhoneScreen);
+// steam wisps rising off the park phone
+const parkSteam = new THREE.Group(); parkSteam.position.set(0.55, 1.45, 0.35); park.add(parkSteam);
+for (const [sx, sy] of [[-0.12, 0], [0.05, 0.15], [0.18, 0.05]]) {
+  const st = new THREE.Mesh(new THREE.PlaneGeometry(0.2, 0.45), new THREE.MeshBasicMaterial({ map: heatWaveTex, transparent: true, opacity: 0.3, depthWrite: false }));
+  st.position.set(sx, sy, 0); st.userData.ndSkip = true; parkSteam.add(st);
+}
 
 const clouds = [];
 { const r = P.rng(90);
@@ -524,7 +578,6 @@ const clouds = [];
     const a = r() * Math.PI * 2, d = 650 + r() * 250; m.position.set(Math.cos(a) * d, 120 + r() * 160, Math.sin(a) * d); m.scale.setScalar(160 + r() * 140);
     m.userData.ndSkip = true; m.renderOrder = -1; scene.add(m); clouds.push(m);
   } }
-
 
 // ---------- cards ----------
 
@@ -637,33 +690,74 @@ function worldState(S, f) {
   const W_ = worldAt(f);
   const clamp01 = (x) => Math.max(0, Math.min(1, x));
   const ramp01 = (f, a, b) => clamp01((f - a) / (b - a));
-  // ---- amygdala: gentle pulse always; stronger + bell rings in the alarm shots
-  const ringing = ['amygdala-a', 'amygdala-b'].includes(S.id) || (S.id === 'hurts' && f >= 1115) || S.id === 'careful';
-  const pulse = 1 + (ringing ? 0.10 : 0.05) * Math.sin(f * 0.25);
-  amygdalaGroup.scale.setScalar(pulse);
-  bellGroup.rotation.z = ringing ? Math.sin(f * 0.8) * 0.35 : 0;
-  almondGlow.material.opacity = ringing ? 0.35 + 0.15 * Math.sin(f * 0.4) : 0.25;
-  // ---- cave eyes: glow in the danger shots, brighter in the fear close-up
-  caveEyes.visible = ['danger-a', 'danger-b'].includes(S.id);
-  if (caveEyes.visible) caveEyes.scale.setScalar(S.id === 'danger-b' ? 1.4 : 1.0);
-  // ---- glue: bottle squeezes in 'glue-a', strands appear in 'glue-a'/'glue-b'
-  glueStrands.visible = ['glue-a', 'glue-b'].includes(S.id);
-  if (S.id === 'glue-a') {
-    const sq = Math.sin(ramp01(f, 1380, 1400) * Math.PI);
-    glueBottle.scale.set(1 + sq * 0.08, 1 - sq * 0.12, 1 + sq * 0.08);
-    glueStrands.scale.y = 0.4 + ramp01(f, 1380, 1425) * 0.6;
-  } else glueBottle.scale.set(1, 1, 1);
-  // ---- notebook: checks appear one by one as the three good things are named
-  notebookEasel.visible = (S.id === 'pause-three');
-  if (notebookEasel.visible) {
-    const n = f < 2425 ? 0 : f < 2435 ? 1 : f < 2445 ? 2 : 3;
-    notebookBoard.material.map = notebookTex[n];
-    notebookBoard.material.needsUpdate = true;
+  // ---- hero phone: which shots show it, and which screen
+  const phoneShots = { 'hook-100': '100', 'now-sixty': '60', 'notifications': 'notif', 'every-buzz': 'notif', 'check-settings': 'settings', 'eating-most': 'settings' };
+  phoneProp.visible = S.id in phoneShots;
+  if (phoneProp.visible) {
+    const scr = phoneShots[S.id];
+    if (phoneScreen.material.map !== phoneScreenTex[scr]) { phoneScreen.material.map = phoneScreenTex[scr]; phoneScreen.material.needsUpdate = true; }
+    // the screen lights up again and again in every-buzz
+    phoneScreen.material.color.setScalar(S.id === 'every-buzz' ? 0.6 + 0.4 * Math.sin(f * 0.6) : 1);
   }
-  // ---- phone: only the hook shot (the critic shot is about the one voice)
-  phoneProp.visible = (S.id === 'hook-ten');
-  // ---- ice cream: summer shots only
-  iceCream.visible = ['summer-a', 'summer-b'].includes(S.id);
+  // ---- phone at rest on the pillow: calm 60% in never-lying, sleepy Zzz after
+  phoneRest.visible = ['never-lying', 'trying-tell', 'tired'].includes(S.id);
+  if (phoneRest.visible) {
+    const restTex = S.id === 'never-lying' ? phoneScreenTex['60'] : zzzTex;
+    if (phoneRestScreen.material.map !== restTex) { phoneRestScreen.material.map = restTex; phoneRestScreen.material.needsUpdate = true; }
+    // prop the phone up for the sleepy-screen CU, lie flat otherwise
+    if (S.id === 'trying-tell') { restPhone.rotation.x = -0.5; restPhone.position.set(0, 0.25, 0.05); }
+    else { restPhone.rotation.x = -Math.PI / 2; restPhone.position.set(0, 0.05, 0); }
+  }
+  // ---- living battery bar: drops a notch with each buzz (wake-up-costs)
+  livingBar.visible = (S.id === 'wake-up-costs');
+  if (livingBar.visible) livingBarFill.scale.y = 1 - 0.25 * Math.min(3, Math.floor((f - 1719) / 21));
+  // ---- living brightness bar: slides down (lower-bright)
+  livingBright.visible = (S.id === 'lower-bright');
+  if (livingBright.visible) livingBrightFill.scale.x = 1 - 0.7 * ramp01(f, 2299, 2340);
+  // ---- living app icons: asleep one by one (turn-off)
+  livingApps.visible = (S.id === 'turn-off');
+  // ---- giant phone app icons: appear behind the hero, float gently; SOCIAL spins on refresh
+  const appShots = ['not-alone', 'apps-awake', 'feeds-refresh', 'email', 'maps', 'pocket'];
+  appIcons.visible = appShots.includes(S.id);
+  if (appIcons.visible) {
+    appIconGroups.social.position.y = 1.6 + 0.05 * Math.sin(f * 0.1);
+    appIconGroups.mail.position.y = 2.05 + 0.05 * Math.sin(f * 0.1 + 2);
+    appIconGroups.maps.position.y = 1.6 + 0.05 * Math.sin(f * 0.1 + 4);
+    // SOCIAL refresh spin: one full turn in the first 25 frames, then front-facing
+    // (mid-shot f770 must show the face — a steady 0.12 rad/f spin lands on the blank back)
+    const spin = S.id === 'feeds-refresh' ? Math.min((f - 740) / 25, 1) : 0;
+    appIconGroups.social.rotation.y = spin < 1 ? spin * Math.PI * 2 : 0;
+    mailFlap.rotation.x = S.id === 'email' ? 0.4 * Math.sin(f * 0.4) : 0;
+  }
+  // ---- phone brightness bar: full, in the full-bright shot only
+  phoneBright.visible = (S.id === 'full-bright');
+  // ---- giant phone screen: dim it in the tank shots so the huge "100%" does not
+  // ---- fight the tank gauge behind it (the tank is the story there)
+  const tankShot = ['batteries-wear', 'five-hundred', 'not-broken', 'tank-smaller'].includes(S.id);
+  giantScreen.material.color.setScalar(tankShot ? 0.3 : 1);
+  // ---- battery tank: gauge reads 100% until the 80% line is spoken (f1961), then 80%
+  tankGroup.visible = ['batteries-wear', 'five-hundred', 'not-broken', 'tank-smaller'].includes(S.id);
+  if (tankGroup.visible) {
+    const gt = f < 1961 ? gaugeTex.full : gaugeTex.worn;
+    if (gaugeMesh.material.map !== gt) { gaugeMesh.material.map = gt; gaugeMesh.material.needsUpdate = true; }
+  }
+  tankSmall.visible = (S.id === 'tank-smaller');
+  // ---- pocket phone + gears: the phone still works in the pocket
+  pocketGroup.visible = (S.id === 'pocket');
+  if (pocketGroup.visible) { gear1.rotation.z = f * 0.1; gear2.rotation.z = -f * 0.12; }
+  // ---- tower: the red light blinks; the battery bar drains as the hero shouts
+  towerLight.visible = (f % 30) < 15;
+  towerBar.visible = (S.id === 'shouting-burns');
+  if (towerBar.visible) towerBarFill.scale.y = 1 - 0.5 * ramp01(f, 1253, 1327);
+  // ---- park heat: heat waves + steaming phone in the heat shots
+  const heatShots = ['heat', 'hot-phone', 'hot-battery-ages'];
+  heatWaves.visible = heatShots.includes(S.id);
+  parkPhone.visible = heatShots.includes(S.id);
+  parkSteam.visible = heatShots.includes(S.id);
+  if (heatWaves.visible) heatWaves.children.forEach((hw, i) => {
+    if (hw.userData.baseY === undefined) hw.userData.baseY = hw.position.y;
+    hw.position.y = hw.userData.baseY + 0.05 * Math.sin(f * 0.15 + i * 2);
+  });
 }
 
 function drawActors(list, cam) {
@@ -724,5 +818,7 @@ window.renderFrame = (f) => {
 };
 window.TOTAL = TOTAL;
 window.ready = true;
+
+
 
 
