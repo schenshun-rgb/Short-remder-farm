@@ -1,60 +1,62 @@
-// Shot plan for "Why Do Countries Have Flags That Look Alike?" (#12) — timed to voice.mp3 (80.527 s, 30 fps).
-// Narration: Brian, 194 words, 43 phrases, TOTAL = 2416 frames (30 fps).
-// Phrases: 0 "Two countries." 0.00-0.66 | 1 "One flag." 0.82-1.44 | 2 "And neither one is copying the other." 1.85-3.65 |
-// 3 "Chad and Romania fly the same flag." 4.06-6.08 | 4 "Blue, yellow, red," 6.59-7.66 | 5 "in three vertical stripes." 8.00-9.34 |
-// 6 "Side by side, almost nobody can tell them apart." 9.83-12.15 | 7 "Only the shade of blue differs." 12.73-14.34 |
-// 8 "Chad's is darker." 14.82-15.80 | 9 "And it is pure coincidence." 16.30-17.73 | 10 "Romania's is from 1848." 18.23-20.24 |
-// 11 "Chad's, from 1959." 20.73-22.37 | 12 "Chad even complained to the United Nations, in 2004." 23.08-26.07 |
-// 13 "Romania said no." 26.49-27.54 | 14 "Indonesia and Monaco," 28.02-29.37 | 15 "same story." 29.51-30.30 |
-// 16 "Red over white." 30.68-31.43 | 17 "Only the shape differs." 31.85-32.98 | 18 "Ireland and Ivory Coast," 33.39-34.75 |
-// 19 "same colours." 34.96-35.68 | 20 "Just flipped." 36.53-37.24 | 21 "So why does this keep happening?" 38.10-39.43 |
-// 22 "Three reasons." 39.78-40.48 | 23 "First, only so many colours work on a flag." 41.02-43.45 |
-// 24 "Only so many shapes." 44.06-45.33 | 25 "Three stripes," 45.82-46.57 | 26 "a cross," 46.91-47.58 |
-// 27 "a star." 47.78-48.33 | 28 "Sooner or later, two countries land on the same one." 49.00-51.76 |
-// 29 "Second, flags come in families." 52.39-54.15 | 30 "The red, gold, and green of Africa." 54.63-56.65 |
-// 31 "The white, blue, and red of the Slavic nations." 57.29-59.74 | 32 "Join the family," 60.28-61.15 |
-// 33 "wear the family colours." 61.50-62.61 | 34 "Third, history." 63.22-64.12 | 35 "The French tricolour, from 1794," 64.64-67.16 |
-// 36 "became the model for republics." 67.53-69.10 | 37 "So next time two flags look the same..." 69.63-71.70 |
-// 38 "do not call it a copy." 72.43-73.69 | 39 "It is a clue." 74.03-74.79 | 40 "A shared revolution." 75.34-76.43 |
-// 41 "A shared family." 76.82-77.74 | 42 "Or just a very old coincidence." 78.23-80.19
-// FLAG COLOURS (exact — a wrong colour/order is a factual error):
-// Chad = navy #002654 + yellow #FECB00 + red #C60C30 (vertical). Romania = cobalt #002B7F + yellow #FCD116 + red #CE1126 (vertical).
-// Indonesia = red #FF0000 over white (long 2:3). Monaco = red #CE1126 over white (squarer 4:5).
-// Ireland = green #169B62 + white + orange #FF883E (vertical). Ivory Coast = orange #F77F00 + white + green #009E60 (vertical, flipped).
-// Pan-African = red #CE1126 / gold #FCD116 / green #009E60. Pan-Slavic = white / blue #0039A6 / red #CE1126. France = blue #002654 / white / red #ED2939.
+// Shot plan for "Epstein Files: 218 Signatures That Force Congress to Choose" (test video) — timed to voice.mp3 (78.251 s, 30 fps).
+// Narration: Brian, 225 words, 34 phrases, TOTAL = 2348 frames (30 fps).
+// Phrases: 0 "One piece of paper just forced the United States Congress to vote." 0.00-2.96 | 1 "It is called a discharge petition." 3.51-5.29 |
+// 2 "And on November eleventh," 5.80-6.93 | 3 "it hit two hundred and eighteen signatures." 7.12-9.34 |
+// 4 "Two hundred and eighteen is the magic number." 9.97-12.02 | 5 "That is a majority." 12.38-13.61 |
+// 6 "Once a petition hits it," 14.01-15.39 | 7 "the Speaker cannot block the vote." 15.71-17.12 | 8 "The bill has to go to the floor." 17.64-18.90 |
+// 9 "The bill is the Epstein Files Transparency Act Two." 19.38-22.07 | 10 "It would let survivors," 22.62-23.79 |
+// 11 "state attorneys general," 23.91-25.03 | 12 "and members of Congress sue the Justice Department over withheld records." 25.42-29.34 |
+// 13 "Here is the twist." 29.88-30.74 | 14 "This was not one party against the other." 31.31-33.18 | 15 "Every Democrat signed it." 33.67-34.84 |
+// 16 "And four Republicans signed it too." 35.36-37.11 | 17 "The two hundred and eighteenth signature came from John Garamendi of California." 37.78-41.98 |
+// 18 "It is the second time in a year." 42.67-44.23 | 19 "The first Epstein files law passed the House four hundred and twenty seven to one," 44.79-49.07 |
+// 20 "last November." 49.48-50.20 | 21 "Millions of pages came out." 50.74-52.27 | 22 "But its backers say millions more are still hidden." 52.85-55.57 |
+// 23 "So now," 56.06-56.70 | 24 "every member of Congress will have to vote." 57.09-58.91 | 25 "On the record." 59.44-60.13 |
+// 26 "Yes, or no." 60.41-61.27 | 27 "The House returns on November thirtieth." 61.91-63.93 |
+// 28 "The vote could come as early as December second or third." 64.54-67.32 |
+// 29 "And even if it passes the House, it still needs the Senate." 67.86-70.52 | 30 "The clock runs out on January third." 71.15-72.87 |
+// 31 "One petition." 73.45-74.29 | 32 "Two hundred and eighteen names." 74.58-76.09 | 33 "And now, nobody gets to hide." 76.56-77.91
 import { camFromKeys, idle, blinkAt, walk, q } from './motion.js';
 
-export const FPS = 30, TOTAL = 2416, DECK = 0;
+export const FPS = 30, TOTAL = 2348, DECK = 0;
 export const SHOTS = [
-  { id: 'hook', a: 0, b: 109, light: 'day' },
-  { id: 'chadrom', a: 121, b: 182, light: 'day' },
-  { id: 'stripes', a: 197, b: 280, light: 'day' },
-  { id: 'sidebyside', a: 294, b: 364, light: 'day' },
-  { id: 'shade', a: 381, b: 474, light: 'day' },
-  { id: 'coincidence', a: 488, b: 607, light: 'day' },
-  { id: 'chad1959', a: 621, b: 671, light: 'golden' },
-  { id: 'un', a: 692, b: 782, light: 'day' },
-  { id: 'romaniano', a: 794, b: 826, light: 'day' },
-  { id: 'indomon', a: 840, b: 942, light: 'day' },
-  { id: 'shape', a: 955, b: 989, light: 'day' },
-  { id: 'ireland', a: 1001, b: 1117, light: 'day' },
-  { id: 'why', a: 1142, b: 1214, light: 'museum' },
-  { id: 'first', a: 1230, b: 1303, light: 'museum' },
-  { id: 'shapes', a: 1321, b: 1396, light: 'museum' },
-  { id: 'crossstar', a: 1407, b: 1449, light: 'museum' },
-  { id: 'sooner', a: 1470, b: 1552, light: 'museum' },
-  { id: 'families', a: 1571, b: 1624, light: 'museum' },
-  { id: 'panafrican', a: 1638, b: 1699, light: 'museum' },
-  { id: 'slavic', a: 1718, b: 1792, light: 'museum' },
-  { id: 'join', a: 1808, b: 1878, light: 'museum' },
-  { id: 'french', a: 1896, b: 2014, light: 'museum' },
-  { id: 'model', a: 2025, b: 2073, light: 'museum' },
-  { id: 'twist', a: 2088, b: 2150, light: 'day' },
-  { id: 'copy', a: 2172, b: 2210, light: 'day' },
-  { id: 'clue', a: 2220, b: 2243, light: 'day' },
-  { id: 'revolution', a: 2260, b: 2292, light: 'museum' },
-  { id: 'family', a: 2304, b: 2332, light: 'museum' },
-  { id: 'payoff', a: 2347, b: 2415, light: 'day' },
+  { id: 'hook', a: 0, b: 52, light: 'day' },
+  { id: 'paper', a: 53, b: 104, light: 'day' },
+  { id: 'petition', a: 105, b: 172, light: 'day' },
+  { id: 'november', a: 173, b: 235, light: 'day' },
+  { id: 'signatures', a: 236, b: 297, light: 'day' },
+  { id: 'magic', a: 298, b: 360, light: 'day' },
+  { id: 'majority', a: 361, b: 418, light: 'day' },
+  { id: 'speaker', a: 419, b: 475, light: 'day' },
+  { id: 'block', a: 476, b: 528, light: 'day' },
+  { id: 'floor', a: 529, b: 580, light: 'day' },
+  { id: 'bill', a: 581, b: 630, light: 'day' },
+  { id: 'act', a: 631, b: 675, light: 'day' },
+  { id: 'survivors', a: 676, b: 761, light: 'golden' },
+  { id: 'sue', a: 762, b: 828, light: 'day' },
+  { id: 'records', a: 829, b: 895, light: 'night' },
+  { id: 'twist', a: 896, b: 935, light: 'night' },
+  { id: 'notone', a: 936, b: 995, light: 'day' },
+  { id: 'democrats', a: 996, b: 1059, light: 'day' },
+  { id: 'four', a: 1060, b: 1132, light: 'day' },
+  { id: 'sign', a: 1133, b: 1200, light: 'day' },
+  { id: 'garamendi', a: 1201, b: 1279, light: 'day' },
+  { id: 'second', a: 1280, b: 1343, light: 'day' },
+  { id: 'firstlaw', a: 1344, b: 1420, light: 'day' },
+  { id: 'tally', a: 1421, b: 1510, light: 'day' },
+  { id: 'pages', a: 1511, b: 1578, light: 'day' },
+  { id: 'hidden', a: 1579, b: 1630, light: 'night' },
+  { id: 'still', a: 1631, b: 1680, light: 'night' },
+  { id: 'sonow', a: 1681, b: 1770, light: 'day' },
+  { id: 'record', a: 1771, b: 1845, light: 'day' },
+  { id: 'returns', a: 1846, b: 1935, light: 'golden' },
+  { id: 'vote', a: 1936, b: 1985, light: 'golden' },
+  { id: 'date', a: 1986, b: 2035, light: 'golden' },
+  { id: 'senate', a: 2036, b: 2085, light: 'golden' },
+  { id: 'senate2', a: 2086, b: 2134, light: 'golden' },
+  { id: 'clock', a: 2135, b: 2202, light: 'night' },
+  { id: 'onepet', a: 2203, b: 2250, light: 'sunset' },
+  { id: 'names', a: 2251, b: 2296, light: 'sunset' },
+  { id: 'payoff', a: 2297, b: 2347, light: 'sunset' },
 ];
 export const shotAt = (f) => SHOTS.find((s) => f >= s.a && f <= s.b) || SHOTS[SHOTS.length - 1];
 
@@ -63,7 +65,7 @@ const lerp = (a, b, t) => a + (b - a) * t;
 const ramp = (f, a, b) => clamp((f - a) / (b - a));
 const smooth = (t) => { t = clamp(t); return t * t * t * (t * (t * 6 - 15) + 10); };
 
-// ---------- lights ----------
+// ---------- lights (sat 1.0 + S-curve/split-tone grade, per RicksClips upgrade 2026-11-28) ----------
 export const LIGHTS = {
   day: { az: 140, el: 46, sky: '#c4d6f2', ground: '#8a8262', hemi: 1.15, sun: '#fff1dc', sunI: 2.5, fog: '#cadcf0', fogNear: 70, fogFar: 900,
     skyTop: '#3f80d4', skyHor: '#c3daf2', sat: 1.0, contrast: 1.08, glint: '#effaff', vig: 0.2, shadowExt: 18 },
@@ -81,89 +83,77 @@ export const LIGHTS = {
   sunset: { az: 120, el: 7, sky: '#7a6ab0', ground: '#5a4038', hemi: 1.1, sun: '#ff9a4c', sunI: 3.1, fog: '#f0a878', fogNear: 55, fogFar: 650,
     skyTop: '#4a4a8a', skyHor: '#ffb27e', sunDisc: '#fff0c8', sunSize: 0.005, sat: 1.02, contrast: 1.1, gain: '#ffe8d2', warm: '#ffe8c8', cool: '#e8e4ff',
     glint: '#ffe2a8', vig: 0.26, shadowExt: 18 },
-  museum: { az: 140, el: 38, sky: '#7a86b0', ground: '#5a5478', hemi: 2.2, sun: '#ffe8c8', sunI: 2.8, fog: '#4a5478', fogNear: 45, fogFar: 600,
-    skyTop: '#3a4468', skyHor: '#7a86b0', sat: 1.0, contrast: 1.08, glint: '#ffe2a8', vig: 0.26, shadowExt: 14 },
 };
 export const lightFor = (S, f) => {
   const L = { ...LIGHTS[S.light] };
-  if (S.id === 'hook' || S.id === 'families' || S.id === 'payoff') L.shadowExt = 30;
+  if (S.id === 'hook' || S.id === 'payoff' || S.id === 'returns') L.shadowExt = 30;
   return L;
 };
 
 // ---------- cameras ----------
 // K(f, cx, cz, d, y, ly, lz, fov): camera at (cx, y, cz+d), looking at (cx, ly, lz).
-// MS ~4.8 m @ fov 34 (hero ~60%), CU ~3.2-3.6 m @ fov 30 (face 80%+), WS ~8.8 m @ fov 42.
-// Flag-pair shots need d 8.5-10.5 @ fov 42 (flags span ~4 m wide; narrow frame!).
-// QUIZ (0,0,0): traveller (0,0,0.5), Chad pole (-1.6,0,-2.5), Romania pole (1.6,0,-2.5),
-//   flags 1.5w x 1.0h centre y 2.9 flying INWARD, quiz easel (0,0,-4.2), shade boards (+-0.55,1.2,-1.5, 'shade' only).
-// DESERT (-45,0,0): traveller (-45,0,0.5), Chad pole (-43.7,0,-2.5), 1959 easel (-46.3,0,-2.2), palm (-48,0,-6).
-// STREET (45,0,0): traveller (45,0,0.5), Romania pole (46.3,0,-2.5), 1848 easel (44.3,0,-2.2), houses (42..48,0,-7).
-// BEACH (-90,0,0): traveller (-90,0,0.5), Indonesia pole (-91.7,0,-2.5) flag 2.0x1.33, Monaco pole (-88.3,0,-2.5) flag 1.4x1.75, sea z -12..-30.
-// FIELDS (90,0,0): traveller (90,0,0.5), Ireland pole (88.4,0,-2.5), Ivory Coast pole (91.6,0,-2.5), flags 1.5w x 1.0h.
-// MUSEUM (-135,0,0): traveller (-135,0,0.5), chart board (-135,0,-4) centre y 2.0, palette board (-136.5,0,-2.5),
-//   cross easel (-135.6,0,-2.8) + star easel (-134.4,0,-2.8) visible in 'crossstar' ONLY,
-//   French tricolour (world -131.5,0,-3) centre y 2.6, mini tricolours (world -132.8/-131.5/-130.2,0,-3.5),
-//   1794 label FX at (-130.3,1.15,-2.3) — no easel (it would occlude the flag).
-// UNHALL (135,0,0): traveller (134.5,0,0.5), diplomat (135.5,0,0.5), table (135,0,-1.5),
-//   Chad pole (133.4,0,-3), Romania pole (136.6,0,-3), document (135,1.18,-1.3).
+// Sets: CAPITOL (0,0,0) | OFFICE (45,0,0) | CHAMBER (-45,0,0) | ARCHIVE (90,0,0) | SENATE (-90,0,0).
+// MS ~4.8 m @ fov 34 (hero ~60%), CU ~3.2-3.6 m @ fov 30 (face 80%+), WS ~8.8-13 m @ fov 42-48.
 const K = (f, cx, cz, d, y, ly, lz, fov) => ({ f, pos: [cx, y, cz + d], look: [cx, ly, lz], fov });
 const CAMS = {
-  hook: [K(0, 0, 0.5, 8.8, 2.6, 2.2, -3.5, 44), K(109, 0, 0.5, 8.4, 2.6, 2.2, -3.5, 44)],
-  chadrom: [K(121, 0, 0.5, 4.8, 1.7, 1.3, 0.5, 34), K(182, 0, 0.5, 4.6, 1.7, 1.3, 0.5, 34)],
-  stripes: [K(197, 0, -2.5, 12.0, 2.9, 2.9, -2.5, 44), K(280, 0, -2.5, 11.8, 2.9, 2.9, -2.5, 44)],
-  sidebyside: [K(294, 0, 0.5, 5.6, 1.7, 1.3, 0.5, 38), K(364, 0, 0.5, 5.4, 1.7, 1.3, 0.5, 38)],
-  shade: [K(381, 0, -1.5, 5.4, 1.7, 1.3, -1.5, 38), K(474, 0, -1.5, 5.2, 1.7, 1.3, -1.5, 38)],
-  coincidence: [
-    { f: 488, pos: [44.9, 1.6, 5.0], look: [44.9, 2.4, -2.5], fov: 34 },
-    { f: 607, pos: [44.9, 1.6, 4.8], look: [44.9, 2.4, -2.5], fov: 34 },
+  hook: [K(0, 44.7, -1.3, 3.5, 2.0, 2.0, -1.3, 30), K(52, 44.7, -1.3, 3.3, 2.0, 2.0, -1.3, 30)],
+  paper: [K(53, 45, 0.5, 4.8, 1.7, 1.3, 0.5, 34), K(104, 45, 0.5, 4.6, 1.7, 1.3, 0.5, 34)],
+  petition: [
+    { f: 105, pos: [43.2, 2.2, 1.5], look: [44.7, 1.9, -1.3], fov: 32 },
+    { f: 172, pos: [43.4, 2.2, 1.3], look: [44.7, 1.9, -1.3], fov: 32 },
   ],
-  chad1959: [K(621, -45, 0.5, 5.6, 1.7, 1.3, 0.5, 38), K(671, -45, 0.5, 5.4, 1.7, 1.3, 0.5, 38)],
-  un: [K(692, 135, 0.5, 6.5, 1.7, 1.3, 0.5, 40), K(782, 135, 0.5, 6.3, 1.7, 1.3, 0.5, 40)],
-  romaniano: [K(794, 136, 0.5, 3.2, 1.6, 1.55, 0.5, 28), K(826, 136, 0.5, 3.0, 1.6, 1.55, 0.5, 28)],
-  indomon: [K(840, -90, 0.5, 6.5, 1.8, 1.6, 0.5, 40), K(942, -90, 0.5, 6.3, 1.8, 1.6, 0.5, 40)],
-  shape: [
-    { f: 955, pos: [-90, 8, 5], look: [-90, 3.1, -2.5], fov: 44 },
-    { f: 989, pos: [-90, 7.8, 4.8], look: [-90, 3.1, -2.5], fov: 44 },
-  ],
-  ireland: [K(1001, 90, 0.5, 6.5, 1.8, 1.5, 0.5, 40), K(1117, 90, -2.5, 9.5, 2.9, 2.9, -2.5, 42)],
-  why: [K(1142, -135, 0.5, 5.6, 1.7, 1.3, 0.5, 38), K(1214, -135, 0.5, 5.4, 1.7, 1.3, 0.5, 38)],
-  first: [K(1230, -135.5, 0.5, 5.6, 1.7, 1.3, 0.5, 38), K(1303, -135.5, 0.5, 5.4, 1.7, 1.3, 0.5, 38)],
-  shapes: [K(1321, -136.5, -2.5, 4.5, 1.7, 1.6, -2.5, 34), K(1396, -136.5, -2.5, 4.3, 1.7, 1.6, -2.5, 34)],
-  crossstar: [K(1407, -135, -2.8, 5.0, 1.7, 1.5, -2.8, 34), K(1449, -135, -2.8, 4.8, 1.7, 1.5, -2.8, 34)],
-  sooner: [K(1470, -135, 0.5, 5.6, 1.7, 1.3, 0.5, 38), K(1552, -135, 0.5, 5.2, 1.7, 1.3, 0.5, 38)],
-  families: [K(1571, -135, -4, 8.8, 2.4, 2.0, -4, 42), K(1624, -135, -4, 8.4, 2.4, 2.0, -4, 42)],
-  panafrican: [K(1638, -135, -4, 4.6, 2.6, 2.6, -4, 32), K(1699, -135, -4, 4.4, 2.6, 2.6, -4, 32)],
-  slavic: [K(1718, -135, -4, 4.6, 1.4, 1.4, -4, 32), K(1792, -135, -4, 4.4, 1.4, 1.4, -4, 32)],
-  join: [K(1808, -135, 0.5, 5.6, 1.7, 1.3, 0.5, 38), K(1878, -135, 0.5, 5.4, 1.7, 1.3, 0.5, 38)],
-  french: [K(1896, -131.0, -2.0, 5.6, 1.7, 1.5, -2.0, 38), K(2014, -131.0, -2.0, 4.4, 1.7, 1.5, -2.0, 38)],
-  model: [K(2025, -131.5, -3.5, 7.8, 2.2, 1.8, -3.5, 42), K(2073, -131.5, -3.5, 7.4, 2.2, 1.8, -3.5, 42)],
-  twist: [K(2088, 135, 0.5, 4.8, 1.7, 1.3, 0.5, 34), K(2150, 135, 0.5, 4.6, 1.7, 1.3, 0.5, 34)],
-  copy: [K(2172, 135, 0.5, 3.2, 1.6, 1.55, 0.5, 28), K(2210, 135, 0.5, 3.0, 1.6, 1.55, 0.5, 28)],
-  clue: [K(2220, 135, 0.5, 3.6, 1.6, 1.55, 0.5, 30), K(2243, 135, 0.5, 3.4, 1.6, 1.55, 0.5, 30)],
-  revolution: [K(2260, -130.75, -3, 4.6, 2.6, 2.6, -3, 34), K(2292, -130.75, -3, 4.4, 2.6, 2.6, -3, 34)],
-  family: [K(2304, -135, 0.5, 5.6, 1.7, 1.3, 0.5, 38), K(2332, -135, 0.5, 5.4, 1.7, 1.3, 0.5, 38)],
-  payoff: [K(2347, 135, -2, 8.8, 2.4, 2.0, -2, 44), K(2415, 135, -2, 8.4, 2.4, 2.0, -2, 44)],
+  november: [K(173, 44.7, -1.3, 3.6, 2.1, 2.1, -1.3, 30), K(235, 44.7, -1.3, 3.4, 2.1, 2.1, -1.3, 30)],
+  signatures: [K(236, 44.7, -1.3, 3.2, 1.4, 1.0, -1.3, 28), K(297, 44.7, -1.3, 3.0, 1.4, 1.0, -1.3, 28)],
+  magic: [K(298, -45, -3.0, 3.2, 2.1, 2.1, -3.0, 30), K(360, -45, -3.0, 3.0, 2.1, 2.1, -3.0, 30)],
+  majority: [K(361, -45, 0.5, 9.0, 2.4, 2.0, -3, 44), K(418, -45, 0.5, 8.6, 2.4, 2.0, -3, 44)],
+  speaker: [K(419, -45, -4.5, 4.8, 1.7, 1.3, -4.5, 34), K(475, -45, -4.5, 4.6, 1.7, 1.3, -4.5, 34)],
+  block: [K(476, -45, 0.5, 3.4, 1.6, 1.55, 0.5, 28), K(528, -45, 0.5, 3.2, 1.6, 1.55, 0.5, 28)],
+  floor: [K(529, -49.85, -5.35, 7.0, 2.2, 1.5, -5.35, 40), K(580, -49.85, -5.35, 6.8, 2.2, 1.5, -5.35, 40)],
+  bill: [K(581, 44.7, -1.3, 3.6, 2.1, 2.1, -1.3, 30), K(630, 44.7, -1.3, 3.4, 2.1, 2.1, -1.3, 30)],
+  act: [K(631, 44.7, -1.3, 3.4, 2.1, 2.1, -1.3, 30), K(675, 44.7, -1.3, 3.2, 2.1, 2.1, -1.3, 30)],
+  survivors: [K(676, 0, 0.65, 6.5, 1.7, 1.3, 0.65, 42), K(761, 0, 0.65, 6.3, 1.7, 1.3, 0.65, 42)],
+  sue: [K(762, 90.2, -0.9, 4.8, 1.7, 1.3, -0.9, 34), K(828, 90.2, -0.9, 4.6, 1.7, 1.3, -0.9, 34)],
+  records: [K(829, 90, -1.0, 3.6, 2.1, 2.1, -1.0, 30), K(895, 90, -1.0, 3.4, 2.1, 2.1, -1.0, 30)],
+  twist: [K(896, 90, 0.5, 4.8, 1.7, 1.3, 0.5, 34), K(935, 90, 0.5, 4.2, 1.7, 1.3, 0.5, 34)],
+  notone: [K(936, -45, 0, 6.5, 1.7, 1.3, 0, 42), K(995, -45, 0, 6.3, 1.7, 1.3, 0, 42)],
+  democrats: [K(996, -46, -0.75, 4.8, 1.7, 1.3, -0.75, 34), K(1059, -46, -0.75, 4.6, 1.7, 1.3, -0.75, 34)],
+  four: [K(1060, -44.6, 0.85, 6.0, 1.7, 1.3, 0.85, 40), K(1132, -44.6, 0.85, 5.8, 1.7, 1.3, 0.85, 40)],
+  sign: [K(1133, 44.7, -1.3, 3.2, 1.4, 1.0, -1.3, 28), K(1200, 44.7, -1.3, 3.0, 1.4, 1.0, -1.3, 28)],
+  garamendi: [K(1201, 45, -1.3, 3.6, 2.1, 2.1, -1.3, 30), K(1279, 45, -1.3, 3.4, 2.1, 2.1, -1.3, 30)],
+  second: [K(1280, 0, -2.5, 3.6, 2.1, 2.1, -2.5, 30), K(1343, 0, -2.5, 3.4, 2.1, 2.1, -2.5, 30)],
+  firstlaw: [K(1344, -45, 0.5, 5.6, 1.7, 1.3, 0.5, 38), K(1420, -45, 0.5, 5.4, 1.7, 1.3, 0.5, 38)],
+  tally: [K(1421, -42.3, -5.0, 4.0, 2.3, 2.3, -5.0, 32), K(1510, -42.3, -5.0, 3.8, 2.3, 2.3, -5.0, 32)],
+  pages: [K(1511, 90, -1, 5.2, 1.8, 1.4, -1, 34), K(1578, 90, -1, 5.0, 1.8, 1.4, -1, 34)],
+  hidden: [K(1579, 90, 0.5, 5.6, 1.8, 1.4, 0.5, 36), K(1630, 90, 0.5, 5.4, 1.8, 1.4, 0.5, 36)],
+  still: [K(1631, 90.6, -0.6, 3.2, 2.1, 2.1, -0.6, 28), K(1680, 90.6, -0.6, 3.0, 2.1, 2.1, -0.6, 28)],
+  sonow: [K(1681, -45, 0.5, 9.0, 2.4, 2.0, -3, 44), K(1770, -45, 0.5, 8.6, 2.4, 2.0, -3, 44)],
+  record: [K(1771, -42.3, -5.0, 4.0, 2.3, 2.3, -5.0, 32), K(1845, -42.3, -5.0, 3.8, 2.3, 2.3, -5.0, 32)],
+  returns: [K(1846, 0, -2.5, 3.6, 2.1, 2.1, -2.5, 30), K(1935, 0, -2.5, 3.4, 2.1, 2.1, -2.5, 30)],
+  vote: [K(1936, 0, 0.5, 5.6, 1.7, 1.3, 0.5, 38), K(1985, 0, 0.5, 5.4, 1.7, 1.3, 0.5, 38)],
+  date: [K(1986, 0, -2.5, 3.6, 2.1, 2.1, -2.5, 30), K(2035, 0, -2.5, 3.4, 2.1, 2.1, -2.5, 30)],
+  senate: [K(2036, -90, 0.5, 9.0, 2.4, 2.0, -3, 44), K(2085, -90, 0.5, 8.6, 2.4, 2.0, -3, 44)],
+  senate2: [K(2086, -89.8, 0.65, 5.6, 1.7, 1.3, 0.65, 38), K(2134, -89.8, 0.65, 5.4, 1.7, 1.3, 0.65, 38)],
+  clock: [K(2135, -90, -5.3, 6.4, 3.4, 3.4, -5.3, 30), K(2202, -90, -5.3, 6.2, 3.4, 3.4, -5.3, 30)],
+  onepet: [K(2203, 0, 0.5, 5.6, 1.7, 1.3, 0.5, 38), K(2250, 0, 0.5, 5.4, 1.7, 1.3, 0.5, 38)],
+  names: [K(2251, 0, -2.5, 3.6, 2.1, 2.1, -2.5, 30), K(2296, 0, -2.5, 3.4, 2.1, 2.1, -2.5, 30)],
+  payoff: [K(2297, 0, 0.5, 11, 2.4, 4.0, -10, 46), K(2347, 0, 0.5, 10.4, 2.4, 4.0, -10, 46)],
 };
-const KICKS = [{ f: 2088, a: 0.05 }];
+const KICKS = [{ f: 896, a: 0.05 }];
 export const camAt = (f) => {
   const S = shotAt(f), c = camFromKeys(CAMS[S.id], f, { kicks: S.id === 'twist' ? KICKS : [] });
   // white flashes for the place jumps (set changes only)
   const flash = (a) => (f >= a && f < a + 6 ? (1 - (f - a) / 6) * 0.85 : 0);
-  c.flash = Math.max(flash(488), flash(621), flash(692), flash(840), flash(1001), flash(1142), flash(2088), flash(2260), flash(2347));
-  const QZ = ['hook', 'chadrom', 'stripes', 'sidebyside', 'shade'];
-  const DS = ['chad1959'];
-  const ST = ['coincidence'];
-  const BC = ['indomon', 'shape'];
-  const FL = ['ireland'];
-  const MU = ['why', 'first', 'shapes', 'crossstar', 'sooner', 'families', 'panafrican', 'slavic', 'join', 'french', 'model', 'revolution', 'family'];
-  const UN = ['un', 'romaniano', 'twist', 'copy', 'clue', 'payoff'];
-  if (QZ.includes(S.id)) c.shadowAt = [0, 1.5, 0];
-  if (DS.includes(S.id)) c.shadowAt = [-45, 1.5, 0];
-  if (ST.includes(S.id)) c.shadowAt = [45, 1.5, 0];
-  if (BC.includes(S.id)) c.shadowAt = [-90, 1.5, 0];
-  if (FL.includes(S.id)) c.shadowAt = [90, 1.5, 0];
-  if (MU.includes(S.id)) c.shadowAt = [-135, 1.5, 0];
-  if (UN.includes(S.id)) c.shadowAt = [135, 1.5, 0];
+  c.flash = Math.max(flash(298), flash(676), flash(762), flash(936), flash(1133), flash(1280), flash(1344), flash(1511), flash(1681), flash(1846), flash(2036), flash(2203));
+  const CAP = ['survivors', 'second', 'returns', 'vote', 'date', 'onepet', 'names', 'payoff'];
+  const OFF = ['hook', 'paper', 'petition', 'november', 'signatures', 'bill', 'act', 'sign', 'garamendi'];
+  const CHA = ['magic', 'majority', 'speaker', 'block', 'floor', 'notone', 'democrats', 'four', 'firstlaw', 'tally', 'sonow', 'record'];
+  const ARC = ['sue', 'records', 'twist', 'pages', 'hidden', 'still'];
+  const SEN = ['senate', 'senate2', 'clock'];
+  if (CAP.includes(S.id)) c.shadowAt = [0, 1.5, 0];
+  if (OFF.includes(S.id)) c.shadowAt = [45, 1.5, 0];
+  if (CHA.includes(S.id)) c.shadowAt = [-45, 1.5, 0];
+  if (ARC.includes(S.id)) c.shadowAt = [90, 1.5, 0];
+  if (SEN.includes(S.id)) c.shadowAt = [-90, 1.5, 0];
   return c;
 };
 
@@ -171,121 +161,152 @@ export const camAt = (f) => {
 const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
 export const dofAt = (f) => {
   const S = shotAt(f), C = camAt(f);
-  const WS = ['hook', 'families', 'model', 'payoff'];
+  const WS = ['majority', 'floor', 'second', 'sonow', 'returns', 'senate', 'payoff', 'survivors'];
   const cinf = WS.includes(S.id) ? 0 : 11;
   return { focus: dist(C.pos, C.look), cinf };
 };
 
 // ---------- world state ----------
-// wave: frame number — flags sway gently (main.js: rotation.y = 0.05*sin(f*0.12 + phase)).
+// penK: 0..1 pen sweeping the paper (sign shot). doorK: 0..1 chamber doors opening (floor shot).
+// pagesK: 0..1 pages rising (pages shot). clockK: 0..1 clock hands turning (clock shot).
 export const worldAt = (f) => {
   const S = shotAt(f);
-  return { wave: f };
+  let penK = 0, doorK = 0, pagesK = 0, clockK = 0;
+  if (S.id === 'sign') penK = smooth(ramp(f, S.a, S.b));
+  if (S.id === 'floor') doorK = smooth(ramp(f, S.a, S.b));
+  if (S.id === 'pages') pagesK = smooth(ramp(f, S.a, S.b));
+  if (S.id === 'clock') clockK = smooth(ramp(f, S.a, S.b));
+  return { penK, doorK, pagesK, clockK };
 };
 
 // ---------- actors ----------
+// Generic figures only — NO real named people as characters (narration names real people as facts).
 const R = (T, who, o, pos, extra = {}) => ({ key: who + JSON.stringify(o), draw: (p) => T.romanFront(p, who, o), x: pos[0], y: pos[1], z: pos[2], ...extra });
-
 export const actorsAt = (f, T) => {
   const S = shotAt(f), out = [];
-  const tint = S.light === 'golden' ? '#ffe2c8' : S.light === 'museum' ? '#dfe8ff' : S.light === 'night' ? '#c8d4ff' : S.light === 'torch' ? '#ffd9a0' : S.light === 'evening' ? '#ffd9a8' : S.light === 'sunset' ? '#ffd9a8' : '#ffffff';
-  const traveller = (o, pos = [0, 0, 0.5], extra = {}) => out.push(R(T, 'traveller', { seed: 3, blink: blinkAt(f, 3), ...idle(f, 3), ...o }, pos, { tint, ...extra }));
-  const diplomat = (o, pos = [136, 0, 0.5], extra = {}) => out.push(R(T, 'diplomat', { seed: 5, blink: blinkAt(f, 5), ...idle(f, 5), ...o }, pos, { tint, ...extra }));
+  const tint = S.light === 'golden' ? '#ffe2c8' : S.light === 'night' ? '#c8d4ff' : S.light === 'sunset' ? '#ffd9a8' : '#ffffff';
+  const clerk = (o, pos = [45, 0, 0.5], extra = {}) => out.push(R(T, 'clerk', { seed: 3, blink: blinkAt(f, 3), ...idle(f, 3), ...o }, pos, { tint, ...extra }));
+  const lawmaker = (o, pos = [-45, 0, 0.5], extra = {}) => out.push(R(T, 'lawmaker', { seed: 5, blink: blinkAt(f, 5), ...idle(f, 5), ...o }, pos, { tint, ...extra }));
+  const lawmaker2 = (o, pos = [-46.5, 0, 0.5], extra = {}) => out.push(R(T, 'lawmaker2', { seed: 7, blink: blinkAt(f, 7), ...idle(f, 7), ...o }, pos, { tint, ...extra }));
+  const reporter = (o, pos = [1.5, 0, 0.5], extra = {}) => out.push(R(T, 'reporter', { seed: 9, blink: blinkAt(f, 9), ...idle(f, 9), ...o }, pos, { tint, ...extra }));
+  const citizen = (o, pos = [-1, 0, 0.8], extra = {}) => out.push(R(T, 'citizen', { seed: 11, blink: blinkAt(f, 11), ...idle(f, 11), ...o }, pos, { tint, ...extra }));
+  const citizen2 = (o, pos = [1.2, 0, 0.8], extra = {}) => out.push(R(T, 'citizen2', { seed: 13, blink: blinkAt(f, 13), ...idle(f, 13), ...o }, pos, { tint, ...extra }));
+  const staffer = (o, pos = [90, 0, 0.5], extra = {}) => out.push(R(T, 'staffer', { seed: 15, blink: blinkAt(f, 15), ...idle(f, 15), ...o }, pos, { tint, ...extra }));
   switch (S.id) {
-    case 'hook': {
-      traveller({ expr: 'grin', R: 'wave', L: 'hang', look: 0.3, wv: f * 0.15 });
+    case 'hook': break; // prop only: petition paper CU
+    case 'paper': {
+      clerk({ expr: 'neutral', R: 'point', L: 'hang', look: 0.4 });
       break;
     }
-    case 'chadrom': {
-      traveller({ expr: 'smile', R: 'point', L: 'hang', look: 0.4 });
+    case 'petition': break; // prop only: petition FX (3/4 view)
+    case 'november': break; // prop only: calendar FX
+    case 'signatures': break; // prop only: pen sweeping the paper
+    case 'magic': break; // prop only: giant 218 FX
+    case 'majority': {
+      lawmaker({ expr: 'smile', R: 'hang', L: 'hang', look: 0.3 });
+      lawmaker2({ expr: 'neutral', R: 'hang', L: 'hang', look: 0.3 }, [-43.5, 0, 0.8]);
       break;
     }
-    case 'stripes': break; // prop only: CHAD + ROMANIA flags CU
-    case 'sidebyside': {
-      const shake = f >= 320 && f <= 350 ? 7 * Math.sin((f - 320) / 30 * Math.PI * 3) : 0;
-      traveller({ expr: 'squint', R: 'up', L: 'up', look: 0.3, headTilt: q(shake, 1) });
+    case 'speaker': {
+      lawmaker({ expr: 'squint', R: 'up', L: 'hang', look: 0.3 }, [-45, 0, -3.6]);
       break;
     }
-    case 'shade': break; // prop only: blue shade boards ECU
-    case 'coincidence': {
-      traveller({ expr: 'grin', R: 'point', L: 'hang', look: 0.5, headTilt: -8 }, [45, 0, 0.5]);
-      break;
-    }
-    case 'chad1959': {
-      traveller({ expr: 'smile', R: 'point', L: 'hang', look: 0.4 }, [-45, 0, 0.5]);
-      break;
-    }
-    case 'un': {
-      traveller({ expr: 'neutral', R: 'point', L: 'hang', look: 0.4 }, [134.5, 0, 0.5]);
-      diplomat({ expr: 'neutral', R: 'hang', L: 'hang', look: 0.3 }, [135.5, 0, 0.5]);
-      break;
-    }
-    case 'romaniano': {
+    case 'block': {
       // hard face edge-crop: head shake, "no"
-      const shake = f >= 800 && f <= 822 ? 7 * Math.sin((f - 800) / 22 * Math.PI * 3) : 0;
-      diplomat({ expr: 'stubborn', R: 'hang', L: 'hang', look: 0.4, headTilt: q(shake, 1) });
+      const shake = f >= 480 && f <= 510 ? 7 * Math.sin((f - 480) / 30 * Math.PI * 3) : 0;
+      lawmaker({ expr: 'stubborn', R: 'hang', L: 'hang', look: 0.4, headTilt: q(shake, 1) });
       break;
     }
-    case 'indomon': {
-      traveller({ expr: 'grin', R: 'point', L: 'hang', look: 0.4 }, [-90, 0, 0.5]);
+    case 'floor': break; // prop only: doors opening
+    case 'bill': break; // prop only: bill FX
+    case 'act': break; // prop only: act FX
+    case 'survivors': {
+      reporter({ expr: 'grin', R: 'point', L: 'hang', look: 0.4 }, [0.7, 0, 0.5]);
+      citizen({ expr: 'smile', R: 'wave', L: 'hang', look: 0.4, wv: f * 0.15 }, [-0.5, 0, 0.8]);
+      citizen2({ expr: 'smile', R: 'hang', L: 'hang', look: 0.4 }, [-1.2, 0, 1.0]);
       break;
     }
-    case 'shape': break; // prop only: long vs square flags from above
-    case 'ireland': {
-      traveller({ expr: 'smile', R: 'point', L: 'hang', look: 0.4 }, [90, 0, 0.5]);
+    case 'sue': {
+      lawmaker({ expr: 'neutral', R: 'point', L: 'hang', look: 0.4 }, [89.6, 0, 0.5]);
+      staffer({ expr: 'neutral', R: 'hang', L: 'hang', look: 0.3 }, [90.9, 0, 0.2]);
       break;
     }
-    case 'why': {
-      traveller({ expr: 'squint', R: 'up', L: 'up', look: 0.3 }, [-135, 0, 0.5]);
-      break;
-    }
-    case 'first': {
-      traveller({ expr: 'smile', R: 'point', L: 'hang', look: 0.4 }, [-135, 0, 0.5]);
-      break;
-    }
-    case 'shapes': break; // prop only: palette board CU
-    case 'crossstar': break; // prop only: cross + star flag cards
-    case 'sooner': {
-      traveller({ expr: 'grin', R: 'point', L: 'hang', look: 0.4 }, [-135, 0, 0.5]);
-      break;
-    }
-    case 'families': {
-      traveller({ expr: 'grin', R: 'point', L: 'hang', look: 0.4 }, [-136.2, 0, -2.0]);
-      break;
-    }
-    case 'panafrican': break; // prop only: Pan-African row CU
-    case 'slavic': break; // prop only: Pan-Slavic row CU
-    case 'join': {
-      traveller({ expr: 'grin', R: 'wave', L: 'hang', look: 0.4, wv: f * 0.15 }, [-135, 0, 0.5]);
-      break;
-    }
-    case 'french': {
-      traveller({ expr: 'smile', R: 'point', L: 'hang', look: 0.5 }, [-131.5, 0, -1.2]);
-      break;
-    }
-    case 'model': break; // prop only: three mini tricolours + big French flag behind (hero would occlude the middle mini)
+    case 'records': break; // prop only: redacted FX
     case 'twist': {
-      traveller({ expr: 'squint', R: 'up', L: 'hang', look: 0.4, headTilt: 3 }, [135, 0, 0.5]);
+      clerk({ expr: 'squint', R: 'up', L: 'hang', look: 0.4, headTilt: 3 }, [90, 0, 0.5]);
       break;
     }
-    case 'copy': {
-      // hard face edge-crop: head shake, "do not call it a copy"
-      const shake = f >= 2180 && f <= 2200 ? 7 * Math.sin((f - 2180) / 20 * Math.PI * 3) : 0;
-      traveller({ expr: 'stubborn', R: 'hang', L: 'hang', look: 0.4, headTilt: q(shake, 1) }, [135, 0, 0.5]);
+    case 'notone': {
+      lawmaker({ expr: 'neutral', R: 'hang', L: 'hang', look: 0.3 }, [-46.2, 0, -0.5]);
+      lawmaker2({ expr: 'neutral', R: 'hang', L: 'hang', look: 0.3 }, [-43.8, 0, 0.5]);
       break;
     }
-    case 'clue': {
-      traveller({ expr: 'grin', R: 'up', L: 'hang', look: 0.5, headTilt: -4 }, [135, 0, 0.5]);
+    case 'democrats': {
+      lawmaker({ expr: 'grin', R: 'wave', L: 'hang', look: 0.4, wv: f * 0.15 }, [-46.5, 0, -1]);
+      citizen({ expr: 'smile', R: 'up', L: 'hang', look: 0.4 }, [-45.5, 0, -0.5]);
       break;
     }
-    case 'revolution': break; // prop only: French tricolour CU
-    case 'family': {
-      traveller({ expr: 'grin', R: 'point', L: 'hang', look: 0.4 }, [-135, 0, 0.5]);
+    case 'four': {
+      lawmaker2({ expr: 'smile', R: 'hang', L: 'hang', look: 0.3 }, [-45.6, 0, 0.5]);
+      citizen({ expr: 'neutral', R: 'hang', L: 'hang', look: 0.3 }, [-44.9, 0, 0.8]);
+      citizen2({ expr: 'neutral', R: 'hang', L: 'hang', look: 0.3 }, [-44.2, 0, 1.0]);
+      staffer({ expr: 'neutral', R: 'hang', L: 'hang', look: 0.3 }, [-43.6, 0, 1.2]);
       break;
     }
+    case 'sign': break; // prop only: pen sweeping the paper
+    case 'garamendi': break; // prop only: name FX
+    case 'second': break; // prop only: 2ND TIME FX
+    case 'firstlaw': {
+      lawmaker({ expr: 'smile', R: 'up', L: 'hang', look: 0.4 }, [-45.8, 0, 0.5]);
+      lawmaker2({ expr: 'smile', R: 'up', L: 'hang', look: 0.4 }, [-45, 0, 0.5]);
+      citizen({ expr: 'grin', R: 'up', L: 'hang', look: 0.4 }, [-44.2, 0, 0.8]);
+      break;
+    }
+    case 'tally': break; // prop only: tally FX
+    case 'pages': {
+      staffer({ expr: 'grin', R: 'wave', L: 'hang', look: 0.4, wv: f * 0.15 }, [90, 0, 0.5]);
+      break;
+    }
+    case 'hidden': {
+      clerk({ expr: 'neutral', R: 'hang', L: 'hang', look: 0.3 }, [90, 0, 0.5]);
+      break;
+    }
+    case 'still': break; // prop only: redacted stack CU
+    case 'sonow': {
+      lawmaker({ expr: 'smile', R: 'hang', L: 'hang', look: 0.3 });
+      lawmaker2({ expr: 'smile', R: 'hang', L: 'hang', look: 0.3 }, [-43.5, 0, 0.8]);
+      citizen({ expr: 'grin', R: 'wave', L: 'hang', look: 0.4, wv: f * 0.15 }, [-46.5, 0, 0.5]);
+      citizen2({ expr: 'smile', R: 'hang', L: 'hang', look: 0.3 }, [-44, 0, 1.2]);
+      break;
+    }
+    case 'record': break; // prop only: YES/NO FX
+    case 'returns': break; // prop only: NOV 30 calendar FX
+    case 'vote': {
+      citizen({ expr: 'smile', R: 'hang', L: 'hang', look: 0.4 }, [-0.6, 0, 0.5]);
+      citizen2({ expr: 'smile', R: 'wave', L: 'hang', look: 0.4, wv: f * 0.15 }, [0.9, 0, 0.8]);
+      break;
+    }
+    case 'date': break; // prop only: calendar FX
+    case 'senate': {
+      lawmaker({ expr: 'neutral', R: 'hang', L: 'hang', look: 0.3 }, [-90, 0, 0.5]);
+      lawmaker2({ expr: 'neutral', R: 'hang', L: 'hang', look: 0.3 }, [-88.5, 0, 0.8]);
+      break;
+    }
+    case 'senate2': {
+      clerk({ expr: 'neutral', R: 'hang', L: 'hang', look: 0.3 }, [-90.6, 0, 0.5]);
+      staffer({ expr: 'neutral', R: 'hang', L: 'hang', look: 0.3 }, [-89.1, 0, 0.8]);
+      break;
+    }
+    case 'clock': break; // prop only: the wall clock
+    case 'onepet': {
+      clerk({ expr: 'smile', R: 'hang', L: 'hang', look: 0.4 }, [0, 0, 0.5]);
+      break;
+    }
+    case 'names': break; // prop only: giant 218 FX
     case 'payoff': {
-      traveller({ expr: 'grin', R: 'wave', L: 'hang', look: 0.4, wv: f * 0.15 }, [134.5, 0, 0.5]);
-      diplomat({ expr: 'smile', R: 'wave', L: 'hang', look: 0.4, wv: f * 0.12 }, [135.5, 0, 0.5]);
+      reporter({ expr: 'grin', R: 'wave', L: 'hang', look: 0.4, wv: f * 0.15 }, [1.5, 0, 0.5]);
+      citizen({ expr: 'grin', R: 'wave', L: 'hang', look: 0.4, wv: f * 0.12 }, [-1, 0, 0.8]);
+      citizen2({ expr: 'smile', R: 'wave', L: 'hang', look: 0.4, wv: f * 0.14 }, [-2.2, 0, 1.0]);
       break;
     }
   }
@@ -293,51 +314,55 @@ export const actorsAt = (f, T) => {
 };
 
 // ---------- 2D effects ----------
-// FX Y rule: design centre (dy 500) lands at mesh.y + scale*1.07,
-// so every FX y = targetCentreY - scale*1.07.
+// FX Y rule (learned on #8/#10): design centre (dy 500) lands at mesh.y + scale*1.065,
+// so every FX y = targetCentreY - scale*1.065. Easel/board charts: centre 1.9, s 0.7 -> y 1.30.
 const FX = (key, draw, pos, s, extra = {}) => ({ key, draw, x: pos[0], y: pos[1], z: pos[2], s, blob: false, shadow: false, order: 5, ...extra });
 export const fxAt = (f, T) => {
   const S = shotAt(f), out = [];
   if (S.id === 'hook') {
-    out.push(FX('quiz', (p) => T.fxQuiz(p), [0, 1.15, -4.0], 0.7));
+    out.push(FX('petition', (p) => T.fxPetition(p), [44.7, 1.30, -1.3], 0.7));
   }
-  if (S.id === 'hook' || S.id === 'chadrom' || S.id === 'stripes' || S.id === 'sidebyside') {
-    out.push(FX('nameChad', (p) => T.fxFlagName(p, 'CHAD', 'DARKER BLUE'), [-1.6, 0.67, -2.2], 0.4));
-    out.push(FX('nameRom', (p) => T.fxFlagName(p, 'ROMANIA', 'LIGHTER BLUE'), [1.6, 0.67, -2.2], 0.4));
+  if (S.id === 'petition') {
+    out.push(FX('petition', (p) => T.fxPetition(p), [44.7, 1.30, -1.3], 0.7));
   }
-  if (S.id === 'shade') {
-    out.push(FX('shadeChad', (p) => T.fxFlagName(p, 'CHAD', 'DARKER'), [-0.55, 0.03, -1.2], 0.3));
-    out.push(FX('shadeRom', (p) => T.fxFlagName(p, 'ROMANIA', 'LIGHTER'), [0.55, 0.03, -1.2], 0.3));
+  if (S.id === 'november') {
+    out.push(FX('cal-nov11', (p) => T.fxCalendar(p, "11", "NOVEMBER"), [44.7, 1.30, -1.3], 0.7));
   }
-  if (S.id === 'coincidence') {
-    out.push(FX('year1848', (p) => T.fxYear(p, '1848', 'ROMANIA'), [44.3, 1.15, -2.0], 0.7));
+  if (S.id === 'magic' || S.id === 'names') {
+    const pos = S.id === 'magic' ? [-45, 1.30, -3.0] : [0, 1.30, -2.5];
+    out.push(FX('big218', (p) => T.fxBig218(p), pos, 0.7));
   }
-  if (S.id === 'chad1959') {
-    out.push(FX('year1959', (p) => T.fxYear(p, '1959', 'CHAD'), [-46.3, 1.15, -2.0], 0.7));
+  if (S.id === 'bill') {
+    out.push(FX('bill', (p) => T.fxBill(p), [44.7, 1.30, -1.3], 0.7));
   }
-  if (S.id === 'un') {
-    out.push(FX('doc2004', (p) => T.fxDoc(p), [135, 1.18, -1.3], 0.65));
+  if (S.id === 'act') {
+    out.push(FX('act', (p) => T.fxCard(p, "TRANSPARENCY\nACT II", "SURVIVORS CAN SUE"), [44.7, 1.30, -1.3], 0.7));
   }
-  if (S.id === 'indomon' || S.id === 'shape') {
-    out.push(FX('nameIndo', (p) => T.fxFlagName(p, 'INDONESIA', 'LONG 2:3'), [-91.7, 0.67, -2.2], 0.4));
-    out.push(FX('nameMon', (p) => T.fxFlagName(p, 'MONACO', 'SQUARE 4:5'), [-88.3, 0.67, -2.2], 0.4));
+  if (S.id === 'records' || S.id === 'still') {
+    const pos = S.id === 'records' ? [90, 1.30, -1.0] : [90.6, 1.30, -0.6];
+    out.push(FX('redacted', (p) => T.fxRedacted(p), pos, 0.7));
   }
-  if (S.id === 'ireland') {
-    out.push(FX('nameIre', (p) => T.fxFlagName(p, 'IRELAND', 'GREEN FIRST'), [88.4, 0.67, -2.2], 0.4));
-    out.push(FX('nameIvo', (p) => T.fxFlagName(p, 'IVORY COAST', 'ORANGE FIRST'), [91.6, 0.67, -2.2], 0.4));
+  if (S.id === 'garamendi') {
+    out.push(FX('name218', (p) => T.fxName218(p), [45, 1.30, -1.3], 0.7));
   }
-  if (S.id === 'first' || S.id === 'shapes') {
-    out.push(FX('palette', (p) => T.fxPalette(p), [-136.5, 1.14, -2.3], 0.8));
+  if (S.id === 'second') {
+    out.push(FX('second', (p) => T.fxCard(p, "2ND TIME", "IN ONE YEAR"), [0, 1.30, -2.5], 0.7));
   }
-  if (S.id === 'crossstar') {
-    out.push(FX('cross', (p) => T.fxCross(p), [-135.6, 1.15, -2.6], 0.7));
-    out.push(FX('star', (p) => T.fxStar(p), [-134.4, 1.15, -2.6], 0.7));
+  if (S.id === 'tally') {
+    out.push(FX('tally', (p) => T.fxTally(p), [-42.3, 1.30, -5.0], 0.9));
   }
-  if (S.id === 'why' || S.id === 'sooner' || S.id === 'families' || S.id === 'panafrican' || S.id === 'slavic' || S.id === 'join' || S.id === 'family') {
-    out.push(FX('chart', (p) => T.fxChart(p), [-135, 0.4, -3.8], 1.5));
+  if (S.id === 'pages') {
+    const t = q((f - S.a) / 60, 2);
+    out.push(FX('pages' + t, (p) => T.fxPages(p, t), [90, 1.0, -1.5], 1.2));
   }
-  if (S.id === 'french' || S.id === 'revolution') {
-    out.push(FX('year1794', (p) => T.fxYear(p, '1794', 'FRANCE'), [-130.3, 1.15, -2.3], 0.55));
+  if (S.id === 'record') {
+    out.push(FX('yesno', (p) => T.fxYesNo(p), [-42.3, 1.30, -5.0], 0.9));
+  }
+  if (S.id === 'returns') {
+    out.push(FX('cal-nov30', (p) => T.fxCalendar(p, "30", "NOVEMBER"), [0, 1.30, -2.5], 0.7));
+  }
+  if (S.id === 'date') {
+    out.push(FX('cal-dec23', (p) => T.fxCalendar(p, "2-3", "DECEMBER"), [0, 1.30, -2.5], 0.7));
   }
   return out;
 };

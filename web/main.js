@@ -88,283 +88,277 @@ scene.add(sun); scene.add(sun.target);
 scene.fog = new THREE.Fog('#ffffff', 40, 600);
 
 // ---------- world ----------
-// Seven sets, one world. QUIZ (0,0,0) — stage day: two flag poles (CHAD/ROMANIA),
-//   quiz easel "SAME FLAG?", blue shade sample boards, grass + carpet.
-// DESERT (-45,0,0) — golden hour: dunes, palm, Chad pole, 1959 easel.
-// STREET (45,0,0) — European street day: cobbles, houses, Romania pole, 1848 easel.
-// BEACH (-90,0,0) — day: sand, sea, palms, Indonesia (long) + Monaco (square) poles.
-// FIELDS (90,0,0) — day: green fields, hedges, Ireland + Ivory Coast poles (mirrored).
-// MUSEUM (-135,0,0) — night-blue interior: family chart board, palette board,
-//   cross/star easels, French tricolour pole, mini tricolour stand, 1794 easel.
-// UNHALL (135,0,0) — day: marble hall, table + 2004 document, Chad + Romania poles.
-// FLAG COLOURS (exact): Chad navy #002654 / yellow #FECB00 / red #C60C30;
-// Romania cobalt #002B7F / yellow #FCD116 / red #CE1126; Indonesia red #FF0000 / white;
-// Monaco red #CE1126 / white; Ireland green #169B62 / white / orange #FF883E;
-// Ivory Coast orange #F77F00 / white / green #009E60; Pan-African red/gold/green;
-// Pan-Slavic white/blue #0039A6/red; France blue #002654 / white / red #ED2939.
+// Five sets, one world. GIZA (0,0,0) — plateau: three pyramids, sphinx, dunes,
+//   sledge + block hero prop, ramp, stele, stairs to the sun, sun/moon discs, stars.
+// QUARRY (-45,0,0) — construction: quarry wall, blocks, ramp, sledge, scaffolding, lever.
+// TOWN (45,0,0) — workers' town evening: mud-brick houses, bakery oven, scribe board, jars.
+// NILE (-90,0,0) — golden hour: water, boats, fields, primeval mound, palms.
+// TOMB (90,0,0) — torch-lit interior: sarcophagus, columns, torches, painted bands.
 const DECK = 0;
 const world = new THREE.Group(); scene.add(world);
-// shared ground: one big sand plane under every set
-const ground = add(new THREE.PlaneGeometry(400, 260), texM(P.plaster(8), 30, 20, '#d8b078'), 0, -0.02, 0, world, { cast: false }); ground.rotation.x = -Math.PI / 2;
+// shared ground: grey-green plaza under every set
+const ground = add(new THREE.PlaneGeometry(400, 260), texM(P.plaster(8), 30, 20, '#9aa08a'), 0, -0.02, 0, world, { cast: false }); ground.rotation.x = -Math.PI / 2;
 
-// extra materials for the flag sets
-const flagMat = (hex, seed = 21) => texM(P.mottle(P.texFlat(hex), seed, 1.2), 1, 1, '#ffffff');
+// extra materials for the Capitol sets
 const M2 = {
-  pole: toon({ color: '#6a6a6a' }),
-  goldCap: toon({ color: '#d9a845' }),
-  grassPatch: texM(P.grass(6), 10, 10, '#7aa64c'),
-  fieldGreen: texM(P.grass(6), 10, 10, '#7aa64c'),
-  sandDark: texM(P.plaster(8), 1, 1, '#c9a06a'),
-  cobble: texM(P.cobble(12), 4, 4),
-  sea: texM(P.mottle(P.texFlat('#3a7a9c'), 21, 1.2), 3, 3, '#ffffff'),
-  seaLight: texM(P.mottle(P.texFlat('#6ab8cc'), 22, 1.2), 3, 3, '#ffffff'),
-  beachSand: texM(P.dirt(7), 6, 6),
-  carpet: texM(P.mottle(P.texFlat('#a32e2e'), 23, 1.2), 2, 2, '#ffffff'),
-  museumFloor: texM(P.plaster(8), 2, 2, '#8a84a0'),
-  museumWall: texM(P.plaster(8), 2, 2, '#5a5478'),
-  unWallLight: texM(P.plaster(8), 2, 2, '#c9b896'),
-  marbleFloor: texM(P.marble(10), 2, 2, '#d8d0c0'),
-  unWall: texM(P.plaster(8), 2, 2, '#2a4a8a'),
-  boardCream: texM(P.plaster(8), 1, 1, '#e8dcb8'),
-  boardDark: texM(P.plaster(8), 1, 1, '#4a4468'),
-  woodDark: toon({ color: '#7a5434' }),
-  woodLight: toon({ color: '#a8763e' }),
-  houseA: texM(P.plaster(8), 2, 2, '#e8c890'),
-  houseB: texM(P.plaster(18, 28), 2, 2, '#d8a878'),
-  roof: texM(P.roof(9), 2, 2),
+  marble: texM(P.stone(4, 40, 16, 70), 2, 2, '#e8e4da'),
+  marbleDark: texM(P.stone(4, 40, 14, 72), 1, 1, '#c9c4b8'),
+  domeWhite: texM(P.plaster(8), 1, 1, '#f2eee2'),
+  gold: toon({ color: '#d9a845' }),
+  goldDark: toon({ color: '#b88a2e' }),
+  navy: toon({ color: '#2b3a5a' }),
+  flagRed: toon({ color: '#a32e2e' }),
+  flagBlue: toon({ color: '#2b4a8a' }),
+  flagWhite: toon({ color: '#f2f2f2' }),
+  woodDark: toon({ color: '#5a3a24' }),
+  woodMid: toon({ color: '#7a5434' }),
+  deskWood: texM(P.plaster(8), 1, 1, '#6a4a2a'),
+  paperWhite: texM(P.plaster(8), 1, 1, '#f7f3e8'),
+  paperRedact: texM(P.plaster(8), 1, 1, '#e8e4da'),
+  glassBlue: toon({ color: '#9fc4e8' }),
+  lawnGreen: texM(P.grass(6), 10, 10, '#5a8a3c'),
+  wallCream: texM(P.plaster(8), 2, 2, '#e8dcc4'),
+  wallBlue: texM(P.plaster(8), 2, 2, '#b8c4d8'),
+  shelfWood: toon({ color: '#6a4a2a' }),
+  lampShade: toon({ color: '#ffb46c' }),
   dark: toon({ color: '#2b2430' }),
-  bush: texM(P.grass(28), 2, 2),
-  palmTrunk: texM(P.texFlat('#6a4a32', 29), 1, 1),
-  palmLeaf: texM(P.grass(26), 2, 2, '#4a7a3a'),
-  stone: texM(P.stone(4, 40, 14, 72), 1, 1, '#d8c9a6'),
-  lampGlow: toon({ color: '#ffe2a8' }),
-  flowerRed: toon({ color: '#c0302c' }),
-  flowerYellow: toon({ color: '#f2c230' }),
-  hedge: texM(P.grass(6), 4, 4, '#4a7a3a'),
-};
-// exact flag colours (mottled so no face is a flat plane, hue stays true)
-const FLAG = {
-  chadBlue: '#002654', chadYellow: '#FECB00', chadRed: '#C60C30',
-  romBlue: '#002B7F', romYellow: '#FCD116', romRed: '#CE1126',
-  indoRed: '#FF0000', white: '#FFFFFF',
-  ireGreen: '#169B62', ireOrange: '#FF883E',
-  ivoOrange: '#F77F00', ivoGreen: '#009E60',
-  panRed: '#CE1126', panGold: '#FCD116', panGreen: '#009E60',
-  slavBlue: '#0039A6', frRed: '#ED2939', frBlue: '#002654',
-};
-const CHAD = [FLAG.chadBlue, FLAG.chadYellow, FLAG.chadRed];
-const ROMANIA = [FLAG.romBlue, FLAG.romYellow, FLAG.romRed];
-const INDONESIA = [FLAG.indoRed, FLAG.white];
-const MONACO = [FLAG.romRed, FLAG.white];
-const IRELAND = [FLAG.ireGreen, FLAG.white, FLAG.ireOrange];
-const IVORY = [FLAG.ivoOrange, FLAG.white, FLAG.ivoGreen];
-const FRANCE = [FLAG.frBlue, FLAG.white, FLAG.frRed];
-const ITALY = [FLAG.ireGreen, FLAG.white, FLAG.frRed];
-const PANAFRICAN = [FLAG.panRed, FLAG.panGold, FLAG.panGreen];
-const PANSLAVIC = [FLAG.white, FLAG.slavBlue, FLAG.romRed];
-
-// flag groups sway gently (worldState); dir = +1 flag flies +x from its pole, -1 flies -x.
-const flagGroups = [];
-function flagVertical(parent, x, z, cols, w = 1.5, h = 1.0, poleH = 4.1, cy = 3.35, dir = 1) {
-  const g = new THREE.Group(); g.position.set(x, 0, z); parent.add(g);
-  add(new THREE.CylinderGeometry(0.06, 0.08, poleH, 8), M2.pole, 0, poleH / 2, 0, g, { cast: false });
-  add(new THREE.SphereGeometry(0.12, 8, 6), M2.goldCap, 0, poleH + 0.08, 0, g, { cast: false });
-  const fg = new THREE.Group(); fg.position.set(0, cy, 0); g.add(fg);
-  const sw = w / 3;
-  cols.forEach((c, i) => add(tbox(sw, h, 0.06, 1), flagMat(c), dir * (sw / 2 + i * sw), 0, 0, fg, { cast: false }));
-  flagGroups.push({ g: fg, phase: x * 1.7 + z });
-  return g;
-}
-function flagHorizontal(parent, x, z, cols, w, h, poleH, cy, dir = 1) {
-  // cols: [top, bottom]; flag flies dir*x from its pole.
-  const g = new THREE.Group(); g.position.set(x, 0, z); parent.add(g);
-  add(new THREE.CylinderGeometry(0.06, 0.08, poleH, 8), M2.pole, 0, poleH / 2, 0, g, { cast: false });
-  add(new THREE.SphereGeometry(0.12, 8, 6), M2.goldCap, 0, poleH + 0.08, 0, g, { cast: false });
-  const fg = new THREE.Group(); fg.position.set(0, cy, 0); g.add(fg);
-  cols.forEach((c, i) => add(tbox(w, h / 2, 0.06, 1), flagMat(c), dir * w / 2, (i === 0 ? h / 4 : -h / 4), 0, fg, { cast: false }));
-  flagGroups.push({ g: fg, phase: x * 1.7 + z });
-  return g;
-}
-// easel board (wood frame + cream panel) for FX cards; board centre y = cy.
-const easel = (parent, x, z, w, h, cy, mat = M2.boardCream) => {
-  const g = new THREE.Group(); g.position.set(x, 0, z); parent.add(g);
-  add(tbox(w + 0.15, h + 0.15, 0.08, 1), M2.woodDark, 0, cy, -0.06, g);
-  add(tbox(w, h, 0.1, 1), mat, 0, cy, 0, g);
-  for (const s of [-1, 1]) { const leg = add(tbox(0.1, cy - h / 2 + 0.4, 0.1, 1), M2.woodDark, s * (w / 2 - 0.15), (cy - h / 2 + 0.4) / 2, 0.12, g, { cast: false }); leg.rotation.x = 0.12; }
-  return g;
-};
-const lampPost = (parent, x, z) => {
-  const g = new THREE.Group(); g.position.set(x, 0, z); parent.add(g);
-  add(new THREE.CylinderGeometry(0.07, 0.09, 3.2, 8), M2.pole, 0, 1.6, 0, g, { cast: false });
-  add(new THREE.SphereGeometry(0.28, 10, 8), M2.lampGlow, 0, 3.35, 0, g, { cast: false });
-  return g;
-};
-const palm = (parent, x, z, h = 4.5) => {
-  const g = new THREE.Group(); g.position.set(x, 0, z); parent.add(g);
-  const t = add(new THREE.CylinderGeometry(0.18, 0.28, h, 6), M2.palmTrunk, 0, h / 2, 0, g); t.rotation.z = 0.08;
-  for (let i = 0; i < 5; i++) { const a = i / 5 * Math.PI * 2; const fr = add(new THREE.ConeGeometry(0.5, 2.2, 4), M2.palmLeaf, Math.cos(a) * 0.9, h + 0.2, Math.sin(a) * 0.9, g, { cast: false }); fr.rotation.z = Math.cos(a) * 1.1; fr.rotation.x = -Math.sin(a) * 1.1; }
-  return g;
-};
-const bushAt = (parent, x, z, s = 1) => {
-  const b = add(new THREE.SphereGeometry(0.7 * s, 10, 8), M2.bush, x, 0.35 * s, z, parent, { cast: false }); b.scale.y = 0.7; return b;
-};
-const rockAt = (parent, x, z, s = 1) => {
-  const rk = add(tbox(0.6 * s, 0.45 * s, 0.5 * s, 1), M2.stone, x, 0.22 * s, z, parent, { cast: false }); rk.rotation.y = x * 0.7; return rk;
+  leatherRed: toon({ color: '#8a2a2a' }),
+  carpetRed: texM(P.plaster(8), 3, 3, '#7a2a2a'),
+  carpetBlue: texM(P.plaster(8), 3, 3, '#2b3a5a'),
+  floorWood: texM(P.plaster(8), 3, 3, '#8a6a42'),
+  floorDark: texM(P.plaster(8), 3, 3, '#5a4632'),
+  leafGreen: texM(P.grass(26), 2, 2, '#4a7a3a'),
+  trunkBrown: texM(P.texFlat('#6a4a32', 29), 1, 1),
+  boardDark: toon({ color: '#1e2a3a' }),
+  boardGreen: toon({ color: '#1e5a3a' }),
+  clockFace: toon({ color: '#f7f3e8' }),
+  bookRed: toon({ color: '#a32e2e' }),
+  bookBlue: toon({ color: '#2b4a8a' }),
+  bookGreen: toon({ color: '#3a6a3a' }),
+  bookGold: toon({ color: '#c9a84a' }),
+  sealRed: toon({ color: '#8a1e1e' }),
 };
 
-// ---------- QUIZ (0,0,0) — flag-quiz stage, day ----------
-// local coords: traveller (0,0,0.5), Chad pole (-1.6,0,-2.5), Romania pole (1.6,0,-2.5),
-// flags 1.5w x 1.0h centre y 2.9 flying INWARD, quiz easel (0,0,-4.2),
-// shade boards (+-0.55,1.2,-1.5) visible in 'shade' shot only.
-const quiz = new THREE.Group(); quiz.position.set(0, 0, 0); world.add(quiz);
-const quizGrass = add(new THREE.PlaneGeometry(20, 14), M2.grassPatch, 0, 0.01, -2, quiz, { cast: false }); quizGrass.rotation.x = -Math.PI / 2;
-const quizCarpet = add(new THREE.PlaneGeometry(3, 6), M2.carpet, 0, 0.02, 0, quiz, { cast: false }); quizCarpet.rotation.x = -Math.PI / 2;
-flagVertical(quiz, -1.6, -2.5, CHAD, 1.5, 1.0, 3.6, 2.9, 1);
-flagVertical(quiz, 1.6, -2.5, ROMANIA, 1.5, 1.0, 3.6, 2.9, -1);
-easel(quiz, 0, -4.2, 2.0, 2.4, 1.9);
-// HERO PROP ECU: two solid blue sample boards — Chad's dark navy vs Romania's cobalt.
-const shadeBoards = new THREE.Group(); shadeBoards.position.set(0, 0, -1.5); quiz.add(shadeBoards);
-for (const [sx, col] of [[-0.55, FLAG.chadBlue], [0.55, FLAG.romBlue]]) {
-  add(tbox(0.9, 1.4, 0.08, 1), flagMat(col), sx, 1.2, 0, shadeBoards);
-  add(tbox(0.9, 0.08, 0.3, 1), M2.woodDark, sx, 0.45, 0, shadeBoards, { cast: false });
-  add(tbox(0.08, 0.5, 0.08, 1), M2.woodDark, sx - 0.3, 0.25, 0, shadeBoards, { cast: false });
-  add(tbox(0.08, 0.5, 0.08, 1), M2.woodDark, sx + 0.3, 0.25, 0, shadeBoards, { cast: false });
+// ---------- CAPITOL (0,0,0) — exterior, dome + steps ----------
+// local coords: actors (0,0,0.5) on the steps, flag (10,0,-2), trees (+-14,0,2).
+const capitol = new THREE.Group(); capitol.position.set(0, 0, 0); world.add(capitol);
+// lawn flanks + path
+const lawnL = add(new THREE.PlaneGeometry(16, 14), M2.lawnGreen, -20, 0.01, 2, capitol, { cast: false }); lawnL.rotation.x = -Math.PI / 2;
+const lawnR = add(new THREE.PlaneGeometry(16, 14), M2.lawnGreen, 20, 0.01, 2, capitol, { cast: false }); lawnR.rotation.x = -Math.PI / 2;
+const path = add(new THREE.PlaneGeometry(8, 14), M2.marbleDark, 0, 0.01, 4, capitol, { cast: false }); path.rotation.x = -Math.PI / 2;
+// steps: three wide marble steps rising toward the building
+for (let i = 0; i < 3; i++) add(tbox(26 - i * 2, 0.3, 1.6, 2), M2.marble, 0, 0.15 + i * 0.3, -2.5 - i * 1.4, capitol);
+add(tbox(22, 0.9, 6, 2), M2.marble, 0, 0.45, -6.5, capitol); // platform
+// main block + wings
+add(tbox(16, 10, 6, 2), M2.marble, 0, 5.9, -12, capitol);
+add(tbox(8, 7, 5, 2), M2.marbleDark, -12, 4.4, -12, capitol);
+add(tbox(8, 7, 5, 2), M2.marbleDark, 12, 4.4, -12, capitol);
+// columns across the front + entablature
+for (let i = 0; i < 6; i++) {
+  const x = -7.5 + i * 3;
+  add(new THREE.CylinderGeometry(0.5, 0.55, 6, 10), M2.marble, x, 3.9, -8.6, capitol);
+  add(tbox(1.3, 0.3, 1.3, 1), M2.marbleDark, x, 7.05, -8.6, capitol);
 }
-bushAt(quiz, -4, -4); bushAt(quiz, 4.2, -4.5, 1.2); bushAt(quiz, 5, 1, 0.9); bushAt(quiz, -5, 0.5, 0.8);
-rockAt(quiz, -3, -1, 0.8); rockAt(quiz, 3.2, -0.5, 1.1); rockAt(quiz, 2.5, -5.5, 0.7);
-lampPost(quiz, -3.5, -3); lampPost(quiz, 3.5, -3);
+add(tbox(17, 0.9, 1.2, 1), M2.marbleDark, 0, 7.6, -8.6, capitol);
+// dome: drum + hemisphere + statue of freedom
+add(new THREE.CylinderGeometry(4.2, 4.4, 2.6, 14), M2.domeWhite, 0, 12.2, -12, capitol);
+const dome = add(new THREE.SphereGeometry(4.5, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2), M2.domeWhite, 0, 13.5, -12, capitol, { cast: false });
+add(new THREE.CylinderGeometry(0.25, 0.35, 2.2, 8), M2.gold, 0, 19, -12, capitol, { cast: false });
+add(new THREE.SphereGeometry(0.5, 8, 6), M2.gold, 0, 20.2, -12, capitol, { cast: false });
+// windows on the main block
+for (let i = 0; i < 5; i++) for (const wy of [3.5, 6.5]) add(box(1.1, 1.6, 0.1), M2.glassBlue, -6 + i * 3, wy, -8.95, capitol, { cast: false });
+// flag pole + flag (animated wave in worldState)
+add(new THREE.CylinderGeometry(0.09, 0.12, 12, 8), M2.woodDark, 10, 6, -2, capitol, { cast: false });
+const flagG = new THREE.Group(); flagG.position.set(10, 11.2, -2); capitol.add(flagG);
+add(tbox(2.4, 1.5, 0.06, 1), M2.flagRed, 1.2, 0, 0, flagG, { cast: false });
+add(tbox(2.4, 0.5, 0.07, 1), M2.flagWhite, 1.2, 0.5, 0, flagG, { cast: false });
+add(tbox(1.0, 0.75, 0.08, 1), M2.flagBlue, 0.5, 0.38, 0, flagG, { cast: false });
+// trees + bushes so the lawn is never flat
+const tree = (x, z, h = 4) => {
+  const g = new THREE.Group(); g.position.set(x, 0, z); capitol.add(g);
+  add(new THREE.CylinderGeometry(0.18, 0.28, h, 6), M2.trunkBrown, 0, h / 2, 0, g);
+  add(new THREE.SphereGeometry(1.6, 10, 8), M2.leafGreen, 0, h + 0.8, 0, g, { cast: false });
+  add(new THREE.SphereGeometry(1.1, 10, 8), M2.leafGreen, 1.1, h + 0.2, 0.3, g, { cast: false });
+  add(new THREE.SphereGeometry(1.0, 10, 8), M2.leafGreen, -1.0, h + 0.3, -0.2, g, { cast: false });
+  return g;
+};
+tree(-14, 2, 4.5); tree(14, 2, 4); tree(-17, -2, 5); tree(17, -3, 4.5);
+for (const [bx, bz] of [[-9, 1], [9, 1], [-12, -1], [12, -1]]) {
+  const b = add(new THREE.SphereGeometry(0.9, 8, 6), M2.leafGreen, bx, 0.5, bz, capitol, { cast: false }); b.scale.y = 0.7;
+}
+// scattered paper scraps on the path (detail props)
+for (let i = 0; i < 5; i++) {
+  const sc = add(tbox(0.4, 0.02, 0.55, 1), M2.paperWhite, -3 + i * 1.6, 0.05, 5 + (i % 2), capitol, { cast: false });
+  sc.rotation.y = i * 0.7;
+}
 
-// ---------- DESERT (-45,0,0) — golden hour ----------
-// local coords: traveller (0,0,0.5), Chad pole (1.3,0,-2.5), 1959 easel (-1.3,0,-2.2), palm (-3,0,-6).
-const desert = new THREE.Group(); desert.position.set(-45, 0, 0); world.add(desert);
-const desertSand = add(new THREE.PlaneGeometry(20, 14), M2.sandDark, 0, 0.01, -2, desert, { cast: false }); desertSand.rotation.x = -Math.PI / 2;
+// ---------- OFFICE (45,0,0) — clerk's desk + the petition ----------
+// local coords: clerk (0,0,0.5), desk (0,0,-1.5), window (2.5,2.5,-5.4), shelf (-4.5,0,-5.2).
+const office = new THREE.Group(); office.position.set(45, 0, 0); world.add(office);
+const offFloor = add(new THREE.PlaneGeometry(13, 11), M2.floorWood, 0, 0.02, 0, office, { cast: false }); offFloor.rotation.x = -Math.PI / 2;
+add(tbox(13, 4.5, 0.4, 2), M2.wallCream, 0, 2.25, -5.5, office);
+add(tbox(0.4, 4.5, 11, 2), M2.wallCream, -6.5, 2.25, 0, office);
+add(tbox(0.4, 4.5, 11, 2), M2.wallCream, 6.5, 2.25, 0, office);
+add(tbox(13, 0.3, 11, 2), M2.wallCream, 0, 4.6, 0, office);
+// window with sky + a hint of the dome outside
+add(tbox(3.2, 2.6, 0.12, 1), M2.woodDark, 2.5, 2.6, -5.35, office);
+add(box(2.8, 2.2, 0.06), M2.glassBlue, 2.5, 2.6, -5.28, office, { cast: false });
+add(tbox(0.12, 2.2, 0.08, 1), M2.woodDark, 2.5, 2.6, -5.24, office, { cast: false });
+add(tbox(2.8, 0.12, 0.08, 1), M2.woodDark, 2.5, 2.6, -5.24, office, { cast: false });
+// desk + chair
+add(tbox(3.4, 0.15, 1.6, 1), M2.deskWood, 0, 0.85, -1.5, office);
+for (const s of [-1, 1]) add(tbox(0.15, 0.85, 1.5, 1), M2.deskWood, s * 1.55, 0.42, -1.5, office);
+add(tbox(0.9, 0.5, 0.9, 1), M2.leatherRed, 2.8, 0.55, 1.5, office);
+add(tbox(0.9, 1.1, 0.15, 1), M2.leatherRed, 2.8, 1.3, 1.9, office);
+// HERO PROP: the discharge petition — paper stack + red seal + pen (animated in worldState)
+const petitionG = new THREE.Group(); petitionG.position.set(-0.3, 0, -1.3); office.add(petitionG);
+for (let i = 0; i < 3; i++) {
+  const pg = add(tbox(1.3, 0.03, 1.8, 1), M2.paperWhite, 0, 0.94 + i * 0.035, 0, petitionG, { cast: false });
+  pg.rotation.y = (i - 1) * 0.06;
+}
+add(new THREE.CylinderGeometry(0.2, 0.22, 0.06, 12), M2.sealRed, 0.45, 1.06, 0.55, petitionG, { cast: false });
+const penG = new THREE.Group(); penG.position.set(0.2, 1.0, -0.2); petitionG.add(penG);
+const penBody = add(new THREE.CylinderGeometry(0.035, 0.035, 0.7, 6), M2.navy, 0, 0, 0, penG, { cast: false }); penBody.rotation.z = Math.PI / 2 - 0.25;
+// desk lamp
+add(new THREE.CylinderGeometry(0.06, 0.08, 1.1, 6), M2.woodDark, 2.2, 1.4, -1.8, office, { cast: false });
+add(new THREE.ConeGeometry(0.35, 0.4, 10), M2.lampShade, 2.2, 2.0, -1.8, office, { cast: false });
+// bookshelf with books
+add(tbox(3.2, 3.2, 0.6, 2), M2.shelfWood, -4.5, 1.6, -5.1, office);
 {
   const r = P.rng(31);
-  for (let i = 0; i < 6; i++) {
-    const x = -8 + r() * 16, z = -4 - r() * 8;
-    if (Math.abs(x - 1.3) < 2 && z > -4) continue;
-    const d = add(new THREE.SphereGeometry(3 + r() * 4, 12, 8), M2.sandDark, x, -0.3, z, desert, { cast: false });
-    d.scale.set(1, 0.18 + r() * 0.08, 0.7);
+  const bookMats = [M2.bookRed, M2.bookBlue, M2.bookGreen, M2.bookGold];
+  for (let row = 0; row < 3; row++) for (let i = 0; i < 7; i++) {
+    add(tbox(0.32, 0.85, 0.4, 1), bookMats[(row * 7 + i) % 4], -5.8 + i * 0.42, 0.55 + row * 1.05, -4.75, office, { cast: false });
   }
 }
-flagVertical(desert, 1.3, -2.5, CHAD, 1.5, 1.0, 3.6, 2.9, -1);
-easel(desert, -1.3, -2.2, 2.0, 2.4, 1.9);
-palm(desert, -3, -6, 4.5); palm(desert, 4.5, -7, 4);
-rockAt(desert, -2.5, -1, 1.2); rockAt(desert, 3, -0.5, 0.9); rockAt(desert, 0.5, -5.5, 0.7);
+// wall calendar (FX card covers the date text)
+add(tbox(1.6, 2.0, 0.08, 1), M2.paperWhite, -3, 2.6, -5.3, office);
+add(tbox(1.6, 0.4, 0.09, 1), M2.flagRed, -3, 3.4, -5.28, office, { cast: false });
+// plant + scattered papers + coffee cup (detail props)
+add(new THREE.CylinderGeometry(0.35, 0.28, 0.6, 10), M2.bookRed, 5, 0.3, -4.5, office, { cast: false });
+add(new THREE.SphereGeometry(0.55, 8, 6), M2.leafGreen, 5, 1.0, -4.5, office, { cast: false });
+for (let i = 0; i < 4; i++) {
+  const sp = add(tbox(0.5, 0.02, 0.65, 1), M2.paperWhite, -2.5 + i * 1.1, 0.05, 2.5 + (i % 2) * 0.7, office, { cast: false });
+  sp.rotation.y = i * 0.9;
+}
+add(new THREE.CylinderGeometry(0.16, 0.13, 0.3, 10), M2.paperWhite, 1.3, 1.08, -1.9, office, { cast: false });
 
-// ---------- STREET (45,0,0) — European street, day ----------
-// local coords: traveller (0,0,0.5), Romania pole (1.3,0,-2.5), 1848 easel (-1.2,0,-2.2), houses (x -4/+4, z -7).
-const street = new THREE.Group(); street.position.set(45, 0, 0); world.add(street);
-const streetCob = add(new THREE.PlaneGeometry(16, 12), M2.cobble, 0, 0.01, -2, street, { cast: false }); streetCob.rotation.x = -Math.PI / 2;
-const house = (parent, x, z, w, d, h, mat) => {
-  const g = new THREE.Group(); g.position.set(x, 0, z); parent.add(g);
-  add(tbox(w, h, d, 2), mat, 0, h / 2, 0, g);
-  const roofG = add(new THREE.ConeGeometry(w * 0.72, 1.4, 4), M2.roof, 0, h + 0.7, 0, g); roofG.rotation.y = Math.PI / 4;
-  add(box(0.9, 1.7, 0.1), M2.dark, 0, 0.85, d / 2 + 0.03, g, { cast: false });
-  add(box(0.6, 0.6, 0.1), M2.dark, w * 0.28, h * 0.62, d / 2 + 0.03, g, { cast: false });
-  add(box(0.6, 0.6, 0.1), M2.dark, -w * 0.28, h * 0.62, d / 2 + 0.03, g, { cast: false });
+// ---------- CHAMBER (-45,0,0) — House floor ----------
+// local coords: actors (0,0,0.5), speaker chair (0,0,-4.5), vote board (0,2.8,-5.3), doors (+-5.5,0,-5.4).
+const chamber = new THREE.Group(); chamber.position.set(-45, 0, 0); world.add(chamber);
+const chFloor = add(new THREE.PlaneGeometry(14, 12), M2.carpetRed, 0, 0.02, 0, chamber, { cast: false }); chFloor.rotation.x = -Math.PI / 2;
+add(tbox(14, 5, 0.4, 2), M2.wallBlue, 0, 2.5, -5.5, chamber);
+add(tbox(0.4, 5, 12, 2), M2.wallBlue, -7, 2.5, 0, chamber);
+add(tbox(0.4, 5, 12, 2), M2.wallBlue, 7, 2.5, 0, chamber);
+add(tbox(14, 0.3, 12, 2), M2.wallBlue, 0, 5.1, 0, chamber);
+// vote board (FX cards go in front of it)
+add(tbox(5.2, 3.0, 0.15, 1), M2.boardDark, 0, 2.8, -5.3, chamber);
+add(tbox(5.6, 0.25, 0.2, 1), M2.goldDark, 0, 4.4, -5.3, chamber);
+// speaker chair + desk + gavel
+add(tbox(1.3, 2.6, 0.8, 1), M2.woodDark, 0, 1.3, -4.5, chamber);
+add(tbox(1.5, 0.35, 0.9, 1), M2.leatherRed, 0, 2.5, -4.5, chamber);
+add(tbox(2.6, 1.0, 1.0, 1), M2.deskWood, 0, 0.5, -3.2, chamber);
+const gavelG = new THREE.Group(); gavelG.position.set(0.7, 1.05, -3.0); chamber.add(gavelG);
+add(new THREE.CylinderGeometry(0.05, 0.05, 0.5, 6), M2.woodDark, 0, 0, 0, gavelG, { cast: false }).rotation.z = Math.PI / 2;
+add(tbox(0.3, 0.18, 0.18, 1), M2.woodDark, 0.28, 0, 0, gavelG, { cast: false });
+// desk rows (blue side left, red side right) + chairs
+for (const [dx, dz] of [[-4.5, -1], [-1.5, -1], [1.5, -1], [4.5, -1], [-4.5, 1.2], [-1.5, 1.2], [1.5, 1.2], [4.5, 1.2]]) {
+  add(tbox(1.5, 0.8, 0.9, 1), M2.deskWood, dx, 0.4, dz, chamber);
+  add(tbox(0.7, 0.5, 0.7, 1), dx < 0 ? M2.flagBlue : M2.flagRed, dx, 1.05, dz + 0.55, chamber, { cast: false });
+  add(tbox(0.5, 0.04, 0.7, 1), M2.paperWhite, dx, 0.82, dz, chamber, { cast: false });
+}
+// flags flanking the board
+for (const s of [-1, 1]) {
+  add(new THREE.CylinderGeometry(0.07, 0.09, 4.6, 6), M2.woodDark, s * 6.2, 2.3, -4.8, chamber, { cast: false });
+  add(tbox(1.5, 1.0, 0.06, 1), s < 0 ? M2.flagBlue : M2.flagRed, s * 6.2 + s * 0.8, 3.9, -4.8, chamber, { cast: false });
+  add(tbox(1.5, 0.34, 0.07, 1), M2.flagWhite, s * 6.2 + s * 0.8, 4.23, -4.8, chamber, { cast: false });
+}
+// columns at the sides
+for (const s of [-1, 1]) for (const cz of [-3, 1]) {
+  add(new THREE.CylinderGeometry(0.4, 0.45, 5, 10), M2.marble, s * 6.5, 2.5, cz, chamber);
+}
+// double doors on the back wall (animated open in worldState)
+const doorL = new THREE.Group(); doorL.position.set(-5.5, 0, -5.35); chamber.add(doorL);
+add(tbox(1.3, 2.9, 0.12, 1), M2.woodDark, -0.65, 1.45, 0, doorL);
+const doorR = new THREE.Group(); doorR.position.set(-4.2, 0, -5.35); chamber.add(doorR);
+add(tbox(1.3, 2.9, 0.12, 1), M2.woodDark, 0.65, 1.45, 0, doorR);
+add(new THREE.SphereGeometry(0.09, 8, 6), M2.gold, -0.15, 1.4, 0.12, doorL, { cast: false });
+add(new THREE.SphereGeometry(0.09, 8, 6), M2.gold, 0.15, 1.4, 0.12, doorR, { cast: false });
+
+// ---------- ARCHIVE (90,0,0) — document room, night ----------
+// local coords: actor (0,0,0.5), table (0,0,-1), shelves (0,0,-5), lamp (-2.5,0,-1.5).
+const archive = new THREE.Group(); archive.position.set(90, 0, 0); world.add(archive);
+const arFloor = add(new THREE.PlaneGeometry(12, 10), M2.floorDark, 0, 0.02, 0, archive, { cast: false }); arFloor.rotation.x = -Math.PI / 2;
+add(tbox(12, 4.5, 0.4, 2), M2.wallCream, 0, 2.25, -5.5, archive);
+add(tbox(0.4, 4.5, 10, 2), M2.wallCream, -6, 2.25, 0, archive);
+add(tbox(0.4, 4.5, 10, 2), M2.wallCream, 6, 2.25, 0, archive);
+add(tbox(12, 0.3, 10, 2), M2.wallCream, 0, 4.6, 0, archive);
+// shelves with file boxes + books
+for (const sx of [-3.5, 0, 3.5]) {
+  add(tbox(3.0, 3.6, 0.7, 2), M2.shelfWood, sx, 1.8, -5.0, archive);
+  const mats = [M2.bookRed, M2.bookBlue, M2.bookGreen, M2.bookGold];
+  for (let row = 0; row < 3; row++) for (let i = 0; i < 6; i++) {
+    add(tbox(0.36, 0.9, 0.45, 1), mats[(row * 6 + i + (sx > 0 ? 2 : 0)) % 4], sx - 1.2 + i * 0.45, 0.55 + row * 1.1, -4.6, archive, { cast: false });
+  }
+}
+// table with document stacks + redacted files leaning
+add(tbox(3.2, 0.12, 1.6, 1), M2.deskWood, 0, 0.85, -1, archive);
+for (const s of [-1, 1]) add(tbox(0.12, 0.85, 1.4, 1), M2.deskWood, s * 1.45, 0.42, -1, archive);
+for (let i = 0; i < 3; i++) {
+  const st = add(tbox(0.9, 0.28 + i * 0.1, 1.2, 1), M2.paperWhite, -0.9 + i * 0.9, 1.05 + i * 0.02, -1.1 + (i % 2) * 0.2, archive, { cast: false });
+  st.rotation.y = (i - 1) * 0.15;
+}
+// redacted file: white box with black bars
+const redactFile = (x, z, ry) => {
+  const g = new THREE.Group(); g.position.set(x, 1.0, z); g.rotation.set(-0.15, ry, 0.08); archive.add(g);
+  add(tbox(0.9, 1.3, 0.04, 1), M2.paperWhite, 0, 0, 0, g, { cast: false });
+  for (let i = 0; i < 3; i++) add(tbox(0.7, 0.14, 0.05, 1), M2.dark, 0, 0.3 - i * 0.3, 0, g, { cast: false });
   return g;
 };
-house(street, -4, -7, 4, 3.5, 3, M2.houseA);
-house(street, 4, -7.5, 4.5, 4, 3.5, M2.houseB);
-house(street, 0, -9.5, 5, 3.5, 3.2, M2.houseA);
-flagVertical(street, 1.3, -2.5, ROMANIA, 1.5, 1.0, 3.6, 2.9, -1);
-easel(street, -0.7, -2.2, 2.0, 2.4, 1.9);
-lampPost(street, -3.5, -3);
-add(tbox(1.2, 0.8, 0.8, 1), M2.woodLight, -3, 0.4, -1, street);
-add(tbox(0.9, 0.6, 0.7, 1), M2.woodDark, -2.8, 1.1, -1.2, street, { cast: false });
-
-// ---------- BEACH (-90,0,0) — tropical beach, day ----------
-// local coords: traveller (0,0,0.5), Indonesia pole (-1.7,0,-2.5) flag 2.0x1.33,
-// Monaco pole (1.7,0,-2.5) flag 1.4x1.75, sea z -12..-30, palms (-5,0,-6) (5,0,-8).
-const beach = new THREE.Group(); beach.position.set(-90, 0, 0); world.add(beach);
-const beachSand = add(new THREE.PlaneGeometry(20, 14), M2.beachSand, 0, 0.01, -2, beach, { cast: false }); beachSand.rotation.x = -Math.PI / 2;
-const sea = add(new THREE.PlaneGeometry(34, 18), M2.sea, 0, 0.05, -21, beach, { cast: false }); sea.rotation.x = -Math.PI / 2;
-const seaShore = add(new THREE.PlaneGeometry(34, 1.2), M2.seaLight, 0, 0.06, -12.2, beach, { cast: false }); seaShore.rotation.x = -Math.PI / 2;
-flagHorizontal(beach, -1.7, -2.5, INDONESIA, 2.0, 1.33, 4.1, 3.1, 1);
-flagHorizontal(beach, 1.7, -2.5, MONACO, 1.4, 1.75, 4.3, 3.1, -1);
-palm(beach, -5, -6, 4.5); palm(beach, 5, -8, 4);
-rockAt(beach, -3.5, -1, 1.0); rockAt(beach, 3.5, -0.5, 0.8); rockAt(beach, -6, -9, 1.2);
-bushAt(beach, -6.5, -3, 0.9); bushAt(beach, 6.5, -4, 1.0);
-
-// ---------- FIELDS (90,0,0) — green fields, day ----------
-// local coords: traveller (0,0,0.5), Ireland pole (-1.0,0,-2.5), Ivory Coast pole (1.0,0,-2.5),
-// flags 1.5w x 1.0h, hedges z -6, flowers scattered.
-const fields = new THREE.Group(); fields.position.set(90, 0, 0); world.add(fields);
-const fieldsGrass = add(new THREE.PlaneGeometry(20, 14), M2.fieldGreen, 0, 0.01, -2, fields, { cast: false }); fieldsGrass.rotation.x = -Math.PI / 2;
-for (const hx of [-5, 0, 5]) add(tbox(4.5, 1.1, 0.8, 2), M2.hedge, hx, 0.55, -6, fields);
-flagVertical(fields, -1.6, -2.5, IRELAND, 1.5, 1.0, 3.6, 2.9, 1);
-flagVertical(fields, 1.6, -2.5, IVORY, 1.5, 1.0, 3.6, 2.9, -1);
-{
-  const r = P.rng(41);
-  for (let i = 0; i < 10; i++) {
-    const x = -7 + r() * 14, z = -1 - r() * 7;
-    if (Math.abs(x) < 2.2 && z > -4) continue;
-    add(new THREE.SphereGeometry(0.09, 6, 5), i % 2 ? M2.flowerRed : M2.flowerYellow, x, 0.35, z, fields, { cast: false });
-    add(new THREE.CylinderGeometry(0.02, 0.02, 0.35, 4), M2.hedge, x, 0.17, z, fields, { cast: false });
-  }
-}
-bushAt(fields, -5.5, -3, 1.1); bushAt(fields, 5.5, -3.5, 1.0); bushAt(fields, 6, 1, 0.8);
-rockAt(fields, -3.5, -0.5, 0.9);
-
-// ---------- MUSEUM (-135,0,0) — night-blue interior ----------
-// local coords: traveller (0,0,0.5), chart board (0,0,-4) 2.4x3.4 centre y 2.0,
-// palette board (-1.5,0,-2.5), cross easel (-0.6,0,-2.8), star easel (0.6,0,-2.8),
-// French tricolour pole (0,0,-3) centre y 2.6, mini tricolours (-1.3/0/1.3,0,-3.5),
-// 1794 easel (-1.8,0,-2.8), columns (+-5,0,-4), hanging lamps (+-3,3.5,-2).
-const museum = new THREE.Group(); museum.position.set(-135, 0, 0); world.add(museum);
-const musFloor = add(new THREE.PlaneGeometry(16, 12), M2.museumFloor, 0, 0.02, 0, museum, { cast: false }); musFloor.rotation.x = -Math.PI / 2;
-add(tbox(16, 4.5, 0.4, 2), M2.museumWall, 0, 2.25, -5.5, museum);
-add(tbox(0.4, 4.5, 12, 2), M2.museumWall, -8, 2.25, 0, museum);
-add(tbox(0.4, 4.5, 12, 2), M2.museumWall, 8, 2.25, 0, museum);
-// chart board backing (FX chart card 2.03w x 3.38h mounts on it)
-add(tbox(2.4, 3.4, 0.12, 1), M2.boardDark, 0, 2.0, -4.05, museum);
-add(tbox(2.6, 0.15, 0.2, 1), M2.woodDark, 0, 3.78, -4.0, museum);
-for (const s of [-1, 1]) add(tbox(0.12, 0.6, 0.12, 1), M2.woodDark, s * 1.0, 0.3, -4.0, museum, { cast: false });
-// palette board backing (FX palette card 1.08w x 1.8h mounts on it)
-easel(museum, -1.5, -2.5, 1.3, 2.0, 2.0);
-// cross / star easel boards — visible ONLY in the 'crossstar' shot; at z -2.8
-// they otherwise occlude the French flag + mini stand + chart card behind them
-const crossStarGroup = new THREE.Group(); museum.add(crossStarGroup);
-easel(crossStarGroup, -0.6, -2.8, 1.5, 2.2, 1.9);
-easel(crossStarGroup, 0.6, -2.8, 1.5, 2.2, 1.9);
-// French tricolour on its own pole + mini tricolour stand (France / Italy / Romania),
-// moved to the RIGHT zone (local x 2.2..4.8) so they never cover the chart board
-flagVertical(museum, 3.5, -3, FRANCE, 1.5, 1.0, 3.6, 2.6, 1);
-flagVertical(museum, 2.2, -3.5, FRANCE, 0.9, 0.6, 2.4, 1.9, 1);
-flagVertical(museum, 3.5, -3.5, ITALY, 0.9, 0.6, 2.4, 1.9, 1);
-flagVertical(museum, 4.8, -3.5, ROMANIA, 0.9, 0.6, 2.4, 1.9, 1);
-// columns + hanging lamps
-for (const s of [-1, 1]) {
-  add(new THREE.CylinderGeometry(0.35, 0.4, 4.2, 10), M2.museumWall, s * 5, 2.1, -4, museum);
-  add(tbox(0.9, 0.3, 0.9, 1), M2.goldCap, s * 5, 4.3, -4, museum);
-  add(new THREE.CylinderGeometry(0.04, 0.04, 1.0, 6), M2.pole, s * 3, 4.0, -2, museum, { cast: false });
-  add(new THREE.SphereGeometry(0.3, 10, 8), M2.lampGlow, s * 3, 3.4, -2, museum, { cast: false });
+redactFile(0.6, -0.6, 0.2); redactFile(-0.2, -0.4, -0.15);
+// desk lamp (warm)
+add(new THREE.CylinderGeometry(0.06, 0.08, 1.0, 6), M2.woodDark, -2.5, 1.35, -1.5, archive, { cast: false });
+add(new THREE.ConeGeometry(0.32, 0.36, 10), M2.lampShade, -2.5, 1.95, -1.5, archive, { cast: false });
+// flying pages group (animated in worldState; visible in the pages shot)
+const pagesG = new THREE.Group(); pagesG.position.set(0, 0, 0); pagesG.visible = false; archive.add(pagesG);
+const pageMeshes = [];
+for (let i = 0; i < 5; i++) {
+  const pg = add(tbox(0.55, 0.02, 0.75, 1), M2.paperWhite, -1.2 + i * 0.6, 1.5 + (i % 2) * 0.5, -1.5 - (i % 3) * 0.4, pagesG, { cast: false });
+  pg.rotation.set(0.3 * i, i * 0.5, 0.2 * i); pageMeshes.push(pg);
 }
 
-// ---------- UNHALL (135,0,0) — assembly hall, day ----------
-// local coords: traveller (-0.5,0,0.5), diplomat (0.5,0,0.5), table (0,0,-1.5),
-// Chad pole (-1.6,0,-3), Romania pole (1.6,0,-3), blue wall panel (0,2.5,-5.3).
-const unhall = new THREE.Group(); unhall.position.set(135, 0, 0); world.add(unhall);
-const unFloor = add(new THREE.PlaneGeometry(16, 12), M2.marbleFloor, 0, 0.02, 0, unhall, { cast: false }); unFloor.rotation.x = -Math.PI / 2;
-const unCarpet = add(new THREE.PlaneGeometry(3, 6), M2.carpet, 0, 0.03, 0, unhall, { cast: false }); unCarpet.rotation.x = -Math.PI / 2;
-add(tbox(16, 4.5, 0.4, 2), M2.unWallLight, 0, 2.25, -5.5, unhall);
-add(tbox(8, 2.5, 0.1, 1), M2.unWall, 0, 2.5, -5.28, unhall);
-add(tbox(0.4, 4.5, 12, 2), M2.unWallLight, -8, 2.25, 0, unhall);
-add(tbox(0.4, 4.5, 12, 2), M2.unWallLight, 8, 2.25, 0, unhall);
-// long table + red cloth + two chairs
-add(tbox(3.2, 0.12, 1.4, 1), M2.woodDark, 0, 0.75, -1.5, unhall);
-add(tbox(3.0, 0.5, 1.3, 1), M2.carpet, 0, 0.45, -1.5, unhall);
-for (const s of [-1, 1]) { add(tbox(0.12, 0.75, 0.12, 1), M2.woodDark, s * 1.4, 0.37, -1.5, unhall, { cast: false }); }
-for (const s of [-1, 1]) {
-  add(tbox(0.7, 0.08, 0.7, 1), M2.woodDark, s * 1.9, 0.45, -1.5, unhall);
-  add(tbox(0.7, 0.8, 0.08, 1), M2.woodDark, s * 1.9, 0.9, -1.85, unhall);
+// ---------- SENATE (-90,0,0) — Senate chamber + clock ----------
+// local coords: actors (0,0,0.5), podium (0,0,-3), clock (0,3.2,-5.4).
+const senate = new THREE.Group(); senate.position.set(-90, 0, 0); world.add(senate);
+const seFloor = add(new THREE.PlaneGeometry(14, 12), M2.carpetBlue, 0, 0.02, 0, senate, { cast: false }); seFloor.rotation.x = -Math.PI / 2;
+add(tbox(14, 5, 0.4, 2), M2.wallBlue, 0, 2.5, -5.5, senate);
+add(tbox(0.4, 5, 12, 2), M2.wallBlue, -7, 2.5, 0, senate);
+add(tbox(0.4, 5, 12, 2), M2.wallBlue, 7, 2.5, 0, senate);
+add(tbox(14, 0.3, 12, 2), M2.wallBlue, 0, 5.1, 0, senate);
+// big wall clock (hands animated in worldState)
+add(new THREE.CylinderGeometry(1.35, 1.35, 0.15, 20), M2.goldDark, 0, 3.4, -5.35, senate, { cast: false }).rotation.x = Math.PI / 2;
+add(new THREE.CylinderGeometry(1.2, 1.2, 0.16, 20), M2.clockFace, 0, 3.4, -5.3, senate, { cast: false }).rotation.x = Math.PI / 2;
+const hourG = new THREE.Group(); hourG.position.set(0, 3.4, -5.18); senate.add(hourG);
+add(tbox(0.09, 0.6, 0.03, 1), M2.dark, 0, 0.3, 0, hourG, { cast: false });
+const minG = new THREE.Group(); minG.position.set(0, 3.4, -5.16); senate.add(minG);
+add(tbox(0.07, 0.95, 0.03, 1), M2.dark, 0, 0.45, 0, minG, { cast: false });
+for (let i = 0; i < 12; i++) {
+  const a = i / 12 * Math.PI * 2, dot = add(new THREE.SphereGeometry(0.05, 6, 4), M2.dark, Math.sin(a) * 1.0, 3.4 + Math.cos(a) * 1.0, -5.19, senate, { cast: false });
 }
-flagVertical(unhall, -1.6, -3, CHAD, 1.5, 1.0, 3.6, 2.9, 1);
-flagVertical(unhall, 1.6, -3, ROMANIA, 1.5, 1.0, 3.6, 2.9, -1);
+// curved desk arc facing the podium
+for (let i = 0; i < 6; i++) {
+  const a = (i - 2.5) / 2.5 * 0.7, x = Math.sin(a) * 4.2, z = -1.2 - Math.cos(a) * 1.2 + 1.2;
+  const d = add(tbox(1.3, 0.8, 0.8, 1), M2.deskWood, x, 0.4, z - 0.5, senate);
+  d.rotation.y = -a;
+  add(tbox(0.5, 0.04, 0.6, 1), M2.paperWhite, x, 0.82, z - 0.5, senate, { cast: false });
+}
+// podium + flags + columns
+add(tbox(1.6, 1.2, 1.0, 1), M2.deskWood, 0, 0.6, -3.2, senate);
+add(tbox(1.8, 0.12, 1.2, 1), M2.marbleDark, 0, 1.26, -3.2, senate);
 for (const s of [-1, 1]) {
-  add(new THREE.CylinderGeometry(0.35, 0.4, 4.2, 10), M2.unWallLight, s * 5, 2.1, -4, unhall);
-  add(tbox(0.9, 0.3, 0.9, 1), M2.goldCap, s * 5, 4.3, -4, unhall);
+  add(new THREE.CylinderGeometry(0.07, 0.09, 4.4, 6), M2.woodDark, s * 6.2, 2.2, -4.8, senate, { cast: false });
+  add(tbox(1.4, 0.95, 0.06, 1), s < 0 ? M2.flagBlue : M2.flagRed, s * 6.2 + s * 0.75, 3.8, -4.8, senate, { cast: false });
+  add(new THREE.CylinderGeometry(0.38, 0.43, 4.8, 10), M2.marble, s * 5.2, 2.4, 1.5, senate);
 }
 
 const clouds = [];
@@ -376,6 +370,7 @@ const clouds = [];
     const a = r() * Math.PI * 2, d = 650 + r() * 250; m.position.set(Math.cos(a) * d, 120 + r() * 160, Math.sin(a) * d); m.scale.setScalar(160 + r() * 140);
     m.userData.ndSkip = true; m.renderOrder = -1; scene.add(m); clouds.push(m);
   } }
+
 
 // ---------- cards ----------
 
@@ -486,11 +481,26 @@ const ramp01 = (f, a, b) => clamp01((f - a) / (b - a));
 const smooth01 = (t) => { t = clamp01(t); return t * t * t * (t * (t * 6 - 15) + 10); };
 function worldState(S, f) {
   const W_ = worldAt(f);
-  // flags sway gently so the picture never freezes
-  for (const fg of flagGroups) fg.g.rotation.y = 0.05 * Math.sin(W_.wave * 0.12 + fg.phase);
-  // hero props that exist for one shot only (else they pollute / occlude neighbours)
-  shadeBoards.visible = (S.id === 'shade');
-  crossStarGroup.visible = (S.id === 'crossstar');
+  // petition pen sweeps across the paper in the sign shot
+  const pk = W_.penK;
+  penG.position.set(0.2 - 0.9 * pk, 1.0, -0.2 + 0.35 * pk);
+  // chamber doors swing open in the floor shot
+  doorL.rotation.y = 1.15 * W_.doorK;
+  doorR.rotation.y = -1.15 * W_.doorK;
+  // flying pages rise + spin in the pages shot
+  pagesG.visible = S.id === 'pages';
+  if (S.id === 'pages') {
+    const k = W_.pagesK;
+    pagesG.position.y = 1.2 * k;
+    pagesG.rotation.y = 0.4 * k;
+    pageMeshes.forEach((pg, i) => { pg.rotation.z = 0.2 * i + 0.6 * k * Math.sin(i * 2.1); });
+  }
+  // clock hands turn in the clock shot
+  const ck = W_.clockK;
+  hourG.rotation.z = -0.4 - 0.9 * ck;
+  minG.rotation.z = -2.4 * ck;
+  // flag waves gently everywhere
+  flagG.rotation.z = 0.08 * Math.sin(f * 0.12);
 }
 
 function drawActors(list, cam) {
