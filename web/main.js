@@ -2,7 +2,7 @@ import * as THREE from './lib/three.module.js';
 import * as T from './toon.js';
 import * as P from './paint.js';
 import { SHOTS, TOTAL, shotAt, camAt, dofAt, LIGHTS, lightFor, actorsAt, worldAt, fxAt } from './story.js';
-import { buildRoom, layoutOffice, makePropLoader, setupRoomLight } from './sets3d.js';
+import { buildRoom, layoutOffice, layoutHome, makePropLoader, setupRoomLight } from './sets3d.js';
 
 const W = 1080, H = 1920;
 const canvas = document.getElementById('c');
@@ -362,6 +362,117 @@ for (const s of [-1, 1]) {
   add(new THREE.CylinderGeometry(0.38, 0.43, 4.8, 10), M2.marble, s * 5.2, 2.4, 1.5, senate);
 }
 
+// ---------- LAB (135,0,0) — tickle-robot experiment room (#21) ----------
+// local coords: bench (0,0,-1.5), robot on bench (-0.9,0.85,-1.5), foot stand (0.55,0,-0.6),
+//   volunteer (1.4,0,0.3), scientist (1.8,0,0.6), shelves (-4.5,0,-5.2), window (2.5,2.6,-5.4).
+const lab = new THREE.Group(); lab.position.set(135, 0, 0); world.add(lab);
+const labFloor = add(new THREE.PlaneGeometry(13, 11), M2.floorWood, 0, 0.02, 0, lab, { cast: false }); labFloor.rotation.x = -Math.PI / 2;
+add(tbox(13, 4.5, 0.4, 2), M2.wallBlue, 0, 2.25, -5.5, lab);
+add(tbox(0.4, 4.5, 11, 2), M2.wallBlue, -6.5, 2.25, 0, lab);
+add(tbox(0.4, 4.5, 11, 2), M2.wallBlue, 6.5, 2.25, 0, lab);
+add(tbox(13, 0.3, 11, 2), M2.wallBlue, 0, 4.6, 0, lab);
+// window with sky
+add(tbox(3.2, 2.6, 0.12, 1), M2.woodDark, 2.5, 2.6, -5.35, lab);
+add(box(2.8, 2.2, 0.06), M2.glassBlue, 2.5, 2.6, -5.28, lab, { cast: false });
+add(tbox(0.12, 2.2, 0.08, 1), M2.woodDark, 2.5, 2.6, -5.24, lab, { cast: false });
+add(tbox(2.8, 0.12, 0.08, 1), M2.woodDark, 2.5, 2.6, -5.24, lab, { cast: false });
+// long experiment bench + legs
+add(tbox(3.4, 0.15, 1.6, 1), M2.deskWood, 0, 0.85, -1.5, lab);
+for (const s of [-1, 1]) add(tbox(0.15, 0.85, 1.5, 1), M2.deskWood, s * 1.55, 0.42, -1.5, lab);
+// HERO PROP: the tickle robot — 3D geometry (base + column + two arm segments + feather tip).
+// Animated in worldState via tickleK (arm1G/arm2G rotations). NOT a flat card.
+const robotG = new THREE.Group(); robotG.position.set(-0.9, 0.85, -1.5); lab.add(robotG);
+add(new THREE.CylinderGeometry(0.32, 0.38, 0.22, 12), M2.dark, 0, 0.11, 0, robotG);
+add(tbox(0.22, 0.5, 0.22, 1), M.iron, 0, 0.45, 0, robotG);
+add(new THREE.SphereGeometry(0.14, 10, 8), M2.gold, 0, 0.72, 0, robotG, { cast: false });
+const arm1G = new THREE.Group(); arm1G.position.set(0, 0.72, 0); robotG.add(arm1G);
+add(tbox(0.85, 0.12, 0.12, 1), M.iron, 0.42, 0, 0, arm1G);
+const arm2G = new THREE.Group(); arm2G.position.set(0.85, 0, 0); arm1G.add(arm2G);
+add(new THREE.SphereGeometry(0.09, 8, 6), M2.gold, 0, 0, 0, arm2G, { cast: false });
+add(tbox(0.7, 0.1, 0.1, 1), M.iron, 0.35, 0, 0, arm2G);
+add(new THREE.ConeGeometry(0.09, 0.38, 8), M.red, 0.78, -0.08, 0, arm2G, { cast: false }); // feather tip
+add(new THREE.ConeGeometry(0.05, 0.22, 8), M2.gold, 0.78, -0.28, 0, arm2G, { cast: false });
+// foot stand: small stool the volunteer's foot rests on, next to the robot
+add(tbox(0.7, 0.08, 0.5, 1), M2.deskWood, 0.55, 0.42, -0.6, lab);
+for (const s of [-1, 1]) add(tbox(0.07, 0.42, 0.45, 1), M2.deskWood, 0.55 + s * 0.3, 0.21, -0.6, lab);
+// lever the volunteer pulls to drive the robot
+const leverG = new THREE.Group(); leverG.position.set(1.3, 0.93, -1.9); lab.add(leverG);
+add(tbox(0.3, 0.08, 0.3, 1), M2.dark, 0, 0, 0, leverG, { cast: false });
+add(new THREE.CylinderGeometry(0.03, 0.03, 0.5, 6), M.iron, 0, 0.25, 0, leverG, { cast: false }).rotation.z = 0.5;
+add(new THREE.SphereGeometry(0.07, 8, 6), M.red, 0.12, 0.48, 0, leverG, { cast: false });
+// beakers + flasks on the bench
+for (let i = 0; i < 3; i++) {
+  add(new THREE.CylinderGeometry(0.09, 0.11, 0.3, 8), M2.glassBlue, -1.3 + i * 0.5, 1.08, -1.9, lab, { cast: false });
+  add(new THREE.CylinderGeometry(0.05, 0.12, 0.22, 8), [M2.bookRed, M2.bookGreen, M2.bookBlue][i], -1.2 + i * 0.55, 1.04, -1.1, lab, { cast: false });
+}
+// shelves with bottles on the back wall
+add(tbox(3.2, 3.2, 0.6, 2), M2.shelfWood, -4.5, 1.6, -5.1, lab);
+for (let row = 0; row < 3; row++) for (let i = 0; i < 6; i++) {
+  const mats = [M2.bookRed, M2.bookBlue, M2.bookGreen, M2.bookGold];
+  add(tbox(0.32, 0.85, 0.4, 1), mats[(row * 6 + i) % 4], -5.8 + i * 0.42, 0.55 + row * 1.05, -4.75, lab, { cast: false });
+}
+// cabinet + sink at the side, wall clock, desk lamp, scattered papers
+add(tbox(1.6, 2.0, 0.8, 1), M2.paperWhite, 5.2, 1.0, -4.6, lab);
+add(tbox(1.4, 0.3, 0.6, 1), M2.glassBlue, 5.2, 2.1, -4.6, lab, { cast: false });
+add(new THREE.CylinderGeometry(0.35, 0.35, 0.12, 16), M2.clockFace, -2.5, 3.4, -5.3, lab, { cast: false }).rotation.x = Math.PI / 2;
+add(tbox(0.06, 0.3, 0.03, 1), M2.dark, -2.5, 3.5, -5.22, lab, { cast: false });
+add(new THREE.CylinderGeometry(0.06, 0.08, 1.0, 6), M2.woodDark, 2.2, 1.4, -1.8, lab, { cast: false });
+add(new THREE.ConeGeometry(0.32, 0.36, 10), M2.lampShade, 2.2, 2.0, -1.8, lab, { cast: false });
+for (let i = 0; i < 4; i++) {
+  const sc = add(tbox(0.4, 0.02, 0.55, 1), M2.paperWhite, -2.5 + i * 1.1, 0.05, 2.5 + (i % 2) * 0.7, lab, { cast: false });
+  sc.rotation.y = i * 0.7;
+}
+// interior point lights: the lab ceiling blocks the directional sun, so the bench
+// area reads dark (stills check 2026-11-30: lab day shots mean 53-66, top-down 28).
+// These lift day + night lab shots without touching the shared light presets.
+const labLight1 = new THREE.PointLight('#ffe2b8', 8, 10, 1.5); labLight1.position.set(0, 3.2, -1.5); lab.add(labLight1);
+const labLight2 = new THREE.PointLight('#cfe0ff', 5, 10, 1.5); labLight2.position.set(1.5, 2.5, 0.5); lab.add(labLight2);
+
+// ---------- BRAIN (-135,0,0) — dark-blue "inside the head" diagram set (#21) ----------
+// local coords: diagram card (0,1.30,-3), actor (0,0,-1.5), neurons at (±2.5..3.5, 1.2..2.6, -4.5..-2).
+const brain = new THREE.Group(); brain.position.set(-135, 0, 0); world.add(brain);
+const brainWall = texM(P.plaster(8), 2, 2, '#35466e');
+const brFloor = add(new THREE.PlaneGeometry(13, 11), M2.floorDark, 0, 0.02, 0, brain, { cast: false }); brFloor.rotation.x = -Math.PI / 2;
+add(tbox(13, 4.5, 0.4, 2), brainWall, 0, 2.25, -5.5, brain);
+add(tbox(0.4, 4.5, 11, 2), brainWall, -6.5, 2.25, 0, brain);
+add(tbox(0.4, 4.5, 11, 2), brainWall, 6.5, 2.25, 0, brain);
+add(tbox(13, 0.3, 11, 2), brainWall, 0, 4.6, 0, brain);
+// neuron trees: cell body + radiating dendrites + synapse tips (3D geometry, not flat)
+const neuronPink = toon({ color: '#e88bb0' }), neuronPurple = toon({ color: '#9a6bc9' }), neuronCyan = toon({ color: '#6bc9d9' });
+const neuron = (x, y, z, s, col) => {
+  const g = new THREE.Group(); g.position.set(x, y, z); brain.add(g);
+  add(new THREE.SphereGeometry(0.5 * s, 12, 10), col, 0, 0, 0, g);
+  for (let i = 0; i < 6; i++) {
+    const a = i / 6 * Math.PI * 2, tilt = (i % 2 ? 0.6 : -0.5);
+    const d = add(new THREE.CylinderGeometry(0.05 * s, 0.07 * s, 1.1 * s, 6), col, Math.cos(a) * 0.7 * s, Math.sin(a) * 0.5 * s + tilt * 0.4 * s, 0, g, { cast: false });
+    d.rotation.z = a + Math.PI / 2; d.rotation.x = tilt;
+    add(new THREE.SphereGeometry(0.12 * s, 8, 6), neuronCyan, Math.cos(a) * 1.25 * s, Math.sin(a) * 0.9 * s + tilt * 0.7 * s, 0, g, { cast: false });
+  }
+  return g;
+};
+neuron(-2.8, 1.9, -4.4, 1.0, neuronPink);
+neuron(2.9, 2.3, -4.3, 0.9, neuronPurple);
+neuron(-3.6, 2.7, -2.6, 0.7, neuronPurple);
+neuron(3.4, 1.3, -2.2, 0.7, neuronPink);
+// big brain cluster peeking around the diagram card
+add(new THREE.SphereGeometry(0.9, 12, 10), neuronPink, -1.9, 2.5, -4.9, brain, { cast: false });
+add(new THREE.SphereGeometry(0.65, 12, 10), neuronPurple, 1.9, 2.3, -4.9, brain, { cast: false });
+add(new THREE.SphereGeometry(0.5, 10, 8), neuronPink, -1.2, 3.1, -4.9, brain, { cast: false });
+// floating synapse dots + floor dots so no surface stays flat
+const dotCols = [neuronCyan, neuronPink, neuronPurple];
+for (let i = 0; i < 14; i++) {
+  const dx = -4 + (i * 1.37) % 8, dy = 0.6 + ((i * 2.3) % 3.2), dz = -4.6 + ((i * 0.9) % 3.4);
+  add(new THREE.SphereGeometry(0.06 + (i % 3) * 0.03, 8, 6), dotCols[i % 3], dx, dy, dz, brain, { cast: false });
+}
+for (let i = 0; i < 8; i++) {
+  add(new THREE.SphereGeometry(0.09, 8, 6), dotCols[i % 3], -4.5 + i * 1.3, 0.06, 1.5 + (i % 2) * 1.2, brain, { cast: false });
+}
+// interior point lights: the enclosed room has no window, so the directional sun
+// only lights outer faces — without these the textured walls render near-black
+// (stills check 2026-11-30: BRAIN background was ~90% black).
+const brainLight1 = new THREE.PointLight('#cfe0ff', 10, 12, 1.5); brainLight1.position.set(0, 3, -2); brain.add(brainLight1);
+const brainLight2 = new THREE.PointLight('#ffb46c', 6, 10, 1.5); brainLight2.position.set(-3, 2.5, -1); brain.add(brainLight2);
+
 const clouds = [];
 { const r = P.rng(90);
   for (let i = 0; i < 14; i++) {
@@ -378,6 +489,10 @@ const clouds = [];
 // FIRST FARM 3D TEST (#20 Venezuela): verify frames show furniture before 3D becomes default.
 const office3dR = buildRoom(scene, 'office', { x: 45, z: 0, fy: 0 });
 office3dR.group.visible = false;
+
+// --- HOME-3D (180,0,0) for #21: living room, couch + TV + kitchen corner (layoutHome) ---
+const home3dR = buildRoom(scene, 'home', { x: 180, z: 0, fy: 0 });
+home3dR.group.visible = false;
 
 
 // ---------- cards ----------
@@ -489,11 +604,16 @@ const ramp01 = (f, a, b) => clamp01((f - a) / (b - a));
 const smooth01 = (t) => { t = clamp01(t); return t * t * t * (t * (t * 6 - 15) + 10); };
 function worldState(S, f) {
   const W_ = worldAt(f);
-  // 3D office vs painted office: exactly one visible; RoomEnvironment only on 3D shots.
-  const is3d = !!W_.set3d;
-  office.visible = !is3d;
-  office3dR.group.visible = is3d;
-  scene.environment = is3d ? (window.__envTex || null) : null;
+  // #21: HOME-3D only on home shots; painted office / office-3D are unused here.
+  const isHome = W_.set3d === 'home';
+  office.visible = !isHome;
+  office3dR.group.visible = false;
+  home3dR.group.visible = isHome;
+  scene.environment = isHome ? (window.__envTexHome || window.__envTex || null) : null;
+  // tickle robot arm: oscillates while the volunteer drives it, rests otherwise
+  const tk = W_.tickleK || 0;
+  arm1G.rotation.z = -0.15 + 0.22 * Math.sin(tk);
+  arm2G.rotation.z = 0.55 + 0.30 * Math.sin(tk + 1.2);
   // petition pen sweeps across the paper in the sign shot
   const pk = W_.penK;
   penG.position.set(0.2 - 0.9 * pk, 1.0, -0.2 + 0.35 * pk);
@@ -580,6 +700,8 @@ window.TOTAL = TOTAL;
   const { put } = await makePropLoader('./assets/props/');
   await layoutOffice(put, office3dR);
   window.__envTex = await setupRoomLight(renderer, scene, office3dR.group, { z: 0, fy: 0 });
+  await layoutHome(put, home3dR);
+  window.__envTexHome = await setupRoomLight(renderer, scene, home3dR.group, { z: 0, fy: 0 });
   scene.environment = null; // worldState() toggles it per shot
 }
 window.ready = true;

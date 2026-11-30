@@ -1,47 +1,67 @@
-// Shot plan for "From America's Enemy to America's Military Partner in 10 Months" — video #20.
-// Narration: Chatterbox Brian clone, 180 words, 27 sentences, TOTAL = TBD (round(duration x 30)).
-// Script TRIMMED 2026-11-30 ~13:25 WIB: the first 231-word script rendered at 2.19 wps
-// (chunks 1-6), projecting ~109 s — over the 90 s cap. The July-assessment beat was cut
-// (sentences "And the drugs kept flowing." + "A July assessment found the strikes had not
-// cut the supply."); the full script is kept at script-full.txt. Expected ~85 s.
-// Timing: work/phrases.json (timing.py, silence-align) — SHOTS a/b filled from it (see work/PLAN.md).
-// Sentence -> shot map (0-indexed sentences):
-//   hook: 0+1 | seizure: 2 | takeover: 3 | threat: 4 | flip: 5 | boats: 6 | pentagon: 7
-//   killed: 8 | evidence: 9 | oct30: 10 | apure: 11 | intel: 12+13 | denied: 14
-//   bigger: 15 | sofa: 16 | bases: 17+18 | landing: 19 | signing: 20 | partner-quote: 21+22
-//   ten-months: 23+24 | war-not-over: 25 | vote: 26
-// (27 sentences: the two "..." pauses split sentences 17/18 and 21/22 — same split as clone-narrate.)
-// Sets: CAPITOL (0,0,0) | OFFICE painted (45,0,0) | OFFICE-3D (45,0,0) | CHAMBER (-45,0,0)
-//   | ARCHIVE (90,0,0) | SENATE (-90,0,0). 3D shots: pentagon, intel, sofa, partner-quote.
-// Cameras copied from #19's verified coordinates (same set positions). Chamber actors
-// stay in the centre aisle (local x -0.75..+0.75) — desks at local +/-1.5 hide figures.
+// Shot plan for "Why Can't You Tickle Yourself?" — video #21.
+// Narration: Chatterbox Brian clone, 129 words, 20 chunks, TOTAL 2558 (85.28 s
+// at measured 1.51 wps). MUST stay <=90 s — v2 trimmed from 200w/132.4s.
+// *** RE-ANCHOR AFTER timing.py: run timing.py on the real voice.mp3, then
+// replace the a/b boundaries below from work/words.json (chunk-anchored word
+// times; see work/fill_shots.py). Shot lengths here are proportional to word counts.
+// v2 REMAP (script trimmed 200w -> 131w, 2026-12-01): 35 shots (was 39).
+// Dropped: predict-b (merged into predict), volume-b (merged into volume,
+// dial now animates 0.35 -> 0.12 across the shot via worldAt.volK), more
+// (v1 "Makin lama, makin geli." cut), like-other (v1 "Rasanya seperti
+// digelitik orang lain." cut). Chunk -> shot map (0-indexed chunks, 20 total):
+//   hook: 0 | foot: 1 | nothing: 2 | same: 3a | other: 3b | why: 4 | cerebellum: 5
+//   two-orders-a/b: 6 (split) | copy: 7a | predict: 7b | volume: 7c | attenuate: 7d
+//   robot: 8a | blakemore-a: 8b | blakemore-b: 8c | self-robot-a/b: 9 (split)
+//   delay: 10a | gauge: 10b+11 | trust-a/b: 12 (split)
+//   smart-a/b: 13 (split) | twist: 14a | can: 14b | patients-a/b: 15 (split)
+//   study2016-a/b: 16 (split) | goodnews-a/b: 17 (split) | try-a/b: 18 (split)
+//   comment: 19
+// Sets: HOME-3D (180,0,0, sets3d home) | LAB painted (135,0,0) | BRAIN painted (-135,0,0).
+//   Schizophrenia beats reuse LAB at night-blue (per task: pick one — LAB night).
+// Cameras: MS ~4.8 m @ fov 34 (hero ~60%), CU ~3.2-3.8 m @ fov 28-30, WS ~8-8.5 m.
+//   Top-down is a STEEP HIGH ANGLE (65 deg), never straight down — vertical cards
+//   go edge-on at 90 deg. Low angle on the robot wide. Hard edge-crop on gauge CU.
+//   3D-home two-person framing: ~8 m @ fov 34 (same rule as office-3D).
 // CAMS keys use RELATIVE f (0 = shot start, 1 = shot end); camAt() scales to [a, b].
 import { camFromKeys, idle, blinkAt, walk, q } from './motion.js';
 
-export const FPS = 30, TOTAL = 2267, DECK = 0;
+export const FPS = 30, TOTAL = 2558, DECK = 0;
 export const SHOTS = [
-  { id: 'hook', a: 0, b: 189, light: 'day', set: 'cap' },
-  { id: 'seizure', a: 190, b: 353, light: 'night', set: 'cap' },
-  { id: 'takeover', a: 354, b: 423, light: 'day', set: 'off' },
-  { id: 'threat', a: 424, b: 510, light: 'night', set: 'off' },
-  { id: 'flip', a: 511, b: 565, light: 'golden', set: 'cha' },
-  { id: 'boats', a: 566, b: 669, light: 'day', set: 'cap' },
-  { id: 'pentagon', a: 670, b: 749, light: 'day', set: 'off3d', set3d: true },
-  { id: 'killed', a: 750, b: 863, light: 'night', set: 'arc' },
-  { id: 'evidence', a: 864, b: 920, light: 'night', set: 'arc' },
-  { id: 'oct30', a: 921, b: 976, light: 'day', set: 'cha' },
-  { id: 'apure', a: 977, b: 1093, light: 'golden', set: 'cha' },
-  { id: 'intel', a: 1094, b: 1283, light: 'day', set: 'off3d', set3d: true },
-  { id: 'denied', a: 1284, b: 1339, light: 'night', set: 'off' },
-  { id: 'bigger', a: 1340, b: 1432, light: 'golden', set: 'cap' },
-  { id: 'sofa', a: 1433, b: 1566, light: 'day', set: 'off3d', set3d: true },
-  { id: 'bases', a: 1567, b: 1691, light: 'night', set: 'cha' },
-  { id: 'landing', a: 1692, b: 1826, light: 'golden', set: 'cap' },
-  { id: 'signing', a: 1827, b: 1925, light: 'day', set: 'off' },
-  { id: 'partner-quote', a: 1926, b: 2026, light: 'sunset', set: 'off3d', set3d: true },
-  { id: 'ten-months', a: 2027, b: 2146, light: 'sunset', set: 'sen' },
-  { id: 'war-not-over', a: 2147, b: 2211, light: 'night', set: 'cha' },
-  { id: 'vote', a: 2212, b: 2266, light: 'sunset', set: 'cap' },
+  { id: 'hook', a: 0, b: 97, light: 'day', set: 'home', set3d: 'home' },
+  { id: 'foot', a: 98, b: 171, light: 'day', set: 'home', set3d: 'home' },
+  { id: 'nothing', a: 172, b: 234, light: 'day', set: 'home', set3d: 'home' },
+  { id: 'same', a: 235, b: 294, light: 'golden', set: 'home', set3d: 'home' },
+  { id: 'other', a: 295, b: 336, light: 'golden', set: 'home', set3d: 'home' },
+  { id: 'why', a: 337, b: 434, light: 'brain', set: 'brain' },
+  { id: 'cerebellum', a: 435, b: 519, light: 'brain', set: 'brain' },
+  { id: 'two-orders-a', a: 520, b: 592, light: 'brain', set: 'brain' },
+  { id: 'two-orders-b', a: 593, b: 681, light: 'brain', set: 'brain' },
+  { id: 'copy', a: 682, b: 720, light: 'brain', set: 'brain' },
+  { id: 'predict', a: 721, b: 775, light: 'brain', set: 'brain' },
+  { id: 'volume', a: 776, b: 860, light: 'brain', set: 'brain' },
+  { id: 'attenuate', a: 861, b: 926, light: 'brain', set: 'brain' },
+  { id: 'robot', a: 927, b: 977, light: 'day', set: 'lab' },
+  { id: 'blakemore-a', a: 978, b: 1037, light: 'day', set: 'lab' },
+  { id: 'blakemore-b', a: 1038, b: 1092, light: 'day', set: 'lab' },
+  { id: 'self-robot-a', a: 1093, b: 1176, light: 'day', set: 'lab' },
+  { id: 'self-robot-b', a: 1177, b: 1239, light: 'day', set: 'lab' },
+  { id: 'delay', a: 1240, b: 1313, light: 'day', set: 'lab' },
+  { id: 'gauge', a: 1314, b: 1400, light: 'day', set: 'lab' },
+  { id: 'trust-a', a: 1401, b: 1468, light: 'day', set: 'lab' },
+  { id: 'trust-b', a: 1469, b: 1557, light: 'day', set: 'lab' },
+  { id: 'smart-a', a: 1558, b: 1625, light: 'brain', set: 'brain' },
+  { id: 'smart-b', a: 1626, b: 1704, light: 'brain', set: 'brain' },
+  { id: 'twist', a: 1705, b: 1756, light: 'brain', set: 'brain' },
+  { id: 'can', a: 1757, b: 1872, light: 'brain', set: 'brain' },
+  { id: 'patients-a', a: 1873, b: 1945, light: 'night', set: 'lab' },
+  { id: 'patients-b', a: 1946, b: 2039, light: 'night', set: 'lab' },
+  { id: 'study2016-a', a: 2040, b: 2086, light: 'night', set: 'lab' },
+  { id: 'study2016-b', a: 2087, b: 2166, light: 'night', set: 'lab' },
+  { id: 'goodnews-a', a: 2167, b: 2297, light: 'brain', set: 'brain' },
+  { id: 'goodnews-b', a: 2298, b: 2366, light: 'brain', set: 'brain' },
+  { id: 'try-a', a: 2367, b: 2454, light: 'golden', set: 'home', set3d: 'home' },
+  { id: 'try-b', a: 2455, b: 2509, light: 'golden', set: 'home', set3d: 'home' },
+  { id: 'comment', a: 2510, b: 2557, light: 'sunset', set: 'home', set3d: 'home' },
 ];
 export const shotAt = (f) => SHOTS.find((s) => f >= s.a && f <= s.b) || SHOTS[SHOTS.length - 1];
 
@@ -50,75 +70,82 @@ const lerp = (a, b, t) => a + (b - a) * t;
 const ramp = (f, a, b) => clamp((f - a) / (b - a));
 const smooth = (t) => { t = clamp(t); return t * t * t * (t * (t * 6 - 15) + 10); };
 
-// ---------- lights (same as #19) ----------
+// ---------- lights (day/golden/night/sunset copied from #20; brain = dark-blue "inside the head") ----------
 export const LIGHTS = {
   day: { az: 140, el: 46, sky: '#c4d6f2', ground: '#8a8262', hemi: 1.15, sun: '#fff1dc', sunI: 2.5, fog: '#cadcf0', fogNear: 70, fogFar: 900,
     skyTop: '#3f80d4', skyHor: '#c3daf2', sat: 1.0, contrast: 1.08, glint: '#effaff', vig: 0.2, shadowExt: 18 },
   golden: { az: 8, el: 9, sky: '#9a90c8', ground: '#6a4c40', hemi: 1.0, sun: '#ffb46c', sunI: 2.9, fog: '#f0b88c', fogNear: 60, fogFar: 760,
     skyTop: '#6f6eb0', skyHor: '#ffc27e', sunDisc: '#fff0c8', sunSize: 0.0035, sat: 1.0, contrast: 1.1, gain: '#fff2e2',
     glint: '#ffe2a8', vig: 0.26, shadowExt: 18 },
-  evening: { az: 160, el: 22, sky: '#8a7a9a', ground: '#6a4c3a', hemi: 1.35, sun: '#ffb46c', sunI: 2.6, fog: '#e8b088', fogNear: 55, fogFar: 700,
-    skyTop: '#5a4a7a', skyHor: '#ffbe8e', sunDisc: '#fff0c8', sunSize: 0.004, sat: 1.0, contrast: 1.09, gain: '#ffead2',
-    glint: '#ffe2a8', vig: 0.26, shadowExt: 18 },
-  torch: { az: 200, el: 30, sky: '#7a6a8a', ground: '#6a5a4a', hemi: 1.9, sun: '#ffb46c', sunI: 2.7, fog: '#2a2438', fogNear: 40, fogFar: 500,
-    skyTop: '#2a2440', skyHor: '#5a4a6a', sat: 1.0, contrast: 1.08, glint: '#ffd9a0', vig: 0.3, shadowExt: 14 },
   night: { az: 30, el: 32, sky: '#5a6a9a', ground: '#4a4a5a', hemi: 1.5, sun: '#ffb46c', sunI: 2.6, fog: '#4a5a7e', fogNear: 50, fogFar: 700,
     skyTop: '#2a3a5a', skyHor: '#5a6a9a', sunDisc: '#fff2c8', sunSize: 0.006, sat: 1.0, contrast: 1.06, lift: '#0a0a12', warm: '#ffe0b0', cool: '#dfe8ff',
     glint: '#bcd0ff', vig: 0.28, shadowExt: 14 },
   sunset: { az: 120, el: 7, sky: '#7a6ab0', ground: '#5a4038', hemi: 1.1, sun: '#ff9a4c', sunI: 3.1, fog: '#f0a878', fogNear: 55, fogFar: 650,
     skyTop: '#4a4a8a', skyHor: '#ffb27e', sunDisc: '#fff0c8', sunSize: 0.005, sat: 1.02, contrast: 1.1, gain: '#ffe8d2', warm: '#ffe8c8', cool: '#e8e4ff',
     glint: '#ffe2a8', vig: 0.26, shadowExt: 18 },
+  brain: { az: 30, el: 32, sky: '#46588f', ground: '#333f63', hemi: 2.9, sun: '#d5e2ff', sunI: 2.8, fog: '#2a3a63', fogNear: 50, fogFar: 700,
+    skyTop: '#1a2450', skyHor: '#3a5a9a', sunDisc: '#cfe0ff', sunSize: 0.004, sat: 1.0, contrast: 1.07, lift: '#0a0a18', warm: '#ffe0b0', cool: '#cfe0ff',
+    glint: '#bcd0ff', vig: 0.3, shadowExt: 14 },
 };
-export const lightFor = (S, f) => {
-  const L = { ...LIGHTS[S.light] };
-  if (S.id === 'hook' || S.id === 'vote' || S.id === 'landing') L.shadowExt = 30;
-  return L;
-};
+export const lightFor = (S, f) => ({ ...LIGHTS[S.light] });
 
 // ---------- cameras ----------
 // K(f, cx, cz, d, y, ly, lz, fov): camera at (cx, y, cz+d), looking at (cx, ly, lz).
 // f is RELATIVE here (0 = shot start, 1 = shot end); camAt() scales to [a, b].
-// Sets: CAPITOL (0,0,0) | OFFICE (45,0,0) painted + 3D | CHAMBER (-45,0,0) | ARCHIVE (90,0,0) | SENATE (-90,0,0).
-// MS ~4.8 m @ fov 34 (hero ~60%), CU ~3.2-3.8 m @ fov 30 (face 80%+), WS ~8.8-13 m @ fov 42-46.
-// 3D-office two-person framing (smoke test): pos z 10.4, look z 2.4, fov 34.
+// Sets: HOME-3D (180,0,0) | LAB painted (135,0,0) | BRAIN painted (-135,0,0).
+// MS ~4.8 m @ fov 34 (hero ~60%), CU ~3.2-3.8 m @ fov 28-30, WS ~8-8.5 m @ fov 34-42.
+// Home hero stands at (180.5,0,-1.8) between couch (z -4.9) and coffee table (z -2.4).
+// Lab bench at (135,0,-1.5); robot base world (134.1,0.85,-1.5), arm tip ~ (135.6,1.2,-1.5).
+// Brain diagram card at (-135,1.30,-3); brain actor at (-135,0,-1.5).
 const K = (f, cx, cz, d, y, ly, lz, fov) => ({ f, pos: [cx, y, cz + d], look: [cx, ly, lz], fov });
 const CAMS = {
-  hook: [K(0, 0, 0.5, 3.6, 2.1, 2.1, 0.5, 30), K(1, 0, 0.5, 3.4, 2.1, 2.1, 0.5, 30)],
-  seizure: [K(0, 0, -2.5, 5.6, 1.7, 1.3, -2.5, 38), K(1, 0, -2.5, 5.4, 1.7, 1.3, -2.5, 38)],
-  takeover: [K(0, 45, 0.5, 3.4, 1.6, 1.55, 0.5, 28), K(1, 45, 0.5, 3.2, 1.6, 1.55, 0.5, 28)],
-  threat: [K(0, 44.7, -1.3, 3.6, 2.1, 2.1, -1.3, 30), K(1, 44.7, -1.3, 3.4, 2.1, 2.1, -1.3, 30)],
-  // 3/4 angle on the double doors (local x -4.85, back wall z -5.35): the swing reads
-  // in profile; slight push-in over the shot. (Straight-on K() hid the swing.)
-  flip: [
-    { f: 0, pos: [-45.5, 2.1, 1.5], look: [-49.85, 1.4, -5.35], fov: 40 },
-    { f: 1, pos: [-45.7, 2.1, 1.2], look: [-49.85, 1.4, -5.35], fov: 40 },
+  hook: [K(0, 180.2, -2.2, 2.4, 1.0, 0.95, -2.2, 30), K(1, 180.2, -2.2, 2.3, 1.0, 0.95, -2.2, 30)],
+  foot: [K(0, 180.2, -1.9, 4.8, 1.6, 1.3, -1.9, 34), K(1, 180.2, -1.9, 4.6, 1.6, 1.3, -1.9, 34)],
+  nothing: [K(0, 180.5, -1.8, 3.4, 1.6, 1.5, -1.8, 30), K(1, 180.5, -1.8, 3.3, 1.6, 1.5, -1.8, 30)],
+  same: [K(0, 180.2, -2.2, 3.4, 2.1, 2.05, -2.2, 30), K(1, 180.2, -2.2, 3.2, 2.1, 2.05, -2.2, 30)],
+  other: [K(0, 180.2, -1.7, 8.0, 1.5, 1.3, -1.7, 34), K(1, 180.2, -1.7, 7.7, 1.5, 1.3, -1.7, 34)],
+  why: [K(0, -135, -3, 3.4, 2.1, 2.05, -3, 30), K(1, -135, -3, 3.2, 2.1, 2.05, -3, 30)],
+  cerebellum: [K(0, -135, -3, 4.0, 2.0, 1.9, -3, 32), K(1, -135, -3, 3.8, 2.0, 1.9, -3, 32)],
+  'two-orders-a': [K(0, -135, -3, 3.6, 2.1, 2.05, -3, 30), K(1, -135, -3, 3.4, 2.1, 2.05, -3, 30)],
+  'two-orders-b': [K(0, -135, -3, 3.0, 2.0, 1.9, -3, 30), K(1, -135, -3, 2.8, 2.0, 1.9, -3, 30)],
+  copy: [K(0, -135, -3, 3.2, 2.1, 2.05, -3, 28), K(1, -135, -3, 3.0, 2.1, 2.05, -3, 28)],
+  predict: [K(0, -135, -3, 3.6, 2.1, 2.05, -3, 30), K(1, -135, -3, 3.4, 2.1, 2.05, -3, 30)],
+  volume: [K(0, -135, -3, 3.6, 2.1, 2.05, -3, 30), K(1, -135, -3, 3.4, 2.1, 2.05, -3, 30)],
+  attenuate: [K(0, -135, -3, 3.2, 2.1, 2.05, -3, 28), K(1, -135, -3, 3.0, 2.1, 2.05, -3, 28)],
+  // robot wide: LOW angle (camera y 0.7, looking up at the bench + robot)
+  robot: [K(0, 135, -1.2, 8.5, 0.7, 1.5, -1.2, 42), K(1, 135, -1.2, 8.2, 0.7, 1.5, -1.2, 42)],
+  'blakemore-a': [K(0, 136.2, -0.6, 4.8, 1.6, 1.3, -0.6, 34), K(1, 136.2, -0.6, 4.6, 1.6, 1.3, -0.6, 34)],
+  'blakemore-b': [K(0, 135, -2.5, 3.4, 2.1, 2.05, -2.5, 30), K(1, 135, -2.5, 3.2, 2.1, 2.05, -2.5, 30)],
+  'self-robot-a': [K(0, 136.1, -0.8, 6.0, 1.6, 1.2, -0.8, 34), K(1, 136.1, -0.8, 5.8, 1.6, 1.2, -0.8, 34)],
+  // self-robot-b: HIGH ANGLE (~42 deg down) on the foot card + robot tip, so the
+  // frame has a subject (the bench alone was an empty brown table). Camera y 3.0
+  // stays BELOW the lab ceiling (4.45). Foot card FX is on for this shot too.
+  'self-robot-b': [
+    { f: 0, pos: [135.6, 3.0, 0.8], look: [135.6, 0.9, -1.5], fov: 40 },
+    { f: 1, pos: [135.6, 2.9, 0.7], look: [135.6, 0.9, -1.5], fov: 40 },
   ],
-  boats: [K(0, 0, 0.5, 3.6, 2.1, 2.1, 0.5, 30), K(1, 0, 0.5, 3.4, 2.1, 2.1, 0.5, 30)],
-  pentagon: [K(0, 45, 2.4, 8.0, 1.5, 1.3, 2.4, 34), K(1, 45, 2.4, 7.7, 1.45, 1.3, 2.4, 33.5)],
-  killed: [K(0, 90, -1, 3.6, 2.1, 2.1, -1, 30), K(1, 90, -1, 3.4, 2.1, 2.1, -1, 30)],
-  // cx MUST match the FX x (90) — 90.6 put the redacted page half off-frame (stills check).
-  evidence: [K(0, 90, -0.6, 3.2, 2.1, 2.1, -0.6, 28), K(1, 90, -0.6, 3.0, 2.1, 2.1, -0.6, 28)],
-  oct30: [K(0, -45, -3, 3.2, 2.1, 2.1, -3, 30), K(1, -45, -3, 3.0, 2.1, 2.1, -3, 30)],
-  apure: [K(0, -45, -3, 3.2, 2.1, 2.1, -3, 30), K(1, -45, -3, 3.0, 2.1, 2.1, -3, 30)],
-  intel: [K(0, 45, 2.4, 8.0, 1.5, 1.3, 2.4, 34), K(1, 45, 2.4, 7.7, 1.45, 1.3, 2.4, 33.5)],
-  denied: [K(0, 44.7, -1.3, 3.6, 2.1, 2.1, -1.3, 30), K(1, 44.7, -1.3, 3.4, 2.1, 2.1, -1.3, 30)],
-  bigger: [K(0, 0, 0.5, 5.6, 1.7, 1.3, 0.5, 38), K(1, 0, 0.5, 5.4, 1.7, 1.3, 0.5, 38)],
-  sofa: [K(0, 45, 2.4, 8.0, 1.5, 1.3, 2.4, 34), K(1, 45, 2.4, 7.7, 1.45, 1.3, 2.4, 33.5)],
-  bases: [K(0, -45, -3, 3.2, 2.1, 2.1, -3, 30), K(1, -45, -3, 3.0, 2.1, 2.1, -3, 30)],
-  landing: [K(0, 0, 0.5, 11, 2.4, 4, -10, 46), K(1, 0, 0.5, 10.4, 2.4, 4, -10, 46)],
-  signing: [
-    { f: 0, pos: [43.2, 2.2, 1.5], look: [44.7, 1.9, -1.3], fov: 32 },
-    { f: 1, pos: [43.4, 2.2, 1.3], look: [44.7, 1.9, -1.3], fov: 32 },
-  ],
-  'partner-quote': [K(0, 45, 2.4, 3.8, 1.6, 1.3, 2.4, 30), K(1, 45, 2.4, 3.6, 1.6, 1.3, 2.4, 30)],
-  'ten-months': [K(0, -90, 0.5, 9, 2.4, 2, -3, 44), K(1, -90, 0.5, 8.6, 2.4, 2, -3, 44)],
-  'war-not-over': [K(0, -45.05, -0.6, 5.6, 1.7, 1.3, -0.6, 38), K(1, -45.05, -0.6, 5.4, 1.7, 1.3, -0.6, 38)],
-  vote: [K(0, 0, 0.5, 11, 2.4, 4, -10, 46), K(1, 0, 0.5, 10.4, 2.4, 4, -10, 46)],
+  delay: [K(0, 135.6, -1.0, 7.0, 1.7, 1.4, -1.0, 34), K(1, 135.6, -1.0, 6.8, 1.7, 1.4, -1.0, 34)],
+  gauge: [K(0, 135, -2.5, 2.6, 2.1, 2.05, -2.5, 28), K(1, 135, -2.5, 2.5, 2.1, 2.05, -2.5, 28)],
+  'trust-a': [K(0, 135, -2.5, 3.2, 2.1, 2.05, -2.5, 28), K(1, 135, -2.5, 3.0, 2.1, 2.05, -2.5, 28)],
+  'trust-b': [K(0, 135.9, -0.2, 8.8, 1.5, 1.3, -0.2, 34), K(1, 135.9, -0.2, 8.5, 1.5, 1.3, -0.2, 34)],
+  'smart-a': [K(0, -135, -1.5, 4.8, 1.6, 1.3, -1.5, 34), K(1, -135, -1.5, 4.6, 1.6, 1.3, -1.5, 34)],
+  'smart-b': [K(0, -135, -3, 3.0, 2.0, 1.95, -3, 30), K(1, -135, -3, 2.8, 2.0, 1.95, -3, 30)],
+  twist: [K(0, -135, -1.5, 4.2, 1.6, 1.35, -1.5, 32), K(1, -135, -1.5, 3.6, 1.6, 1.35, -1.5, 32)],
+  can: [K(0, -135, -3, 3.4, 2.1, 2.05, -3, 30), K(1, -135, -3, 3.2, 2.1, 2.05, -3, 30)],
+  'patients-a': [K(0, 135.7, -1.4, 6.0, 1.8, 1.5, -1.4, 34), K(1, 135.7, -1.4, 5.8, 1.8, 1.5, -1.4, 34)],
+  'patients-b': [K(0, 135, -2.5, 3.2, 2.1, 2.05, -2.5, 28), K(1, 135, -2.5, 3.0, 2.1, 2.05, -2.5, 28)],
+  'study2016-a': [K(0, 135, -2.5, 3.4, 2.1, 2.05, -2.5, 30), K(1, 135, -2.5, 3.2, 2.1, 2.05, -2.5, 30)],
+  'study2016-b': [K(0, 136.2, -0.6, 4.8, 1.6, 1.3, -0.6, 34), K(1, 136.2, -0.6, 4.6, 1.6, 1.3, -0.6, 34)],
+  'goodnews-a': [K(0, -135, -3, 3.6, 2.1, 2.05, -3, 30), K(1, -135, -3, 3.2, 2.1, 2.05, -3, 30)],
+  'goodnews-b': [K(0, -135, -1.5, 4.8, 1.6, 1.3, -1.5, 34), K(1, -135, -1.5, 4.6, 1.6, 1.3, -1.5, 34)],
+  'try-a': [K(0, 180.2, -1.9, 4.8, 1.6, 1.3, -1.9, 34), K(1, 180.2, -1.9, 4.6, 1.6, 1.3, -1.9, 34)],
+  'try-b': [K(0, 180.2, -1.7, 8.0, 1.5, 1.3, -1.7, 34), K(1, 180.2, -1.7, 7.7, 1.5, 1.3, -1.7, 34)],
+  comment: [K(0, 180.0, -1.9, 5.6, 1.7, 1.4, -1.9, 38), K(1, 180.0, -1.9, 5.4, 1.7, 1.4, -1.9, 38)],
 };
 export const camAt = (f) => {
   const S = shotAt(f);
   const keys = CAMS[S.id].map((k) => ({ ...k, f: S.a + k.f * (S.b - S.a) }));
-  const c = camFromKeys(keys, f, { kicks: S.id === 'partner-quote' ? [{ f: S.a, a: 0.05 }] : [] });
+  const c = camFromKeys(keys, f, { kicks: S.id === 'twist' ? [{ f: S.a, a: 0.05 }] : [] });
   // white flashes for the place jumps (set changes only, computed from SHOTS)
   let fl = 0;
   for (let i = 1; i < SHOTS.length; i++) {
@@ -128,7 +155,7 @@ export const camAt = (f) => {
     }
   }
   c.flash = fl;
-  const SH = { cap: [0, 1.5, 0], off: [45, 1.5, 0], off3d: [45, 1.5, 0], cha: [-45, 1.5, 0], arc: [90, 1.5, 0], sen: [-90, 1.5, 0] };
+  const SH = { home: [180, 1.5, 0], lab: [135, 1.5, 0], brain: [-135, 1.5, 0] };
   c.shadowAt = SH[S.set];
   return c;
 };
@@ -137,91 +164,129 @@ export const camAt = (f) => {
 const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
 export const dofAt = (f) => {
   const S = shotAt(f), C = camAt(f);
-  const WS = ['flip', 'ten-months', 'vote', 'landing'];
+  const WS = ['robot', 'other', 'try-b', 'comment'];
   const cinf = WS.includes(S.id) ? 0 : 11;
   return { focus: dist(C.pos, C.look), cinf };
 };
 
 // ---------- world state ----------
-// penK: 0..1 pen sweeping the paper (signing shot, painted office prop). doorK: 0..1 chamber doors opening (flip shot).
+// tickleK: robot-arm oscillation phase (2 wiggles/s while the volunteer drives it).
+// gaugeMs: delay-gauge reading, 100 -> 200 ms across the gauge shot.
+// volK: volume-dial reading, 0.35 -> 0.12 across the (merged) volume shot.
 export const worldAt = (f) => {
   const S = shotAt(f);
-  let penK = 0, doorK = 0;
-  if (S.id === 'signing') penK = smooth(ramp(f, S.a, S.b));
-  if (S.id === 'flip') doorK = smooth(ramp(f, S.a, S.b));
-  return { id: S.id, set3d: !!S.set3d, penK, doorK, pagesK: 0, clockK: 0 };
+  const ROBOT_SHOTS = ['self-robot-a', 'self-robot-b'];
+  const tickleK = ROBOT_SHOTS.includes(S.id) ? (f - S.a) * 0.42 : 0;
+  const gaugeMs = S.id === 'gauge' ? 100 + 100 * ramp(f, S.a, S.b) : 100;
+  const volK = S.id === 'volume' ? 0.35 - 0.23 * ramp(f, S.a, S.b) : 0.35;
+  return { id: S.id, set3d: S.set3d || false, tickleK, gaugeMs, volK, penK: 0, doorK: 0, pagesK: 0, clockK: 0 };
 };
 
 // ---------- actors ----------
-// Generic figures only — NO real named people as characters (narration names real people as facts).
+// Generic figures only — NO real living person as a character. "Blakemore" is named
+// in narration and on document props only; the scientist is a generic lab-coat figure.
 const R = (T, who, o, pos, extra = {}) => ({ key: who + JSON.stringify(o), draw: (p) => T.romanFront(p, who, o), x: pos[0], y: pos[1], z: pos[2], ...extra });
 export const actorsAt = (f, T) => {
   const S = shotAt(f), out = [];
-  const tint = S.light === 'golden' ? '#ffe2c8' : S.light === 'night' ? '#c8d4ff' : S.light === 'sunset' ? '#ffd9a8' : '#ffffff';
-  const clerk = (o, pos = [45, 0, 0.5], extra = {}) => out.push(R(T, 'clerk', { seed: 3, blink: blinkAt(f, 3), ...idle(f, 3), ...o }, pos, { tint, ...extra }));
-  const lawmaker = (o, pos = [-45, 0, 0.5], extra = {}) => out.push(R(T, 'lawmaker', { seed: 5, blink: blinkAt(f, 5), ...idle(f, 5), ...o }, pos, { tint, ...extra }));
-  const lawmaker2 = (o, pos = [-46.5, 0, 0.5], extra = {}) => out.push(R(T, 'lawmaker2', { seed: 7, blink: blinkAt(f, 7), ...idle(f, 7), ...o }, pos, { tint, ...extra }));
-  const reporter = (o, pos = [1.5, 0, 0.5], extra = {}) => out.push(R(T, 'reporter', { seed: 9, blink: blinkAt(f, 9), ...idle(f, 9), ...o }, pos, { tint, ...extra }));
-  const citizen = (o, pos = [-1, 0, 0.8], extra = {}) => out.push(R(T, 'citizen', { seed: 11, blink: blinkAt(f, 11), ...idle(f, 11), ...o }, pos, { tint, ...extra }));
-  const citizen2 = (o, pos = [1.2, 0, 0.8], extra = {}) => out.push(R(T, 'citizen2', { seed: 13, blink: blinkAt(f, 13), ...idle(f, 13), ...o }, pos, { tint, ...extra }));
+  const tint = S.light === 'golden' ? '#ffe2c8' : S.light === 'night' ? '#c8d4ff' : S.light === 'sunset' ? '#ffd9a8' : S.light === 'brain' ? '#c8d4ff' : '#ffffff';
+  const you = (o, pos = [180.5, 0, -1.8], extra = {}) => out.push(R(T, 'you', { seed: 3, blink: blinkAt(f, 3), ...idle(f, 3), ...o }, pos, { tint, ...extra }));
+  const friend = (o, pos = [180.9, 0, -1.6], extra = {}) => out.push(R(T, 'friend', { seed: 5, blink: blinkAt(f, 5), ...idle(f, 5), ...o }, pos, { tint, ...extra }));
+  const scientist = (o, pos = [136.2, 0, 0.4], extra = {}) => out.push(R(T, 'scientist', { seed: 7, blink: blinkAt(f, 7), ...idle(f, 7), ...o }, pos, { tint, ...extra }));
+  const patient = (o, pos = [136.0, 0, 0.3], extra = {}) => out.push(R(T, 'patient', { seed: 9, blink: blinkAt(f, 9), ...idle(f, 9), ...o }, pos, { tint, ...extra }));
   switch (S.id) {
-    case 'hook': break; // prop only: ENEMY -> PARTNER flip card
-    case 'seizure': break; // prop only: JANUARY 3 card
-    case 'takeover': {
-      clerk({ expr: 'neutral', R: 'hang', L: 'hang', look: 0.3 });
+    case 'hook': break; // prop only: foot ECU
+    case 'foot': {
+      // L:'reach' — the foot card is to your LEFT; R:'reach' extends screen-right, away from it.
+      you({ expr: 'neutral', L: 'reach', R: 'hang', look: 0.3 });
       break;
     }
-    case 'threat': break; // prop only: narco-terrorist label card
-    case 'flip': break; // prop only: chamber doors opening
-    case 'boats': break; // prop only: boat scene card
-    case 'pentagon': {
-      // 3D office, two-person framing (smoke test): actors at z 2.4, x 44.45 / 45.55.
-      lawmaker({ expr: 'stern', R: 'point', L: 'hang', look: 0.4 }, [44.45, 0, 2.4]);
-      clerk({ expr: 'neutral', R: 'hang', L: 'hang', look: 0.4 }, [45.55, 0, 2.6]);
+    case 'nothing': {
+      you({ expr: 'dazed', R: 'hip', L: 'hang', look: 0.2 });
       break;
     }
-    case 'killed': break; // prop only: 240+ card
-    case 'evidence': break; // prop only: redacted page
-    case 'oct30': break; // prop only: 30 OCTOBER calendar
-    case 'apure': break; // prop only: 23 DEAD card
-    case 'intel': {
-      clerk({ expr: 'squint', R: 'up', L: 'hang', look: 0.4 }, [44.45, 0, 2.4]);
-      reporter({ expr: 'grin', R: 'point', L: 'hang', look: 0.4 }, [45.55, 0, 2.6]);
+    case 'same': break; // prop only: SAMA PERSIS card (actor removed — card + actor
+      // overlapped in the 4.2 m framing and the figure was pushed out of frame)
+    case 'other': {
+      you({ expr: 'shock', R: 'up', L: 'hang', look: 0.4 }, [179.6, 0, -1.8]);
+      // friend reaches LEFT toward you: L:'reach' (R extends screen-right, away).
+      friend({ expr: 'grin', L: 'reach', R: 'hang', look: 0.4 }, [180.9, 0, -1.6]);
       break;
     }
-    case 'denied': break; // prop only: NEITHER GOVERNMENT card
-    case 'signing': break; // prop only: petition prop + pen sweep + deal card
-    case 'bigger': {
-      reporter({ expr: 'grin', R: 'point', L: 'hang', look: 0.4 }, [0.7, 0, 0.5]);
-      citizen({ expr: 'smile', R: 'wave', L: 'hang', look: 0.4, wv: f * 0.15 }, [-0.5, 0, 0.8]);
+    case 'why': break; // prop only: KENAPA card
+    case 'cerebellum': break; // prop only: brain diagram
+    case 'two-orders-a': break; // prop only: two-orders card
+    case 'two-orders-b': break; // prop only: two-orders card, push-in
+    case 'copy': break; // prop only: EFFERENCE COPY card
+    case 'predict': break; // prop only: prediction card
+    case 'volume': break; // prop only: volume dial, animates 0.35 -> 0.12
+    case 'attenuate': break; // prop only: SENSORY ATTENUATION card
+    case 'robot': {
+      patient({ expr: 'neutral', R: 'hang', L: 'hang', look: 0.3 }, [135.6, 0, 0.3]);
       break;
     }
-    case 'sofa': {
-      lawmaker({ expr: 'smile', R: 'hang', L: 'hang', look: 0.3 }, [44.45, 0, 2.4]);
-      lawmaker2({ expr: 'neutral', R: 'hang', L: 'hang', look: 0.3 }, [45.55, 0, 2.6]);
+    case 'blakemore-a': {
+      // L:'point' — the robot is to the scientist's LEFT; R points screen-right, away.
+      scientist({ expr: 'neutral', L: 'point', R: 'hang', look: 0.4 }, [136.2, 0, 0.4]);
       break;
     }
-    case 'bases': break; // prop only: WAY, WAY DOWN THE ROAD card
-    case 'landing': break; // prop only: wide capitol exterior
-    case 'partner-quote': {
-      lawmaker({ expr: 'grin', R: 'point', L: 'hang', look: 0.4 }, [45, 0, 2.4]);
+    case 'blakemore-b': break; // prop only: 1998 card
+    case 'self-robot-a': {
+      // patient stands right of the foot card (foot 135.33..135.87, patient figure ~135.9..136.6)
+      // so the foot the robot touches stays fully visible, not hidden behind the patient.
+      patient({ expr: 'neutral', R: 'reach', L: 'hang', look: 0.4 }, [136.3, 0, 0.3]);
       break;
     }
-    case 'ten-months': {
-      lawmaker({ expr: 'neutral', R: 'hang', L: 'hang', look: 0.3 }, [-90, 0, 0.5]);
-      lawmaker2({ expr: 'neutral', R: 'hang', L: 'hang', look: 0.3 }, [-88.5, 0, 0.8]);
+    case 'self-robot-b': break; // prop only: foot card + robot from high angle
+    case 'delay': {
+      scientist({ expr: 'neutral', R: 'up', L: 'hang', look: 0.4 }, [136.2, 0, 0.4]);
       break;
     }
-    case 'war-not-over': {
-      // Centre aisle: local x -0.5 / +0.3 — desks at local x +/-1.5 hide figures standing behind them.
-      reporter({ expr: 'stern', R: 'hang', L: 'hang', look: 0.4 }, [-44.7, 0, -0.5]);
-      citizen({ expr: 'neutral', R: 'hang', L: 'hang', look: 0.3 }, [-45.5, 0, -0.5]);
+    case 'gauge': break; // prop only: delay gauge ECU
+    case 'trust-a': break; // prop only: 200 ms card
+    case 'trust-b': {
+      patient({ expr: 'grin', R: 'point', L: 'hang', look: 0.4 }, [135.2, 0, 0.3]);
+      scientist({ expr: 'neutral', R: 'hang', L: 'hang', look: 0.3 }, [136.6, 0, 0.4]);
       break;
     }
-    case 'vote': {
-      reporter({ expr: 'grin', R: 'wave', L: 'hang', look: 0.4, wv: f * 0.15 }, [1.5, 0, 0.5]);
-      citizen({ expr: 'grin', R: 'wave', L: 'hang', look: 0.4, wv: f * 0.12 }, [-1, 0, 0.8]);
-      citizen2({ expr: 'smile', R: 'wave', L: 'hang', look: 0.4, wv: f * 0.14 }, [-2.2, 0, 1.0]);
+    case 'smart-a': {
+      you({ expr: 'grin', R: 'up', L: 'hang', look: 0.4 }, [-135, 0, -1.5]);
+      break;
+    }
+    case 'smart-b': break; // prop only: diagram push-in
+    case 'twist': {
+      you({ expr: 'shock', R: 'point', L: 'hang', look: 0.4 }, [-135, 0, -1.5]);
+      break;
+    }
+    case 'can': break; // prop only: ADA YANG BISA card
+    case 'patients-a': {
+      // L:'point' — the 2000 card is to the scientist's LEFT.
+      scientist({ expr: 'neutral', L: 'point', R: 'hang', look: 0.4 }, [135.9, 0, 0.4]);
+      break;
+    }
+    case 'patients-b': break; // prop only: SAMA GELI card
+    case 'study2016-a': break; // prop only: 2016 card
+    case 'study2016-b': {
+      patient({ expr: 'laugh', R: 'reach', L: 'hang', look: 0.4 }, [136.4, 0, 0.3]);
+      break;
+    }
+    case 'goodnews-a': break; // prop only: AKU vs BUKAN AKU card
+    case 'goodnews-b': {
+      you({ expr: 'relief', R: 'thumb', L: 'hang', look: 0.4 }, [-135, 0, -1.5]);
+      break;
+    }
+    case 'try-a': {
+      // L:'reach' — the foot card is to your LEFT.
+      you({ expr: 'neutral', L: 'reach', R: 'hang', look: 0.3 });
+      break;
+    }
+    case 'try-b': {
+      you({ expr: 'laugh', R: 'up', L: 'hang', look: 0.4 }, [179.6, 0, -1.8]);
+      // friend reaches LEFT toward you.
+      friend({ expr: 'grin', L: 'reach', R: 'hang', look: 0.4 }, [180.9, 0, -1.6]);
+      break;
+    }
+    case 'comment': {
+      you({ expr: 'grin', R: 'wave', L: 'hang', look: 0.4, wv: f * 0.15 });
       break;
     }
   }
@@ -230,42 +295,80 @@ export const actorsAt = (f, T) => {
 
 // ---------- 2D effects ----------
 // FX Y rule (learned on #8/#10): design centre (dy 500) lands at mesh.y + scale*1.065,
-// so every FX y = targetCentreY - scale*1.065. Easel/board charts: centre 1.9, s 0.7 -> y 1.30.
+// so every FX y = targetCentreY - scale*1.065. Card centre 2.05, s 0.7 -> y 1.30.
+// Foot card centre 0.9 (low, near the floor): s 0.55 -> y 0.31; s 0.5 -> y 0.37; s 0.4 -> y 0.82 (bench level, centre 1.25).
 const FX = (key, draw, pos, s, extra = {}) => ({ key, draw, x: pos[0], y: pos[1], z: pos[2], s, blob: false, shadow: false, order: 5, ...extra });
 export const fxAt = (f, T) => {
   const S = shotAt(f), out = [];
   if (S.id === 'hook') {
-    out.push(FX('flip', (p) => T.fxFlip(p), [0, 1.30, 0.5], 0.9));
+    out.push(FX('foot', (p) => T.fxFoot(p), [180.2, 0.31, -2.2], 0.55));
   }
-  if (S.id === 'seizure') {
-    out.push(FX('seizure', (p) => T.fxCard(p, "JANUARY 3, 2026", "THE PRESIDENT SEIZED", "#a32e2e"), [0, 1.30, -2.5], 0.7));
+  if (S.id === 'foot' || S.id === 'try-a') {
+    out.push(FX('foot', (p) => T.fxFoot(p), [179.7, 0.37, -2.3], 0.5));
   }
-  if (S.id === 'threat') {
-    out.push(FX('threat', (p) => T.fxCard(p, "WASHINGTON'S LABEL", "NARCO-TERRORIST THREAT", "#a32e2e"), [44.7, 1.30, -1.3], 0.7));
+  if (S.id === 'same') {
+    out.push(FX('same', (p) => T.fxCard(p, "SAMA PERSIS", "SENTUHAN YANG SAMA", "#2b4a8a"), [180.2, 1.30, -2.2], 0.7));
   }
-  if (S.id === 'boats') {
-    out.push(FX('boat', (p) => T.fxBoat(p), [0, 1.30, 0.5], 0.9));
+  if (S.id === 'why') {
+    out.push(FX('why', (p) => T.fxCard(p, "KENAPA", "TERASA BEDA?", "#a32e2e"), [-135, 1.30, -3.0], 0.7));
   }
-  if (S.id === 'killed') {
-    out.push(FX('big240', (p) => T.fxBig(p, "240+", "PEOPLE KILLED", "AT SEA SINCE SEPT 2025"), [90, 1.30, -1.0], 0.7));
+  if (S.id === 'cerebellum' || S.id === 'smart-b') {
+    out.push(FX('diagram', (p) => T.fxDiagram(p), [-135, 1.20, -3.0], 0.8));
   }
-  if (S.id === 'evidence') {
-    out.push(FX('redacted', (p) => T.fxRedacted(p), [90, 1.30, -1.0], 0.7));
+  if (S.id === 'two-orders-a' || S.id === 'two-orders-b') {
+    out.push(FX('orders', (p) => T.fxOrders(p), [-135, 1.30, -3.0], 0.7));
   }
-  if (S.id === 'oct30') {
-    out.push(FX('cal-oct30', (p) => T.fxCalendar(p, "30", "OCTOBER"), [-45, 1.30, -3.0], 0.7));
+  if (S.id === 'copy') {
+    out.push(FX('copy', (p) => T.fxCard(p, "EFFERENCE COPY", "SALINAN PERINTAH OTAK", "#2b4a8a"), [-135, 1.30, -3.0], 0.7));
   }
-  if (S.id === 'apure') {
-    out.push(FX('big23', (p) => T.fxBig(p, "23", "DEAD IN APURE", "COUNTED BY A RIGHTS GROUP"), [-45, 1.30, -3.0], 0.7));
+  if (S.id === 'predict') {
+    out.push(FX('predict', (p) => T.fxPredict(p), [-135, 1.30, -3.0], 0.7));
   }
-  if (S.id === 'denied') {
-    out.push(FX('denied', (p) => T.fxCard(p, "NEITHER GOVERNMENT", "HAS ADMITTED IT"), [44.7, 1.30, -1.3], 0.7));
+  if (S.id === 'volume') {
+    // KEY INCLUDES THE READING (same Card-cache rule as the gauge): the dial
+    // animates 0.35 -> 0.12 across the shot via worldAt.volK.
+    const W = worldAt(f);
+    out.push(FX('vol' + Math.round(W.volK * 100), (p) => T.fxVolume(p, W.volK), [-135, 1.30, -3.0], 0.7));
   }
-  if (S.id === 'bases') {
-    out.push(FX('bases', (p) => T.fxCard(p, "BASES ARE", "WAY, WAY DOWN THE ROAD"), [-45, 1.30, -3.0], 0.7));
+  if (S.id === 'attenuate') {
+    out.push(FX('atten', (p) => T.fxCard(p, "SENSORY", "ATTENUATION", "#a32e2e"), [-135, 1.30, -3.0], 0.7));
   }
-  if (S.id === 'signing') {
-    out.push(FX('deal', (p) => T.fxDeal(p), [44.7, 1.30, -1.3], 0.7));
+  if (S.id === 'blakemore-b') {
+    out.push(FX('b1998', (p) => T.fxCard(p, "1998", "BLAKEMORE • LONDON", "#2b4a8a"), [135, 1.30, -2.5], 0.7));
+  }
+  if (S.id === 'self-robot-a' || S.id === 'self-robot-b') {
+    // foot on the bench end, right where the robot's feather tip lands (tip ~ (135.6, 1.2, -1.5))
+    out.push(FX('foot', (p) => T.fxFoot(p), [135.6, 0.82, -1.5], 0.4));
+  }
+  if (S.id === 'delay') {
+    out.push(FX('delay', (p) => T.fxCard(p, "TAMBAH", "JEDA", "#2b4a8a"), [135, 1.30, -2.5], 0.6));
+  }
+  if (S.id === 'gauge') {
+    const W = worldAt(f);
+    // KEY INCLUDES THE READING: the Card cache skips redraws on a matching key,
+    // so a constant 'gauge' key would freeze the needle at the shot's first frame.
+    out.push(FX('gauge' + Math.round(W.gaugeMs), (p) => T.fxGauge(p, W.gaugeMs), [135, 1.30, -2.5], 0.7));
+  }
+  if (S.id === 'trust-a') {
+    out.push(FX('trust', (p) => T.fxBig(p, "200 ms", "OTAK TAK", "PERCAYA ITU KAMU"), [135, 1.30, -2.5], 0.7));
+  }
+  if (S.id === 'can') {
+    out.push(FX('can', (p) => T.fxCard(p, "ADA YANG BISA", "GELITIK DIRI SENDIRI", "#a32e2e"), [-135, 1.30, -3.0], 0.7));
+  }
+  if (S.id === 'patients-a') {
+    out.push(FX('p2000', (p) => T.fxCard(p, "2000", "BLAKEMORE", "#2b4a8a"), [134.9, 1.30, -2.5], 0.6));
+  }
+  if (S.id === 'patients-b') {
+    out.push(FX('samegeli', (p) => T.fxBig(p, "SAMA GELI", "SENDIRI = ORANG LAIN", "TAK ADA BEDANYA"), [135, 1.30, -2.5], 0.7));
+  }
+  if (S.id === 'study2016-a') {
+    out.push(FX('s2016', (p) => T.fxBig(p, "2016", "SKIZOTIPAL TINGGI", "MAKIN GELI"), [135, 1.30, -2.5], 0.7));
+  }
+  if (S.id === 'goodnews-a') {
+    out.push(FX('aku', (p) => T.fxCard(p, "AKU", "vs BUKAN AKU", "#2b7a3a"), [-135, 1.30, -3.0], 0.7));
+  }
+  if (S.id === 'comment') {
+    out.push(FX('komen', (p) => T.fxCard(p, "KOMEN", "HASILNYA", "#2b4a8a"), [179.3, 1.30, -2.2], 0.55));
   }
   return out;
 };

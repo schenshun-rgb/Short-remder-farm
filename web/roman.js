@@ -28,6 +28,11 @@ export const OUTFITS = {
   citizen: { tunic: "#b8322f", skin: "#f5c9a0", hair: "#1e1714" }, // red shirt citizen
   citizen2: { tunic: "#3f7a4a", skin: "#c99067", hair: "#1e1714" }, // green shirt citizen
   staffer: { tunic: "#4f7fb8", skin: "#f5c9a0", hair: "#d9a845" }, // young staffer, blonde hair
+  // --- Tickle Yourself (#21) cast — generic figures, NO real people ---
+  you: { tunic: "#3f7a4a", skin: "#f5c9a0", hair: "#1e1714" }, // the viewer: green tee, dark hair (home clothes)
+  friend: { tunic: "#d9a441", skin: "#c99067", hair: "#2b211c" }, // friend who tickles you: yellow shirt
+  scientist: { tunic: "#f2f2f2", skin: "#f5c9a0", hair: "#8a8a8a", moustache: "#8a8a8a" }, // Blakemore stand-in: white lab coat, grey hair (generic, not a likeness)
+  patient: { tunic: "#7a6a9a", skin: "#ecd0b6", hair: "#3b2a20" }, // volunteer / study participant: purple shirt
 };
 
 /** galea: iron bowl, brass brow band, cheek guards, transverse red crest */
@@ -613,5 +618,157 @@ export const fxPages = (p, t) => {
     for (let r = 0; r < 4; r++) p.poly([[-40, -45 + r * 30], [40, -45 + r * 30], [40, -45 + r * 30 + 8], [-40, -45 + r * 30 + 8]], "#c9c4b8", 0);
     g.restore();
   }
+  g.restore();
+};
+
+// ---------------- Tickle Yourself (#21) FX cards ----------------
+/** Brain diagram: head profile, brain + highlighted cerebellum, two command arrows.
+ *  Diegetic text: CEREBELLUM / EFFERENCE COPY — must read correctly, never mirrored. */
+export const fxDiagram = (p) => {
+  const g = p.g; g.save();
+  // paper
+  p.poly([[60, 150], [540, 150], [540, 850], [60, 850]], "#f7f1de", 12);
+  p.poly([[60, 150], [540, 150], [540, 850], [60, 850]], null, 8);
+  // head profile (side view, facing right): big circle + jaw
+  p.poly([[300, 260], [430, 260], [470, 380], [440, 520], [380, 580], [240, 580], [170, 480], [170, 340]], "#f5c9a0", 10);
+  // brain blob inside the head
+  p.ell(300, 380, 95, 75, "#e88bb0", 8);
+  p.ell(260, 350, 45, 35, "#f2a0bd", 0);
+  p.ell(340, 400, 40, 30, "#d9749c", 0);
+  // cerebellum: striped oval at the lower back of the brain, highlighted
+  const cb = [[210, 470], [290, 470], [300, 530], [220, 540], [195, 505]];
+  p.shadedFill(cb, "#ff8a3c", "#c85a1a", -2.1, 40, 0.4);
+  p.inkRing(cb, 5, 1);
+  p.stroke([[215, 490], [285, 490]], 4, "#8a3a10");
+  p.stroke([[215, 510], [285, 510]], 4, "#8a3a10");
+  // two command arrows from the brain
+  p.stroke([[300, 580], [300, 640]], 7, "#2b4a8a");
+  p.poly([[285, 625], [315, 625], [300, 650]], "#2b4a8a", 0);
+  p.stroke([[430, 470], [490, 470]], 7, "#a32e2e");
+  p.poly([[475, 455], [475, 485], [500, 470]], "#a32e2e", 0);
+  // labels
+  g.textAlign = "center"; g.textBaseline = "middle"; g.lineJoin = "round"; g.strokeStyle = "#241726";
+  g.font = "900 52px Arial Black, Arial"; g.lineWidth = 9;
+  g.strokeText("CEREBELLUM", 300, 720); g.fillStyle = "#a32e2e"; g.fillText("CEREBELLUM", 300, 720);
+  g.font = "900 34px Arial Black, Arial"; g.lineWidth = 7;
+  g.strokeText("OTAK KECIL", 300, 770); g.fillStyle = "#2b2b33"; g.fillText("OTAK KECIL", 300, 770);
+  g.font = "900 30px Arial Black, Arial"; g.lineWidth = 6;
+  g.strokeText("EFFERENCE COPY", 300, 210); g.fillStyle = "#2b4a8a"; g.fillText("EFFERENCE COPY", 300, 210);
+  g.restore();
+};
+/** Two orders: one to the muscle, one copy to the cerebellum. */
+export const fxOrders = (p) => {
+  const g = p.g; g.save();
+  p.poly([[60, 170], [540, 170], [540, 830], [60, 830]], "#f7f1de", 12);
+  p.poly([[60, 170], [540, 170], [540, 830], [60, 830]], null, 8);
+  g.textAlign = "center"; g.textBaseline = "middle"; g.lineJoin = "round"; g.strokeStyle = "#241726";
+  const line = (y, n, txt, col) => {
+    g.font = "900 110px Arial Black, Arial"; g.lineWidth = 12;
+    g.strokeText(n, 150, y); g.fillStyle = col; g.fillText(n, 150, y);
+    g.font = "900 52px Arial Black, Arial"; g.lineWidth = 8;
+    g.strokeText(txt, 330, y); g.fillStyle = "#2b2b33"; g.fillText(txt, 330, y);
+    p.stroke([[230, y], [280, y]], 8, col);
+    p.poly([[265, y - 16], [265, y + 16], [295, y]], col, 0);
+  };
+  line(380, "1", "KE OTOT", "#2b4a8a");
+  line(580, "2", "SALINAN", "#a32e2e");
+  g.font = "900 36px Arial Black, Arial"; g.lineWidth = 7;
+  g.strokeText("DUA PERINTAH", 300, 250); g.fillStyle = "#2b2b33"; g.fillText("DUA PERINTAH", 300, 250);
+  g.font = "900 30px Arial Black, Arial"; g.lineWidth = 6;
+  g.strokeText("SATU SALINAN KE", 300, 700); g.fillStyle = "#a32e2e"; g.fillText("SATU SALINAN KE", 300, 700);
+  g.strokeText("CEREBELLUM", 300, 745); g.fillText("CEREBELLUM", 300, 745);
+  g.restore();
+};
+/** Prediction card: what the cerebellum forecasts. */
+export const fxPredict = (p) => {
+  const g = p.g; g.save();
+  p.poly([[60, 170], [540, 170], [540, 830], [60, 830]], "#f7f1de", 12);
+  p.poly([[60, 170], [540, 170], [540, 830], [60, 830]], null, 8);
+  g.textAlign = "center"; g.textBaseline = "middle"; g.lineJoin = "round"; g.strokeStyle = "#241726";
+  g.font = "900 56px Arial Black, Arial"; g.lineWidth = 9;
+  g.strokeText("CEREBELLUM", 300, 280); g.fillStyle = "#2b4a8a"; g.fillText("CEREBELLUM", 300, 280);
+  g.strokeText("MERAMAL:", 300, 350); g.fillStyle = "#2b2b33"; g.fillText("MERAMAL:", 300, 350);
+  const rows = [["KAPAN?", "#a32e2e"], ["DI MANA?", "#2b4a8a"], ["SEKERAS APA?", "#2b7a3a"]];
+  rows.forEach(([t, c], i) => {
+    g.font = "900 54px Arial Black, Arial"; g.lineWidth = 8;
+    g.strokeText(t, 300, 470 + i * 95); g.fillStyle = c; g.fillText(t, 300, 470 + i * 95);
+  });
+  g.restore();
+};
+/** Volume dial: k 0..1 = how loud the touch feels (1 = full, 0 = silenced). */
+export const fxVolume = (p, k = 0.3) => {
+  const g = p.g; g.save();
+  p.poly([[60, 170], [540, 170], [540, 830], [60, 830]], "#f7f1de", 12);
+  p.poly([[60, 170], [540, 170], [540, 830], [60, 830]], null, 8);
+  g.textAlign = "center"; g.textBaseline = "middle"; g.lineJoin = "round"; g.strokeStyle = "#241726";
+  g.font = "900 58px Arial Black, Arial"; g.lineWidth = 9;
+  g.strokeText("VOLUME", 300, 280); g.fillStyle = "#2b2b33"; g.fillText("VOLUME", 300, 280);
+  // slider track + fill
+  p.poly([[110, 420], [490, 420], [490, 470], [110, 470]], "#d8d2c2", 6);
+  const fw = 380 * Math.max(0, Math.min(1, k));
+  if (fw > 4) p.poly([[110, 420], [110 + fw, 420], [110 + fw, 470], [110, 470]], "#2b4a8a", 0);
+  // knob
+  const kx = 110 + 380 * Math.max(0, Math.min(1, k));
+  p.ell(kx, 445, 34, 34, "#a32e2e", 8);
+  p.ell(kx, 445, 14, 14, "#f7f1de", 0);
+  // speaker glyph
+  p.poly([[180, 560], [230, 560], [270, 520], [270, 640], [230, 600], [180, 600]], "#2b2b33", 6);
+  const waves = k > 0.45 ? 3 : k > 0.2 ? 2 : 1;
+  for (let i = 0; i < waves; i++) {
+    g.beginPath(); g.arc(300, 580, 30 + i * 26, -0.9, 0.9); g.lineWidth = 8; g.strokeStyle = "#2b2b33"; g.stroke();
+  }
+  if (k <= 0.2) { p.stroke([[330, 540], [400, 620]], 10, "#a32e2e"); p.stroke([[400, 540], [330, 620]], 10, "#a32e2e"); }
+  g.font = "900 40px Arial Black, Arial"; g.lineWidth = 7;
+  g.strokeText("DIKECILKAN", 300, 730); g.fillStyle = "#a32e2e"; g.fillText("DIKECILKAN", 300, 730);
+  g.restore();
+};
+/** Delay gauge: dial + needle + big ms number. ms 100..200. */
+export const fxGauge = (p, ms = 100) => {
+  const g = p.g; g.save();
+  p.poly([[60, 150], [540, 150], [540, 850], [60, 850]], "#f7f1de", 12);
+  p.poly([[60, 150], [540, 150], [540, 850], [60, 850]], null, 8);
+  // dial
+  p.ell(300, 430, 150, 150, "#ffffff", 10);
+  p.ell(300, 430, 150, 150, null, 8);
+  for (let i = 0; i <= 10; i++) {
+    const a = (-210 + i * 24) * Math.PI / 180, x0 = 300 + Math.cos(a) * 128, y0 = 430 + Math.sin(a) * 128, x1 = 300 + Math.cos(a) * 148, y1 = 430 + Math.sin(a) * 148;
+    p.stroke([[x0, y0], [x1, y1]], i % 5 === 0 ? 8 : 4, "#2b2b33");
+  }
+  // needle: 100 ms -> left, 200 ms -> right
+  const na = (-210 + ((Math.max(0, Math.min(200, ms)) - 100) / 100) * 240) * Math.PI / 180;
+  p.stroke([[300, 430], [300 + Math.cos(na) * 115, 430 + Math.sin(na) * 115]], 10, "#a32e2e");
+  p.ell(300, 430, 18, 18, "#2b2b33", 6);
+  // big number
+  g.textAlign = "center"; g.textBaseline = "middle"; g.lineJoin = "round"; g.strokeStyle = "#241726";
+  g.font = "900 120px Arial Black, Arial"; g.lineWidth = 12;
+  const num = Math.round(ms) + " ms";
+  g.strokeText(num, 300, 660); g.fillStyle = "#a32e2e"; g.fillText(num, 300, 660);
+  g.font = "900 40px Arial Black, Arial"; g.lineWidth = 7;
+  g.strokeText("JEDA", 300, 760); g.fillStyle = "#2b2b33"; g.fillText("JEDA", 300, 760);
+  g.restore();
+};
+/** Foot sole + tickling finger: the hook/CTA hero prop (flat drawn card, ECU). */
+export const fxFoot = (p) => {
+  const g = p.g; g.save();
+  // sole: big rounded foot shape, toes at top
+  const sole = [[300, 250], [430, 260], [470, 420], [450, 700], [380, 800], [230, 800], [160, 700], [140, 420], [170, 260]];
+  p.shadedFill(sole, "#f5c9a0", "#d9a075", -2.1, 120, 0.35);
+  p.inkRing(sole, 5, 1);
+  // five toes
+  const toes = [[205, 210, 34, 46], [265, 185, 36, 52], [330, 180, 36, 54], [392, 195, 34, 50], [445, 225, 30, 44]];
+  for (const [x, y, rx, ry] of toes) { p.ell(x, y, rx, ry, "#f5c9a0", 7); p.ell(x, y - ry + 12, rx * 0.55, ry * 0.4, "#f2b48c", 0); }
+  // arch curve
+  p.stroke([[240, 640], [300, 560], [380, 620]], 6, "#c98a5e");
+  // tickling finger reaching in from top-right
+  const finger = [[470, 90], [540, 140], [500, 300], [430, 330], [400, 260], [420, 170]];
+  p.shadedFill(finger, "#f5c9a0", "#d9a075", -2.1, 60, 0.35);
+  p.inkRing(finger, 5, 1);
+  p.ell(505, 150, 22, 26, "#f2b48c", 0); // nail
+  // tickle lines near the sole
+  for (let i = 0; i < 3; i++) p.stroke([[440 + i * 18, 380 + i * 30], [470 + i * 18, 410 + i * 30]], 6, "#a32e2e");
+  // "?" — nothing felt
+  g.textAlign = "center"; g.textBaseline = "middle"; g.lineJoin = "round"; g.strokeStyle = "#241726";
+  g.font = "900 130px Arial Black, Arial"; g.lineWidth = 12;
+  g.strokeText("?", 150, 330); g.fillStyle = "#2b4a8a"; g.fillText("?", 150, 330);
   g.restore();
 };
