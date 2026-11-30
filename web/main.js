@@ -2,6 +2,7 @@ import * as THREE from './lib/three.module.js';
 import * as T from './toon.js';
 import * as P from './paint.js';
 import { SHOTS, TOTAL, shotAt, camAt, dofAt, LIGHTS, lightFor, actorsAt, worldAt, fxAt } from './story.js';
+import { buildRoom, layoutOffice, makePropLoader, setupRoomLight } from './sets3d.js';
 
 const W = 1080, H = 1920;
 const canvas = document.getElementById('c');
@@ -371,6 +372,13 @@ const clouds = [];
     m.userData.ndSkip = true; m.renderOrder = -1; scene.add(m); clouds.push(m);
   } }
 
+// --- 3D office (sets3d.js room shell + real furniture; furniture loads async below) ---
+// Shares the painted office's (45,0,0) staging — same actor/camera coordinates.
+// worldState() shows exactly one of them: 3D on office-3d shots, painted otherwise.
+// FIRST FARM 3D TEST (#20 Venezuela): verify frames show furniture before 3D becomes default.
+const office3dR = buildRoom(scene, 'office', { x: 45, z: 0, fy: 0 });
+office3dR.group.visible = false;
+
 
 // ---------- cards ----------
 
@@ -481,6 +489,11 @@ const ramp01 = (f, a, b) => clamp01((f - a) / (b - a));
 const smooth01 = (t) => { t = clamp01(t); return t * t * t * (t * (t * 6 - 15) + 10); };
 function worldState(S, f) {
   const W_ = worldAt(f);
+  // 3D office vs painted office: exactly one visible; RoomEnvironment only on 3D shots.
+  const is3d = !!W_.set3d;
+  office.visible = !is3d;
+  office3dR.group.visible = is3d;
+  scene.environment = is3d ? (window.__envTex || null) : null;
   // petition pen sweeps across the paper in the sign shot
   const pk = W_.penK;
   penG.position.set(0.2 - 0.9 * pk, 1.0, -0.2 + 0.35 * pk);
@@ -560,6 +573,15 @@ window.renderFrame = (f) => {
   return true;
 };
 window.TOTAL = TOTAL;
+// ---------- 3D sets: async furniture + environment (awaited before ready) ----------
+// CDN-first (farm has no local assets/props/); local renders fall back to ./assets/props/.
+// Worst case ~80s when the CDN is fully down — inside render.mjs's 180s ready timeout.
+{
+  const { put } = await makePropLoader('./assets/props/');
+  await layoutOffice(put, office3dR);
+  window.__envTex = await setupRoomLight(renderer, scene, office3dR.group, { z: 0, fy: 0 });
+  scene.environment = null; // worldState() toggles it per shot
+}
 window.ready = true;
 
 

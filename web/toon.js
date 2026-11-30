@@ -2900,6 +2900,79 @@ export const fxBig218 = (p) => {
 };
 /** bill document card. */
 export const fxBill = (p) => { fxCard(p, "EPSTEIN FILES\nTRANSPARENCY\nACT II", "A BILL TO FORCE DISCLOSURE", "#2b4a8a"); };
+
+// ---------------- Venezuela (#20) FX cards ----------------
+/** giant number + two caption lines (generic fxBig218). */
+export const fxBig = (p, big, line1, line2, accent = "#a32e2e") => {
+  const g = p.g; g.save();
+  p.poly([[60, 170], [540, 170], [540, 830], [60, 830]], "#f7f1de", 12);
+  p.poly([[60, 170], [540, 170], [540, 830], [60, 830]], null, 8);
+  g.textAlign = "center"; g.textBaseline = "middle"; g.lineJoin = "round"; g.strokeStyle = "#241726";
+  // auto-fit (cf. fxCard): long lines used to overflow the card, e.g. "COUNTED BY A RIGHTS GROUP".
+  const fit = (txt, px, maxW) => { let s = px; g.font = "900 " + s + "px Arial Black, Arial"; while (g.measureText(txt).width > maxW && s > 20) { s -= 2; g.font = "900 " + s + "px Arial Black, Arial"; } return s; };
+  let s = fit(big, 170, 440); g.lineWidth = Math.max(8, s / 13);
+  g.strokeText(big, 300, 400); g.fillStyle = accent; g.fillText(big, 300, 400);
+  s = fit(line1, 40, 440); g.lineWidth = Math.max(6, s / 5);
+  g.strokeText(line1, 300, 580); g.fillStyle = "#2b2b33"; g.fillText(line1, 300, 580);
+  s = fit(line2, 34, 440); g.lineWidth = Math.max(5, s / 5);
+  g.strokeText(line2, 300, 650); g.fillStyle = "#2b4a8a"; g.fillText(line2, 300, 650);
+  g.restore();
+};
+/** the signed deal: title + seal + signature lines (cf. fxPetition). */
+export const fxDeal = (p) => {
+  const g = p.g; g.save();
+  p.poly([[80, 170], [520, 170], [520, 830], [80, 830]], "#f7f1de", 12);
+  p.poly([[80, 170], [520, 170], [520, 830], [80, 830]], null, 8);
+  g.textAlign = "center"; g.textBaseline = "middle"; g.lineJoin = "round"; g.strokeStyle = "#241726";
+  g.font = "900 52px Arial Black, Arial"; g.lineWidth = 9;
+  g.strokeText("MILITARY", 300, 270); g.fillStyle = "#2b2b33"; g.fillText("MILITARY", 300, 270);
+  g.strokeText("PARTNERSHIP", 300, 340); g.fillText("PARTNERSHIP", 300, 340);
+  g.font = "900 30px Arial Black, Arial"; g.lineWidth = 7;
+  g.strokeText("SIGNED NOV 18, 2026", 300, 420); g.fillStyle = "#2b4a8a"; g.fillText("SIGNED NOV 18, 2026", 300, 420);
+  g.strokeStyle = "#5a3b22"; g.lineWidth = 4;
+  for (let i = 0; i < 4; i++) { const y = 500 + i * 42; g.beginPath(); g.moveTo(150, y); g.lineTo(450, y); g.stroke(); }
+  g.beginPath(); g.arc(300, 740, 42, 0, Math.PI * 2); g.fillStyle = "#2b4a8a"; g.fill(); g.lineWidth = 6; g.strokeStyle = "#241726"; g.stroke();
+  g.font = "900 26px Arial Black, Arial"; g.fillStyle = "#f7f1de"; g.fillText("DEAL", 300, 740);
+  g.restore();
+};
+/** enemy -> partner flip: red ENEMY struck through, green PARTNER below. */
+export const fxFlip = (p) => {
+  const g = p.g; g.save();
+  p.poly([[60, 170], [540, 170], [540, 830], [60, 830]], "#f7f1de", 12);
+  p.poly([[60, 170], [540, 170], [540, 830], [60, 830]], null, 8);
+  g.textAlign = "center"; g.textBaseline = "middle"; g.lineJoin = "round"; g.strokeStyle = "#241726";
+  g.font = "900 92px Arial Black, Arial"; g.lineWidth = 11;
+  g.strokeText("ENEMY", 300, 360); g.fillStyle = "#a32e2e"; g.fillText("ENEMY", 300, 360);
+  g.strokeStyle = "#a32e2e"; g.lineWidth = 12; g.beginPath(); g.moveTo(120, 360); g.lineTo(480, 360); g.stroke();
+  g.font = "900 64px Arial Black, Arial"; g.lineWidth = 9; g.strokeStyle = "#241726";
+  g.strokeText("↓", 300, 500); g.fillStyle = "#2b2b33"; g.fillText("↓", 300, 500);
+  g.font = "900 92px Arial Black, Arial"; g.lineWidth = 11;
+  g.strokeText("PARTNER", 300, 640); g.fillStyle = "#2f7a3a"; g.fillText("PARTNER", 300, 640);
+  g.font = "900 30px Arial Black, Arial"; g.lineWidth = 7;
+  g.strokeText("IN TEN MONTHS", 300, 740); g.fillStyle = "#2b2b33"; g.fillText("IN TEN MONTHS", 300, 740);
+  g.restore();
+};
+/** a small boat on the sea with a smoke plume — the boat-strikes beat (no text; captions carry it). */
+export const fxBoat = (p) => {
+  const g = p.g; g.save();
+  p.poly([[60, 170], [540, 170], [540, 830], [60, 830]], "#cfe8f5", 12);
+  p.poly([[60, 170], [540, 170], [540, 830], [60, 830]], null, 8);
+  // sea
+  p.poly([[60, 560], [540, 560], [540, 830], [60, 830]], "#2f6f8f", 0);
+  g.strokeStyle = "#e9f6ff"; g.lineWidth = 6;
+  for (let i = 0; i < 3; i++) { const y = 620 + i * 60; g.beginPath(); g.moveTo(110, y); g.quadraticCurveTo(200, y - 18, 300, y); g.quadraticCurveTo(400, y + 18, 490, y); g.stroke(); }
+  // boat hull + cabin + mast
+  p.poly([[180, 520], [420, 520], [390, 580], [210, 580]], "#5a3a24", 6);
+  p.poly([[250, 470], [350, 470], [350, 520], [250, 520]], "#f7f1de", 6);
+  g.strokeStyle = "#241726"; g.lineWidth = 6; g.beginPath(); g.moveTo(300, 470); g.lineTo(300, 330); g.stroke();
+  p.poly([[300, 330], [360, 390], [300, 390]], "#a32e2e", 5);
+  // smoke plume
+  g.fillStyle = "#8a8a8a";
+  for (const [x, y, r] of [[330, 300, 34], [360, 260, 44], [330, 210, 40], [370, 170, 30]]) { g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill(); }
+  g.fillStyle = "#ffb46c";
+  for (const [x, y, r] of [[340, 310, 16], [365, 275, 12]]) { g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill(); }
+  g.restore();
+};
 /** redacted page: white sheet, black bars, big REDACTED stamp. */
 export const fxRedacted = (p) => {
   const g = p.g; g.save();
