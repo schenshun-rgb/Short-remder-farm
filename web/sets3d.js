@@ -17,17 +17,94 @@ import * as THREE from './lib/three.module.js';
 // Kenney desk -> 0.66 m, KayKit table_medium -> 0.62 m (people are ~1.45 m).
 // Props get real PBR materials, NO ink hulls — the kit's ink pass outlines world
 // geometry from the normal/depth buffer instead.
+// CDN-first model loading — see ~/workspace/expr-merge/kit3d-sets/CDN_URLS.md
+// for the full URL map and verification notes. The farm repo cannot hold the
+// 420 binary model files (github push-files rejects non-UTF-8 content), so
+// farm renders load the models from public CDNs at render time and fall back
+// to the local assets/props/ copy when a fetch fails. Local renders work
+// unchanged (the fallback path is the same one they always used).
+//  - Kenney/KayKit: jsDelivr mirror of thuann-vn/claude-3d-animated-shorts
+//    (pinned commit; .glb self-contained, KayKit .bin/atlas resolve relatively
+//    in the same CDN folder).
+//  - Poly Haven: dl.polyhaven.org. The .bin resolves relatively from the gltf
+//    folder, BUT the textures do NOT live under the gltf folder's textures/
+//    subfolder — they are under Models/jpg/1k/<id>/ — so the .gltf JSON is
+//    fetched, its image URIs rewritten to the absolute jpg URLs, then parsed
+//    with resourcePath = the gltf folder URL.
+const CDN_KENNEY = 'https://cdn.jsdelivr.net/gh/thuann-vn/claude-3d-animated-shorts@f5b4c4aebfc5eeb7acc51fac1f29bfef10389ff5/engine/assets/props/kenney/';
+const CDN_KAYKIT = 'https://cdn.jsdelivr.net/gh/thuann-vn/claude-3d-animated-shorts@f5b4c4aebfc5eeb7acc51fac1f29bfef10389ff5/engine/assets/props/kaykit/';
+const CDN_PH_GLTF = (id) => `https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/${id}/`;
+const CDN_PH_TEX = (id) => `https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/${id}/`;
 export async function makePropLoader(assetBase = './assets/props/') {
   const { GLTFLoader } = await import('./lib/addons/loaders/GLTFLoader.js');
   const GL = new GLTFLoader(), CACHE = {};
-  const load = async (src) => (CACHE[src] ||= GL.loadAsync(src));
+  // dl.polyhaven.org returned 404s in multi-minute windows repeatedly on
+  // 2026-11-30 (~02:30, ~02:45, ~03:00 UTC) for URLs that 200 before and
+  // after, both from curl and from Node fetch — transient origin flakiness
+  // (possibly per-IP rate limiting on this VM's shared egress; the farm
+  // runners have their own IPs). CDN loads therefore retry (3 attempts,
+  // ~0.8s + ~2s backoff) before giving up to the local fallback, and every
+  // CDN fetch is capped by a 25s timeout: a hung connection must fail fast
+  // instead of hanging the whole render init (observed hung fetches from
+  // this VM's egress). The local fallback is NOT retried (a local 404 is
+  // deterministic). Worst case when the CDN is fully down: ~3s per unique
+  // model, ~80s for a full office+home load — inside the render ready timeout.
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  const withTimeout = (p, ms, label) => Promise.race([
+    p, new Promise((_, rej) => setTimeout(() => rej(new Error(`timeout ${ms}ms ${label}`)), ms)),
+  ]);
+  const retryCDN = async (fn, label) => {
+    let last;
+    for (let attempt = 1; attempt <= 3; attempt++) {
+      try { return await fn(); }
+      catch (e) {
+        last = e;
+        if (attempt < 3) { console.warn(`[sets3d] CDN retry ${attempt}/3 for ${label}: ${e.message}`); await sleep(attempt === 1 ? 800 : 2000); }
+      }
+    }
+    throw last;
+  };
+  // load(rel) — rel is a path relative to assets/props/, e.g. 'kenney/desk.glb'
+  // or 'polyhaven/metal_office_desk/metal_office_desk.gltf'. Tries the CDN
+  // first, falls back to the local copy on any failure.
+  const loadPolyHavenCDN = async (id) => {
+    const dir = CDN_PH_GLTF(id);
+    const r = await fetch(dir + id + '.gltf', { signal: AbortSignal.timeout(20000) });
+    if (!r.ok) throw new Error(`HTTP ${r.status} ${dir}${id}.gltf`);
+    const j = await r.json();
+    const texBase = CDN_PH_TEX(id);
+    for (const img of j.images || [])
+      if (typeof img.uri === 'string' && img.uri.startsWith('textures/'))
+        img.uri = texBase + img.uri.slice('textures/'.length);
+    return withTimeout(
+      new Promise((res, rej) => GL.parse(JSON.stringify(j), dir, res, rej)),
+      25000, `polyhaven/${id}`);
+  };
+  const load = async (rel) => {
+    if (CACHE[rel]) return CACHE[rel];
+    const p = (async () => {
+      if (rel.startsWith('kenney/')) {
+        try { return await retryCDN(() => withTimeout(GL.loadAsync(CDN_KENNEY + rel.slice(7)), 25000, rel), rel); }
+        catch (e) { console.warn(`[sets3d] CDN failed for ${rel}, using local copy: ${e.message}`); }
+      } else if (rel.startsWith('kaykit/')) {
+        try { return await retryCDN(() => withTimeout(GL.loadAsync(CDN_KAYKIT + rel.slice(7)), 25000, rel), rel); }
+        catch (e) { console.warn(`[sets3d] CDN failed for ${rel}, using local copy: ${e.message}`); }
+      } else if (rel.startsWith('polyhaven/')) {
+        try { return await retryCDN(() => loadPolyHavenCDN(rel.split('/')[1]), rel); }
+        catch (e) { console.warn(`[sets3d] CDN failed for ${rel}, using local copy: ${e.message}`); }
+      }
+      return await GL.loadAsync(assetBase + rel);
+    })();
+    CACHE[rel] = p;
+    return p;
+  };
   const kScale = {};
   const kitScale = async (kit) => {
     if (kScale[kit]) return kScale[kit];
     const ref = kit === 'kenney' ? 'kenney/desk.glb'
       : kit === 'polyhaven' ? 'polyhaven/metal_office_desk/metal_office_desk.gltf'
       : 'kaykit/table_medium.gltf';
-    const g = await load(assetBase + ref);
+    const g = await load(ref);
     const b = new THREE.Box3().setFromObject(g.scene);
     return (kScale[kit] = (kit === 'kaykit' ? 0.62 : 0.66) / (b.max.y - b.min.y));
   };
@@ -44,8 +121,8 @@ export async function makePropLoader(assetBase = './assets/props/') {
   // (default parent = the room group passed to buildRoom). Returns the placed object.
   const put = async (parent, kit, name, x, z, ry = 0, o = {}) => {
     const src = kit === 'polyhaven'
-      ? `${assetBase}polyhaven/${name}/${name}.gltf`
-      : `${assetBase}${kit}/${name}.${kit === 'kenney' ? 'glb' : 'gltf'}`;
+      ? `polyhaven/${name}/${name}.gltf`
+      : `${kit}/${name}.${kit === 'kenney' ? 'glb' : 'gltf'}`;
     const g = await load(src);
     const k = (await kitScale(kit)) * (o.k || 1);
     const obj = g.scene.clone(true);
