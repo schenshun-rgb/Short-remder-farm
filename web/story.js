@@ -1,81 +1,81 @@
-// Shot plan for "Why Does Your Phone Battery Drain So Fast Even After Charging?" (#17)
-// Narration: Brian, 240 words, script.txt. voice.mp3 85.867392 s, natural pace, NO speed-up.
-// TOTAL = 2576 frames (30 fps). NEVER over 90 s.
-// Timing fitted 2026-11-29 to work/phrases.json (43 phrases, silence-align cost 1.88).
+// Shot plan for "Why the Gaza 'Ceasefire' Never Stopped the Killing" (#18)
+// Narration: Chatterbox Brian clone, 215 words (trimmed from 236), script.txt.
+// voice.mp3 84.96 s (parts: 36.76 + 27.00 + 20.96 + 2x0.12 gaps), natural pace.
+// TOTAL = 2549 frames (30 fps). NEVER over 90 s.
+// Timing fitted 2026-11-30 to work/phrases.json (40 phrases, silence-align cost 3.11).
 // SHOTS are CONTIGUOUS (b+1 = next a): shotAt falls back to the LAST shot in a gap, so gaps
-// would flash the payoff scene — never leave a gap. Every cut lands on a phrase pause.
-// DEVIATION from PLAN.md: shot 'five-hundred' ends f2065, not f2048 — the PLAN left a
-// 17-frame gap (2049-2065, silence between phrases 33 and 34); the shot now holds the
-// tank gauge through that silence so the chain stays contiguous.
-// Real phrase starts (f = round(s*30)):
-// 0 f0 hook | 1 f90 sixty | 2 f134 barely | 3 f190 so | 4 f211 where | 5 f271 thief |
-// 6 f382 screen | 7 f426 bright | 8 f468 drinks | 9 f586 alone | 10 f653 behind |
-// 11 f675 awake | 12 f740 feeds | 13 f801 email | 14 f861 maps | 15 f920 pocket |
-// 16 f972 working | 17 f1014 signal | 18 f1069 far | 19 f1128 lift | 20 f1170 shouts |
-// 21 f1253 burns | 22 f1328 heat | 23 f1382 hot-phone | 24 f1454 ages | 25 f1538 thief2 |
-// 26 f1612 notif | 27 f1661 buzz | 28 f1719 wake | 29 f1783 nobody | 30 f1845 wear |
-// 31 f1888 500 | 32 f1961 80pct | 33 f2066 broken | 34 f2111 smaller | 35 f2166 settings |
-// 36 f2221 eating | 37 f2299 lower | 38 f2341 turn-off | 39 f2405 never-lying |
-// 40 f2478 telling | 41 f2544 tired. TOTAL 2576 (last phrase ends f2565, 11-frame tail).
-// FACTS (verified by web search, Bitdefender + others): the screen is the single largest
-// power consumer and full brightness drinks the most; background apps (social feeds,
-// email, maps/GPS) drain even when the phone is idle; a weak signal makes the phone
-// boost radio power ("shouts louder"); heat drains faster and ages the battery faster;
-// lithium-ion loses ~20% capacity after ~500 full charge cycles (Apple: below 80% =
-// consider replacement); notifications wake the screen and every wake-up costs power;
-// fixes: check Settings > Battery, lower brightness, restrict background apps.
-// Twist/payoff: the phone is not broken — its tank got smaller; "it is tired."
-// Sets: LIVING (0,0,0) night | PHONE (90,0,0) night-blue | TOWER (-45,0,0) golden |
-// PARK (135,0,0) golden. 4 sets, lights change per shot group.
+// would flash the payoff scene — never leave a gap. Every cut lands on a phrase pause,
+// except the mid-phrase camera change in shot 5b (split after "hundred", f480).
+// Real phrase starts (f = floor(s*30), from phrases.json):
+// 0 f0 hook | 1 f37 ceasefire | 2 f109 killing | 3 f166 tenth | 4 f243 leaders |
+// 5 f322 guns | 6 f398 ministry | 7 f552 eighteen | 8 f650 israel-says | 9 f745 hamas |
+// 10 f855 then | 11 f870 26th | 12 f923 raised | 13 f1014 disarm | 14 f1058 offensive |
+// 15 f1109 chariots | 16 f1204 million | 17 f1271 again | 18 f1302 hamas-agreed |
+// 19 f1341 july | 20 f1372 weapons | 21 f1430 pull-back | 22 f1479 israel-no |
+// 23 f1525 disarm-first | 24 f1568 withdraw | 25 f1607 nothing | 26 f1650 meanwhile |
+// 27 f1672 aid | 28 f1724 promised | 29 f1812 media-office | 30 f1923 own-figures |
+// 31 f2008 storms | 32 f2081 seventy | 33 f2132 workers-say | 34 f2172 baby |
+// 35 f2252 scored | 36 f2349 both-sides | 37 f2417 promise | 38 f2476 in-gaza |
+// 39 f2506 counting. TOTAL 2549 (last phrase ends f2544, 4-frame tail).
+// FACTS (verified by fresh web search 2026-11-30): ceasefire 10 Oct 2025, Trump's plan,
+// Sharm El-Sheikh, UNSC Res 2803; Gaza health ministry counts nearly 1,700 killed since;
+// 18 died in two days end of Nov; Katz 26 Nov: disarm or Operation Gideon's Chariots II
+// + another evacuation of a million south; Hamas says it agreed in July to hand weapons
+// over step by step as troops pull back; Israel says disarm first, withdraw later;
+// deal promised ~600 aid trucks/day, Gaza media office says only ~a third arrived,
+// Israel's own figures show about half; winter storms flooded 70,000 tents; a
+// nine-month-old baby died of the cold; five aid groups scored the plan 4/26.
+// Twist/payoff: "A ceasefire is a promise. ... In Gaza, people still count the dead."
+// Sets: RUINS (0,0,0) evening | TABLE (90,0,0) day | MAP (-45,0,0) nightblue |
+// GATE (135,0,0) golden | CAMP (-90,0,0) night. 5 sets, lights change per shot group.
 // Camera: MS = 4.8-5.6 m @ fov 34-38 (hero ~60%), CU = 3.2-4.4 m @ fov 28-32,
 // WS = 8.8-9.5 m @ fov 42-44. MS rule: subject x within ~0.8 m of camera look x at 5 m.
 // FX cards: camera looks at the card centre, FX y = centreY - s*1.07. Flash cuts on set jumps only.
-// LESSONS (from #13-#16 — apply, do not re-learn):
-// - NEVER trust traveller()/etc default pos for a non-LIVING set — pass the set pos explicitly.
+// LESSONS (from #13-#17 — apply, do not re-learn):
+// - NEVER trust traveller()/etc default pos for a non-RUINS set — pass the set pos explicitly.
 // - When the camera looks at a background prop (look z well behind the actors), actors must stand
 //   AT the prop's depth, not at z 0.5 — otherwise they are giant and blurred (focus is at look distance).
 // - For any FX card with a hero in front of it, check the card's text lines, not just the hero
 //   (occlusion trap: hero hid AUSTRALIA/AMERICA on the fourlands card in #13).
 // - 1 m = ~506 px at fov 38 depth in this vertical frame; keep actors/cards clear of frame edges.
+// - NO real living person as a character: the officials are generic suited figures
+//   (diplomat outfit, no likeness); Katz's words appear only as the "DISARM OR ELSE" FX card.
 import { camFromKeys, idle, blinkAt, walk, q } from './motion.js';
 
-export const FPS = 30, TOTAL = 2576, DECK = 0;
+export const FPS = 30, TOTAL = 2549, DECK = 0;
 export const SHOTS = [
-  { id: 'hook-100', a: 0, b: 89, light: 'night' },
-  { id: 'now-sixty', a: 90, b: 133, light: 'night' },
-  { id: 'barely-used', a: 134, b: 189, light: 'night' },
-  { id: 'where-power', a: 190, b: 270, light: 'night' },
-  { id: 'biggest-thief', a: 271, b: 381, light: 'nightblue' },
-  { id: 'your-screen', a: 382, b: 425, light: 'nightblue' },
-  { id: 'full-bright', a: 426, b: 585, light: 'nightblue' },
-  { id: 'not-alone', a: 586, b: 652, light: 'nightblue' },
-  { id: 'apps-awake', a: 653, b: 739, light: 'nightblue' },
-  { id: 'feeds-refresh', a: 740, b: 800, light: 'nightblue' },
-  { id: 'email', a: 801, b: 860, light: 'nightblue' },
-  { id: 'maps', a: 861, b: 919, light: 'nightblue' },
-  { id: 'pocket', a: 920, b: 1013, light: 'nightblue' },
-  { id: 'signal', a: 1014, b: 1068, light: 'golden' },
-  { id: 'far-tower', a: 1069, b: 1252, light: 'golden' },
-  { id: 'shouting-burns', a: 1253, b: 1327, light: 'golden' },
-  { id: 'heat', a: 1328, b: 1381, light: 'golden' },
-  { id: 'hot-phone', a: 1382, b: 1453, light: 'golden' },
-  { id: 'hot-battery-ages', a: 1454, b: 1537, light: 'golden' },
-  { id: 'one-more-thief', a: 1538, b: 1611, light: 'night' },
-  { id: 'notifications', a: 1612, b: 1660, light: 'night' },
-  { id: 'every-buzz', a: 1661, b: 1718, light: 'night' },
-  { id: 'wake-up-costs', a: 1719, b: 1782, light: 'night' },
-  { id: 'nobody-tells', a: 1783, b: 1844, light: 'night' },
-  { id: 'batteries-wear', a: 1845, b: 1887, light: 'nightblue' },
-  { id: 'five-hundred', a: 1888, b: 2065, light: 'nightblue' },
-  { id: 'not-broken', a: 2066, b: 2110, light: 'nightblue' },
-  { id: 'tank-smaller', a: 2111, b: 2165, light: 'nightblue' },
-  { id: 'check-settings', a: 2166, b: 2220, light: 'night' },
-  { id: 'eating-most', a: 2221, b: 2298, light: 'night' },
-  { id: 'lower-bright', a: 2299, b: 2340, light: 'night' },
-  { id: 'turn-off', a: 2341, b: 2404, light: 'night' },
-  { id: 'never-lying', a: 2405, b: 2477, light: 'night' },
-  { id: 'trying-tell', a: 2478, b: 2543, light: 'night' },
-  { id: 'tired', a: 2544, b: 2575, light: 'night' },
+  { id: 'hook-ceasefire', a: 0, b: 108, light: 'evening' },
+  { id: 'killing-never-stopped', a: 109, b: 165, light: 'evening' },
+  { id: 'signed-plan', a: 166, b: 242, light: 'day' },
+  { id: 'signing-doc', a: 243, b: 321, light: 'day' },
+  { id: 'guns-silent', a: 322, b: 397, light: 'day' },
+  { id: 'seventeen-hundred', a: 398, b: 479, light: 'nightblue' },
+  { id: 'tally-board', a: 480, b: 551, light: 'nightblue' },
+  { id: 'eighteen-dead', a: 552, b: 649, light: 'evening' },
+  { id: 'israel-says', a: 650, b: 744, light: 'nightblue' },
+  { id: 'hamas-breach', a: 745, b: 854, light: 'day' },
+  { id: 'stakes-raised', a: 855, b: 922, light: 'nightblue' },
+  { id: 'raised-stakes', a: 923, b: 1013, light: 'nightblue' },
+  { id: 'disarm-or-else', a: 1014, b: 1108, light: 'nightblue' },
+  { id: 'chariots-two', a: 1109, b: 1203, light: 'nightblue' },
+  { id: 'million-south', a: 1204, b: 1301, light: 'evening' },
+  { id: 'july-deal', a: 1302, b: 1371, light: 'day' },
+  { id: 'checklist', a: 1372, b: 1478, light: 'day' },
+  { id: 'israel-no', a: 1479, b: 1524, light: 'day' },
+  { id: 'disarm-first', a: 1525, b: 1567, light: 'day' },
+  { id: 'withdraw-later', a: 1568, b: 1606, light: 'day' },
+  { id: 'nothing-moves', a: 1607, b: 1649, light: 'day' },
+  { id: 'aid-not-arriving', a: 1650, b: 1723, light: 'golden' },
+  { id: 'six-hundred', a: 1724, b: 1811, light: 'golden' },
+  { id: 'one-third', a: 1812, b: 1922, light: 'golden' },
+  { id: 'about-half', a: 1923, b: 2007, light: 'golden' },
+  { id: 'storms-came', a: 2008, b: 2080, light: 'night' },
+  { id: 'seventy-thousand', a: 2081, b: 2171, light: 'night' },
+  { id: 'baby-cold', a: 2172, b: 2251, light: 'night' },
+  { id: 'four-of-26', a: 2252, b: 2348, light: 'day' },
+  { id: 'both-sides-call', a: 2349, b: 2416, light: 'day' },
+  { id: 'promise', a: 2417, b: 2475, light: 'evening' },
+  { id: 'counting-dead', a: 2476, b: 2548, light: 'evening' },
 ];
 export const shotAt = (f) => SHOTS.find((s) => f >= s.a && f <= s.b) || SHOTS[SHOTS.length - 1];
 
@@ -112,81 +112,75 @@ export const LIGHTS = {
 };
 export const lightFor = (S, f) => {
   const L = { ...LIGHTS[S.light] };
-  if (['biggest-thief', 'signal', 'tired'].includes(S.id)) L.shadowExt = 30;
-  if (S.id === 'lower-bright') {
-    // the room dims slightly as the hero slides the brightness bar down
-    const t = ramp(f, 2299, 2340);
-    L.hemi *= 1 - 0.25 * t; L.sunI *= 1 - 0.3 * t;
-  }
+  if (['hook-ceasefire', 'million-south', 'counting-dead'].includes(S.id)) L.shadowExt = 30;
   return L;
 };
 
 // ---------- cameras ----------
 // K(f, cx, cz, d, y, ly, lz, fov): camera at (cx, y, cz+d), looking at (cx, ly, lz).
 // MS ~4.8-5.6 m @ fov 34-38 (hero ~60%), CU ~3.2-4.4 m @ fov 28-32 (face 80%+), WS ~8.8-9.5 m @ fov 42-44.
-// LIVING (0,0,0): sofa (0,0,-1.2), coffee table (1.2,0,-0.2), lamp (-2.2,0,-1.5), moon window (-2.8,2.3,-4.4),
-//   rug (0,0,0.8), phone prop (0.55,0.95,0.7), phone resting on pillow on the coffee table (1.2,0.55,-0.2),
-//   living battery bar (1.0,1.2,0.3), living brightness bar (0.95,1.35,0.2),
-//   living app icons (-0.7/0/0.7, 1.8-2.0, -0.3).
-// PHONE (90,0,0): GIANT phone (90,0,-3.0, screen face z -2.9), app icons SOCIAL (89.2,1.6,-2.85),
-//   MAIL (90,1.9,-2.85), MAPS (90.8,1.6,-2.85), brightness bar (91.3,1.4,-2.6),
-//   battery tank big (91.0,0,-2.9), small tank (90.35,0,-2.9), pocket phone + gears (90.35,0.9,-2.1).
-// TOWER (-45,0,0): hill + cell tower mast + dish + blinking light (-45,0,-4.5), dirt path, grass tufts,
-//   distant hills, battery bar prop (-44.4,1.2,-2.0).
-// PARK (135,0,0): bench (-2,0,-1.5) [world 133,0,-1.5], path (0,0,-2), trees (+-4,0,-5),
-//   big low sun disc (6,5,-14), heat-wave cards, park phone prop (135.55,0.95,0.35).
+// RUINS (0,0,0): broken walls (z -3.5), rubble, bent streetlamp (-2.0,0,-1.0),
+//   memorial candles (0.9,0,0.2), tally wall (2.2,0,-2.6), promise paper (0.55,1.15,0.7),
+//   background tents (z -6.5).
+// TABLE (90,0,0): table (0,0,-0.6), peace document (0,0.82,-0.6), checklist (0.95,0.82,-0.95),
+//   torn doc (-0.95,0.82,-0.95), scale (1.7,0,-1.7), clock (-1.8,2.3,-4.05),
+//   scorecard (2.5,0,-2.4). Officials stand behind the table at z -1.6.
+// MAP (-45,0,0): wall map (0,1.9,-3.9), red south arrow (0.3,1.35,-3.8),
+//   tally board (2.4,0,-2.2), side table (-2.2,0,-1.5).
+// GATE (135,0,0): road along x, gate posts (2.6,0,-1.5/0.5), trucks x -5.2/-2.6/0.0 z -0.5,
+//   crates (3.4,0,1.2), aid tally board (4.4,0,-2.4).
+// CAMP (-90,0,0): tents in two rows, lamp tent (-1.5,0,-1.2), flood sign (2.8,0,-1.8).
 const K = (f, cx, cz, d, y, ly, lz, fov) => ({ f, pos: [cx, y, cz + d], look: [cx, ly, lz], fov });
 const CAMS = {
-  'hook-100': [K(0, 0, 0.5, 4.8, 1.7, 1.3, 0.5, 34), K(89, 0, 0.5, 4.6, 1.7, 1.3, 0.5, 34)],
-  'now-sixty': [K(90, 0.32, 0.7, 4.2, 1.6, 1.0, 0.7, 30), K(133, 0.32, 0.7, 4.0, 1.6, 1.0, 0.7, 30)],
-  'barely-used': [K(134, 0, 0.5, 5.2, 1.7, 1.3, 0.5, 36), K(189, 0, 0.5, 5.0, 1.7, 1.3, 0.5, 36)],
-  'where-power': [K(190, 0, 0.5, 5.2, 1.7, 1.3, 0.5, 36), K(270, 0, 0.5, 5.0, 1.7, 1.3, 0.5, 36)],
-  'biggest-thief': [K(271, 90, -2.5, 8.8, 2.6, 1.7, -2.5, 42), K(381, 90, -2.5, 8.4, 2.6, 1.7, -2.5, 42)],
-  'your-screen': [K(382, 90.2, -2.7, 5.6, 1.7, 1.4, -2.7, 38), K(425, 90.2, -2.7, 5.4, 1.7, 1.4, -2.7, 38)],
-  'full-bright': [K(426, 90, -2.2, 5.2, 1.7, 1.3, -2.2, 36), K(585, 90, -2.2, 5.0, 1.7, 1.3, -2.2, 36)],
-  'not-alone': [K(586, 90, -2.2, 5.2, 1.7, 1.3, -2.2, 36), K(652, 90, -2.2, 5.0, 1.7, 1.3, -2.2, 36)],
-  'apps-awake': [K(653, 90, -2.2, 5.2, 1.7, 1.3, -2.2, 36), K(739, 90, -2.2, 5.0, 1.7, 1.3, -2.2, 36)],
-  'feeds-refresh': [K(740, 89.2, -2.85, 3.4, 1.6, 1.6, -2.85, 30), K(800, 89.2, -2.85, 3.2, 1.6, 1.6, -2.85, 30)],
-  'email': [K(801, 90, -2.85, 3.4, 1.6, 2.05, -2.85, 30), K(860, 90, -2.85, 3.2, 1.6, 2.05, -2.85, 30)],
-  'maps': [K(861, 90.8, -2.85, 3.4, 1.6, 1.6, -2.85, 30), K(919, 90.8, -2.85, 3.2, 1.6, 1.6, -2.85, 30)],
-  'pocket': [K(920, 90, -2.2, 5.2, 1.7, 1.3, -2.2, 36), K(1013, 90, -2.2, 5.0, 1.7, 1.3, -2.2, 36)],
-  'signal': [K(1014, -45, -2.5, 8.8, 2.6, 1.7, -2.5, 42), K(1068, -45, -2.5, 8.4, 2.6, 1.7, -2.5, 42)],
-  'far-tower': [K(1069, -45, -2.0, 5.2, 1.7, 1.3, -2.0, 36), K(1252, -45, -2.0, 5.0, 1.7, 1.3, -2.0, 36)],
-  'shouting-burns': [K(1253, -44.9, -2.0, 4.2, 1.6, 1.4, -2.0, 30), K(1327, -44.9, -2.0, 4.0, 1.6, 1.4, -2.0, 30)],
-  'heat': [K(1328, 135, 0.5, 5.2, 1.7, 1.3, 0.5, 36), K(1381, 135, 0.5, 5.0, 1.7, 1.3, 0.5, 36)],
-  'hot-phone': [K(1382, 135.32, 0.35, 4.2, 1.6, 1.1, 0.35, 30), K(1453, 135.32, 0.35, 4.0, 1.6, 1.1, 0.35, 30)],
-  'hot-battery-ages': [K(1454, 135, 0.5, 5.2, 1.7, 1.3, 0.5, 36), K(1537, 135, 0.5, 5.0, 1.7, 1.3, 0.5, 36)],
-  'one-more-thief': [K(1538, 0, 0.5, 5.2, 1.7, 1.3, 0.5, 36), K(1611, 0, 0.5, 5.0, 1.7, 1.3, 0.5, 36)],
-  'notifications': [K(1612, 0.32, 0.7, 4.2, 1.6, 1.0, 0.7, 30), K(1660, 0.32, 0.7, 4.0, 1.6, 1.0, 0.7, 30)],
-  'every-buzz': [K(1661, 0.32, 0.7, 4.2, 1.6, 1.0, 0.7, 30), K(1718, 0.32, 0.7, 4.0, 1.6, 1.0, 0.7, 30)],
-  'wake-up-costs': [K(1719, 0.3, 0.5, 5.2, 1.7, 1.3, 0.5, 36), K(1782, 0.3, 0.5, 5.0, 1.7, 1.3, 0.5, 36)],
-  'nobody-tells': [K(1783, 0, 0.5, 4.8, 1.7, 1.3, 0.5, 34), K(1844, 0, 0.5, 4.4, 1.7, 1.3, 0.5, 34)],
-  'batteries-wear': [K(1845, 90.5, -2.6, 5.2, 1.7, 1.3, -2.6, 36), K(1887, 90.5, -2.6, 5.0, 1.7, 1.3, -2.6, 36)],
-  'five-hundred': [K(1888, 91.0, -2.9, 3.4, 1.6, 1.2, -2.9, 30), K(2065, 91.0, -2.9, 3.2, 1.6, 1.2, -2.9, 30)],
-  'not-broken': [K(2066, 90, -2.2, 5.2, 1.7, 1.3, -2.2, 36), K(2110, 90, -2.2, 5.0, 1.7, 1.3, -2.2, 36)],
-  'tank-smaller': [K(2111, 90.8, -2.9, 4.4, 1.6, 1.0, -2.9, 32), K(2165, 90.8, -2.9, 4.2, 1.6, 1.0, -2.9, 32)],
-  'check-settings': [K(2166, 0, 0.5, 5.2, 1.7, 1.3, 0.5, 36), K(2220, 0, 0.5, 5.0, 1.7, 1.3, 0.5, 36)],
-  'eating-most': [K(2221, 0.32, 0.7, 4.2, 1.6, 1.0, 0.7, 30), K(2298, 0.32, 0.7, 4.0, 1.6, 1.0, 0.7, 30)],
-  'lower-bright': [K(2299, 0.3, 0.5, 5.2, 1.7, 1.3, 0.5, 36), K(2340, 0.3, 0.5, 5.0, 1.7, 1.3, 0.5, 36)],
-  'turn-off': [K(2341, 0, 0.5, 5.2, 1.7, 1.3, 0.5, 36), K(2404, 0, 0.5, 5.0, 1.7, 1.3, 0.5, 36)],
-  'never-lying': [K(2405, 0.6, -0.2, 4.8, 1.7, 1.3, -0.2, 34), K(2477, 0.6, -0.2, 4.6, 1.7, 1.3, -0.2, 34)],
-  'trying-tell': [K(2478, 1.2, -0.2, 3.4, 1.9, 0.7, -0.2, 30), K(2543, 1.2, -0.2, 3.0, 1.9, 0.7, -0.2, 30)],
-  'tired': [K(2544, 0.6, -0.5, 8.8, 2.4, 1.6, -0.5, 44), K(2575, 0.6, -0.5, 8.4, 2.4, 1.6, -0.5, 44)],
+  'hook-ceasefire': [K(0, 0, 0.5, 8.8, 2.6, 1.7, 0.5, 42), K(108, 0, 0.5, 8.4, 2.6, 1.7, 0.5, 42)],
+  'killing-never-stopped': [K(109, 1.0, -1.2, 5.2, 1.7, 1.3, -1.2, 36), K(165, 1.0, -1.2, 5.0, 1.7, 1.3, -1.2, 36)],
+  'signed-plan': [K(166, 90, -0.6, 5.2, 1.7, 1.3, -0.6, 36), K(242, 90, -0.6, 5.0, 1.7, 1.3, -0.6, 36)],
+  'signing-doc': [K(243, 90, -0.6, 4.0, 1.4, 0.9, -0.6, 32), K(321, 90, -0.6, 3.8, 1.4, 0.9, -0.6, 32)],
+  'guns-silent': [K(322, 90, -0.6, 5.2, 1.7, 1.3, -0.6, 36), K(397, 90, -0.6, 5.0, 1.7, 1.3, -0.6, 36)],
+  'seventeen-hundred': [K(398, -45, -1.0, 5.2, 1.7, 1.3, -1.0, 36), K(479, -45, -1.0, 5.0, 1.7, 1.3, -1.0, 36)],
+  'tally-board': [K(480, -42.6, -2.2, 3.4, 1.6, 1.3, -2.2, 30), K(551, -42.6, -2.2, 3.2, 1.6, 1.3, -2.2, 30)],
+  'eighteen-dead': [K(552, 0.9, 0.2, 5.2, 1.7, 1.3, 0.2, 36), K(649, 0.9, 0.2, 5.0, 1.7, 1.3, 0.2, 36)],
+  'israel-says': [K(650, -45.3, -3.0, 5.2, 1.7, 1.3, -3.0, 36), K(744, -45.3, -3.0, 5.0, 1.7, 1.3, -3.0, 36)],
+  'hamas-breach': [K(745, 90, -0.6, 5.2, 1.7, 1.3, -0.6, 36), K(854, 90, -0.6, 5.0, 1.7, 1.3, -0.6, 36)],
+  'stakes-raised': [K(855, -45, -2.0, 5.2, 1.7, 1.3, -2.0, 36), K(922, -45, -2.0, 5.0, 1.7, 1.3, -2.0, 36)],
+  'raised-stakes': [K(923, -45.3, -3.0, 4.2, 1.6, 1.4, -3.0, 30), K(1013, -45.3, -3.0, 4.0, 1.6, 1.4, -3.0, 30)],
+  'disarm-or-else': [K(1014, -45, -2.5, 5.2, 1.7, 1.3, -2.5, 36), K(1108, -45, -2.5, 5.0, 1.7, 1.3, -2.5, 36)],
+  'chariots-two': [K(1109, -44.7, -3.8, 7.0, 1.6, 1.5, -3.8, 38), K(1203, -44.7, -3.8, 6.8, 1.6, 1.5, -3.8, 38)],
+  'million-south': [K(1204, 0, 0.5, 8.8, 2.6, 1.7, 0.5, 42), K(1301, 0, 0.5, 8.4, 2.6, 1.7, 0.5, 42)],
+  'july-deal': [K(1302, 90, -0.8, 5.2, 1.7, 1.3, -0.8, 36), K(1371, 90, -0.8, 5.0, 1.7, 1.3, -0.8, 36)],
+  'checklist': [K(1372, 90.95, -0.95, 3.4, 1.4, 0.9, -0.95, 30), K(1478, 90.95, -0.95, 3.2, 1.4, 0.9, -0.95, 30)],
+  'israel-no': [K(1479, 90.5, -1.6, 4.2, 1.6, 1.4, -1.6, 30), K(1524, 90.5, -1.6, 4.0, 1.6, 1.4, -1.6, 30)],
+  'disarm-first': [K(1525, 91.7, -1.7, 5.2, 1.6, 1.1, -1.7, 36), K(1567, 91.7, -1.7, 5.0, 1.6, 1.1, -1.7, 36)],
+  'withdraw-later': [K(1568, 92.0, -1.7, 5.2, 1.6, 1.1, -1.7, 36), K(1606, 92.0, -1.7, 5.0, 1.6, 1.1, -1.7, 36)],
+  'nothing-moves': [K(1607, 90, -2.0, 6.4, 1.9, 1.5, -2.0, 38), K(1649, 90, -2.0, 6.2, 1.9, 1.5, -2.0, 38)],
+  'aid-not-arriving': [K(1650, 135, -0.5, 8.8, 2.6, 1.7, -0.5, 42), K(1723, 135, -0.5, 8.4, 2.6, 1.7, -0.5, 42)],
+  'six-hundred': [K(1724, 139.4, -1.0, 4.6, 1.6, 1.25, -1.0, 34), K(1811, 139.4, -1.0, 4.4, 1.6, 1.25, -1.0, 34)],
+  'one-third': [K(1812, 139.4, -1.0, 4.6, 1.6, 1.25, -1.0, 34), K(1922, 139.4, -1.0, 4.4, 1.6, 1.25, -1.0, 34)],
+  'about-half': [K(1923, 137.5, 0.5, 5.2, 1.7, 1.3, 0.5, 36), K(2007, 137.5, 0.5, 5.0, 1.7, 1.3, 0.5, 36)],
+  'storms-came': [K(2008, -90, -2.0, 8.8, 2.6, 1.7, -2.0, 42), K(2080, -90, -2.0, 8.4, 2.6, 1.7, -2.0, 42)],
+  'seventy-thousand': [K(2081, -87.8, -1.8, 6.0, 1.7, 1.3, -1.8, 38), K(2171, -87.8, -1.8, 5.8, 1.7, 1.3, -1.8, 38)],
+  'baby-cold': [K(2172, -91.5, -1.2, 6.0, 1.7, 1.2, -1.2, 36), K(2251, -91.5, -1.2, 5.8, 1.7, 1.2, -1.2, 36)],
+  'four-of-26': [K(2252, 92.5, -2.4, 5.2, 1.7, 1.35, -2.4, 34), K(2348, 92.5, -2.4, 5.0, 1.7, 1.35, -2.4, 34)],
+  'both-sides-call': [K(2349, 89.5, -0.8, 4.2, 1.6, 1.0, -0.8, 30), K(2416, 89.5, -0.8, 4.0, 1.6, 1.0, -0.8, 30)],
+  'promise': [K(2417, 0.3, 0.7, 4.8, 1.7, 1.3, 0.7, 34), K(2475, 0.3, 0.7, 4.4, 1.7, 1.3, 0.7, 34)],
+  'counting-dead': [K(2476, 1.0, -1.2, 8.8, 2.4, 1.6, -1.2, 44), K(2548, 1.0, -1.2, 8.4, 2.4, 1.6, -1.2, 44)],
 };
-const KICKS = [{ f: 2405, a: 0.05 }];
+const KICKS = [{ f: 2417, a: 0.05 }];
 export const camAt = (f) => {
-  const S = shotAt(f), c = camFromKeys(CAMS[S.id], f, { kicks: S.id === 'never-lying' ? KICKS : [] });
+  const S = shotAt(f), c = camFromKeys(CAMS[S.id], f, { kicks: S.id === 'promise' ? KICKS : [] });
   // white flashes for the place jumps (set changes only)
   const flash = (a) => (f >= a && f < a + 6 ? (1 - (f - a) / 6) * 0.85 : 0);
-  c.flash = Math.max(flash(271), flash(1014), flash(1328), flash(1538), flash(1845), flash(2166));
-  const LV = ['hook-100', 'now-sixty', 'barely-used', 'where-power', 'one-more-thief', 'notifications', 'every-buzz', 'wake-up-costs', 'nobody-tells', 'check-settings', 'eating-most', 'lower-bright', 'turn-off', 'never-lying', 'trying-tell', 'tired'];
-  const PH = ['biggest-thief', 'your-screen', 'full-bright', 'not-alone', 'apps-awake', 'feeds-refresh', 'email', 'maps', 'pocket', 'batteries-wear', 'five-hundred', 'not-broken', 'tank-smaller'];
-  const TW = ['signal', 'far-tower', 'shouting-burns'];
-  const PK = ['heat', 'hot-phone', 'hot-battery-ages'];
-  if (LV.includes(S.id)) c.shadowAt = [0, 1.5, 0];
-  if (PH.includes(S.id)) c.shadowAt = [90, 1.5, 0];
-  if (TW.includes(S.id)) c.shadowAt = [-45, 1.5, 0];
-  if (PK.includes(S.id)) c.shadowAt = [135, 1.5, 0];
+  c.flash = Math.max(flash(166), flash(398), flash(552), flash(650), flash(855), flash(1204), flash(1302), flash(1650), flash(2008), flash(2252), flash(2417));
+  const RU = ['hook-ceasefire', 'killing-never-stopped', 'eighteen-dead', 'million-south', 'promise', 'counting-dead'];
+  const TA = ['signed-plan', 'signing-doc', 'guns-silent', 'hamas-breach', 'july-deal', 'checklist', 'israel-no', 'disarm-first', 'withdraw-later', 'nothing-moves', 'four-of-26', 'both-sides-call'];
+  const MA = ['seventeen-hundred', 'tally-board', 'israel-says', 'stakes-raised', 'raised-stakes', 'disarm-or-else', 'chariots-two'];
+  const GA = ['aid-not-arriving', 'six-hundred', 'one-third', 'about-half'];
+  const CA = ['storms-came', 'seventy-thousand', 'baby-cold'];
+  if (RU.includes(S.id)) c.shadowAt = [0, 1.5, 0];
+  if (TA.includes(S.id)) c.shadowAt = [90, 1.5, 0];
+  if (MA.includes(S.id)) c.shadowAt = [-45, 1.5, 0];
+  if (GA.includes(S.id)) c.shadowAt = [135, 1.5, 0];
+  if (CA.includes(S.id)) c.shadowAt = [-90, 1.5, 0];
   return c;
 };
 
@@ -194,13 +188,13 @@ export const camAt = (f) => {
 const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
 export const dofAt = (f) => {
   const S = shotAt(f), C = camAt(f);
-  const WS = ['biggest-thief', 'signal', 'tired'];
+  const WS = ['hook-ceasefire', 'million-south', 'aid-not-arriving', 'storms-came', 'counting-dead'];
   const cinf = WS.includes(S.id) ? 0 : 11;
   return { focus: dist(C.pos, C.look), cinf };
 };
 
 // ---------- world state ----------
-// wave: frame number — tower light blinks, gears turn, app icons bob (main.js).
+// wave: frame number — rain falls, lamp glows (main.js).
 export const worldAt = (f) => {
   const S = shotAt(f);
   return { wave: f };
@@ -211,158 +205,150 @@ const R = (T, who, o, pos, extra = {}) => ({ key: who + JSON.stringify(o), draw:
 
 export const actorsAt = (f, T) => {
   const S = shotAt(f), out = [];
-  const tint = S.light === 'golden' ? '#ffe2c8' : S.light === 'nightblue' ? '#b8ccff' : S.light === 'night' ? '#c8d4ff' : S.light === 'sunset' ? '#ffd9a8' : '#ffffff';
+  const tint = S.light === 'golden' ? '#ffe2c8' : S.light === 'nightblue' ? '#b8ccff' : S.light === 'night' ? '#c8d4ff' : S.light === 'evening' ? '#ffd9a8' : S.light === 'sunset' ? '#ffd9a8' : '#ffffff';
   const hero = (o, pos = [0, 0, 0.5], extra = {}) => out.push(R(T, 'traveller', { seed: 3, blink: blinkAt(f, 3), ...idle(f, 3), ...o }, pos, { tint, ...extra }));
+  const official = (seed, o, pos, extra = {}) => out.push(R(T, 'diplomat', { seed, blink: blinkAt(f, seed), ...idle(f, seed), ...o }, pos, { tint, ...extra }));
+  const worker = (o, pos, extra = {}) => out.push(R(T, 'aidworker', { seed: 7, blink: blinkAt(f, 7), ...idle(f, 7), ...o }, pos, { tint, ...extra }));
   switch (S.id) {
-    case 'hook-100': {
-      // on the sofa, big grin, holds the phone up toward the camera ("100%")
-      hero({ expr: 'grin', R: 'lift', L: 'hang', look: 0.4 }, [0, 0, 0.5]);
+    case 'hook-ceasefire': {
+      // wide: the hero stands in the ruined street at dusk, looking at the camera
+      hero({ expr: 'neutral', R: 'hang', L: 'hang', look: 0.4 }, [0, 0, 0.5]);
       break;
     }
-    case 'now-sixty': {
-      // eyes wide behind the phone at its depth (z 0.7) — "Now it is at sixty."
-      hero({ expr: 'shock', R: 'hang', L: 'hang', look: 0.4 }, [0.1, 0, 0.7]);
+    case 'killing-never-stopped': {
+      // by the tally wall, head bowed — the count keeps growing
+      hero({ expr: 'pained', R: 'belly', L: 'hang', look: 0.1, headTilt: -8 }, [1.0, 0, -1.2]);
       break;
     }
-    case 'barely-used': {
-      // shrugs, puzzled, palms up
-      hero({ expr: 'squint', R: 'up', L: 'up', look: 0.4 }, [0, 0, 0.5]);
+    case 'signed-plan': {
+      // two generic officials behind the long table, the peace plan between them
+      official(5, { expr: 'neutral', R: 'hang', L: 'hang', look: 0.4 }, [89.5, 0, -1.6]);
+      official(6, { expr: 'neutral', R: 'hang', L: 'hang', look: 0.4 }, [90.5, 0, -1.6]);
       break;
     }
-    case 'where-power': {
-      // squints, looks around, hand on cheek
-      hero({ expr: 'squint', R: 'cheek', L: 'hang', look: 0.4, headTilt: -8 }, [0, 0, 0.5]);
+    case 'signing-doc': break; // prop only: the peace-plan document close-up
+    case 'guns-silent': {
+      // official A signs; official B watches, hopeful
+      official(5, { expr: 'neutral', R: 'reach', L: 'hang', lift: 0.2, look: 0.5 }, [89.5, 0, -1.6]);
+      official(6, { expr: 'smile', R: 'hang', L: 'hang', look: 0.4 }, [90.5, 0, -1.6]);
       break;
     }
-    case 'biggest-thief': {
-      // tiny at the foot of the GIANT phone (at its depth, z -2.2), points up at it
-      hero({ expr: 'grin', R: 'point', L: 'hang', look: 0.5 }, [90, 0, -2.2]);
+    case 'seventeen-hundred': {
+      // the hero stands before the big map, reading the toll
+      hero({ expr: 'pained', R: 'hang', L: 'hang', look: 0.4 }, [-45, 0, -1.0]);
       break;
     }
-    case 'your-screen': {
-      // points at the giant bright screen (at its depth, z -2.7)
-      hero({ expr: 'shock', R: 'point', L: 'hang', look: 0.5 }, [90.55, 0, -2.7]);
+    case 'tally-board': break; // prop only: the "1,700" tally board
+    case 'eighteen-dead': {
+      // kneeling by the memorial candles, head bowed
+      hero({ expr: 'pained', R: 'belly', L: 'hang', look: 0.1, headTilt: -10 }, [0.9, 0, 0.2]);
       break;
     }
-    case 'full-bright': {
-      // shields his eyes from the screen glow
-      hero({ expr: 'squint', R: 'temple', L: 'hang', look: 0.4 }, [90, 0, -2.2]);
+    case 'israel-says': {
+      // a generic official points at the map (at its depth, z -3.0)
+      official(5, { expr: 'neutral', R: 'point', L: 'hang', look: 0.5 }, [-45.3, 0, -3.0]);
       break;
     }
-    case 'not-alone': {
-      // turns, looks over his shoulder at the app icons appearing behind him
-      hero({ expr: 'neutral', R: 'hang', L: 'hang', look: 0.4, headTilt: 6 }, [90, 0, -2.2]);
+    case 'hamas-breach': {
+      // the two officials face each other, disagreeing — one shakes his head
+      official(5, { expr: 'squint', R: 'hang', L: 'hang', look: 0.4, headTilt: q(4 * Math.sin(f * 0.25), 1) }, [89.5, 0, -1.6]);
+      official(6, { expr: 'squint', R: 'up', L: 'hang', look: 0.4 }, [90.5, 0, -1.6]);
       break;
     }
-    case 'apps-awake': {
-      // hands up in alarm — dozens of apps are still awake
-      hero({ expr: 'shock', R: 'up', L: 'hang', look: 0.4 }, [90, 0, -2.2]);
+    case 'stakes-raised': {
+      // the official raises a hand — the stakes go up
+      official(5, { expr: 'shock', R: 'up', L: 'hang', look: 0.5 }, [-45.3, 0, -3.0]);
       break;
     }
-    case 'feeds-refresh': break; // prop only: SOCIAL icon spins
-    case 'email': break; // prop only: MAIL icon, envelope flapping
-    case 'maps': break; // prop only: MAPS icon with pin + dotted route
-    case 'pocket': {
-      // hand in pocket — the phone is in there, still glowing and working
-      hero({ expr: 'neutral', R: 'hip', L: 'hang', look: 0.4 }, [90, 0, -2.2]);
+    case 'raised-stakes': {
+      // close on the official, hand still raised, stern
+      official(5, { expr: 'squint', R: 'up', L: 'hang', look: 0.5 }, [-45.3, 0, -3.0]);
       break;
     }
-    case 'signal': {
-      // tiny at the foot of the hill, the tower far away
-      hero({ expr: 'neutral', R: 'hang', L: 'hang', look: 0.4 }, [-45, 0, -2.0]);
+    case 'disarm-or-else': {
+      // the official stands under the "DISARM OR ELSE" card, arms crossed-ish
+      official(5, { expr: 'squint', R: 'hip', L: 'hang', look: 0.4 }, [-45, 0, -2.5]);
       break;
     }
-    case 'far-tower': {
-      // cups his hands and shouts at the distant tower
-      hero({ expr: 'shock', R: 'cheek', L: 'cheek', look: 0.5 }, [-45, 0, -2.0]);
+    case 'chariots-two': break; // prop only: the red south arrow on the map
+    case 'million-south': {
+      // a small group walks across the ruined street, slow drift south
+      const d = 0.006 * (f - 1204);
+      hero({ expr: 'neutral', R: 'hang', L: 'hang', look: 0.3 }, [-0.8 + d, 0, 0.5]);
+      out.push(R(T, 'traveller', { seed: 8, blink: blinkAt(f, 8), ...idle(f, 8), expr: 'neutral', R: 'hang', L: 'hang', look: 0.3 }, [0.2 + d, 0, 0.9], { tint }));
+      out.push(R(T, 'traveller', { seed: 9, blink: blinkAt(f, 9), ...idle(f, 9), expr: 'neutral', R: 'hang', L: 'hang', look: 0.3 }, [1.1 + d, 0, 0.2], { tint }));
       break;
     }
-    case 'shouting-burns': {
-      // shouting, arms up — the battery bar drains beside him
-      hero({ expr: 'shock', R: 'up', L: 'up', look: 0.5 }, [-45, 0, -2.0]);
+    case 'july-deal': {
+      // official A shows the checklist to official B
+      official(5, { expr: 'neutral', R: 'point', L: 'hang', look: 0.4 }, [89.5, 0, -1.6]);
+      official(6, { expr: 'neutral', R: 'hang', L: 'hang', look: 0.4 }, [90.5, 0, -1.6]);
       break;
     }
-    case 'heat': {
-      // wipes sweat under the blazing sun, phone steaming
-      hero({ expr: 'pained', R: 'temple', L: 'hang', look: 0.3 }, [135, 0, 0.5]);
+    case 'checklist': break; // prop only: the step-by-step checklist
+    case 'israel-no': {
+      // official B shakes his head — "no"
+      official(6, { expr: 'squint', R: 'hang', L: 'hang', look: 0.4, headTilt: q(5 * Math.sin(f * 0.3), 1) }, [90.5, 0, -1.6]);
       break;
     }
-    case 'hot-phone': {
-      // squints at the steaming phone at its depth (z 0.35)
-      hero({ expr: 'squint', R: 'hang', L: 'hang', look: 0.4 }, [135.1, 0, 0.35]);
+    case 'disarm-first': {
+      // official A reaches toward the DISARM pan of the scale
+      official(5, { expr: 'neutral', R: 'reach', L: 'hang', lift: 0.3, look: 0.4 }, [91.1, 0, -2.0]); // behind the scale so the DISARM label stays fully visible
       break;
     }
-    case 'hot-battery-ages': {
-      // fans the phone with his hand, waving it back and forth
-      hero({ expr: 'neutral', R: 'wave', L: 'hang', wv: f * 0.3, look: 0.4 }, [135, 0, 0.5]);
+    case 'withdraw-later': {
+      // official B reaches toward the WITHDRAW pan
+      official(6, { expr: 'neutral', R: 'reach', L: 'hang', lift: 0.3, look: 0.4 }, [92.6, 0, -2.0]); // behind the scale so the WITHDRAW label stays fully visible
       break;
     }
-    case 'one-more-thief': {
-      // finger up, looks around conspiratorially
-      hero({ expr: 'squint', R: 'up', L: 'hang', look: 0.4, headTilt: 6 }, [0, 0, 0.5]);
+    case 'nothing-moves': {
+      // both officials frozen, arms down, the stopped clock behind them
+      official(5, { expr: 'neutral', R: 'hang', L: 'hang', look: 0.3 }, [89.5, 0, -1.6]);
+      official(6, { expr: 'neutral', R: 'hang', L: 'hang', look: 0.3 }, [90.5, 0, -1.6]);
       break;
     }
-    case 'notifications': {
-      // startled by the buzzing phone at its depth (z 0.7)
-      hero({ expr: 'shock', R: 'hang', L: 'hang', look: 0.4 }, [0.1, 0, 0.7]);
+    case 'aid-not-arriving': {
+      // the aid worker stands by the closed gate, hands up in a shrug
+      worker({ expr: 'squint', R: 'up', L: 'up', look: 0.4 }, [137, 0, 0.8]);
       break;
     }
-    case 'every-buzz': {
-      // winces as the screen lights up again and again
-      hero({ expr: 'pained', R: 'hang', L: 'hang', look: 0.4 }, [0.1, 0, 0.7]);
+    case 'six-hundred': break; // prop only: the "600 A DAY" tally board
+    case 'one-third': break; // prop only: the "~200 A DAY" tally board
+    case 'about-half': {
+      // the aid worker shrugs beside the crates
+      worker({ expr: 'squint', R: 'up', L: 'hang', look: 0.4 }, [137, 0, 0.8]);
       break;
     }
-    case 'wake-up-costs': {
-      // hand on stomach — every wake-up costs power, and he feels it
-      hero({ expr: 'pained', R: 'belly', L: 'hang', look: 0.3 }, [0, 0, 0.5]);
+    case 'storms-came': {
+      // the hero stands in the rain among the tents, looking up
+      hero({ expr: 'pained', R: 'temple', L: 'hang', look: 0.3 }, [-90, 0, -1.0]);
       break;
     }
-    case 'nobody-tells': {
-      // leans in close, finger to lips — "Here is the part nobody tells you."
-      hero({ expr: 'squint', R: 'cheek', L: 'hang', look: 0.5, headTilt: 6 }, [0, 0, 0.5]);
+    case 'seventy-thousand': {
+      // the hero reads the flood sign, hand on his head
+      hero({ expr: 'shock', R: 'temple', L: 'hang', look: 0.4 }, [-88.4, 0, -1.6]);
       break;
     }
-    case 'batteries-wear': {
-      // taps the big battery tank (hero at z -2.5, reaching toward the tank at z -2.9)
-      hero({ expr: 'neutral', R: 'reach', L: 'hang', lift: 0.3, look: 0.4 }, [90.3, 0, -2.5]);
+    case 'baby-cold': {
+      // kneeling by the lamp-lit tent, head bowed, quiet
+      hero({ expr: 'pained', R: 'belly', L: 'hang', look: 0.1, headTilt: -10 }, [-91.5, 0, 0.2]);
       break;
     }
-    case 'five-hundred': break; // prop only: tank gauge "500 CHARGES" -> "80%"
-    case 'not-broken': {
-      // shakes his head, smiles, palms up — "Your phone is not broken."
-      hero({ expr: 'smile', R: 'up', L: 'up', look: 0.4, headTilt: q(4 * Math.sin(f * 0.25), 1) }, [90, 0, -2.2]);
+    case 'four-of-26': break; // prop only: the "4 / 26" scorecard
+    case 'both-sides-call': {
+      // the officials sit apart, looking away from each other, the torn document between them
+      official(5, { expr: 'squint', R: 'hang', L: 'hang', look: 0.2, headTilt: -6 }, [89.5, 0, -1.6]);
+      official(6, { expr: 'squint', R: 'hang', L: 'hang', look: 0.2, headTilt: 6 }, [90.5, 0, -1.6]);
       break;
     }
-    case 'tank-smaller': break; // prop only: small tank beside the big tank
-    case 'check-settings': {
-      // holds the phone up, showing the battery settings list
-      hero({ expr: 'neutral', R: 'lift', L: 'hang', look: 0.4 }, [0, 0, 0.5]);
+    case 'promise': {
+      // the hero holds the "CEASEFIRE" paper up toward the camera
+      hero({ expr: 'neutral', R: 'lift', L: 'hang', look: 0.5 }, [0.3, 0, 0.7]);
       break;
     }
-    case 'eating-most': {
-      // squints at the settings list at the phone's depth (z 0.7)
-      hero({ expr: 'squint', R: 'cheek', L: 'hang', look: 0.4 }, [0.1, 0, 0.7]);
-      break;
-    }
-    case 'lower-bright': {
-      // reaches to slide the brightness bar down
-      hero({ expr: 'neutral', R: 'reach', L: 'hang', lift: 0.2, look: 0.4 }, [0, 0, 0.5]);
-      break;
-    }
-    case 'turn-off': {
-      // smiles, calm, as the app icons fall asleep one by one
-      hero({ expr: 'smile', R: 'hang', L: 'hang', look: 0.3, headTilt: -4 }, [0, 0, 0.5]);
-      break;
-    }
-    case 'never-lying': {
-      // smiles, calm, beside the phone resting on its charger
-      hero({ expr: 'smile', R: 'hang', L: 'hang', look: 0.3 }, [0.6, 0, -0.2]);
-      break;
-    }
-    case 'trying-tell': break; // prop only: the sleepy phone screen "Zzz"
-    case 'tired': {
-      // tucks the phone in on its tiny pillow, eyes soft — "it is tired."
-      hero({ expr: 'smile', R: 'hang', L: 'hang', look: 0.1, headTilt: -6, tilt: -4 }, [0.9, 0, -0.2]);
+    case 'counting-dead': {
+      // wide: the hero stands by the tally wall at dusk — the count goes on
+      hero({ expr: 'pained', R: 'hang', L: 'hang', look: 0.2, headTilt: -6 }, [1.0, 0, -1.2]);
       break;
     }
   }
@@ -375,20 +361,8 @@ export const actorsAt = (f, T) => {
 const FX = (key, draw, pos, s, extra = {}) => ({ key, draw, x: pos[0], y: pos[1], z: pos[2], s, blob: false, shadow: false, order: 5, ...extra });
 export const fxAt = (f, T) => {
   const S = shotAt(f), out = [];
-  if (S.id === 'where-power') {
-    out.push(FX('where', (p) => T.fxBig(p, 'WHERE DID', 'IT GO?'), [0, 2.30, -2.0], 0.65));
-  }
-  if (S.id === 'far-tower') {
-    out.push(FX('shout', (p) => T.fxBig(p, 'SHOUTING'), [-45, 1.85, -3.5], 0.65));
-  }
-  if (S.id === 'notifications') {
-    out.push(FX('buzz', (p) => T.fxBig(p, 'BUZZ!'), [0.55, 1.15, 0.7], 0.5));
-  }
-  if (S.id === 'turn-off') {
-    // the app icons fall asleep one by one: a "Zzz" appears over each icon in turn
-    if (f >= 2341) out.push(FX('zzz1', (p) => T.fxBig(p, 'Zzz'), [-0.7, 1.95, -0.3], 0.45));
-    if (f >= 2362) out.push(FX('zzz2', (p) => T.fxBig(p, 'Zzz'), [0, 2.15, -0.3], 0.45));
-    if (f >= 2383) out.push(FX('zzz3', (p) => T.fxBig(p, 'Zzz'), [0.7, 1.95, -0.3], 0.45));
+  if (S.id === 'disarm-or-else') {
+    out.push(FX('ultimatum', (p) => T.fxBig(p, 'DISARM', 'OR ELSE'), [-45, 1.8, -3.5], 0.65));
   }
   return out;
 };

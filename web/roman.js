@@ -22,6 +22,7 @@ export const OUTFITS = {
   archaeologist: { tunic: "#c9b896", skin: "#f5c9a0", hair: "#5a3b2a", cap: "#8a6a3a" }, // modern digger, khaki shirt + pith cap
   // --- Flags (#12) cast (our own designs) ---
   traveller: { tunic: "#4f7fb8", skin: "#f5c9a0", hair: "#5a3b2a", cap: "#c2733a" }, // curious hero: blue shirt + orange cap
+  aidworker: { tunic: "#dfe8f0", skin: "#c99067", hair: "#1e1714", cap: "#2e6fb0", apron: "#f2c230" }, // aid worker: light shirt + blue cap + yellow vest
   diplomat: { tunic: "#2e3a5a", skin: "#e8c9a0", hair: "#3b2a20" }, // UN diplomat: dark navy suit
   // --- English (#13) cast (our own designs) ---
   sailor: { tunic: "#2e4a7a", skin: "#e8c9a0", hair: "#3b2a20", cap: "#f2f2f2" }, // harbour sailor: navy shirt + white cap
