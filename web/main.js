@@ -105,8 +105,8 @@ const waterMat = new THREE.ShaderMaterial({
     void main(){ vec2 p = vW.xz*vec2(.35,.12) + vec2(0., -t*.25);
       float n = noise(p) * .6 + noise(p*2.3 + 7.) * .4;
       vec3 c = mix(deep, shal, .35 + .4*n);
-      float streak = smoothstep(.72, .78, noise(vW.xz*vec2(.8,.09) + vec2(0., -t*.6)));
-      c = mix(c, glint, streak*.75);
+      float streak = smoothstep(.72, .78, noise(vW.xz*vec2(1.8,.6) + vec2(0., -t*.6)));
+      c = mix(c, glint, streak*.5);
       gl_FragColor = vec4(c,1.);
       #include <fog_fragment>
     }`,
@@ -220,9 +220,9 @@ const sea = new THREE.Group(); sea.position.set(-90, 0, 0); world.add(sea);
     add(tbox(0.25, 0.9, 0.25, 1), shipDark, -2.6, 1.6, 0, g);
     return g;
   };
-  warship(-1.2, -7, 0.12); warship(1.2, -10, -0.1);
+  warship(-4, -24, 0.15); warship(2.5, -30, -0.12);
   // tanker
-  const tank = new THREE.Group(); tank.position.set(0, 0.15, -12); tank.rotation.y = 0.05; sea.add(tank);
+  const tank = new THREE.Group(); tank.position.set(0, 0.15, -36); tank.rotation.y = 0.05; sea.add(tank);
   add(tbox(8.5, 1.4, 2.3, 2), tankerM, 0, 0.7, 0, tank);
   add(tbox(1.8, 1.6, 2.0, 1), toon({ color: '#e8e2d0' }), 3.2, 2.2, 0, tank);
   add(new THREE.CylinderGeometry(0.35, 0.4, 1.2, 10), toon({ color: '#c03028' }), 1.6, 2.0, 0, tank);
