@@ -8,6 +8,9 @@
 // Cast: generic figures ONLY — no real living person is depicted as a character.
 // Motion: charmotion §4.5a (speak + chained gestures, never-stops) + camera moves §4.5b.
 // Lemo A1–A13 landed in the canonical kit (flash cap 0.6, caption pop-in, asr_check).
+// REBUILD 2026-12-01 ~21:00 (SHOW, DON'T WRITE): text cards replaced by object visuals
+// (5 barrels/1 gold, wallet insert, missile rows, ship convoys, calendar APR, diegetic $93
+// pump display, map CU for iran-b, two-shot for comment). TOTAL and shot ranges UNCHANGED.
 import { charActor, MOTION_ON } from './charmotion.js';
 import { shotCam, idle, blinkAt } from './motion.js';
 
@@ -42,7 +45,7 @@ export const SHOTS = [
             },
     move: { type: 'push', amount: 0.4 }  },
   { id: 'strait-a', a: 528, b: 581, light: 'straitmap', set: 'strait',
-    move: { type: 'pan', dx: 0.6 }  },
+    move: { type: 'push', amount: 0.3 }  },
   { id: 'strait-b', a: 582, b: 645, light: 'straitmap', set: 'strait',
     move: { type: 'push', amount: 0.5 }  },
   { id: 'oneinfive', a: 646, b: 748, light: 'seanight', set: 'sea',
@@ -106,9 +109,6 @@ export const SHOTS = [
   { id: 'missilesno', a: 2141, b: 2228, light: 'seanight', set: 'sea',
     move: { type: 'orbit', deg: 10 }  },
   { id: 'wallet', a: 2229, b: 2278, light: 'gasday', set: 'gas',
-    motion: {
-              you: [{ type: 'speak', at: 0.237, dur: 0.769, words: [[0.387, 0.566], [0.566, 0.746], [0.746, 0.925], [0.925, 1.105], [1.105, 1.284], [1.284, 1.643]] }, { type: 'reach', at: 0.184, dur: 0.429, arm: "R" }, { type: 'nod', at: 0.551, dur: 0.306, n: 2 }]
-            },
     move: { type: 'push', amount: 0.6 }  },
   { id: 'tonight', a: 2279, b: 2337, light: 'gasday', set: 'gas',
     motion: {
@@ -117,7 +117,11 @@ export const SHOTS = [
             },
     move: { type: 'push', amount: 0.5 }  },
   { id: 'comment', a: 2338, b: 2391, light: 'gasday', set: 'gas',
-    move: { type: 'push', amount: 0.4 }  },
+    motion: {
+              you: [{ type: 'speak', at: 0.076, dur: 0.918, words: [[0.135, 0.297], [0.297, 0.622], [0.622, 0.784], [0.784, 1.108], [1.108, 1.27], [1.27, 1.432], [1.432, 1.757]] }, { type: 'look', at: 0.113, dur: 0.34, to: 0.6 }, { type: 'point', at: 0.34, dur: 0.566, arm: "R", look: 0.6 }],
+              civB: [{ type: 'look', at: 0.17, dur: 0.396, to: -0.5 }, { type: 'nod', at: 0.566, dur: 0.283, n: 1 }]
+            },
+    move: { type: 'zoom', dfov: -3 }  },
   { id: 'paysmost', a: 2392, b: 2481, light: 'gasday', set: 'gas',
     motion: {
               you: [{ type: 'speak', at: 0.197, dur: 0.691, words: [[0.584, 0.742], [0.742, 0.899], [0.899, 1.057], [1.057, 1.215], [1.215, 1.372], [1.372, 1.53], [1.53, 1.688], [1.688, 2.161], [2.161, 2.318], [2.318, 2.634]] }, { type: 'look', at: 0.067, dur: 0.236, to: 0 }, { type: 'nod', at: 0.371, dur: 0.202, n: 2 }]
@@ -157,7 +161,7 @@ const CAMS = {
   'neverended': { pos: [-90, 3.4, 6.0], look: [-90, 0.8, -14], fov: 36 },
   'april': { pos: [-45, 1.9, 3.0], look: [-45, 1.9, -1], fov: 32 },
   'wardidnot': { pos: [-45.5, 1.6, 5.8], look: [-45.5, 1.5, -0.5], fov: 36 },
-  'strait-a': { pos: [-46.8, 1.9, 2.0], look: [-46.8, 1.9, -3.8], fov: 32 },
+  'strait-a': { pos: [-46.0, 1.9, 2.0], look: [-46.0, 1.9, -3.8], fov: 32 },
   'strait-b': { pos: [-45, 1.9, 3.0], look: [-45, 1.9, -1], fov: 32 },
   'oneinfive': { pos: [-90, 1.9, 3.0], look: [-90, 1.9, -1], fov: 32 },
   'oritdid': { pos: [-90, 3.4, 6.0], look: [-90, 0.8, -14], fov: 36 },
@@ -180,13 +184,13 @@ const CAMS = {
   'president-a': { pos: [-90, 3.4, 6.0], look: [-90, 0.8, -14], fov: 36 },
   'president-b': { pos: [-90, 1.9, 3.0], look: [-90, 1.9, -1], fov: 32 },
   'iran-a': { pos: [-45.5, 1.6, 5.8], look: [-45.5, 1.5, -0.5], fov: 36 },
-  'iran-b': { pos: [-45, 1.9, 3.0], look: [-45, 1.9, -1], fov: 32 },
+  'iran-b': { pos: [-46.0, 1.9, 2.0], look: [-46.0, 1.9, -3.8], fov: 32 },
   'oil93': { pos: [0, 1.9, 3.0], look: [0, 1.9, -1], fov: 32 },
   'twist': { pos: [0.3, 1.6, 3.2], look: [0.3, 1.5, 0.5], fov: 30 },
   'missilesno': { pos: [-90, 1.9, 3.0], look: [-90, 1.9, -1], fov: 32 },
-  'wallet': { pos: [0, 1.5, 4.4], look: [0.3, 1.45, 0.5], fov: 30 },
+  'wallet': { pos: [0, 1.9, 3.0], look: [0, 1.9, -1], fov: 32 },
   'tonight': { pos: [0, 1.6, 6.0], look: [0, 1.5, 0.4], fov: 34 },
-  'comment': { pos: [0, 1.9, 3.0], look: [0, 1.9, -1], fov: 32 },
+  'comment': { pos: [0, 1.6, 6.0], look: [0, 1.5, 0.4], fov: 34 },
   'paysmost': { pos: [0.3, 1.6, 3.2], look: [0.3, 1.5, 0.5], fov: 30 },
 };
 export const camAt = (f) => {
@@ -210,7 +214,7 @@ export const camAt = (f) => {
 const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
 export const dofAt = (f) => {
   const S = shotAt(f), C = camAt(f);
-  const WS = ['tonight', 'neverended', 'blockade-a', 'president-a', 'nooil'];
+  const WS = ['tonight', 'comment', 'neverended', 'blockade-a', 'president-a', 'nooil'];
   const cinf = WS.includes(S.id) ? 0 : 11;
   return { focus: dist(C.pos, C.look), cinf };
 };
@@ -257,10 +261,11 @@ export const actorsAt = (f, T) => {
     case 'twist':
       A('you', { seed: 3, expr: 'shock', facing: 1 }, [0.3, 0, 0.5], m.you);
       break;
-    case 'wallet':
-      A('you', { seed: 3, expr: 'stern', facing: 1 }, [0.3, 0, 0.5], m.you);
-      break;
     case 'tonight':
+      A('you', { seed: 3, expr: 'neutral', facing: 1 }, [-0.6, 0, 0.5], m.you);
+      A('civB', { seed: 5, expr: 'neutral', facing: 1 }, [0.6, 0, 0.5], m.civB);
+      break;
+    case 'comment':
       A('you', { seed: 3, expr: 'neutral', facing: 1 }, [-0.6, 0, 0.5], m.you);
       A('civB', { seed: 5, expr: 'neutral', facing: 1 }, [0.6, 0, 0.5], m.civB);
       break;
@@ -286,66 +291,66 @@ export const fxAt = (f, T) => {
     out.push(FX('jets-b-fxMissile', (p) => T.fxMissile(p), [-90, 1.3, -1], 0.9));
   }
   if (S.id === 'strait-a') {
-    out.push(FX('strait-a-fxMapHormuz', (p) => T.fxMapHormuz(p), [-46.8, 0.835, -3.8], 1.0));
+    out.push(FX('strait-a-fxMapHormuz', (p) => T.fxMapHormuz(p), [-46.0, 0.835, -3.8], 1.0));
+  }
+  if (S.id === 'iran-b') {
+    out.push(FX('iran-b-fxMapHormuz', (p) => T.fxMapHormuz(p), [-46.0, 0.835, -3.8], 1.0));
   }
   if (S.id === 'strait-b') {
-    out.push(FX('strait-b-fxBig', (p) => T.fxBig(p, "33", "KILOMETRES WIDE", "THE STRAIT OF HORMUZ"), [-45, 1.3, -1], 1.0));
+    out.push(FX('strait-b-fxStraitNarrows', (p) => T.fxStraitNarrows(p), [-45, 1.3, -1], 1.0));
   }
   if (S.id === 'oneinfive') {
-    out.push(FX('oneinfive-fxBig', (p) => T.fxBig(p, "1 IN 5", "BARRELS OF OIL", "PASS THROUGH HERE"), [-90, 1.3, -1], 1.0));
+    out.push(FX('oneinfive-fxBarrels5', (p) => T.fxBarrels5(p), [-90, 1.3, -1], 1.0));
   }
   if (S.id === 'april') {
-    out.push(FX('april-fxCard', (p) => T.fxCard(p, "BOMBING STOPPED", "APRIL 2026", "#2b4a8a"), [-45, 1.3, -1], 1.0));
+    out.push(FX('april-fxCalendar', (p) => T.fxCalendar(p, "APR", "2026", "APR 2026"), [-45, 1.0, -1], 0.85));
   }
   if (S.id === 'november') {
-    out.push(FX('november-fxCalendar', (p) => T.fxCalendar(p, "NOV", "2026", "NOV 2026"), [-45, 1.3, -1], 1.0));
+    out.push(FX('november-fxCalendar', (p) => T.fxCalendar(p, "NOV", "2026", "NOV 2026"), [-45, 1.0, -1], 0.85));
   }
   if (S.id === 'ships226') {
-    out.push(FX('ships226-fxBig', (p) => T.fxBig(p, "226", "SHIPS CROSSED", "EARLY NOVEMBER"), [-90, 1.3, -1], 1.0));
+    out.push(FX('ships226-fxShipConvoy', (p) => T.fxShipConvoy(p, 9), [-90, 1.3, -1], 1.0));
   }
   if (S.id === 'only125') {
-    out.push(FX('only125-fxBig', (p) => T.fxBig(p, "125", "SHIPS LEFT", "TWO WEEKS LATER"), [-90, 1.3, -1], 1.0));
+    out.push(FX('only125-fxShipConvoy', (p) => T.fxShipConvoy(p, 2), [-90, 1.3, -1], 1.0));
   }
   if (S.id === 'blockade-b') {
-    out.push(FX('blockade-b-fxCard', (p) => T.fxCard(p, "GREATEST NAVAL\nBLOCKADE", "IN HISTORY", "#2b4a8a"), [-90, 1.3, -1], 1.0));
+    out.push(FX('blockade-b-fxBlockade', (p) => T.fxBlockade(p), [-90, 1.3, -1], 1.0));
   }
   if (S.id === 'turned147') {
-    out.push(FX('turned147-fxBig', (p) => T.fxBig(p, "147", "SHIPS TURNED BACK", "BY WARSHIPS"), [-90, 1.3, -1], 1.0));
+    out.push(FX('turned147-fxShipsTurn', (p) => T.fxShipsTurn(p), [-90, 1.3, -1], 1.0));
   }
   if (S.id === 'disabled5') {
-    out.push(FX('disabled5-fxBig', (p) => T.fxBig(p, "5", "SHIPS DISABLED", "AT SEA"), [-90, 1.3, -1], 1.0));
+    out.push(FX('disabled5-fxShipsDisabled', (p) => T.fxShipsDisabled(p), [-90, 1.3, -1], 1.0));
   }
   if (S.id === 'bahrain-a') {
     out.push(FX('bahrain-a-fxMissile', (p) => T.fxMissile(p), [45, 1.3, -1], 0.9));
   }
   if (S.id === 'threetimes') {
-    out.push(FX('threetimes-fxBig', (p) => T.fxBig(p, "3x", "IN 5 DAYS", "BAHRAIN BASES HIT"), [45, 1.3, -1], 1.0));
+    out.push(FX('threetimes-fxTripleStrike', (p) => T.fxTripleStrike(p), [45, 1.3, -1], 1.0));
   }
   if (S.id === 'missiles1700') {
-    out.push(FX('missiles1700-fxBig', (p) => T.fxBig(p, "1,700", "MISSILES", "STILL HELD"), [-45, 1.3, -1], 1.0));
+    out.push(FX('missiles1700-fxMissileRow', (p) => T.fxMissileRow(p), [-45, 1.3, -1], 1.0));
   }
   if (S.id === 'intel') {
-    out.push(FX('intel-fxCard', (p) => T.fxCard(p, "WESTERN\nINTELLIGENCE", "BLOOMBERG, NOV 10", "#2b4a8a"), [-45, 1.3, -1], 1.0));
+    out.push(FX('intel-fxDocument', (p) => T.fxDocument(p), [-45, 1.3, -1], 1.0));
   }
   if (S.id === 'fiftymonth') {
-    out.push(FX('fiftymonth-fxBig', (p) => T.fxBig(p, "50", "MORE EVERY MONTH", "MISSILE PRODUCTION"), [-45, 1.3, -1], 1.0));
+    out.push(FX('fiftymonth-fxMissileLine', (p) => T.fxMissileLine(p), [-45, 1.3, -1], 1.0));
   }
   if (S.id === 'president-b') {
-    out.push(FX('president-b-fxCard', (p) => T.fxCard(p, "WE'VE GOT\nTHEIR STRAIT", "THE PRESIDENT", "#2b4a8a"), [-90, 1.3, -1], 1.0));
-  }
-  if (S.id === 'iran-b') {
-    out.push(FX('iran-b-fxCard', (p) => T.fxCard(p, "ONLY WHEN THE\nBLOCKADE ENDS", "IRAN'S CONDITION", "#2b4a8a"), [-45, 1.3, -1], 1.0));
+    out.push(FX('president-b-fxWarshipFlag', (p) => T.fxWarshipFlag(p), [-90, 1.3, -1], 1.0));
   }
   if (S.id === 'oil93') {
-    out.push(FX('oil93-fxBig', (p) => T.fxBig(p, "$93", "PER BARREL", "OIL PRICE TODAY"), [0, 1.3, -1], 1.0));
+    out.push(FX('oil93-fxPriceSign', (p) => T.fxPriceSign(p), [0, 1.3, -1], 1.0));
   }
   if (S.id === 'missilesno') {
     out.push(FX('missilesno-fxMissile', (p) => T.fxMissile(p), [-90, 1.3, -1], 0.9));
   }
-  if (S.id === 'comment') {
-    out.push(FX('comment-fxCard', (p) => T.fxCard(p, "COMMENT YOUR PRICE", "AND YOUR COUNTRY", "#2b4a8a"), [0, 1.3, -1], 1.0));
+  if (S.id === 'wallet') {
+    out.push(FX('wallet-fxWallet', (p) => T.fxWallet(p), [0, 1.3, -1], 1.0));
   }
-  if (S.set === 'strait' && S.id !== 'strait-a') {
+  if (S.set === 'strait' && S.id !== 'strait-a' && S.id !== 'iran-b') {
     out.push(FX('map-hormuz-wall', (p) => T.fxMapHormuz(p), [-46.5, 0.62, -3.8], 1.2));
   }
   return out;
