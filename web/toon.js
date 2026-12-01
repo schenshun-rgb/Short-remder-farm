@@ -2452,6 +2452,12 @@ FACE.snore = { eye: ["dash", "dash"], brow: [0, -1], mouth: "o" };
 FACE.stubborn = { eye: ["lid", "lid"], brow: [4, -3], mouth: "frown" };
 FACE.squint = { eye: ["slit", "slit"], brow: [3, -2], mouth: "dash" };
 
+// HIGGSFIELD TRIAL 2026-12-01: style-driven head scale (Super Deformed chibi).
+// main.js sets STYLE.headScale per frame from the video's style preset;
+// 1 = current look. All three headBlob(…, 128, …) call sites scale together
+// so head, helmet card and headCenter stay consistent.
+export const STYLE = { headScale: 1 };
+
 // ---------------- Roman-era cast (our own designs), built on the Pen / blob / face helpers above ----------------
 const STEEL = "#aeb6bf", BRASS = "#d9a845", LEATHER = "#7a4a2a";
 export const OUTFITS = {
@@ -2459,12 +2465,11 @@ export const OUTFITS = {
   old: { tunic: "#9c4a3c", cape: "#6e3330", skin: "#f3d6bb", helmet: "old", armor: true, spear: true, shield: false, beard: "#f4f1ea", brows: "#f4f1ea" },
   toga: { tunic: "#f1ead8", skin: "#f5c9a0", toga: "#6b3c8f", hair: "#3b2a20", stout: true },
   civA: { tunic: "#4f7fb8", skin: "#f5c9a0", hair: "#5a3b2a" },
-  civB: { tunic: "#d9a441", skin: SKIN, hair: "#2b211c", jeans: "#3a6ea5" }, // JEANS TRIAL 2026-12-01: was dress "#c25a7a" — the slimmed dress read as ugly purple long pants, so she wears blue denim jeans instead (dress system untouched, still driven by O.dress)
+  civB: { tunic: "#d9a441", skin: SKIN, hair: "#2b211c", jeans: "#3a6ea5" },
+  // #24 — generic figures only, no real living person depicted.
+  you: { tunic: "#3a6a9a", skin: SKIN, hair: "#2b211c" }, // protagonist civilian, deep-blue top (from #22/#23)
+  kid: { tunic: "#3a6a9a", skin: SKIN, hair: "#2b211c" }, // the protagonist at ten — same outfit, drawn at 0.72 scale via actor s // JEANS TRIAL 2026-12-01: was dress "#c25a7a" — the slimmed dress read as ugly purple long pants, so she wears blue denim jeans instead (dress system untouched, still driven by O.dress)
   civC: { tunic: "#5d8a3a", skin: "#c99067", hair: "#1e1714", stout: true },
-  // #23 Iran war — generic figures only, no real living person depicted.
-  you: { tunic: "#3a6a9a", skin: SKIN, hair: "#2b211c" }, // protagonist civilian, deep-blue top (from #22)
-  analyst: { tunic: "#5a5a62", skin: "#f5c9a0", hair: "#8a8a8a", moustache: "#8a8a8a" }, // grey-suited analyst, strait room
-  sailor: { tunic: "#2b3a5a", skin: "#f5c9a0", hair: "#1e1714", cap: "#1e2a4a" }, // navy figure, Bahrain base
   workA: { tunic: "#8a5d3b", skin: "#f5c9a0", cap: "#c2733a", apron: "#d8c9a6" },
   workB: { tunic: "#3f6a6f", skin: "#ecd0b6", cap: "#5b4a8a", moustache: "#4a3020" },
 };
@@ -2519,7 +2524,7 @@ export const romanFront = (p, key, opts = {}) => {
     // FLOWMOTION TRIAL: talking-mouth aperture 0..1, head-turn -1..1
     mouth = 0, turn = 0 } = opts;
   const lid = lidOf(blink), skin = O.skin ?? SKIN;
-  const H = headBlob(seed, 128, facing), W = 2 * H.a, HH = 2 * H.b, u = W / 100;
+  const H = headBlob(seed, 128 * STYLE.headScale, facing), W = 2 * H.a, HH = 2 * H.b, u = W / 100;
   const torsoL = O.stout ? 1.12 : 1.08, legsL = 1.25, sole = 975;
   const torsoBot = sole - legsL * HH - bob * HH, chin = torsoBot - torsoL * HH, hc = chin - H.b, hipY = torsoBot - 0.12 * HH;
   const thick = thickAngle(light), ow = 5 * u, cx = 300;
@@ -2734,7 +2739,7 @@ export const romanFront = (p, key, opts = {}) => {
 
 /** loose helmet prop card (lifted off the old soldier) */
 export const helmetCard = (p) => {
-  const H = headBlob(3, 128, 0), u = 2 * H.a / 100, hc = 560, light = rad(-120), thick = thickAngle(light), ow = 5 * u;
+  const H = headBlob(3, 128 * STYLE.headScale, 0), u = 2 * H.a / 100, hc = 560, light = rad(-120), thick = thickAngle(light), ow = 5 * u;
   galea(p, H, 300, hc, light, thick, ow, true, u);
   const bandY = hc - H.b * 0.42, bp = ellPts(300, bandY, H.a * 1.05, H.b * 0.66, 180, 360, 0, 48);
   // dark inside visible from below
@@ -2768,500 +2773,21 @@ export const fxDust = (p, k, col = "#e8dcc4") => {
 export const fxDrip = (p) => p.ell(300, 500, 40, 64, "#9fd4ff", 10);
 export const fxWood = (p, seed) => { p.poly([[200, 420], [400, 400], [420, 560], [230, 600]], "#5b3d22", 14); p.stroke([[240, 450], [380, 440]], 6, "#3a2614"); p.ell(330, 520, 26, 18, "#4d7a32", 0); };
 
-export const headCenter = (seed = 3) => { const H = headBlob(seed, 128, 0), HH = 2 * H.b; return 975 - 1.25 * HH - 1.08 * HH - H.b; };
+export const headCenter = (seed = 3) => { const H = headBlob(seed, 128 * STYLE.headScale, 0), HH = 2 * H.b; return 975 - 1.25 * HH - 1.08 * HH - H.b; };
 
-// ---------------- #23 Iran War FX cards (fxCard/fxBig/fxMissile copied from #22; fxCalendar gains a date param) ----------------
-export const fxCard = (p, title, sub, accent = "#2b2b33") => {
+/** diagram label: a fraction ("1/10") in gold, transparent background — NOT a text card. */
+export const fxFrac = (p, txt) => {
   const g = p.g; g.save();
-  p.poly([[80, 170], [520, 170], [520, 830], [80, 830]], "#f7f1de", 12);
-  p.poly([[80, 170], [520, 170], [520, 830], [80, 830]], null, 8);
   g.textAlign = "center"; g.textBaseline = "middle"; g.lineJoin = "round"; g.strokeStyle = "#241726";
-  const fit = (txt, px, maxW) => { let s = px; g.font = "900 " + s + "px Arial Black, Arial"; while (g.measureText(txt).width > maxW && s > 20) { s -= 2; g.font = "900 " + s + "px Arial Black, Arial"; } return s; };
-  const lines = title.split("\n");
-  const y0 = 500 - (lines.length - 1) * 45;
-  lines.forEach((ln, i) => {
-    const s = fit(ln, 64, 420); g.lineWidth = Math.max(6, s / 7);
-    g.strokeText(ln, 300, y0 + i * 90); g.fillStyle = accent; g.fillText(ln, 300, y0 + i * 90);
-  });
-  if (sub) {
-    const s = fit(sub, 36, 420); g.lineWidth = Math.max(5, s / 5);
-    g.strokeText(sub, 300, 700); g.fillStyle = "#2b2b33"; g.fillText(sub, 300, 700);
-  }
+  g.font = "900 150px Arial Black, Arial"; g.lineWidth = 16;
+  g.strokeText(txt, 300, 500); g.fillStyle = "#f2c230"; g.fillText(txt, 300, 500);
   g.restore();
 };
-export const fxBig = (p, big, line1, line2, accent = "#a32e2e") => {
+/** diagram label: a big gold percentage ("36%"), transparent background — NOT a text card. */
+export const fxGoldNum = (p, txt) => {
   const g = p.g; g.save();
-  p.poly([[60, 170], [540, 170], [540, 830], [60, 830]], "#f7f1de", 12);
-  p.poly([[60, 170], [540, 170], [540, 830], [60, 830]], null, 8);
   g.textAlign = "center"; g.textBaseline = "middle"; g.lineJoin = "round"; g.strokeStyle = "#241726";
-  const fit = (txt, px, maxW) => { let s = px; g.font = "900 " + s + "px Arial Black, Arial"; while (g.measureText(txt).width > maxW && s > 20) { s -= 2; g.font = "900 " + s + "px Arial Black, Arial"; } return s; };
-  let s = fit(big, 170, 440); g.lineWidth = Math.max(8, s / 13);
-  g.strokeText(big, 300, 400); g.fillStyle = accent; g.fillText(big, 300, 400);
-  s = fit(line1, 40, 440); g.lineWidth = Math.max(6, s / 5);
-  g.strokeText(line1, 300, 580); g.fillStyle = "#2b2b33"; g.fillText(line1, 300, 580);
-  s = fit(line2, 34, 440); g.lineWidth = Math.max(5, s / 5);
-  g.strokeText(line2, 300, 650); g.fillStyle = "#2b4a8a"; g.fillText(line2, 300, 650);
-  g.restore();
-};
-/** calendar card: red label band + big month + date line (date param — #22 hardcoded "NOV 2026"). */
-export const fxCalendar = (p, big, label, date = "NOV 2026") => {
-  const g = p.g; g.save();
-  p.poly([[90, 180], [510, 180], [510, 820], [90, 820]], "#f7f1de", 12);
-  p.poly([[90, 180], [510, 180], [510, 820], [90, 820]], null, 8);
-  p.poly([[90, 180], [510, 180], [510, 300], [90, 300]], "#a32e2e", 0);
-  g.textAlign = "center"; g.textBaseline = "middle"; g.lineJoin = "round"; g.strokeStyle = "#241726";
-  g.font = "900 44px Arial Black, Arial"; g.lineWidth = 8;
-  g.strokeText(label, 300, 240); g.fillStyle = "#f7f1de"; g.fillText(label, 300, 240);
-  g.font = "900 110px Arial Black, Arial"; g.lineWidth = 12;
-  g.strokeText(big, 300, 480); g.fillStyle = "#2b2b33"; g.fillText(big, 300, 480);
-  g.font = "900 36px Arial Black, Arial"; g.lineWidth = 7;
-  g.strokeText(date, 300, 620); g.fillStyle = "#2b4a8a"; g.fillText(date, 300, 620);
-  g.restore();
-};
-/** night-sky missile + drone swarm card (no text; captions carry it). */
-export const fxMissile = (p) => {
-  const g = p.g; g.save();
-  p.poly([[60, 170], [540, 170], [540, 830], [60, 830]], "#0e1424", 12);
-  p.poly([[60, 170], [540, 170], [540, 830], [60, 830]], null, 8);
-  g.fillStyle = "#dfe8ff";
-  for (const [x, y, r] of [[120, 240, 4], [200, 210, 3], [300, 260, 4], [420, 220, 3], [480, 300, 4], [160, 330, 3], [380, 340, 3], [250, 700, 4], [450, 680, 3]]) {
-    g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill();
-  }
-  for (const [x0, y0, x1, y1] of [[150, 420, 330, 300], [200, 520, 380, 400], [120, 600, 280, 500]]) {
-    g.strokeStyle = "#ffb46c"; g.lineWidth = 8; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke();
-    g.strokeStyle = "#ff7a2a"; g.lineWidth = 4; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke();
-  }
-  g.save(); g.translate(360, 290); g.rotate(-0.55);
-  p.poly([[-70, -12], [70, -12], [95, 0], [70, 12], [-70, 12]], "#d8dce2", 5);
-  p.poly([[55, -12], [95, 0], [55, 12]], "#a32e2e", 4);
-  g.fillStyle = "#ffb46c"; g.beginPath(); g.arc(-78, 0, 16, 0, Math.PI * 2); g.fill();
-  g.restore();
-  g.fillStyle = "#2b2b33";
-  for (const [x, y] of [[180, 640], [260, 690], [340, 640], [430, 700]]) {
-    g.beginPath(); g.arc(x, y, 12, 0, Math.PI * 2); g.fill();
-    g.fillStyle = "#ff3b30"; g.beginPath(); g.arc(x, y, 5, 0, Math.PI * 2); g.fill(); g.fillStyle = "#2b2b33";
-  }
-  g.restore();
-};
-/** Strait of Hormuz map: Iran north, Arabian peninsula south, the Gulf as a blue band,
-    Hormuz chokepoint circled red at the right end, tanker dots in the lane. */
-export const fxMapHormuz = (p) => {
-  const g = p.g; g.save();
-  p.poly([[60, 170], [540, 170], [540, 830], [60, 830]], "#1e2a3a", 12);
-  p.poly([[60, 170], [540, 170], [540, 830], [60, 830]], null, 8);
-  g.textAlign = "center"; g.textBaseline = "middle"; g.lineJoin = "round"; g.strokeStyle = "#241726";
-  g.font = "900 38px Arial Black, Arial"; g.lineWidth = 8;
-  g.strokeText("STRAIT OF HORMUZ", 300, 250); g.fillStyle = "#f7f1de"; g.fillText("STRAIT OF HORMUZ", 300, 250);
-  // Iran (north landmass)
-  p.poly([[70, 300], [530, 300], [530, 410], [470, 445], [400, 425], [330, 455], [250, 435], [160, 455], [70, 415]], "#7a9a5a", 6);
-  // the Gulf: blue band curving down to the chokepoint
-  g.strokeStyle = "#5a8ab8"; g.lineWidth = 52; g.lineCap = "round"; g.beginPath();
-  g.moveTo(90, 490); g.quadraticCurveTo(280, 500, 480, 545); g.stroke();
-  g.strokeStyle = "#7ab4e0"; g.lineWidth = 20; g.beginPath();
-  g.moveTo(90, 482); g.quadraticCurveTo(280, 492, 478, 538); g.stroke();
-  // Arabian peninsula (south landmass) + Oman (bottom right)
-  p.poly([[70, 585], [530, 585], [530, 700], [460, 760], [380, 720], [300, 760], [200, 720], [120, 755], [70, 680]], "#c8a860", 6);
-  p.poly([[470, 610], [530, 610], [530, 685], [495, 705], [465, 655]], "#b89858", 5);
-  // tanker dots in the lane
-  for (const [x, y] of [[180, 488], [300, 502], [420, 528]]) {
-    g.fillStyle = "#f7f1de"; g.beginPath(); g.arc(x, y, 9, 0, Math.PI * 2); g.fill();
-    g.fillStyle = "#ff3b30"; g.beginPath(); g.arc(x, y, 4, 0, Math.PI * 2); g.fill();
-  }
-  // Hormuz chokepoint: red circle + ring at the narrow end
-  g.fillStyle = "#ff3b30"; g.beginPath(); g.arc(492, 548, 16, 0, Math.PI * 2); g.fill();
-  g.strokeStyle = "#ff3b30"; g.lineWidth = 5; g.beginPath(); g.arc(492, 548, 30, 0, Math.PI * 2); g.stroke();
-  g.font = "900 34px Arial Black, Arial"; g.lineWidth = 7;
-  g.strokeText("IRAN", 300, 365); g.fillStyle = "#f7f1de"; g.fillText("IRAN", 300, 365);
-  g.strokeText("ARABIA", 300, 660); g.fillStyle = "#2b2b33"; g.fillText("ARABIA", 300, 660);
-  g.font = "900 30px Arial Black, Arial"; g.lineWidth = 6;
-  g.strokeText("HORMUZ", 380, 605); g.fillStyle = "#ffb46c"; g.fillText("HORMUZ", 380, 605);
-  g.font = "900 26px Arial Black, Arial"; g.lineWidth = 6;
-  g.strokeText("33 KM AT ITS NARROWEST", 300, 775); g.fillStyle = "#8a9ab8"; g.fillText("33 KM AT ITS NARROWEST", 300, 775);
-  g.restore();
-};
-// ---------------- #23 REBUILD — SHOW, DON'T WRITE (2026-12-01 ~21:00) ----------------
-// Object painters replacing the text cards that duplicated the narration.
-// Same 600x1000 design canvas, same framed panel [60,170]-[540,830] as fxMissile.
-// NO words anywhere — the kinetic caption already says them. The one exception is
-// fxPriceSign, whose "$93" is the pump's own LED display (a diegetic prop, not a card).
-const PANEL = { x0: 60, y0: 170, x1: 540, y1: 830 };
-const panelClip = (p) => { const g = p.g; g.save(); g.beginPath(); g.rect(PANEL.x0, PANEL.y0, PANEL.x1 - PANEL.x0, PANEL.y1 - PANEL.y0); g.clip(); };
-const panelFrame = (p, bg) => {
-  const g = p.g; g.save();
-  p.poly([[PANEL.x0, PANEL.y0], [PANEL.x1, PANEL.y0], [PANEL.x1, PANEL.y1], [PANEL.x0, PANEL.y1]], bg, 12);
-  g.restore();
-};
-/** one oil barrel, centre (cx, baseY), width w, height h. */
-const barrel = (p, cx, baseY, w, h, body, band, top) => {
-  const g = p.g;
-  p.ell(cx, baseY + 8, w * 0.62, 10, "#00000033", 0);
-  p.poly(rrect(cx - w / 2, baseY - h, cx + w / 2, baseY, 10), body, 8);
-  p.poly(rrect(cx - w / 2, baseY - h, cx + w / 2, baseY, 10), null, 0);
-  g.fillStyle = band;
-  g.fillRect(cx - w / 2 + 4, baseY - h * 0.72, w - 8, 10);
-  g.fillRect(cx - w / 2 + 4, baseY - h * 0.30, w - 8, 10);
-  p.ell(cx, baseY - h, w * 0.5, 12, top, 7);
-  g.fillStyle = "#ffffff2e"; g.fillRect(cx - w * 0.28, baseY - h + 14, w * 0.16, h - 28);
-};
-/** one ship, side view, hull centre (cx, cy), length L, dir 1 = bow right, -1 = bow left.
-    The mast is a thin rect: a p.line's ink halo turns a short mast into a fat pill.
-    The wake trails BEHIND the stern (it was drawn ahead of the bow). */
-const shipSide = (p, cx, cy, L, hull, deck, dir = 1) => {
-  const H = L * 0.32, d = dir || 1;
-  const rr = (x0, y0, x1, y1, r) => rrect(Math.min(x0, x1), Math.min(y0, y1), Math.max(x0, x1), Math.max(y0, y1), r);
-  // trailing wake (behind the stern)
-  p.ell(cx - d * L * 0.55, cy + H * 0.5, L * 0.30, 5, "#dfe8ff55", 0);
-  // hull: bow at +d*L/2
-  p.poly([[cx - d * L / 2, cy - H * 0.55], [cx + d * L / 2, cy - H * 0.55], [cx + d * L * 0.42, cy + H * 0.45], [cx - d * L * 0.38, cy + H * 0.45]], hull, 7);
-  // deck line
-  p.line([[cx - d * L * 0.46, cy - H * 0.55], [cx + d * L * 0.46, cy - H * 0.55]], "#8a919a", 4);
-  // bridge near the stern + two lit windows
-  p.poly(rr(cx - d * L * 0.18, cy - H * 1.15, cx + d * L * 0.12, cy - H * 0.55, 4), deck, 6);
-  p.ell(cx - d * L * 0.22, cy - H * 0.86, 4, 4, "#ffd9a0", 0);
-  p.ell(cx - d * L * 0.12, cy - H * 0.86, 4, 4, "#ffd9a0", 0);
-  // funnel
-  p.poly(rr(cx + d * L * 0.14, cy - H * 0.95, cx + d * L * 0.28, cy - H * 0.55, 4), "#c03028", 5);
-  // thin mast rising from the bridge top
-  const mx = cx - d * L * 0.15;
-  p.poly(rrect(mx - 3, cy - H * 1.78, mx + 3, cy - H * 1.15, 2), "#2b2b33", 4);
-  p.ell(mx, cy - H * 1.78, 4, 4, "#2b2b33", 0);
-};
-/** one tanker, side view: long low brown hull — distinct from the grey warships. */
-const shipTanker = (p, cx, cy, L, dir = 1) => {
-  const H = L * 0.32, d = dir || 1;
-  p.ell(cx - d * L * 0.55, cy + H * 0.5, L * 0.30, 5, "#dfe8ff55", 0);
-  p.poly([[cx - d * L / 2, cy - H * 0.4], [cx + d * L / 2, cy - H * 0.4], [cx + d * L * 0.44, cy + H * 0.45], [cx - d * L * 0.44, cy + H * 0.45]], "#8a5a30", 6);
-  p.line([[cx - d * L * 0.46, cy - H * 0.4], [cx + d * L * 0.46, cy - H * 0.4]], "#a06a38", 4);
-  p.ell(cx - d * L * 0.25, cy - H * 0.15, 7, 5, "#6a4520", 0);
-  p.ell(cx, cy - H * 0.15, 7, 5, "#6a4520", 0);
-  p.ell(cx + d * L * 0.25, cy - H * 0.15, 7, 5, "#6a4520", 0);
-  // small bridge tower at the stern
-  const bx0 = cx - d * L * 0.48, bx1 = cx - d * L * 0.36;
-  p.poly(rrect(Math.min(bx0, bx1), cy - H * 1.1, Math.max(bx0, bx1), cy - H * 0.4, 3), "#f0ead8", 4);
-};
-/** dashed U-turn wake arc, to the right of a ship that just turned (bow now left). */
-const uturnWake = (p, cx, cy, L) => {
-  const g = p.g;
-  g.save(); g.setLineDash([10, 8]); g.strokeStyle = "#dfe8ff"; g.lineWidth = 5; g.lineCap = "round";
-  g.beginPath(); g.arc(cx + L * 0.5 + 20, cy, 55, -1.35, 1.35); g.stroke(); g.restore();
-};
-/** one missile on a launcher rail, nose up-right, centre (cx, cy), length L. */
-const missileDiag = (p, cx, cy, L, ang = -0.5) => {
-  const g = p.g; g.save(); g.translate(cx, cy); g.rotate(ang);
-  p.poly([[-L / 2, -9], [L / 2 - 18, -9], [L / 2 + 12, 0], [L / 2 - 18, 9], [-L / 2, 9]], "#d8dce2", 5);
-  p.poly([[L / 2 - 18, -9], [L / 2 + 12, 0], [L / 2 - 18, 9]], "#a32e2e", 4);
-  p.poly([[-L / 2 + 6, -9], [-L / 2 - 8, -22], [-L / 2 - 2, -9]], "#8a8f96", 4);
-  p.poly([[-L / 2 + 6, 9], [-L / 2 - 8, 22], [-L / 2 - 2, 9]], "#8a8f96", 4);
-  g.fillStyle = "#ffb46c"; g.beginPath(); g.arc(-L / 2 - 6, 0, 11, 0, Math.PI * 2); g.fill();
-  g.restore();
-};
-/** night-sea panel: dark sky + water with glints. */
-const nightSea = (p) => {
-  panelFrame(p, "#0e1424");
-  panelClip(p);
-  const g = p.g;
-  g.fillStyle = "#16324a"; g.fillRect(PANEL.x0, 430, PANEL.x1 - PANEL.x0, PANEL.y1 - 430);
-  g.fillStyle = "#dfe8ff";
-  for (const [x, y, r] of [[120, 230, 3], [260, 200, 4], [420, 240, 3], [180, 320, 3], [360, 300, 4], [480, 340, 3]]) { g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill(); }
-  g.strokeStyle = "#8fa8ff88"; g.lineWidth = 5; g.lineCap = "round";
-  for (const [x, y, w] of [[110, 520, 70], [300, 600, 90], [420, 700, 70], [180, 760, 80]]) { g.beginPath(); g.moveTo(x, y); g.lineTo(x + w, y); g.stroke(); }
-  g.restore();
-};
-
-/** 5 oil barrels, the first one gold — "one in five". */
-export const fxBarrels5 = (p) => {
-  const g = p.g; g.save();
-  panelFrame(p, "#1e2a3a");
-  panelClip(p);
-  g.fillStyle = "#2a2a34"; g.fillRect(PANEL.x0, 700, PANEL.x1 - PANEL.x0, PANEL.y1 - 700);
-  // gold glow behind the first barrel — inside the clip, so it cannot spill past the panel edge
-  g.save(); g.globalAlpha = 0.28; p.ell(108, 550, 95, 190, "#e8a020", 0); g.restore();
-  g.restore();
-  barrel(p, 108, 700, 78, 300, "#e8a020", "#b07810", "#f8c040");
-  barrel(p, 204, 700, 78, 300, "#4a6a8a", "#2a4a6a", "#6a8aaa");
-  barrel(p, 300, 700, 78, 300, "#4a6a8a", "#2a4a6a", "#6a8aaa");
-  barrel(p, 396, 700, 78, 300, "#4a6a8a", "#2a4a6a", "#6a8aaa");
-  barrel(p, 492, 700, 78, 300, "#4a6a8a", "#2a4a6a", "#6a8aaa");
-  // sparkle over the gold barrel
-  p.poly([[108, 330], [118, 356], [108, 382], [98, 356]], "#ffd970", 4);
-  p.poly([[86, 356], [108, 366], [130, 356], [108, 346]], "#ffd970", 4);
-  g.restore();
-};
-/** convoy of n ships on the night sea (n=9: two rows, busy lane; n=2: two big ships, empty lane). */
-export const fxShipConvoy = (p, n = 2) => {
-  const g = p.g; g.save();
-  nightSea(p);
-  if (n >= 6) {
-    // two staggered rows with real gaps between hulls (L < spacing, so no merged-barge look)
-    for (let i = 0; i < 5; i++) shipSide(p, 105 + i * 95, 470, 90, "#5a5f66", "#3a3f46");
-    for (let i = 0; i < 4; i++) shipSide(p, 125 + i * 120, 690, 115, "#6a6f76", "#3a3f46");
-  } else {
-    shipSide(p, 190, 560, 210, "#6a6f76", "#3a3f46");
-    shipSide(p, 420, 660, 190, "#5a5f66", "#3a3f46");
-  }
-  g.restore();
-};
-/** warship line blocking the lane; a tanker turns away behind a dashed red blockade line. */
-export const fxBlockade = (p) => {
-  const g = p.g; g.save();
-  nightSea(p);
-  // tanker behind the line, already turned away (bow left), its U-turn wake arcing back right
-  uturnWake(p, 400, 470, 150);
-  shipTanker(p, 400, 470, 150, -1);
-  // warship line guarding the lane
-  shipSide(p, 150, 620, 175, "#5a5f66", "#3a3f46");
-  shipSide(p, 310, 650, 185, "#6a6f76", "#3a3f46");
-  shipSide(p, 465, 620, 175, "#5a5f66", "#3a3f46");
-  g.restore();
-};
-/** three merchant ships with U-turn wakes — turned back by the warships. */
-export const fxShipsTurn = (p) => {
-  const g = p.g; g.save();
-  nightSea(p);
-  // upright ships, already turned around (bow left) — the U-wake behind each shows the turn;
-  // a 20-degree list reads as capsizing, not turning.
-  for (const [cx, cy, L] of [[170, 500, 165], [330, 630, 165], [400, 480, 140]]) {
-    uturnWake(p, cx, cy, L);
-    shipSide(p, cx, cy, L, "#6a6f76", "#3a3f46", -1);
-  }
-  g.restore();
-};
-/** five ships in a row; the middle one lists with smoke — disabled at sea. */
-export const fxShipsDisabled = (p) => {
-  const g = p.g; g.save();
-  nightSea(p);
-  // five ships with real gaps (L 85 < spacing 95); the middle one lists, its smoke
-  // small puffs hugging the deck instead of a giant cloud floating in the sky.
-  for (let i = 0; i < 5; i++) {
-    const cx = 105 + i * 95;
-    if (i === 2) {
-      g.save(); g.translate(cx, 610); g.rotate(0.24);
-      shipSide(p, 0, 0, 85, "#6a6f76", "#3a3f46");
-      g.restore();
-      p.ell(cx + 6, 560, 15, 12, "#9aa0a8", 0);
-      p.ell(cx + 16, 538, 18, 14, "#9aa0a8", 0);
-      p.ell(cx + 28, 518, 13, 11, "#9aa0a8", 0);
-    } else {
-      shipSide(p, cx, 610, 85, "#6a6f76", "#3a3f46");
-    }
-  }
-  g.restore();
-};
-/** one explosion burst: jagged flame blob + pale core + small smoke puffs — never a sun with rays. */
-const burst = (p, cx, cy, r) => {
-  const pts = [];
-  for (let i = 0; i < 9; i++) {
-    const a = (i / 9) * Math.PI * 2;
-    const rr = r * (0.82 + ((i * 37) % 10) / 10 * 0.35);
-    pts.push([cx + Math.cos(a) * rr, cy + Math.sin(a) * rr]);
-  }
-  p.poly(pts, "#ff7a2a", 5);
-  p.ell(cx, cy, r * 0.62, r * 0.62, "#ffb46c", 4);
-  p.ell(cx, cy, r * 0.34, r * 0.34, "#fff3b0", 0);
-  p.ell(cx - r * 0.25, cy - r * 1.05, r * 0.22, r * 0.18, "#6a6a72", 0);
-  p.ell(cx + r * 0.15, cy - r * 1.3, r * 0.26, r * 0.2, "#6a6a72", 0);
-  // ground fire where the burst hit the base
-  p.ell(cx, 705, r * 0.55, 10, "#ff7a2a", 0);
-  p.ell(cx, 700, r * 0.35, 7, "#ffb46c", 0);
-};
-/** three fireball bursts over the base at dusk. */
-export const fxTripleStrike = (p) => {
-  const g = p.g; g.save();
-  panelFrame(p, "#2a1a3a");
-  panelClip(p);
-  // stars
-  g.fillStyle = "#fff8e0";
-  for (const [x, y, r] of [[120, 240, 3], [430, 220, 3], [490, 300, 2]]) { g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill(); }
-  // soft horizon glow (alpha bands, not a flat stripe)
-  g.save(); g.globalAlpha = 0.35; g.fillStyle = "#ff9a4a"; g.fillRect(PANEL.x0, 640, PANEL.x1 - PANEL.x0, 50); g.restore();
-  g.save(); g.globalAlpha = 0.18; g.fillStyle = "#ff7a2a"; g.fillRect(PANEL.x0, 610, PANEL.x1 - PANEL.x0, 30); g.restore();
-  // base silhouette, lighter than before, with lit windows
-  g.fillStyle = "#3a2a3a"; g.fillRect(PANEL.x0, 700, PANEL.x1 - PANEL.x0, PANEL.y1 - 700);
-  p.poly(rrect(110, 700, 300, 790, 6), "#453347", 4);
-  p.poly(rrect(340, 670, 400, 790, 4), "#453347", 4);
-  p.ell(160, 740, 5, 4, "#ffb46c", 0);
-  p.ell(200, 740, 5, 4, "#ffb46c", 0);
-  p.ell(370, 710, 5, 4, "#ffb46c", 0);
-  g.restore();
-  burst(p, 190, 520, 58);
-  burst(p, 320, 470, 72);
-  burst(p, 440, 540, 52);
-  g.restore();
-};
-/** one upright missile on a launcher: thick body + red nose + fins + wheeled base. */
-const missileVert = (p, cx, baseY, h) => {
-  const bw = 30;
-  p.poly(rrect(cx - bw / 2, baseY - h, cx + bw / 2, baseY, 6), "#e8e8e8", 5);
-  p.poly([[cx - bw / 2, baseY - h], [cx + bw / 2, baseY - h], [cx, baseY - h - 26]], "#c03028", 5);
-  p.poly([[cx - bw / 2, baseY - 8], [cx - bw / 2 - 12, baseY + 6], [cx - bw / 2, baseY + 6]], "#3a3f46", 4);
-  p.poly([[cx + bw / 2, baseY - 8], [cx + bw / 2 + 12, baseY + 6], [cx + bw / 2, baseY + 6]], "#3a3f46", 4);
-  p.poly(rrect(cx - 34, baseY + 4, cx + 34, baseY + 26, 4), "#23262b", 5);
-  p.ell(cx - 20, baseY + 32, 9, 9, "#3a3f46", 4);
-  p.ell(cx + 20, baseY + 32, 9, 9, "#3a3f46", 4);
-};
-/** a row of missiles standing on launcher rails — upright, so they read as missiles, not pencils. */
-export const fxMissileRow = (p) => {
-  const g = p.g; g.save();
-  panelFrame(p, "#3a2a4a");
-  panelClip(p);
-  g.fillStyle = "#2a2a2e"; g.fillRect(PANEL.x0, 700, PANEL.x1 - PANEL.x0, PANEL.y1 - 700);
-  g.fillStyle = "#dfe8ff";
-  for (const [x, y, r] of [[130, 240, 3], [300, 210, 4], [460, 250, 3]]) { g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill(); }
-  g.restore();
-  const xs = [110, 200, 290, 380, 470];
-  const hs = [270, 310, 285, 320, 265];
-  for (let i = 0; i < 5; i++) missileVert(p, xs[i], 690, hs[i]);
-  g.restore();
-};
-/** an intelligence document: paper with text lines + red seal. No words. */
-export const fxDocument = (p) => {
-  const g = p.g; g.save();
-  panelFrame(p, "#6a4a2e");
-  panelClip(p);
-  g.strokeStyle = "#4a2e1a"; g.lineWidth = 4;
-  for (let y = 200; y < 820; y += 46) { g.beginPath(); g.moveTo(80, y); g.lineTo(520, y); g.stroke(); }
-  g.restore();
-  g.save(); g.translate(300, 500); g.rotate(-0.06);
-  p.poly(rrect(-160, -240, 160, 240, 10), "#f0ede6", 10);
-  g.fillStyle = "#b8b8b0";
-  for (let i = 0; i < 8; i++) { const w = 200 - (i % 3) * 34; g.fillRect(-130, -190 + i * 44, w, 12); }
-  g.restore();
-  g.strokeStyle = "#a32e2e"; g.lineWidth = 9;
-  g.beginPath(); g.arc(400, 650, 46, 0, Math.PI * 2); g.stroke();
-  g.beginPath(); g.arc(400, 650, 34, 0, Math.PI * 2); g.stroke();
-  p.ell(400, 650, 12, 12, "#a32e2e", 0);
-  g.restore();
-};
-/** one missile lying flat: thick body (never a pencil) + red nose + tail fins. */
-const missileFlat = (p, cx, cy, L, ang = 0) => {
-  const g = p.g, w = 13;
-  g.save(); g.translate(cx, cy); g.rotate(ang);
-  p.poly([[-L / 2, -w], [L / 2 - 22, -w], [L / 2, 0], [L / 2 - 22, w], [-L / 2, w]], "#e8e8e8", 5);
-  p.poly([[L / 2 - 22, -w], [L / 2, 0], [L / 2 - 22, w]], "#c03028", 5);
-  p.poly([[-L / 2, -w], [-L / 2 - 14, -w - 12], [-L / 2 - 2, -w]], "#3a3f46", 4);
-  p.poly([[-L / 2, w], [-L / 2 - 14, w + 12], [-L / 2 - 2, w]], "#3a3f46", 4);
-  g.restore();
-};
-/** missile production line: conveyor with missiles, one more hanging from a crane hook. */
-export const fxMissileLine = (p) => {
-  const g = p.g; g.save();
-  panelFrame(p, "#4a4a55");
-  panelClip(p);
-  // floor
-  g.fillStyle = "#3a3d44"; g.fillRect(PANEL.x0, 700, PANEL.x1 - PANEL.x0, PANEL.y1 - 700);
-  // crane rail across the top (kept low enough to stay in frame)
-  p.poly(rrect(60, 300, 540, 328, 6), "#23262b", 4);
-  g.restore();
-  // thin crane cable + hook, holding a missile by its nose
-  p.poly(rrect(297, 328, 303, 420, 2), "#2b2b33", 4);
-  g.save(); g.strokeStyle = "#2b2b33"; g.lineWidth = 7; g.lineCap = "round";
-  g.beginPath(); g.arc(300, 432, 10, 0.3, Math.PI * 1.1); g.stroke(); g.restore();
-  // hanging missile: nose at the hook, body below
-  p.poly(rrect(287, 445, 313, 575, 6), "#e8e8e8", 5);
-  p.poly([[287, 445], [313, 445], [300, 421]], "#c03028", 5);
-  p.poly([[287, 569], [275, 583], [287, 583]], "#3a3f46", 4);
-  p.poly([[313, 569], [325, 583], [313, 583]], "#3a3f46", 4);
-  // conveyor belt with legs + three missiles lying on it
-  p.poly(rrect(70, 640, 530, 700, 8), "#2b2b33", 8);
-  g.fillStyle = "#3a3f46";
-  for (let x = 100; x <= 500; x += 50) { g.beginPath(); g.arc(x, 670, 12, 0, Math.PI * 2); g.fill(); }
-  p.poly(rrect(120, 700, 140, 800, 3), "#23262b", 0);
-  p.poly(rrect(460, 700, 480, 800, 3), "#23262b", 0);
-  for (const cx of [140, 290, 440]) {
-    missileFlat(p, cx, 620, 110, -0.06);
-    p.poly(rrect(cx - 20, 632, cx + 20, 640, 3), "#23262b", 0);
-  }
-  g.restore();
-};
-/** a warship with a flag flying from the mast. */
-export const fxWarshipFlag = (p) => {
-  const g = p.g; g.save();
-  nightSea(p);
-  shipSide(p, 300, 620, 380, "#6a6f76", "#3a3f46");
-  // US flag flying from the ship's own mast (mast x = 300 - 380*0.15 = 243, top y ≈ 404)
-  g.save(); g.translate(243, 294);
-  p.poly([[0, 0], [200, 0], [200, 110], [0, 110]], "#f0ede6", 6);
-  g.fillStyle = "#a32e2e";
-  for (let i = 0; i < 7; i++) g.fillRect(0, i * 16, 200, 8);
-  p.poly([[0, 0], [84, 0], [84, 62], [0, 62]], "#2b4a8a", 0);
-  g.fillStyle = "#f7f1de";
-  for (let r = 0; r < 4; r++) for (let c = 0; c < 5; c++) { g.beginPath(); g.arc(12 + c * 17, 12 + r * 14, 4, 0, Math.PI * 2); g.fill(); }
-  g.restore();
-  g.restore();
-};
-/** the strait from above: two land masses, a narrow blue channel, ships sailing through,
-    a gold bracket across the narrowest gap. No words. */
-export const fxStraitNarrows = (p) => {
-  const g = p.g; g.save();
-  panelFrame(p, "#e8e2d0");
-  panelClip(p);
-  // north land (green) + south land (tan) framing a WIDE blue channel — the channel is the hero
-  p.poly([[60, 170], [540, 170], [540, 400], [60, 400]], "#7aa15a", 0);
-  p.poly([[60, 640], [540, 640], [540, 830], [60, 830]], "#c8a86a", 0);
-  p.poly([[60, 400], [540, 400], [540, 640], [60, 640]], "#4a86c8", 0);
-  p.poly([[60, 470], [540, 470], [540, 500], [60, 500]], "#6aa0d8", 0);
-  // wavy coastlines
-  p.line([[60, 400], [150, 380], [260, 410], [380, 385], [540, 405]], "#2b2b33", 5);
-  p.line([[60, 640], [160, 660], [280, 630], [400, 655], [540, 635]], "#2b2b33", 5);
-  g.restore();
-  // three ships in single file through the channel, grey hulls so they read against the blue
-  shipSide(p, 170, 530, 95, "#6a7078", "#3a3f46");
-  shipSide(p, 300, 545, 95, "#6a7078", "#3a3f46");
-  shipSide(p, 430, 530, 95, "#6a7078", "#3a3f46");
-  // small gold bracket marking the narrow gap, across the channel only
-  p.poly([[505, 404], [490, 428], [520, 428]], "#f5a623", 4);
-  p.poly(rrect(501, 428, 509, 612, 2), "#f5a623", 4);
-  p.poly([[505, 636], [490, 612], [520, 612]], "#f5a623", 4);
-  g.restore();
-};
-/** diegetic gas-pump price display: the pump's own LED window shows $93.
-    This is a prop, not a card — the price lives on the pump, small and in-world. */
-export const fxPriceSign = (p) => {
-  const g = p.g; g.save();
-  panelFrame(p, "#a8c8e8");
-  panelClip(p);
-  g.fillStyle = "#3d3d42"; g.fillRect(PANEL.x0, 690, PANEL.x1 - PANEL.x0, PANEL.y1 - 690);
-  g.fillStyle = "#7a8a7a"; g.fillRect(PANEL.x0, 660, PANEL.x1 - PANEL.x0, 30);
-  g.restore();
-  // the pump
-  p.poly(rrect(200, 300, 400, 780, 14), "#c03028", 10);
-  p.poly(rrect(220, 320, 380, 470, 8), "#f0ede6", 8);
-  // LED price window
-  p.poly(rrect(236, 340, 364, 440, 6), "#222222", 6);
-  g.textAlign = "center"; g.textBaseline = "middle"; g.lineJoin = "round";
-  g.font = "900 62px Arial Black, Arial"; g.lineWidth = 4; g.strokeStyle = "#241726";
-  g.strokeText("$93", 300, 392); g.fillStyle = "#ffb46c"; g.fillText("$93", 300, 392);
-  // hose loop + nozzle
-  g.strokeStyle = "#222222"; g.lineWidth = 12; g.lineCap = "round";
-  g.beginPath(); g.moveTo(400, 520); g.quadraticCurveTo(452, 560, 430, 640); g.stroke();
-  p.poly(rrect(418, 620, 452, 690, 6), "#2b2b33", 6);
-  g.restore();
-};
-/** open wallet with cash fanned out, on a wooden counter. */
-export const fxWallet = (p) => {
-  const g = p.g; g.save();
-  panelFrame(p, "#c8a878");
-  panelClip(p);
-  g.strokeStyle = "#8a6a3a"; g.lineWidth = 4;
-  for (let y = 220; y < 820; y += 64) { g.beginPath(); g.moveTo(60, y); g.lineTo(540, y); g.stroke(); }
-  g.restore();
-  // bills fanned out of the wallet
-  g.save(); g.translate(300, 480);
-  for (const [a, x] of [[-0.5, -70], [-0.18, -24], [0.14, 24], [0.46, 70]]) {
-    g.save(); g.translate(x, -40); g.rotate(a);
-    p.poly(rrect(-42, -110, 42, 10, 6), "#4a8a4a", 8);
-    p.ell(0, -50, 16, 26, "#8ac88a", 0);
-    g.restore();
-  }
-  g.restore();
-  // the wallet: two leather flaps, open
-  p.poly(rrect(130, 480, 470, 700, 18), "#6a3a1a", 10);
-  p.poly(rrect(150, 500, 450, 620, 12), "#8a5a2a", 8);
-  p.poly(rrect(150, 620, 450, 680, 10), "#5a2e12", 8);
-  g.fillStyle = "#2b2b33";
-  for (let x = 180; x <= 420; x += 60) { g.fillRect(x, 640, 26, 20); }
-  // coins beside the wallet
-  p.ell(480, 740, 26, 26, "#e8c860", 7);
-  p.ell(440, 758, 20, 20, "#d8b850", 6);
+  g.font = "900 190px Arial Black, Arial"; g.lineWidth = 20;
+  g.strokeText(txt, 300, 500); g.fillStyle = "#f2c230"; g.fillText(txt, 300, 500);
   g.restore();
 };

@@ -1,197 +1,246 @@
-// #23 — "The War America Is Already Fighting (That Nobody Talks About)"
-// Narration DONE: voice.mp3 82.72s, 24/24 sentences, English. TOTAL = round(82.72*30) = 2482.
-// ASR check 2026-12-01: 222 expected / 220 heard, ratio 0.982 — 5 flags, all
-// spelling/homophone/Whisper-number artefacts (kilometres/kilometers, strait/straight,
-// '1,700' read as 'seventeen hundred', '$93' for '93 dollars'). No re-narration.
-// Sets: GAS (0,0,0) painted gas station, day | STRAIT (-45,0,0) painted map room |
-//       SEA (-90,0,0) painted night sea + warships | BASE (45,0,0) painted Bahrain base, dusk.
-// Cast: generic figures ONLY — no real living person is depicted as a character.
+// #24 — "Why Does Time Feel Faster As You Get Older?"
+// Narration DONE: voice.mp3 86.88s, 32/32 chunks, English (Chatterbox Brian clone, CPU).
+// TOTAL = round(86.88*30) = 2606. Style: retro-anime (Higgsfield rotation #1, first use).
+// Sets: PARK (0,0,0) painted summer | OFF3D (-45,0,0) 3D office | HOME3D (45,0,0) 3D home |
+//       ROOF (-90,0,0) painted rooftop/tower | STREET (90,0,0) painted new city.
+// Cast: generic figures ONLY — no real living person depicted (Paul Janet / William James
+// are named in narration only, never drawn). 'kid' = 'you' outfit at 0.72 scale.
 // Motion: charmotion §4.5a (speak + chained gestures, never-stops) + camera moves §4.5b.
-// Lemo A1–A13 landed in the canonical kit (flash cap 0.6, caption pop-in, asr_check).
-// REBUILD 2026-12-01 ~21:00 (SHOW, DON'T WRITE): text cards replaced by object visuals
-// (5 barrels/1 gold, wallet insert, missile rows, ship convoys, calendar APR, diegetic $93
-// pump display, map CU for iran-b, two-shot for comment). TOTAL and shot ranges UNCHANGED.
+// SCENE rule: hero props are 3D geometry in the world (pie, book, clock, album, tower,
+// net, brain, ribbon, tape) — FX cards carry ONLY diagram labels (1/10, 1/50, 36%).
 import { charActor, MOTION_ON } from './charmotion.js';
-import { shotCam, idle, blinkAt } from './motion.js';
+import { shotCam, idle, blinkAt, ramp, M } from './motion.js';
 
-export const FPS = 30, TOTAL = 2482, DECK = 0;
+export const STYLE = 'retro-anime';
+export const FPS = 30, TOTAL = 2606, DECK = 0;
 export const SHOTS = [
-  { id: 'hook', a: 0, b: 113, light: 'gasday', set: 'gas',
+  { id: 'hook', a: 0, b: 66, light: 'golden', set: 'park',
     motion: {
-              you: [{ type: 'speak', at: 0.096, dur: 0.901, words: [[0.361, 0.574], [0.574, 0.786], [0.786, 0.998], [0.998, 1.21], [1.21, 1.422], [1.422, 1.846], [1.846, 2.058], [2.058, 2.27], [2.27, 2.482], [2.482, 2.694], [2.694, 2.907], [2.907, 3.331], [3.331, 3.755]] }, { type: 'look', at: 0.119, dur: 0.212, to: 0.6 }, { type: 'point', at: 0.239, dur: 0.398, arm: "R", look: 0.6 }, { type: 'nod', at: 0.584, dur: 0.159, n: 2 }, { type: 'turn', at: 0.796, dur: 0.159, to: -0.3 }]
+              kid: [{ type: 'speak', at: 0.161, dur: 0.843, words: [[0.355, 0.861], [0.861, 1.029], [1.029, 1.367], [1.367, 1.704], [1.704, 2.21]] }, { type: 'look', at: 0.045, dur: 0.318, to: 0.6 }, { type: 'turn', at: 0.182, dur: 0.318, to: 0 }, { type: 'nod', at: 0.5, dur: 0.227, n: 2 }]
             },
-    move: { type: 'push', amount: 0.4 }  },
-  { id: 'nowar', a: 114, b: 179, light: 'gasday', set: 'gas',
+    move: { type: 'push', amount: 0.05 }  },
+  { id: 'wide', a: 67, b: 160, light: 'golden', set: 'park',
     motion: {
-              you: [{ type: 'speak', at: 0.27, dur: 0.734, words: [[0.585, 1.116], [1.116, 1.646], [1.646, 1.823], [1.823, 2.0], [2.0, 2.176]] }, { type: 'shake', at: 0.277, dur: 0.369 }, { type: 'look', at: 0.554, dur: 0.323, to: -0.4 }]
+              kid: [{ type: 'speak', at: 0.247, dur: 0.757, words: [[0.765, 0.987], [0.987, 1.209], [1.209, 1.43], [1.652, 1.861], [1.861, 2.069], [2.069, 2.487], [2.487, 2.695], [2.695, 3.112]] }, { type: 'look', at: 0.065, dur: 0.258, to: -0.4 }, { type: 'wave', at: 0.323, dur: 0.258 }]
             },
     move: { type: 'pull', amount: 0.3 }  },
-  { id: 'ninemonths', a: 180, b: 234, light: 'straitmap', set: 'strait',
+  { id: 'office-flash', a: 161, b: 226, light: 'officeday', set: 'off3d', set3d: true,
     motion: {
-              analyst: [{ type: 'speak', at: 0.396, dur: 0.598, words: [[0.712, 0.927], [0.927, 1.143], [1.143, 1.358], [1.358, 1.789]] }, { type: 'turn', at: 0.167, dur: 0.389, to: 0.5 }, { type: 'point', at: 0.389, dur: 0.5, arm: "R", look: 0.5 }]
+              you: [{ type: 'speak', at: 0.258, dur: 0.748, words: [[0.558, 0.833], [1.173, 1.374], [1.374, 1.777], [1.777, 1.978], [1.978, 2.179]] }, { type: 'shake', at: 0.185, dur: 0.323 }, { type: 'look', at: 0.462, dur: 0.323, to: 0.4 }]
+            } },
+  { id: 'office-vanish', a: 227, b: 263, light: 'officeday', set: 'off3d', set3d: true,
+    motion: {
+              you: [{ type: 'speak', at: 0.462, dur: 0.547, words: [[0.555, 1.211]] }, { type: 'shake', at: 0.167, dur: 0.417 }, { type: 'look', at: 0.5, dur: 0.333, to: 0 }]
             },
-    move: { type: 'zoom', dfov: -3 }  },
-  { id: 'jets-a', a: 235, b: 286, light: 'seanight', set: 'sea',
-    move: { type: 'tilt', dy: 0.4 }  },
-  { id: 'jets-b', a: 287, b: 352, light: 'seanight', set: 'sea',
-    move: { type: 'push', amount: 0.5 }  },
-  { id: 'neverended', a: 353, b: 413, light: 'seanight', set: 'sea',
-    move: { type: 'push', amount: 0.4 }  },
-  { id: 'april', a: 414, b: 465, light: 'straitmap', set: 'strait',
     move: { type: 'push', amount: 0.3 }  },
-  { id: 'wardidnot', a: 466, b: 527, light: 'straitmap', set: 'strait',
+  { id: 'freeze', a: 264, b: 283, light: 'officeday', set: 'off3d', set3d: true,
     motion: {
-              analyst: [{ type: 'speak', at: 0.286, dur: 0.714, words: [[0.581, 0.944], [0.944, 1.307], [1.307, 1.67], [1.67, 2.033]] }, { type: 'shake', at: 0.246, dur: 0.344 }, { type: 'look', at: 0.492, dur: 0.344, to: 0.3 }]
-            },
-    move: { type: 'push', amount: 0.4 }  },
-  { id: 'strait-a', a: 528, b: 581, light: 'straitmap', set: 'strait',
-    move: { type: 'push', amount: 0.3 }  },
-  { id: 'strait-b', a: 582, b: 645, light: 'straitmap', set: 'strait',
-    move: { type: 'push', amount: 0.5 }  },
-  { id: 'oneinfive', a: 646, b: 748, light: 'seanight', set: 'sea',
-    move: { type: 'push', amount: 0.4 }  },
-  { id: 'oritdid', a: 749, b: 779, light: 'seanight', set: 'sea' },
-  { id: 'november', a: 780, b: 819, light: 'straitmap', set: 'strait',
-    move: { type: 'push', amount: 0.3 }  },
-  { id: 'ships226', a: 820, b: 863, light: 'seanight', set: 'sea',
-    move: { type: 'push', amount: 0.4 }  },
-  { id: 'twoweeks', a: 864, b: 901, light: 'seanight', set: 'sea' },
-  { id: 'only125', a: 902, b: 939, light: 'seanight', set: 'sea',
-    move: { type: 'push', amount: 0.4 }  },
-  { id: 'blockade-a', a: 940, b: 1022, light: 'seanight', set: 'sea',
-    move: { type: 'pan', dx: 0.8 }  },
-  { id: 'blockade-b', a: 1023, b: 1090, light: 'seanight', set: 'sea',
-    move: { type: 'push', amount: 0.5 }  },
-  { id: 'turned147', a: 1091, b: 1159, light: 'seanight', set: 'sea',
-    move: { type: 'push', amount: 0.4 }  },
-  { id: 'disabled5', a: 1160, b: 1223, light: 'seanight', set: 'sea',
-    move: { type: 'orbit', deg: 10 }  },
-  { id: 'nooil', a: 1224, b: 1301, light: 'seanight', set: 'sea',
-    move: { type: 'pull', amount: 0.5 }  },
-  { id: 'bahrain-a', a: 1302, b: 1366, light: 'basedusk', set: 'base',
-    move: { type: 'push', amount: 0.5 }  },
-  { id: 'bahrain-b', a: 1367, b: 1424, light: 'basedusk', set: 'base',
-    motion: {
-              sailor: [{ type: 'speak', at: -0.003, dur: 1.007, words: [[-0.006, 0.185], [0.185, 0.951], [0.951, 1.334], [1.334, 1.525], [1.525, 1.908]] }, { type: 'look', at: 0.105, dur: 0.316, to: 0.6 }, { type: 'surprise', at: 0.368, dur: 0.368 }]
-            },
-    move: { type: 'tilt', dy: 0.4 }  },
-  { id: 'threetimes', a: 1425, b: 1486, light: 'basedusk', set: 'base',
-    move: { type: 'push', amount: 0.4 }  },
-  { id: 'missiles1700', a: 1487, b: 1578, light: 'straitmap', set: 'strait',
-    move: { type: 'push', amount: 0.5 }  },
-  { id: 'intel', a: 1579, b: 1623, light: 'straitmap', set: 'strait',
-    move: { type: 'push', amount: 0.3 }  },
-  { id: 'fiftymonth', a: 1624, b: 1690, light: 'straitmap', set: 'strait',
-    move: { type: 'push', amount: 0.4 }  },
-  { id: 'winning', a: 1691, b: 1750, light: 'gasday', set: 'gas',
-    motion: {
-              you: [{ type: 'speak', at: 0.292, dur: 0.707, words: [[0.575, 0.853], [0.853, 1.131], [1.131, 1.409], [1.409, 1.965]] }, { type: 'look', at: 0.102, dur: 0.305, to: 0 }, { type: 'nod', at: 0.458, dur: 0.254, n: 2 }]
+              you: [{ type: 'speak', at: 0.531, dur: 0.444, words: [[0.336, 0.617]] }, { type: 'look', at: 0.079, dur: 0.474, to: 0 }, { type: 'nod', at: 0.395, dur: 0.395, n: 1 }]
             },
     move: { type: 'zoom', dfov: -4 }  },
-  { id: 'president-a', a: 1751, b: 1829, light: 'seanight', set: 'sea',
-    move: { type: 'pan', dx: 0.6 }  },
-  { id: 'president-b', a: 1830, b: 1894, light: 'seanight', set: 'sea',
-    move: { type: 'push', amount: 0.4 }  },
-  { id: 'iran-a', a: 1895, b: 1949, light: 'straitmap', set: 'strait',
-    motion: {
-              analyst: [{ type: 'speak', at: 0.364, dur: 0.662, words: [[0.655, 1.132], [1.132, 1.37], [1.37, 1.608], [1.608, 1.846]] }, { type: 'look', at: 0.111, dur: 0.333, to: -0.5 }, { type: 'point', at: 0.278, dur: 0.611, arm: "L", look: -0.5 }]
-            },
-    move: { type: 'pan', dx: 0.6 }  },
-  { id: 'iran-b', a: 1950, b: 2015, light: 'straitmap', set: 'strait',
-    move: { type: 'push', amount: 0.4 }  },
-  { id: 'oil93', a: 2016, b: 2095, light: 'gasday', set: 'gas',
+  { id: 'pie10', a: 284, b: 378, light: 'explain', set: 'off3d', set3d: true,
+    move: { type: 'push', amount: 0.05 }  },
+  { id: 'pie50', a: 379, b: 440, light: 'explain', set: 'off3d', set3d: true,
+    move: { type: 'push', amount: 0.1 }  },
+  { id: 'calendar', a: 441, b: 524, light: 'officeday', set: 'off3d', set3d: true,
+    move: { type: 'push', amount: 0.05 }  },
+  { id: 'oldbook', a: 525, b: 617, light: 'candle', set: 'home3d', set3d: true,
     move: { type: 'push', amount: 0.3 }  },
-  { id: 'twist', a: 2096, b: 2140, light: 'gasday', set: 'gas',
+  { id: 'clock', a: 618, b: 673, light: 'nightblue', set: 'home3d', set3d: true,
     motion: {
-              you: [{ type: 'speak', at: 0.265, dur: 0.73, words: [[0.389, 0.657], [0.657, 0.924], [0.924, 1.192], [1.192, 1.46]] }, { type: 'lean', at: 0.205, dur: 0.409, amt: 0.15 }, { type: 'look', at: 0.545, dur: 0.273, to: 0 }]
+              you: [{ type: 'speak', at: 0.397, dur: 0.602, words: [[0.727, 0.948], [0.948, 1.168], [1.168, 1.389], [1.389, 1.609], [1.609, 1.83]] }, { type: 'look', at: 0.109, dur: 0.382, to: 0.5 }, { type: 'point', at: 0.327, dur: 0.545, arm: "R", look: 0.5 }]
             },
-    move: { type: 'push', amount: 0.6 }  },
-  { id: 'missilesno', a: 2141, b: 2228, light: 'seanight', set: 'sea',
-    move: { type: 'orbit', deg: 10 }  },
-  { id: 'wallet', a: 2229, b: 2278, light: 'gasday', set: 'gas',
-    move: { type: 'push', amount: 0.6 }  },
-  { id: 'tonight', a: 2279, b: 2337, light: 'gasday', set: 'gas',
+    move: { type: 'tilt', dy: 0.4 }  },
+  { id: 'clock-b', a: 674, b: 728, light: 'nightblue', set: 'home3d', set3d: true,
     motion: {
-              you: [{ type: 'speak', at: 0.231, dur: 0.766, words: [[0.446, 0.939], [0.939, 1.186], [1.186, 1.433], [1.433, 1.679], [1.679, 1.926]] }, { type: 'look', at: 0.103, dur: 0.31, to: 0.6 }, { type: 'point', at: 0.31, dur: 0.517, arm: "R", look: 0.6 }],
-              civB: [{ type: 'look', at: 0.155, dur: 0.362, to: -0.5 }, { type: 'nod', at: 0.517, dur: 0.259, n: 1 }]
+              you: [{ type: 'speak', at: 0.062, dur: 0.931, words: [[0.112, 0.351], [0.351, 0.83], [0.83, 1.308], [1.308, 1.547], [1.547, 1.787]] }, { type: 'look', at: 0.111, dur: 0.389, to: -0.5 }, { type: 'point', at: 0.333, dur: 0.556, arm: "L", look: -0.5 }]
+            },
+    move: { type: 'push', amount: 0.1 }  },
+  { id: 'album', a: 729, b: 779, light: 'warm', set: 'home3d', set3d: true,
+    move: { type: 'orbit', deg: 12 }  },
+  { id: 'firsts', a: 780, b: 861, light: 'day', set: 'park',
+    motion: {
+              kid: [{ type: 'speak', at: 0.196, dur: 0.809, words: [[0.528, 0.708], [0.708, 0.888], [0.888, 1.068], [1.068, 1.248], [1.248, 1.428], [1.813, 2.413], [2.413, 2.563], [2.563, 2.713]] }, { type: 'wave', at: 0.074, dur: 0.296 }, { type: 'look', at: 0.222, dur: 0.259, to: 0.5 }]
+            },
+    move: { type: 'push', amount: 0.05 }  },
+  { id: 'inserts', a: 862, b: 936, light: 'day', set: 'park',
+    motion: {
+              kid: [{ type: 'speak', at: 0.144, dur: 0.859, words: [[0.356, 0.641], [0.641, 0.927], [1.13, 1.462], [1.462, 1.793], [1.928, 2.201], [2.201, 2.474]] }, { type: 'look', at: 0.041, dur: 0.243, to: 0.5 }, { type: 'nod', at: 0.486, dur: 0.203, n: 2 }],
+              civA: [{ type: 'look', at: 0.122, dur: 0.243, to: -0.5 }, { type: 'nod', at: 0.527, dur: 0.203, n: 1 }]
+            },
+    move: { type: 'keys', keys: [{ f: 0, pos: [-1.8, 0.9, 1.2], look: [-1.8, 0.5, -0.8], fov: 30 }, { f: 20, pos: [-1.8, 0.9, 1.2], look: [-1.8, 0.5, -0.8], fov: 30 }, { f: 26, pos: [-1.45, 1.1, 2.2], look: [-1.45, 0.9, -0.8], fov: 34 }, { f: 46, pos: [-1.45, 1.1, 2.2], look: [-1.45, 0.9, -0.8], fov: 34 }, { f: 52, pos: [4.5, 1.6, 2.0], look: [4.5, 1.5, -3.5], fov: 38 }, { f: 74, pos: [4.5, 1.6, 2.0], look: [4.5, 1.5, -3.5], fov: 38 }] }  },
+  { id: 'routine', a: 937, b: 1020, light: 'homeday', set: 'home3d', set3d: true,
+    motion: {
+              you: [{ type: 'speak', at: 0.132, dur: 0.87, words: [[0.365, 0.649], [0.649, 1.215], [1.34, 1.698], [1.698, 2.056], [2.056, 2.414], [2.414, 2.773]] }, { type: 'look', at: 0.072, dur: 0.253, to: 0.4 }, { type: 'nod', at: 0.434, dur: 0.217, n: 2 }]
+            },
+    move: { type: 'keys', keys: [{ f: 0, pos: [51, 1.5, 1.8], look: [51, 0.9, -1.5], fov: 32 }, { f: 24, pos: [51, 1.5, 1.8], look: [51, 0.9, -1.5], fov: 32 }, { f: 30, pos: [51, 1.2, 0.2], look: [51, 0.8, -1.5], fov: 30 }, { f: 54, pos: [51, 1.2, 0.2], look: [51, 0.8, -1.5], fov: 30 }, { f: 60, pos: [42, 2.1, -1.5], look: [40.5, 2.2, -5.86], fov: 32 }, { f: 83, pos: [42, 2.1, -1.5], look: [40.5, 2.2, -5.86], fov: 32 }] }  },
+  { id: 'filing', a: 1021, b: 1100, light: 'officeday', set: 'off3d', set3d: true,
+    move: { type: 'push', amount: 0.3 }  },
+  { id: 'empty-a', a: 1101, b: 1172, light: 'empty', set: 'home3d', set3d: true,
+    move: { type: 'pull', amount: 0.5 }  },
+  { id: 'empty-b', a: 1173, b: 1220, light: 'empty', set: 'home3d', set3d: true,
+    move: { type: 'push', amount: 0.05 }  },
+  { id: 'drop-a', a: 1221, b: 1267, light: 'dusk', set: 'roof',
+    motion: {
+              you: [{ type: 'speak', at: 0.305, dur: 0.698, words: [[0.467, 1.002], [1.002, 1.537]] }, { type: 'surprise', at: 0.065, dur: 0.522 }, { type: 'look', at: 0.391, dur: 0.326, to: 0 }]
+            },
+    move: { type: 'tilt', dy: 0.5 }  },
+  { id: 'drop-b', a: 1268, b: 1313, light: 'dusk', set: 'roof',
+    motion: {
+              you: [{ type: 'speak', at: 0.128, dur: 0.894, words: [[0.192, 0.575], [0.575, 0.958], [0.958, 1.533]] }, { type: 'surprise', at: 0.033, dur: 0.467 }]
+            },
+    move: { type: 'keys', keys: [{ f: 0, pos: [-90, 8, 2], look: [-90, 9, -8], fov: 36 }, { f: 65, pos: [-90, 2.5, 3], look: [-90, 1.5, -8], fov: 36 }] }  },
+  { id: 'drop-c', a: 1314, b: 1377, light: 'dusk', set: 'roof',
+    motion: {
+              you: [{ type: 'speak', at: 0.0, dur: 1.003, words: [[0.0, 0.383], [0.383, 0.766], [0.766, 1.149], [1.149, 1.341], [1.341, 1.916], [1.916, 2.107]] }, { type: 'surprise', at: 0.024, dur: 0.333 }, { type: 'look', at: 0.286, dur: 0.238, to: 0 }]
+            },
+    move: { type: 'push', amount: 0.3 }  },
+  { id: 'pct36-a', a: 1378, b: 1434, light: 'nightblue', set: 'roof',
+    motion: {
+              you: [{ type: 'speak', at: 0.412, dur: 0.612, words: [[0.77, 0.961], [0.961, 1.151], [1.151, 1.342], [1.342, 1.913]] }, { type: 'surprise', at: 0.027, dur: 0.375 }]
+            },
+    move: { type: 'push', amount: 0.3 }  },
+  { id: 'pct36-b', a: 1435, b: 1487, light: 'nightblue', set: 'roof',
+    motion: {
+              you: [{ type: 'speak', at: 0.007, dur: 0.989, words: [[0.013, 0.394], [0.394, 0.775], [0.775, 0.965], [0.965, 1.155], [1.155, 1.536], [1.536, 1.727]] }, { type: 'look', at: 0.058, dur: 0.346, to: 0 }, { type: 'nod', at: 0.404, dur: 0.231, n: 1 }]
+            },
+    move: { type: 'push', amount: 0.3 }  },
+  { id: 'braindots-a', a: 1488, b: 1552, light: 'nightblue', set: 'roof',
+    move: { type: 'push', amount: 0.05 }  },
+  { id: 'braindots-b', a: 1553, b: 1649, light: 'nightblue', set: 'roof',
+    move: { type: 'push', amount: 0.3 }  },
+  { id: 'ageline-a', a: 1650, b: 1703, light: 'day', set: 'street',
+    motion: {
+              you: [{ type: 'speak', at: 0.361, dur: 0.649, words: [[0.637, 1.21], [1.21, 1.783]] }, { type: 'look', at: 0.113, dur: 0.396, to: 0.5 }, { type: 'nod', at: 0.566, dur: 0.283, n: 1 }]
+            },
+    move: { type: 'pan', dx: 1.0 }  },
+  { id: 'ageline-b', a: 1704, b: 1758, light: 'day', set: 'street',
+    motion: {
+              you: [{ type: 'speak', at: 0.152, dur: 0.846, words: [[0.273, 0.442], [0.442, 0.78], [0.78, 1.456], [1.456, 1.795]] }, { type: 'look', at: 0.111, dur: 0.389, to: 0.5 }, { type: 'nod', at: 0.556, dur: 0.278, n: 1 }]
+            },
+    move: { type: 'pan', dx: 1.0 }  },
+  { id: 'ageline-c', a: 1759, b: 1817, light: 'day', set: 'street',
+    motion: {
+              you: [{ type: 'speak', at: 0.142, dur: 0.85, words: [[0.275, 0.64], [0.64, 1.005], [1.005, 1.188], [1.188, 1.918]] }, { type: 'look', at: 0.103, dur: 0.362, to: 0.5 }, { type: 'nod', at: 0.517, dur: 0.259, n: 1 }]
+            },
+    move: { type: 'pan', dx: 1.0 }  },
+  { id: 'ageline-d', a: 1818, b: 1885, light: 'day', set: 'street',
+    motion: {
+              you: [{ type: 'speak', at: 0.121, dur: 0.886, words: [[0.27, 0.517], [0.517, 1.012], [1.012, 1.259], [1.259, 1.507], [1.507, 1.754], [1.754, 2.249]] }, { type: 'look', at: 0.09, dur: 0.313, to: 0.5 }, { type: 'nod', at: 0.448, dur: 0.224, n: 1 }]
+            },
+    move: { type: 'push', amount: 0.05 }  },
+  { id: 'ribbon', a: 1886, b: 1972, light: 'day', set: 'street',
+    move: { type: 'pan', dx: 0.8 }  },
+  { id: 'days-hours', a: 1973, b: 2049, light: 'day', set: 'street',
+    move: { type: 'push', amount: 0.05 }  },
+  { id: 'tape', a: 2050, b: 2143, light: 'explain', set: 'off3d', set3d: true,
+    move: { type: 'push', amount: 0.3 }  },
+  { id: 'twist-a', a: 2144, b: 2224, light: 'warm', set: 'home3d', set3d: true,
+    motion: {
+              you: [{ type: 'speak', at: 0.158, dur: 0.848, words: [[0.422, 0.673], [0.673, 0.925], [0.925, 1.176], [1.176, 1.427], [1.427, 1.678], [1.678, 2.181], [2.181, 2.432], [2.432, 2.683]] }, { type: 'lean', at: 0.075, dur: 0.263, amt: 0.15 }, { type: 'look', at: 0.263, dur: 0.225, to: 0 }]
+            },
+    move: { type: 'push', amount: 0.1 }  },
+  { id: 'twist-b', a: 2225, b: 2266, light: 'warm', set: 'home3d', set3d: true,
+    motion: {
+              you: [{ type: 'speak', at: 0.344, dur: 0.667, words: [[0.47, 0.653], [0.653, 0.835], [0.835, 1.017], [1.017, 1.382]] }, { type: 'lean', at: 0.073, dur: 0.366, amt: 0.2 }, { type: 'look', at: 0.293, dur: 0.293, to: 0 }]
+            },
+    move: [{ type: 'push', amount: 0.6 }, { type: 'zoom', dfov: -2 }]  },
+  { id: 'newcity-a', a: 2267, b: 2354, light: 'cityday', set: 'street',
+    motion: {
+              you: [{ type: 'speak', at: 0.178, dur: 0.825, words: [[0.516, 0.689], [0.689, 0.861], [0.861, 1.207], [1.469, 1.949], [1.949, 2.428], [2.428, 2.908]] }, { type: 'look', at: 0.069, dur: 0.241, to: 0.6 }, { type: 'point', at: 0.207, dur: 0.345, arm: "R", look: 0.6 }],
+              civB: [{ type: 'look', at: 0.103, dur: 0.241, to: -0.5 }, { type: 'nod', at: 0.379, dur: 0.172, n: 1 }]
+            },
+    move: { type: 'orbit', deg: 12 }  },
+  { id: 'newcity-b', a: 2355, b: 2396, light: 'cityday', set: 'street',
+    motion: {
+              you: [{ type: 'speak', at: 0.143, dur: 0.853, words: [[0.196, 0.326], [0.326, 0.455], [0.455, 0.714], [0.714, 0.973], [0.973, 1.103], [1.103, 1.232], [1.232, 1.362]] }, { type: 'look', at: 0.146, dur: 0.512, to: -0.5 }, { type: 'nod', at: 0.732, dur: 0.366, n: 2 }],
+              civB: [{ type: 'look', at: 0.22, dur: 0.512, to: 0.5 }, { type: 'wave', at: 0.805, dur: 0.439 }]
+            },
+    move: { type: 'push', amount: 0.1 }  },
+  { id: 'tryit-a', a: 2397, b: 2431, light: 'warm', set: 'home3d', set3d: true,
+    motion: {
+              you: [{ type: 'speak', at: 0.369, dur: 0.623, words: [[0.418, 0.653], [0.653, 0.889], [0.889, 1.124]] }, { type: 'look', at: 0.088, dur: 0.529, to: 0.5 }, { type: 'turn', at: 0.441, dur: 0.441, to: 0 }]
+            },
+    move: { type: 'push', amount: 0.05 }  },
+  { id: 'tryit-b', a: 2432, b: 2497, light: 'warm', set: 'home3d', set3d: true,
+    motion: {
+              you: [{ type: 'speak', at: 0.159, dur: 0.846, words: [[0.344, 0.606], [0.606, 0.868], [0.868, 1.392], [1.392, 1.654], [1.654, 1.916], [1.916, 2.178]] }, { type: 'laugh', at: 0.138, dur: 0.554 }, { type: 'look', at: 0.554, dur: 0.277, to: 0.5 }],
+              civB: [{ type: 'laugh', at: 0.231, dur: 0.462 }, { type: 'nod', at: 0.646, dur: 0.231, n: 2 }]
+            },
+    move: { type: 'push', amount: 0.05 }  },
+  { id: 'payoff', a: 2498, b: 2605, light: 'goldenpayoff', set: 'home3d', set3d: true,
+    motion: {
+              you: [{ type: 'speak', at: 0.135, dur: 0.743, words: [[0.483, 0.907], [0.907, 1.118], [1.118, 1.33], [1.33, 1.542], [1.764, 2.037], [2.037, 2.311], [2.311, 2.585], [2.585, 2.858], [2.858, 3.132]] }, { type: 'look', at: 0.056, dur: 0.196, to: 0 }, { type: 'point', at: 0.196, dur: 0.28, arm: "R", look: 0 }],
+              civB: [{ type: 'look', at: 0.084, dur: 0.196, to: 0 }, { type: 'nod', at: 0.336, dur: 0.14, n: 2 }]
             },
     move: { type: 'push', amount: 0.5 }  },
-  { id: 'comment', a: 2338, b: 2391, light: 'gasday', set: 'gas',
-    motion: {
-              you: [{ type: 'speak', at: 0.076, dur: 0.918, words: [[0.135, 0.297], [0.297, 0.622], [0.622, 0.784], [0.784, 1.108], [1.108, 1.27], [1.27, 1.432], [1.432, 1.757]] }, { type: 'look', at: 0.113, dur: 0.34, to: 0.6 }, { type: 'point', at: 0.34, dur: 0.566, arm: "R", look: 0.6 }],
-              civB: [{ type: 'look', at: 0.17, dur: 0.396, to: -0.5 }, { type: 'nod', at: 0.566, dur: 0.283, n: 1 }]
-            },
-    move: { type: 'zoom', dfov: -3 }  },
-  { id: 'paysmost', a: 2392, b: 2481, light: 'gasday', set: 'gas',
-    motion: {
-              you: [{ type: 'speak', at: 0.197, dur: 0.691, words: [[0.584, 0.742], [0.742, 0.899], [0.899, 1.057], [1.057, 1.215], [1.215, 1.372], [1.372, 1.53], [1.53, 1.688], [1.688, 2.161], [2.161, 2.318], [2.318, 2.634]] }, { type: 'look', at: 0.067, dur: 0.236, to: 0 }, { type: 'nod', at: 0.371, dur: 0.202, n: 2 }]
-            },
-    move: { type: 'push', amount: 0.6 }  },
 ];
 export const shotAt = (f) => SHOTS.find((s) => f >= s.a && f <= s.b) || SHOTS[SHOTS.length - 1];
 
 // ---------- lights ----------
-// gasday: warm morning. straitmap: moody teal map room. seanight: dark sea. basedusk: golden dusk.
+// golden: hook/wide summer. day: park + street. officeday: cool office. explain: night-blue
+// evidence. candle: warm dim book. nightblue: clock/brain/36%. warm: home. homeday: kitchen.
+// empty: desaturated grey. dusk: rooftop tower. cityday: bright new city. goldenpayoff: payoff.
 export const LIGHTS = {
-  gasday: { az: 140, el: 50, sky: '#a8c8e8', ground: '#6a6a5a', hemi: 1.2, sun: '#fff1dc', sunI: 2.6, fog: '#c8d0d8', fogNear: 40, fogFar: 220,
-    skyTop: '#5a8ac8', skyHor: '#cfe0f0', sunDisc: '#fff8e0', sunSize: 0.008, sat: 1.0, contrast: 1.07, lift: '#06060c', warm: '#ffe8c0', cool: '#dfe8ff',
-    waterDeep: '#2c6c8c', waterShal: '#5aaec4', glint: '#effaff', vig: 0.2, shadowExt: 16 },
-  straitmap: { az: 200, el: 30, sky: '#7a6a8a', ground: '#4a4a5a', hemi: 1.5, sun: '#cfe0ff', sunI: 2.2, fog: '#1e2830', fogNear: 40, fogFar: 200,
-    skyTop: '#1e2830', skyHor: '#2a3540', sat: 1.0, contrast: 1.08,
-    waterDeep: '#0e1a2a', waterShal: '#1e3a5a', glint: '#9fb4ff', vig: 0.26, shadowExt: 14 },
-  seanight: { az: 30, el: 50, sky: '#4a5a8a', ground: '#2a2a3a', hemi: 1.1, sun: '#9fb4ff', sunI: 1.6, fog: '#0e1424', fogNear: 50, fogFar: 400,
-    skyTop: '#05070f', skyHor: '#1a2340', sunDisc: '#dfe8ff', sunSize: 0.005, sat: 1.0, contrast: 1.06, lift: '#05050a', warm: '#ffe0b0', cool: '#dfe8ff',
-    waterDeep: '#0a1420', waterShal: '#16324a', glint: '#8fa8ff', vig: 0.28, shadowExt: 14 },
-  basedusk: { az: 250, el: 28, sky: '#8a6a8a', ground: '#4a3a3a', hemi: 1.6, sun: '#ffb46c', sunI: 2.8, fog: '#2a1a2a', fogNear: 40, fogFar: 220,
-    skyTop: '#2a1a3a', skyHor: '#ff9a4a', sunDisc: '#ffb46c', sunSize: 0.015, sat: 1.0, contrast: 1.07, lift: '#06060c', warm: '#ffd9a0', cool: '#ffe8d0',
-    waterDeep: '#0e1a2a', waterShal: '#1e3a5a', glint: '#ffb46c', vig: 0.26, shadowExt: 14 },
+  golden: { az: 140, el: 45, sky: "#ffd9a0", ground: "#8a7a5a", hemi: 1.3, sun: "#fff1dc", sunI: 2.8, fog: "#ffd9a0", fogNear: 50, fogFar: 400, skyTop: "#6a8ac8", skyHor: "#ffd9a0", sunDisc: "#fff8e0", sunSize: 0.01, sat: 1.05, contrast: 1.08, warm: "#ffe8c0", cool: "#dfe8ff", vig: 0.24, shadowExt: 16, waterDeep: '#2c6c8c', waterShal: '#5aaec4', glint: '#effaff', },
+  day: { az: 140, el: 50, sky: "#a8c8e8", ground: "#6a6a5a", hemi: 1.2, sun: "#fff1dc", sunI: 2.6, fog: "#c8d8e8", fogNear: 50, fogFar: 500, skyTop: "#5a8ac8", skyHor: "#cfe0f0", sunDisc: "#fff8e0", sunSize: 0.008, sat: 1.0, contrast: 1.07, warm: "#ffe8c0", cool: "#dfe8ff", vig: 0.22, shadowExt: 18, waterDeep: '#2c6c8c', waterShal: '#5aaec4', glint: '#effaff', },
+  officeday: { az: 200, el: 40, sky: "#c8d0d8", ground: "#5a5a5a", hemi: 1.4, sun: "#e8f0ff", sunI: 2.2, fog: "#c8d0d8", fogNear: 40, fogFar: 200, skyTop: "#7a8ab8", skyHor: "#d8e0e8", sunDisc: "#fff8e0", sunSize: 0.006, sat: 1.0, contrast: 1.07, warm: "#ffe8c0", cool: "#dfe8ff", vig: 0.22, shadowExt: 14, waterDeep: '#2c6c8c', waterShal: '#5aaec4', glint: '#effaff', },
+  explain: { az: 30, el: 35, sky: "#3a4a7a", ground: "#3a3a4a", hemi: 1.5, sun: "#cfe0ff", sunI: 2.0, fog: "#1e2838", fogNear: 40, fogFar: 200, skyTop: "#1a2440", skyHor: "#3a4a6a", sunDisc: "#dfe8ff", sunSize: 0.005, sat: 1.0, contrast: 1.08, warm: "#ffe0b0", cool: "#dfe8ff", vig: 0.26, shadowExt: 14, waterDeep: '#2c6c8c', waterShal: '#5aaec4', glint: '#effaff', },
+  candle: { az: 180, el: 25, sky: "#6a5a4a", ground: "#4a3a2a", hemi: 1.0, sun: "#ffb46c", sunI: 2.4, fog: "#2a2018", fogNear: 40, fogFar: 200, skyTop: "#2a2030", skyHor: "#6a4a30", sunDisc: "#ffb46c", sunSize: 0.012, sat: 1.0, contrast: 1.08, warm: "#ffd9a0", cool: "#ffe8d0", vig: 0.3, shadowExt: 12, waterDeep: '#2c6c8c', waterShal: '#5aaec4', glint: '#effaff', },
+  nightblue: { az: 30, el: 32, sky: "#4a5a8a", ground: "#3a3a4a", hemi: 1.3, sun: "#9fb4ff", sunI: 1.6, fog: "#0e1424", fogNear: 50, fogFar: 400, skyTop: "#0e1428", skyHor: "#2a3a5a", sunDisc: "#dfe8ff", sunSize: 0.005, sat: 1.0, contrast: 1.06, warm: "#ffe0b0", cool: "#dfe8ff", vig: 0.28, shadowExt: 14, waterDeep: '#2c6c8c', waterShal: '#5aaec4', glint: '#effaff', },
+  warm: { az: 160, el: 40, sky: "#f0d8b0", ground: "#6a5a4a", hemi: 1.3, sun: "#ffe0b0", sunI: 2.6, fog: "#f0d8b0", fogNear: 40, fogFar: 200, skyTop: "#7a8ab8", skyHor: "#ffe0b0", sunDisc: "#fff0c8", sunSize: 0.008, sat: 1.05, contrast: 1.07, warm: "#ffe8c8", cool: "#dfe8ff", vig: 0.22, shadowExt: 14, waterDeep: '#2c6c8c', waterShal: '#5aaec4', glint: '#effaff', },
+  homeday: { az: 150, el: 45, sky: "#d8e0e8", ground: "#6a5a4a", hemi: 1.3, sun: "#fff1dc", sunI: 2.5, fog: "#d8e0e8", fogNear: 40, fogFar: 200, skyTop: "#6a8ab8", skyHor: "#e8f0f0", sunDisc: "#fff8e0", sunSize: 0.008, sat: 1.0, contrast: 1.07, warm: "#ffe8c0", cool: "#dfe8ff", vig: 0.22, shadowExt: 14, waterDeep: '#2c6c8c', waterShal: '#5aaec4', glint: '#effaff', },
+  empty: { az: 180, el: 35, sky: "#b8b8c0", ground: "#6a6a6a", hemi: 1.2, sun: "#e8e8e8", sunI: 1.8, fog: "#b8b8c0", fogNear: 40, fogFar: 200, skyTop: "#6a6a72", skyHor: "#b8b8c0", sunDisc: "#f0f0f0", sunSize: 0.006, sat: 0.75, contrast: 1.04, warm: "#e8e0d0", cool: "#d8dce8", vig: 0.26, shadowExt: 14, waterDeep: '#2c6c8c', waterShal: '#5aaec4', glint: '#effaff', },
+  dusk: { az: 250, el: 20, sky: "#8a6a8a", ground: "#4a3a3a", hemi: 1.4, sun: "#ff9a4c", sunI: 2.6, fog: "#3a2a3a", fogNear: 40, fogFar: 300, skyTop: "#2a1a3a", skyHor: "#ff9a4a", sunDisc: "#ffb46c", sunSize: 0.012, sat: 1.0, contrast: 1.07, warm: "#ffd9a0", cool: "#ffe8d0", vig: 0.26, shadowExt: 14, waterDeep: '#2c6c8c', waterShal: '#5aaec4', glint: '#effaff', },
+  cityday: { az: 130, el: 48, sky: "#b8d8f0", ground: "#6a6a5a", hemi: 1.3, sun: "#fff1dc", sunI: 2.8, fog: "#c8d8e8", fogNear: 50, fogFar: 500, skyTop: "#5a8ac8", skyHor: "#ffe0b0", sunDisc: "#fff8e0", sunSize: 0.008, sat: 1.1, contrast: 1.08, warm: "#ffe8c0", cool: "#dfe8ff", vig: 0.2, shadowExt: 18, waterDeep: '#2c6c8c', waterShal: '#5aaec4', glint: '#effaff', },
+  goldenpayoff: { az: 140, el: 35, sky: "#ffd9a0", ground: "#8a7a5a", hemi: 1.35, sun: "#ffd9a0", sunI: 3.0, fog: "#ffe0b0", fogNear: 50, fogFar: 400, skyTop: "#6a7ab8", skyHor: "#ffcf8a", sunDisc: "#fff8e0", sunSize: 0.01, sat: 1.1, contrast: 1.09, warm: "#ffe8c0", cool: "#ffe8d0", vig: 0.24, shadowExt: 16, waterDeep: '#2c6c8c', waterShal: '#5aaec4', glint: '#effaff', },
 };
 export const lightFor = (S, f) => ({ ...LIGHTS[S.light] });
 
 // ---------- cameras ----------
 // Static base framing per shot; shotCam applies S.move on top.
 // MS ~4.8 m @ fov 34 (hero ~60%), CU ~3.2-3.8 m @ fov 30, WS ~8.8-13 m @ fov 42-46.
-// Two-person 9:16 shots need ~8 m at fov 34.
+// Two-person 9:16 shots need ~8 m at fov 34. Kid = 0.72 scale -> closer cameras.
 const CAMS = {
-  'hook': { pos: [0, 1.5, 4.4], look: [0.3, 1.45, 0.5], fov: 30 },
-  'nowar': { pos: [0, 1.5, 4.4], look: [0.3, 1.45, 0.5], fov: 30 },
-  'ninemonths': { pos: [-45.5, 1.6, 5.8], look: [-45.5, 1.5, -0.5], fov: 36 },
-  'jets-a': { pos: [-90, 1.9, 3.0], look: [-90, 1.9, -1], fov: 32 },
-  'jets-b': { pos: [-90, 1.9, 3.0], look: [-90, 1.9, -1], fov: 32 },
-  'neverended': { pos: [-90, 3.4, 6.0], look: [-90, 0.8, -14], fov: 36 },
-  'april': { pos: [-45, 1.9, 3.0], look: [-45, 1.9, -1], fov: 32 },
-  'wardidnot': { pos: [-45.5, 1.6, 5.8], look: [-45.5, 1.5, -0.5], fov: 36 },
-  'strait-a': { pos: [-46.0, 1.9, 2.0], look: [-46.0, 1.9, -3.8], fov: 32 },
-  'strait-b': { pos: [-45, 1.9, 3.0], look: [-45, 1.9, -1], fov: 32 },
-  'oneinfive': { pos: [-90, 1.9, 3.0], look: [-90, 1.9, -1], fov: 32 },
-  'oritdid': { pos: [-90, 3.4, 6.0], look: [-90, 0.8, -14], fov: 36 },
-  'november': { pos: [-45, 1.9, 3.0], look: [-45, 1.9, -1], fov: 32 },
-  'ships226': { pos: [-90, 1.9, 3.0], look: [-90, 1.9, -1], fov: 32 },
-  'twoweeks': { pos: [-90, 3.4, 6.0], look: [-90, 0.8, -14], fov: 36 },
-  'only125': { pos: [-90, 1.9, 3.0], look: [-90, 1.9, -1], fov: 32 },
-  'blockade-a': { pos: [-90, 3.4, 6.0], look: [-90, 0.8, -14], fov: 36 },
-  'blockade-b': { pos: [-90, 1.9, 3.0], look: [-90, 1.9, -1], fov: 32 },
-  'turned147': { pos: [-90, 1.9, 3.0], look: [-90, 1.9, -1], fov: 32 },
-  'disabled5': { pos: [-90, 1.9, 3.0], look: [-90, 1.9, -1], fov: 32 },
-  'nooil': { pos: [-90, 3.4, 6.0], look: [-90, 0.8, -14], fov: 36 },
-  'bahrain-a': { pos: [45, 1.9, 3.0], look: [45, 1.9, -1], fov: 32 },
-  'bahrain-b': { pos: [45, 1.6, 5.8], look: [45, 1.5, -0.5], fov: 36 },
-  'threetimes': { pos: [45, 1.9, 3.0], look: [45, 1.9, -1], fov: 32 },
-  'missiles1700': { pos: [-45, 1.9, 3.0], look: [-45, 1.9, -1], fov: 32 },
-  'intel': { pos: [-45, 1.9, 3.0], look: [-45, 1.9, -1], fov: 32 },
-  'fiftymonth': { pos: [-45, 1.9, 3.0], look: [-45, 1.9, -1], fov: 32 },
-  'winning': { pos: [0.3, 1.6, 3.2], look: [0.3, 1.5, 0.5], fov: 30 },
-  'president-a': { pos: [-90, 3.4, 6.0], look: [-90, 0.8, -14], fov: 36 },
-  'president-b': { pos: [-90, 1.9, 3.0], look: [-90, 1.9, -1], fov: 32 },
-  'iran-a': { pos: [-45.5, 1.6, 5.8], look: [-45.5, 1.5, -0.5], fov: 36 },
-  'iran-b': { pos: [-46.0, 1.9, 2.0], look: [-46.0, 1.9, -3.8], fov: 32 },
-  'oil93': { pos: [0, 1.9, 3.0], look: [0, 1.9, -1], fov: 32 },
-  'twist': { pos: [0.3, 1.6, 3.2], look: [0.3, 1.5, 0.5], fov: 30 },
-  'missilesno': { pos: [-90, 1.9, 3.0], look: [-90, 1.9, -1], fov: 32 },
-  'wallet': { pos: [0, 1.9, 3.0], look: [0, 1.9, -1], fov: 32 },
-  'tonight': { pos: [0, 1.6, 6.0], look: [0, 1.5, 0.4], fov: 34 },
-  'comment': { pos: [0, 1.6, 6.0], look: [0, 1.5, 0.4], fov: 34 },
-  'paysmost': { pos: [0.3, 1.6, 3.2], look: [0.3, 1.5, 0.5], fov: 30 },
+  'hook': { pos: [0.3, 1.05, 4.3], look: [0.3, 0.85, 0.5], fov: 30 },
+  'wide': { pos: [0, 2.2, 9.5], look: [0, 1.2, -2], fov: 38 },
+  'office-flash': { pos: [-44.7, 1.6, 5.0], look: [-44.7, 1.4, 0.5], fov: 34 },
+  'office-vanish': { pos: [-44.7, 1.6, 3.0], look: [-44.7, 1.5, 0.5], fov: 30 },
+  'freeze': { pos: [-44.7, 1.6, 3.4], look: [-44.7, 1.5, 0.5], fov: 30 },
+  'pie10': { pos: [-49.5, 4.0, 2.0], look: [-49.5, 0.7, -1.0], fov: 38 },
+  'pie50': { pos: [-49.5, 4.0, 2.0], look: [-49.5, 0.7, -1.0], fov: 38 },
+  'calendar': { pos: [-47.2, 2.2, -0.8], look: [-47.2, 2.2, -5.86], fov: 30 },
+  'oldbook': { pos: [43.8, 1.3, -0.2], look: [43.8, 0.5, -2.4], fov: 30 },
+  'clock': { pos: [48.5, 1.7, 1.2], look: [48.5, 1.9, -5.5], fov: 34 },
+  'clock-b': { pos: [41.5, 1.7, 0.2], look: [41, 2.0, -5.0], fov: 32 },
+  'album': { pos: [43.8, 1.2, -0.4], look: [43.8, 0.5, -2.4], fov: 30 },
+  'firsts': { pos: [0.3, 0.6, 4.6], look: [0.3, 1.0, 0.5], fov: 34 },
+  'inserts': { pos: [-1.8, 0.9, 1.2], look: [-1.8, 0.5, -0.8], fov: 30 },
+  'routine': { pos: [51, 1.5, 1.8], look: [51, 0.9, -1.5], fov: 32 },
+  'filing': { pos: [-52.7, 1.6, -2.2], look: [-52.7, 1.0, -5.55], fov: 34 },
+  'empty-a': { pos: [42.5, 1.9, 1.5], look: [40.5, 2.1, -5.86], fov: 36 },
+  'empty-b': { pos: [40.5, 2.2, -0.8], look: [40.5, 2.2, -5.86], fov: 30 },
+  'drop-a': { pos: [-90, 2.0, 4.0], look: [-90, 6.0, -8], fov: 36 },
+  'drop-b': { pos: [-90, 8, 2], look: [-90, 9, -8], fov: 36 },
+  'drop-c': { pos: [-90, 3.0, 3.5], look: [-90, 1.5, -8], fov: 34 },
+  'pct36-a': { pos: [-90, 3.5, 2.5], look: [-90, 4.5, -8], fov: 34 },
+  'pct36-b': { pos: [-90, 3.5, 2.5], look: [-90, 4.5, -8], fov: 34 },
+  'braindots-a': { pos: [-85.5, 2.2, 0.5], look: [-85.5, 1.4, -4], fov: 36 },
+  'braindots-b': { pos: [-85.5, 2.2, 0.5], look: [-85.5, 1.4, -4], fov: 34 },
+  'ageline-a': { pos: [86, 1.7, 4.5], look: [86, 1.2, -1], fov: 36 },
+  'ageline-b': { pos: [89, 1.7, 4.5], look: [89, 1.2, -1], fov: 36 },
+  'ageline-c': { pos: [92, 1.7, 4.5], look: [92, 1.2, -1], fov: 36 },
+  'ageline-d': { pos: [94.5, 1.7, 3.5], look: [94.5, 1.2, -1], fov: 32 },
+  'ribbon': { pos: [90, 1.8, 3.5], look: [90, 1.0, -2], fov: 36 },
+  'days-hours': { pos: [90, 1.3, 1.0], look: [90, 1.0, -2], fov: 30 },
+  'tape': { pos: [-49.5, 1.6, 1.8], look: [-49.5, 0.9, -1.0], fov: 32 },
+  'twist-a': { pos: [44.6, 1.6, 2.6], look: [44.6, 1.3, -1.2], fov: 32 },
+  'twist-b': { pos: [44.6, 1.6, 2.2], look: [44.6, 1.4, -1.2], fov: 30 },
+  'newcity-a': { pos: [90, 2.2, 7], look: [90, 1.5, -3], fov: 40 },
+  'newcity-b': { pos: [90, 1.6, 4.5], look: [90, 1.3, -1], fov: 32 },
+  'tryit-a': { pos: [45, 1.6, 4.0], look: [45, 1.3, -1], fov: 34 },
+  'tryit-b': { pos: [45, 1.6, 4.0], look: [45, 1.3, -1], fov: 34 },
+  'payoff': { pos: [44.5, 1.6, 2.2], look: [44.5, 1.3, -3.8], fov: 32 },
 };
 export const camAt = (f) => {
   const S = shotAt(f);
@@ -205,7 +254,7 @@ export const camAt = (f) => {
     }
   }
   c.flash = fl;
-  const SH = { gas: [0, 1.5, 0], strait: [-45, 1.5, 0], sea: [-90, 1.5, 0], base: [45, 1.5, 0] };
+  const SH = { park: [0, 1.5, 0], off3d: [-45, 1.5, 0], home3d: [45, 1.5, 0], roof: [-90, 1.5, 0], street: [90, 1.5, 0] };
   c.shadowAt = SH[S.set];
   return c;
 };
@@ -214,15 +263,36 @@ export const camAt = (f) => {
 const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
 export const dofAt = (f) => {
   const S = shotAt(f), C = camAt(f);
-  const WS = ['tonight', 'comment', 'neverended', 'blockade-a', 'president-a', 'nooil'];
+  const WS = ['wide', 'empty-a', 'newcity-a', 'drop-a', 'drop-b', 'ageline-a', 'ageline-b', 'ageline-c', 'ribbon', 'clock-b'];
   const cinf = WS.includes(S.id) ? 0 : 11;
   return { focus: dist(C.pos, C.look), cinf };
 };
 
 // ---------- world state ----------
+const DROP_A = 1221, DROP_B = 1377;
+const DOTS_A = 1488, DOTS_B = 1649;
+const EMPTY_A = 1101, EMPTY_B = 1220;
+const PCT_A = 1378, PCT_B = 1487;
+const TRY_A = 2397, TRY_B = 2497;
 export const worldAt = (f) => {
   const S = shotAt(f);
-  return { id: S.id, set: S.set, set3d: false, helmet: null };
+  const sm = (t) => M.smooth(t);
+  return {
+    id: S.id, set: S.set, set3d: !!S.set3d, helmet: null,
+    calK: S.id === 'calendar' ? sm(ramp(f, S.a, S.b)) : 0,
+    emptyK: (S.id === 'empty-a' || S.id === 'empty-b') ? sm(ramp(f, EMPTY_A, EMPTY_B)) : 0,
+    dropK: (S.id === 'drop-a' || S.id === 'drop-b' || S.id === 'drop-c') ? sm(ramp(f, DROP_A, DROP_B)) : 0,
+    pctK: (S.id === 'pct36-a' || S.id === 'pct36-b') ? sm(ramp(f, PCT_A, PCT_B)) : 0,
+    dotsK: (S.id === 'braindots-a' || S.id === 'braindots-b') ? sm(ramp(f, DOTS_A, DOTS_B)) : 0,
+    ribbonK: S.id === 'ribbon' ? sm(ramp(f, S.a, S.b)) : (S.id === 'days-hours' ? 1 : 0),
+    tapeK: S.id === 'tape' ? sm(ramp(f, S.a, S.b)) : 0,
+    twistK: S.id === 'twist-b' ? sm(ramp(f, S.a, S.b)) : 0,
+    paintK: (S.id === 'tryit-a' || S.id === 'tryit-b') ? sm(ramp(f, TRY_A, TRY_B)) : 0,
+    stretchK: S.id === 'payoff' ? sm(ramp(f, S.a, S.b)) : 0,
+    clockK: S.id === 'routine' ? ramp(f, S.a, S.b) : 0,
+    albumK: S.id === 'album' ? sm(ramp(f, S.a, S.b)) : 0,
+    fileK: S.id === 'filing' ? sm(ramp(f, S.a, S.b)) : 0,
+  };
 };
 
 // ---------- actors ----------
@@ -230,47 +300,101 @@ export const worldAt = (f) => {
 const R = (T, who, o, pos, extra = {}) => ({ key: who + JSON.stringify(o), draw: (p) => T.romanFront(p, who, o), x: pos[0], y: pos[1], z: pos[2], ...extra });
 export const actorsAt = (f, T) => {
   const S = shotAt(f), fs = f - S.a, len = S.b - S.a + 1, out = [];
+  const W = worldAt(f);
   const m = S.motion || {};
-  const tint = S.light === 'seanight' ? '#c8d4ff' : S.light === 'basedusk' ? '#ffd9a8' : '#ffffff';
+  const tint = S.light === 'nightblue' || S.light === 'explain' ? '#c8d4ff' : S.light === 'dusk' ? '#ffd9a8' : S.light === 'candle' ? '#ffdcb0' : '#ffffff';
   const A = (who, base, pos, track, extra = {}) => {
     if (MOTION_ON) out.push(charActor(T, who, { ...base, blink: blinkAt(f, base.seed) }, pos, track, fs, len, f, { tint, ...extra }));
     else out.push(R(T, who, { ...base, blink: blinkAt(f, base.seed), ...idle(f, base.seed) }, pos, { tint, ...extra }));
   };
   switch (S.id) {
     case 'hook':
-      A('you', { seed: 3, expr: 'dazed', facing: 1 }, [0.3, 0, 0.5], m.you);
+      A('kid', { seed: 7, expr: 'neutral', facing: 1 }, [0.3, 0, 0.5], m.kid, { s: 0.72 });
       break;
-    case 'nowar':
-      A('you', { seed: 3, expr: 'nervous', facing: 1 }, [0.3, 0, 0.5], m.you);
+    case 'wide':
+      A('kid', { seed: 7, expr: 'neutral', facing: 1 }, [0.3, 0, 0.5], m.kid, { s: 0.72 });
       break;
-    case 'ninemonths':
-      A('analyst', { seed: 11, expr: 'stern', facing: 1 }, [-45.5, 0, 0.5], m.analyst);
+    case 'office-flash':
+      A('you', { seed: 3, expr: 'nervous', facing: 1 }, [-44.7, 0, 0.5], m.you);
       break;
-    case 'wardidnot':
-      A('analyst', { seed: 11, expr: 'stern', facing: 1 }, [-45.5, 0, 0.5], m.analyst);
+    case 'office-vanish':
+      A('you', { seed: 3, expr: 'nervous', facing: 1 }, [-44.7, 0, 0.5], m.you);
       break;
-    case 'bahrain-b':
-      A('sailor', { seed: 15, expr: 'nervous', facing: 1 }, [45, 0, 0.5], m.sailor);
+    case 'freeze':
+      A('you', { seed: 3, expr: 'shock', facing: 1 }, [-44.7, 0, 0.5], m.you);
       break;
-    case 'winning':
-      A('you', { seed: 3, expr: 'stern', facing: 1 }, [0.3, 0, 0.5], m.you);
+    case 'clock':
+      A('you', { seed: 3, expr: 'neutral', facing: 1 }, [48.5, 0, -3.5], m.you);
       break;
-    case 'iran-a':
-      A('analyst', { seed: 11, expr: 'neutral', facing: 1 }, [-45.5, 0, 0.5], m.analyst);
+    case 'clock-b':
+      A('you', { seed: 3, expr: 'neutral', facing: 1 }, [41.5, 0, -3.5], m.you);
       break;
-    case 'twist':
-      A('you', { seed: 3, expr: 'shock', facing: 1 }, [0.3, 0, 0.5], m.you);
+    case 'firsts':
+      A('kid', { seed: 7, expr: 'neutral', facing: 1 }, [0.3, 0, 0.5], m.kid, { s: 0.72 });
       break;
-    case 'tonight':
-      A('you', { seed: 3, expr: 'neutral', facing: 1 }, [-0.6, 0, 0.5], m.you);
-      A('civB', { seed: 5, expr: 'neutral', facing: 1 }, [0.6, 0, 0.5], m.civB);
+    case 'inserts':
+      A('kid', { seed: 7, expr: 'neutral', facing: 1 }, [-1.8, 0, -0.8], m.kid, { s: 0.72 });
+      A('civA', { seed: 9, expr: 'neutral', facing: 1 }, [-1.1, 0, -0.8], m.civA, { s: 0.72 });
       break;
-    case 'comment':
-      A('you', { seed: 3, expr: 'neutral', facing: 1 }, [-0.6, 0, 0.5], m.you);
-      A('civB', { seed: 5, expr: 'neutral', facing: 1 }, [0.6, 0, 0.5], m.civB);
+    case 'routine':
+      A('you', { seed: 3, expr: 'neutral', facing: 1 }, [50.2, 0, -0.6], m.you);
       break;
-    case 'paysmost':
-      A('you', { seed: 3, expr: 'stern', facing: 1 }, [0.3, 0, 0.5], m.you);
+    case 'drop-a':
+      A('you', { seed: 3, expr: 'shock', facing: 1 }, [-90, 11, -8], m.you);
+      break;
+    case 'drop-b':
+      A('you', { seed: 3, expr: 'shock', facing: 1 }, [-90, 11 - W.dropK * 9.7, -8], m.you);
+      break;
+    case 'drop-c':
+      A('you', { seed: 3, expr: 'shock', facing: 1 }, [-90, 11 - W.dropK * 9.7, -8], m.you);
+      break;
+    case 'pct36-a':
+      A('you', { seed: 3, expr: 'shock', facing: 1 }, [-90, 8 - W.pctK * 5, -8], m.you);
+      break;
+    case 'pct36-b':
+      A('you', { seed: 3, expr: 'shock', facing: 1 }, [-90, 8 - W.pctK * 5, -8], m.you);
+      break;
+    case 'ageline-a':
+      A('civA', { seed: 9, expr: 'neutral', facing: 1 }, [86, 0, -1], m.civA);
+      A('you', { seed: 3, expr: 'neutral', facing: 1 }, [87.5, 0, -1], m.you);
+      A('civC', { seed: 13, expr: 'neutral', facing: 1 }, [89, 0, -1], m.civC);
+      break;
+    case 'ageline-b':
+      A('workA', { seed: 17, expr: 'neutral', facing: 1 }, [89.5, 0, -1], m.workA);
+      A('civB', { seed: 5, expr: 'neutral', facing: 1 }, [91, 0, -1], m.civB);
+      A('workB', { seed: 19, expr: 'neutral', facing: 1 }, [92.5, 0, -1], m.workB);
+      break;
+    case 'ageline-c':
+      A('workB', { seed: 19, expr: 'neutral', facing: 1 }, [93.5, 0, -1], m.workB);
+      A('civB', { seed: 5, expr: 'neutral', facing: 1 }, [95, 0, -1], m.civB);
+      break;
+    case 'ageline-d':
+      A('you', { seed: 3, expr: 'neutral', facing: 1 }, [93.8, 0, -1], m.you);
+      break;
+    case 'twist-a':
+      A('you', { seed: 3, expr: 'stern', facing: 1 }, [44.6, 0, -1.2], m.you);
+      break;
+    case 'twist-b':
+      A('you', { seed: 3, expr: 'shock', facing: 1 }, [44.6, 0, -1.2], m.you);
+      break;
+    case 'newcity-a':
+      A('you', { seed: 3, expr: 'neutral', facing: 1 }, [89.2, 0, 0.5], m.you);
+      A('civB', { seed: 5, expr: 'neutral', facing: 1 }, [90.8, 0, 0.5], m.civB);
+      break;
+    case 'newcity-b':
+      A('you', { seed: 3, expr: 'neutral', facing: 1 }, [89.2, 0, 0.5], m.you);
+      A('civB', { seed: 5, expr: 'neutral', facing: 1 }, [90.8, 0, 0.5], m.civB);
+      break;
+    case 'tryit-a':
+      A('you', { seed: 3, expr: 'neutral', facing: 1 }, [44.5, 0, -0.2], m.you);
+      break;
+    case 'tryit-b':
+      A('you', { seed: 3, expr: 'laugh', facing: 1 }, [44.5, 0, -0.2], m.you);
+      A('civB', { seed: 5, expr: 'laugh', facing: 1 }, [45.7, 0, -0.2], m.civB);
+      break;
+    case 'payoff':
+      A('you', { seed: 3, expr: 'neutral', facing: 1 }, [43.8, 0, -3.6], m.you);
+      A('civB', { seed: 5, expr: 'neutral', facing: 1 }, [45.2, 0, -3.6], m.civB);
       break;
     default:
       break; // prop-only shots
@@ -279,79 +403,19 @@ export const actorsAt = (f, T) => {
 };
 
 // ---------- 2D effects ----------
-// FX Y rule (learned on #8/#10): design centre (dy 500) lands at mesh.y + scale*1.065,
-// so every FX y = targetCentreY - scale*1.065. Card centre 1.9, s 0.7 -> y 1.30.
+// Diagram labels ONLY (numbers): 1/10, 1/50, 36%. Never narration words.
+// FX Y rule: design centre (dy 500) lands at mesh.y + scale*1.065.
 const FX = (key, draw, pos, s, extra = {}) => ({ key, draw, x: pos[0], y: pos[1], z: pos[2], s, blob: false, shadow: false, order: 5, ...extra });
 export const fxAt = (f, T) => {
   const S = shotAt(f), out = [];
-  if (S.id === 'jets-a') {
-    out.push(FX('jets-a-fxMissile', (p) => T.fxMissile(p), [-90, 1.3, -1], 0.9));
+  if (S.id === 'pie10') {
+    out.push(FX('pie10-fxFrac', (p) => T.fxFrac(p, "1/10"), [-48.9, 0.97, -1.6], 0.5));
   }
-  if (S.id === 'jets-b') {
-    out.push(FX('jets-b-fxMissile', (p) => T.fxMissile(p), [-90, 1.3, -1], 0.9));
+  if (S.id === 'pie50') {
+    out.push(FX('pie50-fxFrac', (p) => T.fxFrac(p, "1/50"), [-48.9, 0.97, -1.6], 0.5));
   }
-  if (S.id === 'strait-a') {
-    out.push(FX('strait-a-fxMapHormuz', (p) => T.fxMapHormuz(p), [-46.0, 0.835, -3.8], 1.0));
-  }
-  if (S.id === 'iran-b') {
-    out.push(FX('iran-b-fxMapHormuz', (p) => T.fxMapHormuz(p), [-46.0, 0.835, -3.8], 1.0));
-  }
-  if (S.id === 'strait-b') {
-    out.push(FX('strait-b-fxStraitNarrows', (p) => T.fxStraitNarrows(p), [-45, 1.3, -1], 1.0));
-  }
-  if (S.id === 'oneinfive') {
-    out.push(FX('oneinfive-fxBarrels5', (p) => T.fxBarrels5(p), [-90, 1.3, -1], 1.0));
-  }
-  if (S.id === 'april') {
-    out.push(FX('april-fxCalendar', (p) => T.fxCalendar(p, "APR", "2026", "APR 2026"), [-45, 1.0, -1], 0.85));
-  }
-  if (S.id === 'november') {
-    out.push(FX('november-fxCalendar', (p) => T.fxCalendar(p, "NOV", "2026", "NOV 2026"), [-45, 1.0, -1], 0.85));
-  }
-  if (S.id === 'ships226') {
-    out.push(FX('ships226-fxShipConvoy', (p) => T.fxShipConvoy(p, 9), [-90, 1.3, -1], 1.0));
-  }
-  if (S.id === 'only125') {
-    out.push(FX('only125-fxShipConvoy', (p) => T.fxShipConvoy(p, 2), [-90, 1.3, -1], 1.0));
-  }
-  if (S.id === 'blockade-b') {
-    out.push(FX('blockade-b-fxBlockade', (p) => T.fxBlockade(p), [-90, 1.3, -1], 1.0));
-  }
-  if (S.id === 'turned147') {
-    out.push(FX('turned147-fxShipsTurn', (p) => T.fxShipsTurn(p), [-90, 1.3, -1], 1.0));
-  }
-  if (S.id === 'disabled5') {
-    out.push(FX('disabled5-fxShipsDisabled', (p) => T.fxShipsDisabled(p), [-90, 1.3, -1], 1.0));
-  }
-  if (S.id === 'bahrain-a') {
-    out.push(FX('bahrain-a-fxMissile', (p) => T.fxMissile(p), [45, 1.3, -1], 0.9));
-  }
-  if (S.id === 'threetimes') {
-    out.push(FX('threetimes-fxTripleStrike', (p) => T.fxTripleStrike(p), [45, 1.3, -1], 1.0));
-  }
-  if (S.id === 'missiles1700') {
-    out.push(FX('missiles1700-fxMissileRow', (p) => T.fxMissileRow(p), [-45, 1.3, -1], 1.0));
-  }
-  if (S.id === 'intel') {
-    out.push(FX('intel-fxDocument', (p) => T.fxDocument(p), [-45, 1.3, -1], 1.0));
-  }
-  if (S.id === 'fiftymonth') {
-    out.push(FX('fiftymonth-fxMissileLine', (p) => T.fxMissileLine(p), [-45, 1.3, -1], 1.0));
-  }
-  if (S.id === 'president-b') {
-    out.push(FX('president-b-fxWarshipFlag', (p) => T.fxWarshipFlag(p), [-90, 1.3, -1], 1.0));
-  }
-  if (S.id === 'oil93') {
-    out.push(FX('oil93-fxPriceSign', (p) => T.fxPriceSign(p), [0, 1.3, -1], 1.0));
-  }
-  if (S.id === 'missilesno') {
-    out.push(FX('missilesno-fxMissile', (p) => T.fxMissile(p), [-90, 1.3, -1], 0.9));
-  }
-  if (S.id === 'wallet') {
-    out.push(FX('wallet-fxWallet', (p) => T.fxWallet(p), [0, 1.3, -1], 1.0));
-  }
-  if (S.set === 'strait' && S.id !== 'strait-a' && S.id !== 'iran-b') {
-    out.push(FX('map-hormuz-wall', (p) => T.fxMapHormuz(p), [-46.5, 0.62, -3.8], 1.2));
+  if (S.id === 'pct36-b') {
+    out.push(FX('pct36-b-fxGoldNum', (p) => T.fxGoldNum(p, "36%"), [-90.9, 3.86, -6], 0.6));
   }
   return out;
 };
