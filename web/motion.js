@@ -65,3 +65,75 @@ export const SHOT_SCALE = {
   MS: { frac: 0.60, fov: 34 },   // medium: the default dialogue shot, hero 55-65%
   WS: { frac: 0.25, fov: 42 },   // wide: establishing only, hero small on purpose
 };
+
+/** ---- Per-shot camera moves (LANDED 2026-12-01, trial skill-upgrade-cameramotion) ----
+ * A shot declares `move` and story.js resolves it with shotCam(S, f, base).
+ * base: {pos:[x,y,z], look:[x,y,z], fov, roll?} — the shot's framing.
+ * move: one object, or an array applied in order. Every move eases over the
+ * whole shot (u = (f - S.a)/(S.b - S.a), smootherstep by default, or the
+ * named ease in `ease`). Moves are deliberately SMALL: the hero must stay
+ * framed for the whole shot. Rule of thumb: push/pull <= 1.2 m, pan <= 1.5 m,
+ * orbit <= 18 deg, zoom <= 6 deg, tilt <= 0.8 m.
+ * Two-person shots: pan <= 1.0 m (1.4 m pushed a character out of frame
+ * in the trial).
+ *   {type:'push',  amount}  dolly toward the look point, metres (default 0.6)
+ *   {type:'pull',  amount}  dolly away from the look point (default 0.6)
+ *   {type:'pan',   dx}      camera AND look shift sideways, metres (default 0.8)
+ *   {type:'tilt',  dy}      look point rises (+) / falls (-), metres (default 0.5)
+ *   {type:'zoom',  dfov}    fov change, degrees, negative = zoom in (default -4)
+ *   {type:'orbit', deg}     arc around the look point, degrees (default 12)
+ *   {type:'keys',  keys}    full keyframes via camFromKeys; keys use
+ *                            shot-relative frames {f:0..len, pos, look, fov}
+ * DRIFT preset (FLOWMOTION TRIAL 2026-12-01, SKILL.md §4.5b): dialogue shots
+ * use push 0.05-0.10 m (or zoom -0.5 deg) — the Flow clip drifts only +1.1 %
+ * over 8 s; our 0.6 m default is ~13x stronger. Keep 0.3-0.6 m for payoffs.
+ * A shot with no `move` returns base unchanged — existing behaviour.
+ * NOTE: push/pull/pan/orbit move the camera in WORLD space around the shot's
+ * look point; they do not need the character to move. For a push-in on a
+ * close-up, prefer a smaller amount (0.3-0.5 m) so the face never clips. */
+const _sub3 = (a, b) => a.map((v, i) => v - b[i]);
+const _add3 = (a, b) => a.map((v, i) => v + b[i]);
+const _scale3 = (a, s) => a.map((v) => v * s);
+const _len3 = (a) => Math.hypot(a[0], a[1], a[2]);
+const _norm3 = (a) => { const l = _len3(a) || 1; return a.map((v) => v / l); };
+const _cross3 = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+
+export const camMove = (base, move, u) => {
+  const c = { pos: [...base.pos], look: [...base.look], fov: base.fov, roll: base.roll || 0 };
+  const moves = Array.isArray(move) ? move : [move];
+  for (const m of moves) {
+    const e = M[m.ease || 'smooth'](u);
+    const dir = _norm3(_sub3(c.look, c.pos));       // camera -> look
+    const right = _norm3(_cross3(dir, [0, 1, 0])); // camera-right
+    switch (m.type) {
+      case 'push': c.pos = _add3(c.pos, _scale3(dir, (m.amount ?? 0.6) * e)); break;
+      case 'pull': c.pos = _add3(c.pos, _scale3(dir, -(m.amount ?? 0.6) * e)); break;
+      case 'pan': { const d = (m.dx ?? 0.8) * e; c.pos = _add3(c.pos, _scale3(right, d)); c.look = _add3(c.look, _scale3(right, d)); break; }
+      case 'tilt': c.look[1] += (m.dy ?? 0.5) * e; break;
+      case 'zoom': c.fov += (m.dfov ?? -4) * e; break;
+      case 'orbit': {
+        const a = ((m.deg ?? 12) * Math.PI / 180) * e;
+        const off = _sub3(c.pos, c.look), cos = Math.cos(a), sin = Math.sin(a);
+        c.pos = [c.look[0] + off[0] * cos - off[2] * sin, c.pos[1], c.look[2] + off[0] * sin + off[2] * cos];
+        break;
+      }
+      default: break; // unknown move type: ignore, keep the camera where it is
+    }
+  }
+  return c;
+};
+
+/** Resolve a shot's camera for frame f. S: {a, b, move?}, base: framing.
+ *  Returns {pos, look, fov, roll, flash} — the shape main.js expects. */
+export const shotCam = (S, f, base) => {
+  const plain = { ...base, pos: [...base.pos], look: [...base.look], roll: base.roll || 0, flash: 0 };
+  if (!S.move) return plain;
+  const list = Array.isArray(S.move) ? S.move : [S.move];
+  const keys = list.find((m) => m.type === 'keys');
+  if (keys) { // keyframe move: keys are shot-relative frames, convert to absolute
+    const K = keys.keys.map((k) => ({ ...k, f: S.a + k.f }));
+    return { ...camFromKeys(K, f), flash: 0 };
+  }
+  const u = clamp((f - S.a) / Math.max(1, S.b - S.a));
+  return { ...camMove(base, S.move, u), flash: 0 };
+};

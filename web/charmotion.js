@@ -21,6 +21,14 @@
 //   pose VISIBLY changes (see SKILL.md §4.4 key rule).
 // - Unknown gesture types are ignored (never crash). A shot with no motion
 //   behaves exactly like today.
+// - NEVER-STOPS rule (user order 2026-12-01, overrides speed-first):
+//   motion must be smooth and never stop. Gestures CHAIN: in the story,
+//   overlap consecutive windows by ~0.4 s (the Flow clip's overlap);
+//   a look/turn with no explicit `from` starts from the value the previous
+//   gesture left; gaze/turn HOLD their last commanded value between
+//   gestures instead of snapping back to neutral; the speak mouth stays
+//   slightly parted between words. Where smoothness trades against build
+//   complexity, pick smoothness.
 import { M, q, clamp, lerp } from './motion.js';
 
 /** Static mode: URL hash #static renders today's behaviour (fixed pose per
@@ -35,6 +43,28 @@ const env = (u, fi = 0.25, fo = 0.25) => {
   return Math.min(a, b);
 };
 
+// FLOWMOTION TRIAL: mouth aperture for a `speak` gesture at shot-relative
+// time t (seconds). words = [[startS, endS], ...] — a real build converts
+// work/words.json absolute [startMs,endMs] to shot-relative seconds with
+// (startMs - shotStartMs) / 1000. 0.05 s ramps so the mouth never pops in
+// 1 frame; the Flow clip's open mouth is ~2.4x the closed dark-pixel count.
+// FLOWMOTION FIX (flaw 2): the aperture VARIES BY WORD — longer words open
+// wider (up to 1.0 for words >= 0.6 s), short words open less (0.55 floor
+// for words <= 0.12 s), linear between. A flat 0.8 for every word read as
+// mechanical; duration-driven aperture reads as phrasing. This is NOT
+// phoneme lip-sync (no vowel/consonant shaping) — that would need per-word
+// phoneme timings the pipeline does not produce.
+const wordAperture = (dur) => 0.55 + 0.45 * clamp((dur - 0.12) / 0.48, 0, 1);
+const wordOpen = (t, words) => {
+  let v = 0;
+  for (const [a, b] of words || []) {
+    if (t < a - 0.05 || t > b + 0.05) continue;
+    const r = t < a ? (t - (a - 0.05)) / 0.05 : t > b ? ((b + 0.05) - t) / 0.05 : 1;
+    v = Math.max(v, M.smooth(clamp(r)) * wordAperture(b - a));
+  }
+  return v;
+};
+
 // One gesture -> partial { o (drawn opts), m (mesh deltas) }.
 // fs = frame inside the shot, len = shot length in frames, base = base arm pose.
 function gesture(g, fs, len, f, seed, base) {
@@ -45,6 +75,14 @@ function gesture(g, fs, len, f, seed, base) {
     case 'look': { // gaze slides from `from` (default: current) to `to`, then STAYS
       if (u < 0) break;
       o.look = u >= 1 ? (g.to ?? 0) : lerp(g.from ?? 0, g.to ?? 0, M.smooth(clamp(u)));
+      break;
+    }
+    case 'turn': { // FLOWMOTION TRIAL: head YAW — features slide sideways
+      // (-1..1), eases to `to` over the window and HOLDS. The kit could not
+      // yaw the head at all before (`facing` is fixed per shot, `look` moves
+      // only pupils). The Flow clip's "nod" is really this + eye/mouth change.
+      if (u < 0) break;
+      o.turn = u >= 1 ? (g.to ?? 0) : lerp(g.from ?? 0, g.to ?? 0, M.smooth(clamp(u)));
       break;
     }
     case 'nod': { // head dips n times (headTilt negative = bowed, cf. gaza story)
@@ -62,18 +100,52 @@ function gesture(g, fs, len, f, seed, base) {
       o.headTilt = (g.deg ?? 0) * e;
       break;
     }
-    case 'point': { // snap to a point pose after a short anticipation lean-back
+    case 'point': { // FLOWMOTION TRIAL: SOFT by default — the arm eases
+      // hang->point over ~0.4 s (rise, smootherstep) and lowers over ~0.3 s,
+      // the gaze is set from the window start so it LEADS the arm by the
+      // rise time (clip: head/eyes arrive ~0.4 s before the arm). The arm
+      // path itself lerps in roman.js via o.pointK. `snap: true` restores the
+      // old anticipation + 1-frame snap.
       const arm = g.arm || 'R';
-      const snapAt = 0.25; // first quarter of the window = anticipation
       if (u < 0 || u > 1) break;
-      if (u < snapAt) { // anticipation: lean back, gaze to the target
-        m.roll -= 1.5 * M.smooth(u / snapAt);
-        o.look = g.look ?? 0.6;
-      } else { // snap + hold: arm out, head emphasis
-        o[arm] = 'point';
-        o.look = g.look ?? 0.6;
-        o.headTilt = 2 * env((u - snapAt) / (1 - snapAt), 0.15, 0.4);
+      if (g.snap) {
+        const snapAt = 0.25; // first quarter of the window = anticipation
+        if (u < snapAt) { // anticipation: lean back, gaze to the target
+          m.roll -= 1.5 * M.smooth(u / snapAt);
+          o.look = g.look ?? 0.6;
+        } else { // snap + hold: arm out, head emphasis
+          o[arm] = 'point';
+          o.look = g.look ?? 0.6;
+          o.headTilt = 2 * env((u - snapAt) / (1 - snapAt), 0.15, 0.4);
+        }
+        break;
       }
+      const winSec = (g.dur ?? 0.3) * len / 30;
+      const riseU = clamp((g.rise ?? 0.4) / winSec, 0.05, 0.9);
+      const lowU = clamp((g.lower ?? 0.3) / winSec, 0.05, 0.9);
+      let pk;
+      if (u < riseU) pk = M.smooth(u / riseU);
+      else if (u > 1 - lowU) pk = 1 - M.smooth((u - (1 - lowU)) / lowU);
+      else pk = 1;
+      o[arm] = 'point';
+      o.pointK = pk;
+      o.look = g.look ?? 0.6; // gaze arrives with the window: leads the arm
+      break;
+    }
+    case 'speak': { // FLOWMOTION TRIAL: mouth opens on words, closes in gaps
+      // (words.json timing, shot-relative seconds). The clip's biggest gap:
+      // the mouth talking is its main secondary motion; our kit had none.
+      // NEVER-STOPS rule (2026-12-01): inside the speaking window the mouth
+      // stays slightly parted (0.15) between words instead of snapping shut;
+      // the floor itself ramps in/out at the window edges so nothing pops.
+      const t = fs / 30; // seconds into the shot
+      const words = g.words || [];
+      if (!words.length) break;
+      const wStart = words[0][0] - 0.05, wEnd = words[words.length - 1][1] + 0.05;
+      if (t < wStart || t > wEnd) break;
+      const open = wordOpen(t, words);
+      const floor = 0.15 * Math.min(M.smooth(clamp((t - wStart) / 0.1)), M.smooth(clamp((wEnd - t) / 0.15)));
+      o.mouth = 0.8 * Math.max(open, floor);
       break;
     }
     case 'reach': { // SMOOTH arm raise toward a target (uses the continuous `lift`)
@@ -135,9 +207,42 @@ export function resolveMotion(track, fs, len, f, seed) {
   m.roll += 1.1 * Math.sin((f / 96 + seed * 1.3) * Math.PI * 2);
   m.yaw += 0.02 * Math.sin((f / 120 + seed) * Math.PI * 2);
   for (const g of track || []) {
-    const r = gesture(g, fs, len, f, seed);
+    // FLOWMOTION TRIAL — CHAINING (never-stops rule, 2026-12-01): a look/turn
+    // with no explicit `from` starts from the value the previous gesture
+    // left, so overlapping gestures blend instead of snapping back through 0.
+    // Gestures must be listed in start order; later wins per field.
+    let gg = g;
+    if ((g.type === 'look' || g.type === 'turn') && g.from === undefined) {
+      gg = { ...g, from: g.type === 'look' ? (o.look ?? 0) : (o.turn ?? 0) };
+    }
+    const r = gesture(gg, fs, len, f, seed);
     Object.assign(o, r.o);
     m.dy += r.m.dy; m.roll += r.m.roll; m.dz += r.m.dz; m.s += r.m.s; m.yaw += r.m.yaw;
+  }
+  // FLOWMOTION TRIAL — HOLD: gaze/turn never snap back to 0 between
+  // gestures. If no gesture set o.look this frame, hold the last commanded
+  // value from any earlier look/point window in this track (latest end wins).
+  // Same for o.turn from earlier turn windows. Per-frame, stateless,
+  // deterministic — the Flow clip never returns to a dead neutral.
+  if (o.look === undefined) {
+    let best = -1, val;
+    for (const g of track || []) {
+      const end = ((g.at ?? 0) + (g.dur ?? 0.3)) * len;
+      if (end > fs || end < best) continue;
+      if (g.type === 'look') { best = end; val = g.to ?? 0; }
+      else if (g.type === 'point') { best = end; val = g.look ?? 0.6; }
+    }
+    if (best >= 0) o.look = val;
+  }
+  if (o.turn === undefined) {
+    let best = -1, val;
+    for (const g of track || []) {
+      if (g.type !== 'turn') continue;
+      const end = ((g.at ?? 0) + (g.dur ?? 0.3)) * len;
+      if (end > fs || end < best) continue;
+      best = end; val = g.to ?? 0;
+    }
+    if (best >= 0) o.turn = val;
   }
   // --- quantize: redraws only on visible change ---
   // NOTE: the kit's q(x, n) rounds to n DECIMAL PLACES (not a step size):
@@ -146,6 +251,9 @@ export function resolveMotion(track, fs, len, f, seed) {
   if (o.headTilt !== undefined) o.headTilt = q(o.headTilt, 0);
   if (o.tilt !== undefined) o.tilt = q(o.tilt, 0);
   if (o.look !== undefined) o.look = q(o.look, 1);
+  if (o.turn !== undefined) o.turn = q(o.turn, 1);
+  if (o.mouth !== undefined) o.mouth = q(o.mouth, 1);
+  if (o.pointK !== undefined) o.pointK = q(o.pointK, 2);
   if (o.bob !== undefined) o.bob = q(o.bob, 3);
   if (o.wv !== undefined) o.wv = q(o.wv, 2);
   if (o.lift !== undefined) o.lift = q(o.lift, 2);

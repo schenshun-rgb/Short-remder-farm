@@ -9,30 +9,14 @@ export const OUTFITS = {
   old: { tunic: "#9c4a3c", cape: "#6e3330", skin: "#f3d6bb", helmet: "old", armor: true, spear: true, shield: false, beard: "#f4f1ea", brows: "#f4f1ea" },
   toga: { tunic: "#f1ead8", skin: "#f5c9a0", toga: "#6b3c8f", hair: "#3b2a20", stout: true },
   civA: { tunic: "#4f7fb8", skin: "#f5c9a0", hair: "#5a3b2a" },
-  civB: { tunic: "#d9a441", skin: SKIN, hair: "#2b211c", dress: "#c25a7a" },
+  civB: { tunic: "#d9a441", skin: SKIN, hair: "#2b211c", jeans: "#3a6ea5" }, // JEANS TRIAL 2026-12-01: was dress "#c25a7a" — the slimmed dress read as ugly purple long pants, so she wears blue denim jeans instead (dress system untouched, still driven by O.dress)
   civC: { tunic: "#5d8a3a", skin: "#c99067", hair: "#1e1714", stout: true },
+  // #23 Iran war — generic figures only, no real living person depicted.
+  you: { tunic: "#3a6a9a", skin: SKIN, hair: "#2b211c" }, // protagonist civilian, deep-blue top (from #22)
+  analyst: { tunic: "#5a5a62", skin: "#f5c9a0", hair: "#8a8a8a", moustache: "#8a8a8a" }, // grey-suited analyst, strait room
+  sailor: { tunic: "#2b3a5a", skin: "#f5c9a0", hair: "#1e1714", cap: "#1e2a4a" }, // navy figure, Bahrain base
   workA: { tunic: "#8a5d3b", skin: "#f5c9a0", cap: "#c2733a", apron: "#d8c9a6" },
   workB: { tunic: "#3f6a6f", skin: "#ecd0b6", cap: "#5b4a8a", moustache: "#4a3020" },
-  // --- Pyramids (#11) cast (our own designs) ---
-  worker: { tunic: "#f2ead8", skin: "#c99067", hair: "#1e1714", headband: "#ffffff" }, // white linen kilt + headband, the Egyptian worker (hero)
-  worker2: { tunic: "#e8d8b0", skin: "#a06a42", hair: "#1e1714", headband: "#d9a845" }, // second worker, gold headband
-  pharaoh: { tunic: "#f2ead8", skin: "#c99067", nemes: true, collar: "#d9a845" }, // Khufu: gold/blue nemes headdress + broad gold collar
-  priest: { tunic: "#ffffff", skin: "#c99067", collar: "#d9a845" }, // shaved head, white robe, gold collar
-  merer: { tunic: "#f2ead8", skin: "#b57a4a", hair: "#1e1714", headband: "#ffffff" }, // inspector Merer, the scribe
-  archaeologist: { tunic: "#c9b896", skin: "#f5c9a0", hair: "#5a3b2a", cap: "#8a6a3a" }, // modern digger, khaki shirt + pith cap
-  // --- Epstein Files (test video) cast — generic figures, NO real people ---
-  lawmaker: { tunic: "#2b3a5a", skin: "#f5c9a0", hair: "#2b211c" }, // navy suit, dark hair
-  lawmaker2: { tunic: "#5a5a62", skin: "#ecd0b6", hair: "#8a8a8a", moustache: "#8a8a8a" }, // grey suit, grey hair + moustache
-  clerk: { tunic: "#4a4a48", skin: "#f5c9a0", hair: "#3b2a20", moustache: "#3b2a20" }, // charcoal suit clerk
-  reporter: { tunic: "#7a5a34", skin: "#f5c9a0", cap: "#5b4a2a" }, // brown jacket + press cap
-  citizen: { tunic: "#b8322f", skin: "#f5c9a0", hair: "#1e1714" }, // red shirt citizen
-  citizen2: { tunic: "#3f7a4a", skin: "#c99067", hair: "#1e1714" }, // green shirt citizen
-  staffer: { tunic: "#4f7fb8", skin: "#f5c9a0", hair: "#d9a845" }, // young staffer, blonde hair
-  // --- Tickle Yourself (#21) cast — generic figures, NO real people ---
-  you: { tunic: "#3f7a4a", skin: "#f5c9a0", hair: "#1e1714" }, // the viewer: green tee, dark hair (home clothes)
-  friend: { tunic: "#d9a441", skin: "#c99067", hair: "#2b211c" }, // friend who tickles you: yellow shirt
-  scientist: { tunic: "#f2f2f2", skin: "#f5c9a0", hair: "#8a8a8a", moustache: "#8a8a8a" }, // Blakemore stand-in: white lab coat, grey hair (generic, not a likeness)
-  patient: { tunic: "#7a6a9a", skin: "#ecd0b6", hair: "#3b2a20" }, // volunteer / study participant: purple shirt
 };
 
 /** galea: iron bowl, brass brow band, cheek guards, transverse red crest */
@@ -77,33 +61,13 @@ const cobweb = (p, cx, cy, r, u) => {
   g.restore();
 };
 
-/** nemes: striped gold/blue pharaoh headdress — top cap over the head, side flaps to the shoulders, gold brow band + uraeus */
-const nemesOn = (p, H, cx, hc, chin, HH, light, thick, ow, u) => {
-  const GOLD = "#d9a845", BLUE = "#2b4a8a";
-  // side flaps hanging from the temples to the shoulders
-  for (const s of [-1, 1]) {
-    const flap = [[cx + s * 0.72 * H.a, hc - 0.55 * H.b], [cx + s * 1.12 * H.a, hc - 0.5 * H.b], [cx + s * 1.45 * H.a, chin + 0.35 * HH], [cx + s * 0.98 * H.a, chin + 0.35 * HH]];
-    p.shadedFill(flap, GOLD, mul(GOLD, [0.7, 0.66, 0.72]), light, H.a, 0.4);
-    p.clip(flap, () => { for (let k = 0; k < 4; k++) p.band([[cx + s * 0.7 * H.a, hc - 0.3 * H.b + k * 0.35 * HH], [cx + s * 1.5 * H.a, hc - 0.3 * H.b + k * 0.35 * HH]], BLUE, 5 * u, 0); });
-    p.inkRing(flap, ow * 0.85, thick);
-  }
-  // top cap over the upper head
-  const bandY = hc - H.b * 0.15;
-  const bp = ellPts(cx, bandY, H.a * 1.06, H.b * 0.72, 180, 360, 0, 48);
-  p.shadedFill(bp, GOLD, mul(GOLD, [0.7, 0.66, 0.72]), light, H.a, 0.4);
-  p.clip(bp, () => { for (let i = -4; i <= 4; i++) p.band([[cx + i * 16 * u, bandY - 0.7 * H.b], [cx + i * 16 * u + 8 * u, bandY + 0.1 * H.b]], BLUE, 6 * u, 0); });
-  p.poly(bp, null, ow * 0.9);
-  // gold brow band + uraeus cobra dot
-  p.band([[cx - H.a * 1.02, hc - H.b * 0.42], [cx + H.a * 1.02, hc - H.b * 0.42]], GOLD, 7 * u, 1.8 * u, "round");
-  p.ell(cx, hc - H.b * 0.42, 6 * u, 8 * u, BLUE, 2 * u);
-  p.dot(cx, hc - H.b * 0.42, 2.5 * u, "#ff5040");
-};
-
 /** front-facing Roman-era character. opts: expr, blink, look, facing, seed, L/R arm poses, tilt, headTilt, bob, nohelmet, light */
 export const romanFront = (p, key, opts = {}) => {
   const O = typeof key === "string" ? OUTFITS[key] : key;
   const { expr = "neutral", blink = 0, look = 0, facing = 0, seed = 3, L = "hang", R = O.spear ? "spear" : "hang", tilt = 0, headTilt = 0,
-    bob = 0, nohelmet = false, light = rad(-120), web = false, step = 0 } = opts;
+    bob = 0, nohelmet = false, light = rad(-120), web = false, step = 0,
+    // FLOWMOTION TRIAL: talking-mouth aperture 0..1, head-turn -1..1
+    mouth = 0, turn = 0 } = opts;
   const lid = lidOf(blink), skin = O.skin ?? SKIN;
   const H = headBlob(seed, 128, facing), W = 2 * H.a, HH = 2 * H.b, u = W / 100;
   const torsoL = O.stout ? 1.12 : 1.08, legsL = 1.25, sole = 975;
@@ -118,26 +82,75 @@ export const romanFront = (p, key, opts = {}) => {
     p.gradFill(cp, O.cape, mul(O.cape, [0.6, 0.6, 0.7]), light); p.inkRing(cp, ow * 0.8, thick);
   }
   // ---- legs ----
+  // PANTS TRIAL 2026-12-01: modern characters (no dress/armor/toga) wear
+  // TROUSERS — two thick legs from the waist to the shoes. The old rig drew
+  // one pear-shaped torso + a skirt/pteruges panel + two thin 5.8u stick
+  // lines, which read as a dress. Armor keeps its pteruges, toga keeps its
+  // drape, dress keeps its dress.
   const dress = !!O.dress;
+  const jeans = !!O.jeans; // JEANS TRIAL 2026-12-01: civB wears blue denim jeans
+  const trousers = !dress && !O.armor && !O.toga;
+  // jeans legs are explicit denim blue, NOT the darkened-tunic colour (that
+  // would read as her old purple); other trousers keep darkened tunic.
+  const trouserCol = jeans ? O.jeans : mix(O.tunic, INK, 0.72);
   for (const side of [-1, 1]) {
     const up = Math.max(0, Math.sin(Math.PI * 2 * (step + (side > 0 ? 0.5 : 0)))) * 30 * (step ? 1 : 0);
     const hx = cx + side * 16 * u, fx = cx + side * 22 * u, fy = sole - 4 * u - up;
-    p.stroke(curve([hx, hipY], [(hx + fx) / 2 + side * 2 * u, (hipY + fy) / 2], [fx, fy]), 5.8 * u, legCol);
+    if (trousers) {
+      // thick trouser leg: top tucked 0.12*HH above the hip line so it hides
+      // under the torso (no waist gap), 15u wide so the two legs read as
+      // separate trouser legs with a clear gap between them.
+      p.stroke(curve([hx, hipY - 0.12 * HH], [(hx + fx) / 2 + side * 2 * u, (hipY + fy) / 2], [fx, fy]), 15 * u, trouserCol);
+    } else {
+      p.stroke(curve([hx, hipY], [(hx + fx) / 2 + side * 2 * u, (hipY + fy) / 2], [fx, fy]), 5.8 * u, legCol);
+    }
     const sandal = O.helmet ? LEATHER : "#5a3b2a";
-    p.stroke([[fx - side * 3 * u, fy], [fx + side * 13 * u, fy + 0.5 * u]], 7.5 * u + 3, INK);
-    p.stroke([[fx - side * 3 * u, fy], [fx + side * 13 * u, fy + 0.5 * u]], 7.5 * u, sandal);
+    // shoes: wider + longer for trousers so they stay visible under the thick legs
+    const shoeW = trousers ? 11 * u : 7.5 * u, shoeFwd = trousers ? 18 : 13;
+    p.stroke([[fx - side * 3 * u, fy], [fx + side * shoeFwd * u, fy + 0.5 * u]], shoeW + 3, INK);
+    p.stroke([[fx - side * 3 * u, fy], [fx + side * shoeFwd * u, fy + 0.5 * u]], shoeW, sandal);
     if (O.helmet) for (let k = 1; k <= 3; k++) p.stroke([[fx - 4 * u, fy - k * 0.07 * HH], [fx + 4 * u, fy - k * 0.07 * HH - 2 * u]], 2 * u, LEATHER);
+  }
+  // JEANS TRIAL: waistband + pocket stitch hints, on the legs just below
+  // the shirt hem (hipY sits 0.04*HH below the torso hem, so the band is
+  // visible). Darker denim so they read as detail, not ink. The pocket
+  // mouth curves from the waist down to each leg's outer seam.
+  if (jeans) {
+    const denimDark = mul(O.jeans, [0.55, 0.62, 0.72]);
+    p.band([[cx - 26 * u, hipY], [cx + 26 * u, hipY]], denimDark, 6 * u, 1.5 * u, "round");
+    for (const side of [-1, 1]) {
+      const hx = cx + side * 16 * u;
+      p.stroke(curve([hx, hipY + 2 * u], [hx + side * 6 * u, hipY + 0.10 * HH], [hx + side * 9 * u, hipY + 0.16 * HH]), 2.2 * u, denimDark);
+    }
   }
   // ---- upper body ----
   p.rot = tilt ? [rad(tilt), cx, hipY] : null;
-  const T = { a: (0.4 * W) / 1.06 * (O.stout ? 1.12 : 1), b: 0.5 * (torsoBot - (chin - 0.25 * HH)), nTop: 2.2, nBot: 2.6, egg: O.stout ? 0.17 : 0.12, asym: 0.04 * facing, rot: 0, noise: 0.006, seed: seed + 7 };
-  const tcx = cx + 3 * u * facing, tcy = torsoBot - T.b, tp = blobPts(tcx, tcy, T);
+  // PANTS TRIAL: trouser characters get a straighter shirt torso. blobPts
+  // uses a superellipse exponent e = 2/nBot: nBot 2.6 (old) stays wide to
+  // the hem (the dress flare), nBot 1.5 goes pointed. nBot 2.0 (e = 1) is a
+  // plain ellipse — gently rounded hem, neither flared nor pointed. egg 0
+  // (was 0.12) stops the bottom widening, and the hem sits 0.08*HH higher,
+  // at the waist.
+  const T = { a: (0.4 * W) / 1.06 * (O.stout ? 1.12 : 1), b: 0.5 * (torsoBot - (chin - 0.25 * HH)), nTop: 2.2, nBot: trousers ? 2.0 : 2.6, egg: O.stout ? 0.17 : (trousers ? 0 : 0.12), asym: 0.04 * facing, rot: 0, noise: 0.006, seed: seed + 7 };
+  const tcx = cx + 3 * u * facing, tcy = torsoBot - T.b - (trousers ? 0.08 * HH : 0), tp = blobPts(tcx, tcy, T);
   const S = (side) => [tcx + side * 0.85 * T.a, chin + 0.12 * HH];
   const arm = (side, pose) => {
     const s = S(side), X = (k) => tcx + side * (T.a * 1.1 + k * u);
     switch (pose) {
       case "spear": return { pts: [s, [X(6), s[1] + 0.42 * HH], [X(10), s[1] + 0.2 * HH]], front: false };
-      case "point": return { pts: [s, [X(28), s[1] - 0.02 * HH], [X(62), s[1] - 0.1 * HH]], front: false, finger: true };
+      case "point": {
+        // FLOWMOTION TRIAL: middle control point DROOPS +0.08*HH (relaxed sag
+        // of the arm in the Flow clip — the old -0.02*HH made the arm bow up).
+        const pk = opts.pointK;
+        const pts = [s, [X(28), s[1] + 0.08 * HH], [X(62), s[1] - 0.1 * HH]];
+        if (pk === undefined) return { pts, front: false, finger: true };
+        // pointK 0..1: lerp the whole arm from the hang pose to the point pose
+        // (smooth raise over ~0.4 s, driven by the charmotion point gesture).
+        const hang = [s, [X(4), s[1] + 0.48 * HH], [X(3), chin + 1.04 * HH]];
+        const k = Math.max(0, Math.min(1, pk));
+        const ip = hang.map((h, i) => [h[0] + (pts[i][0] - h[0]) * k, h[1] + (pts[i][1] - h[1]) * k]);
+        return { pts: ip, front: false, finger: k > 0.95 };
+      }
       case "up": return { pts: [s, [X(14), s[1] - 0.3 * HH], [X(22), s[1] - 0.75 * HH]], front: false };
       case "wave": return { pts: [s, [X(16), s[1] - 0.2 * HH], [X(30 + 10 * Math.sin(opts.wv || 0)), s[1] - 0.62 * HH]], front: false };
       case "hip": return { pts: [s, [X(22), s[1] + 0.3 * HH], [tcx + side * T.a * 0.95, torsoBot - 0.3 * HH]], front: false };
@@ -149,6 +162,8 @@ export const romanFront = (p, key, opts = {}) => {
       case "reach": { const lf = (opts.lift || 0) * 0.62 * HH; return { pts: [s, [X(42), s[1] - 0.12 * HH - lf * 0.6], [X(82), s[1] - 0.5 * HH - lf]], front: false }; }
       case "cheek": return { pts: [s, [X(16), s[1] + 0.05 * HH], [cx + side * (H.a + 2 * u), hc + 0.25 * H.b]], front: false };
       case "thumb": return { pts: [s, [X(20), s[1] + 0.12 * HH], [X(44), s[1] - 0.12 * HH]], front: false, thumb: true };
+      // shrug (LANDED 2026-11-30, charmotion) — elbows out to the sides, hands up at shoulder height, palms up
+      case "shrug": return { pts: [s, [X(28), s[1] - 0.05 * HH], [X(40), s[1] - 0.32 * HH]], front: false };
       default: return { pts: [s, [X(4), s[1] + 0.48 * HH], [X(3), chin + 1.04 * HH]], front: false };
     }
   };
@@ -175,8 +190,9 @@ export const romanFront = (p, key, opts = {}) => {
     const dp = blobPts(cx, sole - 0.35 * HH - D.b, D);
     p.gradFill(dp, O.dress, mul(O.dress, SH_CLOTH), light); p.inkRing(dp, ow, thick);
   }
-  // skirt / pteruges below the torso
-  if (!dress) {
+  // skirt / pteruges below the torso (skipped for trousers — the thick legs
+  // take its place; armor keeps its pteruges, toga keeps its drape)
+  if (!dress && !trousers) {
     const sk = [[tcx - 0.92 * T.a, torsoBot - 0.2 * HH], [tcx + 0.92 * T.a, torsoBot - 0.2 * HH], [tcx + 1.0 * T.a, torsoBot + 0.3 * HH], [tcx - 1.0 * T.a, torsoBot + 0.3 * HH]];
     p.gradFill(sk, O.tunic, mul(O.tunic, SH_CLOTH), light); p.poly(sk, null, ow * 0.8);
     if (O.armor) for (let i = -3; i <= 3; i++) { const x = tcx + i * 0.27 * T.a, st = [[x - 9 * u, torsoBot - 0.05 * HH], [x + 9 * u, torsoBot - 0.05 * HH], [x + 9 * u, torsoBot + 0.22 * HH], [x - 9 * u, torsoBot + 0.22 * HH]]; p.poly(st, old ? "#5e4632" : LEATHER, 1.6 * u); }
@@ -194,18 +210,13 @@ export const romanFront = (p, key, opts = {}) => {
       for (let i = -2; i <= 2; i++) p.dot(tcx + i * 0.3 * T.a, torsoBot - 0.2 * HH, 2.4 * u, BRASS);
       if (old) for (let i = 0; i < 5; i++) p.ell(tcx + Math.sin(i * 1.7) * 0.7 * T.a, top + (bot - top) * ((i * 0.31) % 1), 6 * u, 3 * u, "#8a4b22", 0);
     } else {
-      p.band([[tcx - 1.4 * T.a, torsoBot - 0.24 * HH], [tcx + 1.4 * T.a, torsoBot - 0.24 * HH]], O.apron ? "#5a3b2a" : "#e2c27a", 0.05 * HH, 1.2 * u);
+      p.band([[tcx - 1.4 * T.a, torsoBot - 0.24 * HH], [tcx + 1.4 * T.a, torsoBot - 0.24 * HH]], (O.apron || jeans) ? "#5a3b2a" : "#e2c27a", 0.05 * HH, 1.2 * u); // JEANS TRIAL: brown leather belt with jeans (was gold)
       if (O.toga) p.band([[tcx - 1.0 * T.a, chin - 0.1 * HH], [tcx + 1.1 * T.a, torsoBot - 0.1 * HH]], O.toga, 0.16 * HH, 1.6 * u);
       if (O.apron) p.poly([[tcx - 0.55 * T.a, torsoBot - 0.2 * HH], [tcx + 0.55 * T.a, torsoBot - 0.2 * HH], [tcx + 0.6 * T.a, torsoBot + 0.2 * HH], [tcx - 0.6 * T.a, torsoBot + 0.2 * HH]], O.apron, 1.6 * u);
       p.stroke([[tcx - 0.2 * T.a, chin + 0.02 * HH], [tcx, chin + 0.16 * HH], [tcx + 0.2 * T.a, chin + 0.02 * HH]], 2 * u);
     }
   });
   p.inkRing(tp, ow, thick);
-  if (O.collar) { // broad gold collar under the chin (pharaoh, priest)
-    p.band([[tcx - 0.85 * T.a, chin + 0.06 * HH], [tcx + 0.85 * T.a, chin + 0.06 * HH]], O.collar, 0.14 * HH, 1.6 * u);
-    p.band([[tcx - 0.7 * T.a, chin + 0.2 * HH], [tcx + 0.7 * T.a, chin + 0.2 * HH]], "#2b4a8a", 0.05 * HH, 1.2 * u);
-    for (let i = -2; i <= 2; i++) p.dot(tcx + i * 0.28 * T.a, chin + 0.06 * HH, 2.2 * u, "#fff3c4");
-  }
   if (O.armor) for (const s of [-1, 1]) { // shoulder plates
     const sp = ellPts(tcx + s * 0.72 * T.a, chin + 0.1 * HH, 0.42 * T.a, 0.13 * HH, 180, 360, s * 8, 20);
     p.poly(sp, old ? "#9a9384" : "#c5ccd3", 1.8 * u);
@@ -232,7 +243,10 @@ export const romanFront = (p, key, opts = {}) => {
   p.rot = Ah ? [rad(Ah), cx, chin, cpx - cx, cpy - chin] : null;
   if (helmet) galea(p, H, cx, hc, light, thick, ow, old, u);
   const hp = blobPts(cx, hc, H);
-  if (O.hair && !helmet) { const hb = blobPts(cx, hc - 0.03 * HH, { ...H, a: H.a * 1.04, b: H.b * 1.05 }); p.poly(hb, O.hair, 0); }
+  // FLOWMOTION FIX (flaw 1): the hair mass follows the turn at HALF strength
+  // (turn*4u) — the fringe in hatOn tracks the face at full turn*8u, but the
+  // mass behind the head would overhang the head outline at full shift.
+  if (O.hair && !helmet) { const hb = blobPts(cx + turn * 4 * u, hc - 0.03 * HH, { ...H, a: H.a * 1.04, b: H.b * 1.05 }); p.poly(hb, O.hair, 0); }
   p.shadedFill(hp, skin, mul(skin, SH_SKIN), light, H.a);
   p.inkRing(hp, ow, thick);
   if (helmet) {
@@ -244,20 +258,18 @@ export const romanFront = (p, key, opts = {}) => {
     p.band([[cx - H.a * 1.05, bandY], [cx + H.a * 1.05, bandY]], old ? "#a88a4a" : BRASS, 7 * u, 1.8 * u, "round");
     p.poly(rrect(cx - 4 * u, bandY - 0.55 * H.b, cx + 4 * u, bandY - 3 * u, 2 * u), old ? "#a88a4a" : BRASS, 1.5 * u);
     cheeks(p, H, cx, hc, light, ow, old, u);
-  } else if (O.nemes) nemesOn(p, H, cx, hc, chin, HH, light, thick, ow, u);
-  else if (O.cap) hatOn(p, { hat: "cap", cap: O.cap, jacket: O.tunic }, hp, H, cx, hc, light, seed, facing, false);
-  else if (O.hair) hatOn(p, { hat: "hair", hair: O.hair, jacket: O.tunic }, hp, H, cx, hc, light, seed, facing, false);
+  } else if (O.cap) hatOn(p, { hat: "cap", cap: O.cap, jacket: O.tunic }, hp, H, cx, hc, light, seed, facing, false, turn);
+  else if (O.hair) hatOn(p, { hat: "hair", hair: O.hair, jacket: O.tunic }, hp, H, cx, hc, light, seed, facing, false, turn);
   else if (O.helmet && nohelmet) { // bald old head with white side tufts
     for (const s of [-1, 1]) p.ell(cx + s * 0.9 * H.a, hc - 0.1 * H.b, 0.22 * H.a, 0.3 * H.b, "#f4f1ea", 3 * u);
   }
-  if (O.headband) p.band([[cx - H.a * 0.98, hc - H.b * 0.3], [cx + H.a * 0.98, hc - H.b * 0.3]], O.headband, 6 * u, 1.5 * u, "round");
   if (O.beard) {
     const bd = blobPts(cx + 6 * u * facing, hc + 0.85 * H.b, { a: 0.62 * H.a, b: 0.75 * H.b, nTop: 2.4, nBot: 1.6, egg: -0.35, asym: 0, rot: 0, noise: 0.02, seed: seed + 4 });
     p.shadedFill(bd, O.beard, mul(O.beard, [0.86, 0.86, 0.92]), light, 0.6 * H.a, 0.3);
     p.clip(bd, () => { for (let i = -3; i <= 3; i++) p.stroke([[cx + i * 9 * u, hc + 0.45 * H.b], [cx + i * 7 * u, hc + 1.35 * H.b]], 1.2 * u, "#c9c4bb"); });
     p.inkRing(bd, ow * 0.8, thick);
   }
-  faceFront(p, cx, hc, W, expr, facing, look, lid, helmet, skin, O.beard ? O.beard : O.moustache, !!O.stout);
+  faceFront(p, cx, hc, W, expr, facing, look, lid, helmet, skin, O.beard ? O.beard : O.moustache, !!O.stout, mouth, turn);
   if (O.brows) for (const s of [-1, 1]) p.ell(cx + 7 * u * facing + s * 14 * u, hc - 20 * u, 11 * u, 5 * u, O.brows, 2 * u);
   if (O.beard) { // re-draw the mouth over the beard for open mouths
     if (expr === "shock" || expr === "snore") p.ell(cx + 8 * u * facing, hc + 22 * u, 6 * u, 7 * u, "#5a1e28", 2 * u);
@@ -298,112 +310,17 @@ export const fxZ = (p, t) => {
 export const fxLeaf = (p, col) => { p.poly([[300, 380], [420, 470], [300, 620], [180, 470]], col, 14); p.stroke([[300, 400], [300, 600]], 8); };
 /** dust cloud puff (k 0..1 growth) */
 export const fxDust = (p, k, col = "#e8dcc4") => {
-  const g = p.g; g.save(); g.globalAlpha = Math.max(0, 1 - k * k) * 0.55;
-  for (let i = 0; i < 7; i++) { const a = i / 7 * Math.PI * 2, r = 90 + 150 * k; p.ell(300 + Math.cos(a) * r, 520 + Math.sin(a) * r * 0.6, 120 + 60 * k, 100 + 50 * k, col, 0); }
+  const g = p.g; g.save(); g.globalAlpha = Math.max(0, 1 - k * k);
+  for (let i = 0; i < 7; i++) { const a = i / 7 * Math.PI * 2, r = 90 + 150 * k; p.ell(300 + Math.cos(a) * r, 520 + Math.sin(a) * r * 0.6, 120 + 60 * k, 100 + 50 * k, col, 12); }
   p.ell(300, 520, 170 + 110 * k, 140 + 80 * k, col, 0);
   g.restore();
 };
 export const fxDrip = (p) => p.ell(300, 500, 40, 64, "#9fd4ff", 10);
 export const fxWood = (p, seed) => { p.poly([[200, 420], [400, 400], [420, 560], [230, 600]], "#5b3d22", 14); p.stroke([[240, 450], [380, 440]], 6, "#3a2614"); p.ell(330, 520, 26, 18, "#4d7a32", 0); };
 
-// ---------------- Pyramids (#11) FX cards (our own designs) ----------------
-/** stone cartouche(s): one big name, or three stacked king names. Text drawn raw so it reads correctly. */
-export const fxCartouche = (p, l1, l2 = "", l3 = "") => {
-  const g = p.g; g.save();
-  p.poly([[120, 180], [480, 180], [480, 820], [120, 820]], "#d8c9a6", 12);
-  p.poly([[120, 180], [480, 180], [480, 820], [120, 820]], null, 8);
-  // speckle the stone
-  for (let i = 0; i < 40; i++) p.ell(140 + ((i * 37) % 320), 200 + ((i * 53) % 600), 4 + (i % 3) * 2, 3 + (i % 2) * 2, "#b8a888", 0);
-  const names = [l1, l2, l3].filter(Boolean);
-  g.textAlign = "center"; g.textBaseline = "middle"; g.lineJoin = "round"; g.strokeStyle = "#241726";
-  if (names.length === 1) {
-    g.beginPath(); g.ellipse(300, 500, 135, 95, 0, 0, Math.PI * 2); g.fillStyle = "#e8dcb8"; g.fill(); g.lineWidth = 9; g.stroke();
-    g.beginPath(); g.moveTo(195, 600); g.lineTo(405, 600); g.lineWidth = 9; g.stroke();
-    g.font = "900 58px Arial Black, Arial"; g.lineWidth = 9;
-    g.strokeText(names[0], 300, 500); g.fillStyle = "#2b2b33"; g.fillText(names[0], 300, 500);
-  } else {
-    names.forEach((n, i) => {
-      const y = 300 + i * 200;
-      g.beginPath(); g.ellipse(300, y, 125, 62, 0, 0, Math.PI * 2); g.fillStyle = "#e8dcb8"; g.fill(); g.lineWidth = 8; g.stroke();
-      g.beginPath(); g.moveTo(205, y + 68); g.lineTo(395, y + 68); g.lineWidth = 8; g.stroke();
-      g.font = "900 38px Arial Black, Arial"; g.lineWidth = 8;
-      g.strokeText(n, 300, y); g.fillStyle = "#2b2b33"; g.fillText(n, 300, y);
-    });
-  }
-  g.restore();
-};
-/** Merer's papyrus diary: title + delivery line + rows of fake hieroglyphs. Text drawn raw so it reads correctly. */
-export const fxPapyrus = (p) => {
-  const g = p.g; g.save();
-  p.poly([[90, 220], [510, 220], [510, 780], [90, 780]], "#e8d9a8", 12);
-  p.poly([[90, 220], [510, 220], [510, 780], [90, 780]], null, 8);
-  g.textAlign = "center"; g.textBaseline = "middle"; g.lineJoin = "round"; g.strokeStyle = "#241726";
-  g.font = "900 62px Arial Black, Arial"; g.lineWidth = 9;
-  g.strokeText("MERER", 300, 290); g.fillStyle = "#2b2b33"; g.fillText("MERER", 300, 290);
-  g.font = "900 34px Arial Black, Arial"; g.lineWidth = 7;
-  g.strokeText("LIMESTONE, DAY 12", 300, 355); g.fillStyle = "#a32e2e"; g.fillText("LIMESTONE, DAY 12", 300, 355);
-  // hieroglyph rows: little birds, eyes, snakes, water lines
-  g.strokeStyle = "#5a3b22"; g.fillStyle = "#5a3b22"; g.lineWidth = 5;
-  for (let r = 0; r < 4; r++) {
-    const y = 440 + r * 70;
-    for (let k = 0; k < 5; k++) {
-      const x = 140 + k * 68, kind = (r * 5 + k) % 4;
-      if (kind === 0) { g.beginPath(); g.arc(x, y, 14, 0, Math.PI * 2); g.stroke(); g.beginPath(); g.arc(x, y, 4, 0, Math.PI * 2); g.fill(); }
-      else if (kind === 1) { g.beginPath(); g.moveTo(x - 14, y); g.lineTo(x + 14, y); g.moveTo(x, y - 12); g.lineTo(x, y + 12); g.stroke(); }
-      else if (kind === 2) { g.beginPath(); g.moveTo(x - 14, y + 8); g.quadraticCurveTo(x, y - 14, x + 14, y + 8); g.stroke(); }
-      else { g.beginPath(); g.moveTo(x - 14, y - 8); g.lineTo(x + 14, y - 8); g.moveTo(x - 14, y + 8); g.lineTo(x + 14, y + 8); g.stroke(); }
-    }
-  }
-  g.restore();
-};
-/** bread + beer: the workers' pay. Loaf + jar on a cream card. */
-export const fxBreadBeer = (p) => {
-  const g = p.g; g.save();
-  p.poly([[60, 180], [540, 180], [540, 820], [60, 820]], "#f7f1de", 12);
-  p.poly([[60, 180], [540, 180], [540, 820], [60, 820]], null, 8);
-  g.textAlign = "center"; g.textBaseline = "middle"; g.lineJoin = "round"; g.strokeStyle = "#241726";
-  g.font = "900 36px Arial Black, Arial"; g.lineWidth = 7;
-  g.strokeText("PAID IN", 300, 250); g.fillStyle = "#2b2b33"; g.fillText("PAID IN", 300, 250);
-  g.font = "900 54px Arial Black, Arial"; g.lineWidth = 9;
-  g.strokeText("BREAD + BEER", 300, 315); g.fillStyle = "#a32e2e"; g.fillText("BREAD + BEER", 300, 315);
-  // bread loaf
-  p.ell(300, 460, 120, 62, "#c98a4a", 10);
-  p.ell(300, 445, 90, 34, "#e8b878", 0);
-  g.strokeStyle = "#8a5a22"; g.lineWidth = 7; g.lineCap = "round";
-  for (const dx of [-50, 0, 50]) { g.beginPath(); g.moveTo(300 + dx - 14, 430); g.lineTo(300 + dx + 14, 460); g.stroke(); }
-  // beer jar
-  p.poly([[240, 580], [360, 580], [350, 740], [250, 740]], "#b8d8e8", 10);
-  p.ell(300, 580, 60, 18, "#e8f4fa", 8);
-  for (let i = 0; i < 4; i++) p.ell(265 + i * 24, 572, 12, 10, "#ffffff", 0);
-  g.font = "900 32px Arial Black, Arial"; g.lineWidth = 7;
-  g.strokeText("SKILLED WORKERS", 300, 790); g.fillStyle = "#2b2b33"; g.fillText("SKILLED WORKERS", 300, 790);
-  g.restore();
-};
-/** measuring rod: tall marked rod with "147 M" — the Great Pyramid's height. */
-export const fxMeasure = (p) => {
-  const g = p.g; g.save();
-  g.textAlign = "center"; g.textBaseline = "middle"; g.lineJoin = "round"; g.strokeStyle = "#241726";
-  g.font = "900 72px Arial Black, Arial"; g.lineWidth = 10;
-  g.strokeText("147 M", 300, 110); g.fillStyle = "#a32e2e"; g.fillText("147 M", 300, 110);
-  // the rod
-  p.poly([[270, 180], [330, 180], [330, 820], [270, 820]], "#e8d9a6", 10);
-  for (let i = 0; i <= 10; i++) {
-    const y = 180 + i * 64, w = i % 5 === 0 ? 60 : 34;
-    g.strokeStyle = "#241726"; g.lineWidth = i % 5 === 0 ? 9 : 6;
-    g.beginPath(); g.moveTo(330, y); g.lineTo(330 + w, y); g.stroke();
-  }
-  // red arrow at the top
-  g.strokeStyle = "#c0302c"; g.lineWidth = 10; g.lineCap = "round";
-  g.beginPath(); g.moveTo(300, 200); g.lineTo(300, 160); g.lineTo(288, 176); g.moveTo(300, 160); g.lineTo(312, 176); g.stroke();
-  g.font = "900 34px Arial Black, Arial"; g.lineWidth = 7;
-  g.strokeText("METRES TALL", 300, 890); g.fillStyle = "#2b2b33"; g.fillText("METRES TALL", 300, 890);
-  g.restore();
-};
-
 export const headCenter = (seed = 3) => { const H = headBlob(seed, 128, 0), HH = 2 * H.b; return 975 - 1.25 * HH - 1.08 * HH - H.b; };
 
-// ---------------- Epstein Files (test video) FX cards ----------------
-/** generic diegetic card: cream paper, ink border, centred title lines. */
+// ---------------- #23 Iran War FX cards (fxCard/fxBig/fxMissile copied from #22; fxCalendar gains a date param) ----------------
 export const fxCard = (p, title, sub, accent = "#2b2b33") => {
   const g = p.g; g.save();
   p.poly([[80, 170], [520, 170], [520, 830], [80, 830]], "#f7f1de", 12);
@@ -422,50 +339,11 @@ export const fxCard = (p, title, sub, accent = "#2b2b33") => {
   }
   g.restore();
 };
-/** the discharge petition: title + seal + signature lines. */
-export const fxPetition = (p) => {
-  const g = p.g; g.save();
-  p.poly([[80, 170], [520, 170], [520, 830], [80, 830]], "#f7f1de", 12);
-  p.poly([[80, 170], [520, 170], [520, 830], [80, 830]], null, 8);
-  g.textAlign = "center"; g.textBaseline = "middle"; g.lineJoin = "round"; g.strokeStyle = "#241726";
-  g.font = "900 58px Arial Black, Arial"; g.lineWidth = 9;
-  g.strokeText("DISCHARGE", 300, 280); g.fillStyle = "#2b2b33"; g.fillText("DISCHARGE", 300, 280);
-  g.strokeText("PETITION", 300, 350); g.fillText("PETITION", 300, 350);
-  g.font = "900 30px Arial Black, Arial"; g.lineWidth = 7;
-  g.strokeText("TO THE HOUSE", 300, 420); g.fillStyle = "#a32e2e"; g.fillText("TO THE HOUSE", 300, 420);
-  // signature lines
-  g.strokeStyle = "#5a3b22"; g.lineWidth = 4;
-  for (let i = 0; i < 5; i++) { const y = 500 + i * 42; g.beginPath(); g.moveTo(150, y); g.lineTo(450, y); g.stroke(); }
-  // red seal
-  g.beginPath(); g.arc(300, 750, 42, 0, Math.PI * 2); g.fillStyle = "#8a1e1e"; g.fill(); g.lineWidth = 6; g.strokeStyle = "#241726"; g.stroke();
-  g.font = "900 30px Arial Black, Arial"; g.fillStyle = "#f7f1de"; g.fillText("218", 300, 750);
-  g.restore();
-};
-/** giant 218 with the majority line. */
-export const fxBig218 = (p) => {
-  const g = p.g; g.save();
-  p.poly([[60, 170], [540, 170], [540, 830], [60, 830]], "#f7f1de", 12);
-  p.poly([[60, 170], [540, 170], [540, 830], [60, 830]], null, 8);
-  g.textAlign = "center"; g.textBaseline = "middle"; g.lineJoin = "round"; g.strokeStyle = "#241726";
-  g.font = "900 200px Arial Black, Arial"; g.lineWidth = 14;
-  g.strokeText("218", 300, 420); g.fillStyle = "#a32e2e"; g.fillText("218", 300, 420);
-  g.font = "900 40px Arial Black, Arial"; g.lineWidth = 8;
-  g.strokeText("SIGNATURES", 300, 590); g.fillStyle = "#2b2b33"; g.fillText("SIGNATURES", 300, 590);
-  g.font = "900 34px Arial Black, Arial"; g.lineWidth = 7;
-  g.strokeText("= A MAJORITY", 300, 660); g.fillStyle = "#2b4a8a"; g.fillText("= A MAJORITY", 300, 660);
-  g.restore();
-};
-/** bill document card. */
-export const fxBill = (p) => { fxCard(p, "EPSTEIN FILES\nTRANSPARENCY\nACT II", "A BILL TO FORCE DISCLOSURE", "#2b4a8a"); };
-
-// ---------------- Venezuela (#20) FX cards ----------------
-/** giant number + two caption lines (generic fxBig218). */
 export const fxBig = (p, big, line1, line2, accent = "#a32e2e") => {
   const g = p.g; g.save();
   p.poly([[60, 170], [540, 170], [540, 830], [60, 830]], "#f7f1de", 12);
   p.poly([[60, 170], [540, 170], [540, 830], [60, 830]], null, 8);
   g.textAlign = "center"; g.textBaseline = "middle"; g.lineJoin = "round"; g.strokeStyle = "#241726";
-  // auto-fit (cf. fxCard): long lines used to overflow the card, e.g. "COUNTED BY A RIGHTS GROUP".
   const fit = (txt, px, maxW) => { let s = px; g.font = "900 " + s + "px Arial Black, Arial"; while (g.measureText(txt).width > maxW && s > 20) { s -= 2; g.font = "900 " + s + "px Arial Black, Arial"; } return s; };
   let s = fit(big, 170, 440); g.lineWidth = Math.max(8, s / 13);
   g.strokeText(big, 300, 400); g.fillStyle = accent; g.fillText(big, 300, 400);
@@ -475,95 +353,8 @@ export const fxBig = (p, big, line1, line2, accent = "#a32e2e") => {
   g.strokeText(line2, 300, 650); g.fillStyle = "#2b4a8a"; g.fillText(line2, 300, 650);
   g.restore();
 };
-/** the signed deal: title + seal + signature lines (cf. fxPetition). */
-export const fxDeal = (p) => {
-  const g = p.g; g.save();
-  p.poly([[80, 170], [520, 170], [520, 830], [80, 830]], "#f7f1de", 12);
-  p.poly([[80, 170], [520, 170], [520, 830], [80, 830]], null, 8);
-  g.textAlign = "center"; g.textBaseline = "middle"; g.lineJoin = "round"; g.strokeStyle = "#241726";
-  g.font = "900 52px Arial Black, Arial"; g.lineWidth = 9;
-  g.strokeText("MILITARY", 300, 270); g.fillStyle = "#2b2b33"; g.fillText("MILITARY", 300, 270);
-  g.strokeText("PARTNERSHIP", 300, 340); g.fillText("PARTNERSHIP", 300, 340);
-  g.font = "900 30px Arial Black, Arial"; g.lineWidth = 7;
-  g.strokeText("SIGNED NOV 18, 2026", 300, 420); g.fillStyle = "#2b4a8a"; g.fillText("SIGNED NOV 18, 2026", 300, 420);
-  g.strokeStyle = "#5a3b22"; g.lineWidth = 4;
-  for (let i = 0; i < 4; i++) { const y = 500 + i * 42; g.beginPath(); g.moveTo(150, y); g.lineTo(450, y); g.stroke(); }
-  g.beginPath(); g.arc(300, 740, 42, 0, Math.PI * 2); g.fillStyle = "#2b4a8a"; g.fill(); g.lineWidth = 6; g.strokeStyle = "#241726"; g.stroke();
-  g.font = "900 26px Arial Black, Arial"; g.fillStyle = "#f7f1de"; g.fillText("DEAL", 300, 740);
-  g.restore();
-};
-/** enemy -> partner flip: red ENEMY struck through, green PARTNER below. */
-export const fxFlip = (p) => {
-  const g = p.g; g.save();
-  p.poly([[60, 170], [540, 170], [540, 830], [60, 830]], "#f7f1de", 12);
-  p.poly([[60, 170], [540, 170], [540, 830], [60, 830]], null, 8);
-  g.textAlign = "center"; g.textBaseline = "middle"; g.lineJoin = "round"; g.strokeStyle = "#241726";
-  g.font = "900 92px Arial Black, Arial"; g.lineWidth = 11;
-  g.strokeText("ENEMY", 300, 360); g.fillStyle = "#a32e2e"; g.fillText("ENEMY", 300, 360);
-  g.strokeStyle = "#a32e2e"; g.lineWidth = 12; g.beginPath(); g.moveTo(120, 360); g.lineTo(480, 360); g.stroke();
-  g.font = "900 64px Arial Black, Arial"; g.lineWidth = 9; g.strokeStyle = "#241726";
-  g.strokeText("↓", 300, 500); g.fillStyle = "#2b2b33"; g.fillText("↓", 300, 500);
-  g.font = "900 92px Arial Black, Arial"; g.lineWidth = 11;
-  g.strokeText("PARTNER", 300, 640); g.fillStyle = "#2f7a3a"; g.fillText("PARTNER", 300, 640);
-  g.font = "900 30px Arial Black, Arial"; g.lineWidth = 7;
-  g.strokeText("IN TEN MONTHS", 300, 740); g.fillStyle = "#2b2b33"; g.fillText("IN TEN MONTHS", 300, 740);
-  g.restore();
-};
-/** a small boat on the sea with a smoke plume — the boat-strikes beat (no text; captions carry it). */
-export const fxBoat = (p) => {
-  const g = p.g; g.save();
-  p.poly([[60, 170], [540, 170], [540, 830], [60, 830]], "#cfe8f5", 12);
-  p.poly([[60, 170], [540, 170], [540, 830], [60, 830]], null, 8);
-  // sea
-  p.poly([[60, 560], [540, 560], [540, 830], [60, 830]], "#2f6f8f", 0);
-  g.strokeStyle = "#e9f6ff"; g.lineWidth = 6;
-  for (let i = 0; i < 3; i++) { const y = 620 + i * 60; g.beginPath(); g.moveTo(110, y); g.quadraticCurveTo(200, y - 18, 300, y); g.quadraticCurveTo(400, y + 18, 490, y); g.stroke(); }
-  // boat hull + cabin + mast
-  p.poly([[180, 520], [420, 520], [390, 580], [210, 580]], "#5a3a24", 6);
-  p.poly([[250, 470], [350, 470], [350, 520], [250, 520]], "#f7f1de", 6);
-  g.strokeStyle = "#241726"; g.lineWidth = 6; g.beginPath(); g.moveTo(300, 470); g.lineTo(300, 330); g.stroke();
-  p.poly([[300, 330], [360, 390], [300, 390]], "#a32e2e", 5);
-  // smoke plume
-  g.fillStyle = "#8a8a8a";
-  for (const [x, y, r] of [[330, 300, 34], [360, 260, 44], [330, 210, 40], [370, 170, 30]]) { g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill(); }
-  g.fillStyle = "#ffb46c";
-  for (const [x, y, r] of [[340, 310, 16], [365, 275, 12]]) { g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill(); }
-  g.restore();
-};
-/** redacted page: white sheet, black bars, big REDACTED stamp. */
-export const fxRedacted = (p) => {
-  const g = p.g; g.save();
-  p.poly([[90, 180], [510, 180], [510, 820], [90, 820]], "#e8e4da", 12);
-  p.poly([[90, 180], [510, 180], [510, 820], [90, 820]], null, 8);
-  g.fillStyle = "#5a5a62";
-  for (let i = 0; i < 6; i++) p.poly([[130, 250 + i * 62], [470, 250 + i * 62], [470, 250 + i * 62 + 18], [130, 250 + i * 62 + 18]], "#c9c4b8", 0);
-  g.fillStyle = "#1e1e24";
-  for (let i = 0; i < 4; i++) p.poly([[130, 300 + i * 62], [380 + (i % 2) * 60, 300 + i * 62], [380 + (i % 2) * 60, 300 + i * 62 + 26], [130, 300 + i * 62 + 26]], "#1e1e24", 0);
-  g.textAlign = "center"; g.textBaseline = "middle"; g.lineJoin = "round";
-  g.save(); g.translate(300, 680); g.rotate(-0.12); g.font = "900 64px Arial Black, Arial"; g.lineWidth = 10;
-  g.strokeStyle = "#a32e2e"; g.strokeText("REDACTED", 0, 0); g.fillStyle = "#a32e2e"; g.fillText("REDACTED", 0, 0); g.restore();
-  g.restore();
-};
-/** vote tally board: 427 vs 1. */
-export const fxTally = (p) => {
-  const g = p.g; g.save();
-  p.poly([[60, 170], [540, 170], [540, 830], [60, 830]], "#1e2a3a", 12);
-  p.poly([[60, 170], [540, 170], [540, 830], [60, 830]], null, 8);
-  g.textAlign = "center"; g.textBaseline = "middle"; g.lineJoin = "round"; g.strokeStyle = "#f7f1de";
-  g.font = "900 44px Arial Black, Arial"; g.lineWidth = 8;
-  g.strokeText("THE HOUSE VOTES", 300, 250); g.fillStyle = "#f7f1de"; g.fillText("THE HOUSE VOTES", 300, 250);
-  g.font = "900 150px Arial Black, Arial"; g.lineWidth = 12;
-  g.strokeText("427", 300, 430); g.fillStyle = "#7ec850"; g.fillText("427", 300, 430);
-  g.font = "900 44px Arial Black, Arial"; g.lineWidth = 8;
-  g.strokeText("YES", 300, 550); g.fillStyle = "#7ec850"; g.fillText("YES", 300, 550);
-  g.font = "900 90px Arial Black, Arial"; g.lineWidth = 10;
-  g.strokeText("1", 300, 680); g.fillStyle = "#e05a5a"; g.fillText("1", 300, 680);
-  g.font = "900 36px Arial Black, Arial"; g.lineWidth = 7;
-  g.strokeText("NO  •  NOV 2025", 300, 770); g.fillStyle = "#f7f1de"; g.fillText("NO  •  NOV 2025", 300, 770);
-  g.restore();
-};
-/** calendar card: big date + small label. */
-export const fxCalendar = (p, big, label) => {
+/** calendar card: red label band + big month + date line (date param — #22 hardcoded "NOV 2026"). */
+export const fxCalendar = (p, big, label, date = "NOV 2026") => {
   const g = p.g; g.save();
   p.poly([[90, 180], [510, 180], [510, 820], [90, 820]], "#f7f1de", 12);
   p.poly([[90, 180], [510, 180], [510, 820], [90, 820]], null, 8);
@@ -574,201 +365,67 @@ export const fxCalendar = (p, big, label) => {
   g.font = "900 110px Arial Black, Arial"; g.lineWidth = 12;
   g.strokeText(big, 300, 480); g.fillStyle = "#2b2b33"; g.fillText(big, 300, 480);
   g.font = "900 36px Arial Black, Arial"; g.lineWidth = 7;
-  g.strokeText("2026", 300, 620); g.fillStyle = "#2b4a8a"; g.fillText("2026", 300, 620);
+  g.strokeText(date, 300, 620); g.fillStyle = "#2b4a8a"; g.fillText(date, 300, 620);
   g.restore();
 };
-/** YES / NO split board. */
-export const fxYesNo = (p) => {
+/** night-sky missile + drone swarm card (no text; captions carry it). */
+export const fxMissile = (p) => {
   const g = p.g; g.save();
-  p.poly([[60, 200], [540, 200], [540, 800], [60, 800]], "#1e2a3a", 12);
-  p.poly([[60, 200], [540, 200], [540, 800], [60, 800]], null, 8);
-  p.poly([[80, 230], [290, 230], [290, 770], [80, 770]], "#1e5a3a", 0);
-  p.poly([[310, 230], [520, 230], [520, 770], [310, 770]], "#8a1e1e", 0);
-  g.textAlign = "center"; g.textBaseline = "middle"; g.lineJoin = "round"; g.strokeStyle = "#f7f1de";
-  g.font = "900 72px Arial Black, Arial"; g.lineWidth = 10;
-  g.strokeText("YES", 185, 500); g.fillStyle = "#f7f1de"; g.fillText("YES", 185, 500);
-  g.strokeText("NO", 415, 500); g.fillStyle = "#f7f1de"; g.fillText("NO", 415, 500);
+  p.poly([[60, 170], [540, 170], [540, 830], [60, 830]], "#0e1424", 12);
+  p.poly([[60, 170], [540, 170], [540, 830], [60, 830]], null, 8);
+  g.fillStyle = "#dfe8ff";
+  for (const [x, y, r] of [[120, 240, 4], [200, 210, 3], [300, 260, 4], [420, 220, 3], [480, 300, 4], [160, 330, 3], [380, 340, 3], [250, 700, 4], [450, 680, 3]]) {
+    g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill();
+  }
+  for (const [x0, y0, x1, y1] of [[150, 420, 330, 300], [200, 520, 380, 400], [120, 600, 280, 500]]) {
+    g.strokeStyle = "#ffb46c"; g.lineWidth = 8; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke();
+    g.strokeStyle = "#ff7a2a"; g.lineWidth = 4; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke();
+  }
+  g.save(); g.translate(360, 290); g.rotate(-0.55);
+  p.poly([[-70, -12], [70, -12], [95, 0], [70, 12], [-70, 12]], "#d8dce2", 5);
+  p.poly([[55, -12], [95, 0], [55, 12]], "#a32e2e", 4);
+  g.fillStyle = "#ffb46c"; g.beginPath(); g.arc(-78, 0, 16, 0, Math.PI * 2); g.fill();
+  g.restore();
+  g.fillStyle = "#2b2b33";
+  for (const [x, y] of [[180, 640], [260, 690], [340, 640], [430, 700]]) {
+    g.beginPath(); g.arc(x, y, 12, 0, Math.PI * 2); g.fill();
+    g.fillStyle = "#ff3b30"; g.beginPath(); g.arc(x, y, 5, 0, Math.PI * 2); g.fill(); g.fillStyle = "#2b2b33";
+  }
   g.restore();
 };
-/** name card: 218th signature. */
-export const fxName218 = (p) => {
+/** Strait of Hormuz map: Iran north, Arabian peninsula south, the Gulf as a blue band,
+    Hormuz chokepoint circled red at the right end, tanker dots in the lane. */
+export const fxMapHormuz = (p) => {
   const g = p.g; g.save();
-  p.poly([[70, 200], [530, 200], [530, 800], [70, 800]], "#f7f1de", 12);
-  p.poly([[70, 200], [530, 200], [530, 800], [70, 800]], null, 8);
+  p.poly([[60, 170], [540, 170], [540, 830], [60, 830]], "#1e2a3a", 12);
+  p.poly([[60, 170], [540, 170], [540, 830], [60, 830]], null, 8);
   g.textAlign = "center"; g.textBaseline = "middle"; g.lineJoin = "round"; g.strokeStyle = "#241726";
-  g.font = "900 52px Arial Black, Arial"; g.lineWidth = 9;
-  g.strokeText("JOHN", 300, 330); g.fillStyle = "#2b2b33"; g.fillText("JOHN", 300, 330);
-  g.strokeText("GARAMENDI", 300, 400); g.fillText("GARAMENDI", 300, 400);
+  g.font = "900 38px Arial Black, Arial"; g.lineWidth = 8;
+  g.strokeText("STRAIT OF HORMUZ", 300, 250); g.fillStyle = "#f7f1de"; g.fillText("STRAIT OF HORMUZ", 300, 250);
+  // Iran (north landmass)
+  p.poly([[70, 300], [530, 300], [530, 410], [470, 445], [400, 425], [330, 455], [250, 435], [160, 455], [70, 415]], "#7a9a5a", 6);
+  // the Gulf: blue band curving down to the chokepoint
+  g.strokeStyle = "#5a8ab8"; g.lineWidth = 52; g.lineCap = "round"; g.beginPath();
+  g.moveTo(90, 490); g.quadraticCurveTo(280, 500, 480, 545); g.stroke();
+  g.strokeStyle = "#7ab4e0"; g.lineWidth = 20; g.beginPath();
+  g.moveTo(90, 482); g.quadraticCurveTo(280, 492, 478, 538); g.stroke();
+  // Arabian peninsula (south landmass) + Oman (bottom right)
+  p.poly([[70, 585], [530, 585], [530, 700], [460, 760], [380, 720], [300, 760], [200, 720], [120, 755], [70, 680]], "#c8a860", 6);
+  p.poly([[470, 610], [530, 610], [530, 685], [495, 705], [465, 655]], "#b89858", 5);
+  // tanker dots in the lane
+  for (const [x, y] of [[180, 488], [300, 502], [420, 528]]) {
+    g.fillStyle = "#f7f1de"; g.beginPath(); g.arc(x, y, 9, 0, Math.PI * 2); g.fill();
+    g.fillStyle = "#ff3b30"; g.beginPath(); g.arc(x, y, 4, 0, Math.PI * 2); g.fill();
+  }
+  // Hormuz chokepoint: red circle + ring at the narrow end
+  g.fillStyle = "#ff3b30"; g.beginPath(); g.arc(492, 548, 16, 0, Math.PI * 2); g.fill();
+  g.strokeStyle = "#ff3b30"; g.lineWidth = 5; g.beginPath(); g.arc(492, 548, 30, 0, Math.PI * 2); g.stroke();
   g.font = "900 34px Arial Black, Arial"; g.lineWidth = 7;
-  g.strokeText("CALIFORNIA", 300, 470); g.fillStyle = "#a32e2e"; g.fillText("CALIFORNIA", 300, 470);
-  g.strokeStyle = "#5a3b22"; g.lineWidth = 4;
-  g.beginPath(); g.moveTo(150, 540); g.lineTo(450, 540); g.stroke();
-  g.font = "900 44px Arial Black, Arial"; g.lineWidth = 8;
-  g.strokeText("218TH SIGNATURE", 300, 620); g.fillStyle = "#2b4a8a"; g.fillText("218TH SIGNATURE", 300, 620);
-  g.restore();
-};
-/** flying pages: three sheets drifting up (t 0..1). */
-export const fxPages = (p, t) => {
-  const g = p.g; g.save();
-  for (let i = 0; i < 3; i++) {
-    const k = (t + i / 3) % 1, x = 180 + i * 120 + Math.sin(k * 5 + i) * 30, y = 720 - k * 480, s = 0.7 + k * 0.5;
-    g.save(); g.translate(x, y); g.rotate((i - 1) * 0.25 + k * 0.4); g.scale(s, s); g.globalAlpha = Math.min(1, (1 - k) * 2.2 + 0.2);
-    p.poly([[-55, -70], [55, -70], [55, 70], [-55, 70]], "#f7f1de", 8);
-    g.fillStyle = "#5a5a62";
-    for (let r = 0; r < 4; r++) p.poly([[-40, -45 + r * 30], [40, -45 + r * 30], [40, -45 + r * 30 + 8], [-40, -45 + r * 30 + 8]], "#c9c4b8", 0);
-    g.restore();
-  }
-  g.restore();
-};
-
-// ---------------- Tickle Yourself (#21) FX cards ----------------
-/** Brain diagram: head profile, brain + highlighted cerebellum, two command arrows.
- *  Diegetic text: CEREBELLUM / EFFERENCE COPY — must read correctly, never mirrored. */
-export const fxDiagram = (p) => {
-  const g = p.g; g.save();
-  // paper
-  p.poly([[60, 150], [540, 150], [540, 850], [60, 850]], "#f7f1de", 12);
-  p.poly([[60, 150], [540, 150], [540, 850], [60, 850]], null, 8);
-  // head profile (side view, facing right): big circle + jaw
-  p.poly([[300, 260], [430, 260], [470, 380], [440, 520], [380, 580], [240, 580], [170, 480], [170, 340]], "#f5c9a0", 10);
-  // brain blob inside the head
-  p.ell(300, 380, 95, 75, "#e88bb0", 8);
-  p.ell(260, 350, 45, 35, "#f2a0bd", 0);
-  p.ell(340, 400, 40, 30, "#d9749c", 0);
-  // cerebellum: striped oval at the lower back of the brain, highlighted
-  const cb = [[210, 470], [290, 470], [300, 530], [220, 540], [195, 505]];
-  p.shadedFill(cb, "#ff8a3c", "#c85a1a", -2.1, 40, 0.4);
-  p.inkRing(cb, 5, 1);
-  p.stroke([[215, 490], [285, 490]], 4, "#8a3a10");
-  p.stroke([[215, 510], [285, 510]], 4, "#8a3a10");
-  // two command arrows from the brain
-  p.stroke([[300, 580], [300, 640]], 7, "#2b4a8a");
-  p.poly([[285, 625], [315, 625], [300, 650]], "#2b4a8a", 0);
-  p.stroke([[430, 470], [490, 470]], 7, "#a32e2e");
-  p.poly([[475, 455], [475, 485], [500, 470]], "#a32e2e", 0);
-  // labels
-  g.textAlign = "center"; g.textBaseline = "middle"; g.lineJoin = "round"; g.strokeStyle = "#241726";
-  g.font = "900 52px Arial Black, Arial"; g.lineWidth = 9;
-  g.strokeText("CEREBELLUM", 300, 720); g.fillStyle = "#a32e2e"; g.fillText("CEREBELLUM", 300, 720);
-  g.font = "900 34px Arial Black, Arial"; g.lineWidth = 7;
-  g.strokeText("LITTLE BRAIN", 300, 770); g.fillStyle = "#2b2b33"; g.fillText("LITTLE BRAIN", 300, 770);
+  g.strokeText("IRAN", 300, 365); g.fillStyle = "#f7f1de"; g.fillText("IRAN", 300, 365);
+  g.strokeText("ARABIA", 300, 660); g.fillStyle = "#2b2b33"; g.fillText("ARABIA", 300, 660);
   g.font = "900 30px Arial Black, Arial"; g.lineWidth = 6;
-  g.strokeText("EFFERENCE COPY", 300, 210); g.fillStyle = "#2b4a8a"; g.fillText("EFFERENCE COPY", 300, 210);
-  g.restore();
-};
-/** Two orders: one to the muscle, one copy to the cerebellum. */
-export const fxOrders = (p) => {
-  const g = p.g; g.save();
-  p.poly([[60, 170], [540, 170], [540, 830], [60, 830]], "#f7f1de", 12);
-  p.poly([[60, 170], [540, 170], [540, 830], [60, 830]], null, 8);
-  g.textAlign = "center"; g.textBaseline = "middle"; g.lineJoin = "round"; g.strokeStyle = "#241726";
-  const line = (y, n, txt, col) => {
-    g.font = "900 110px Arial Black, Arial"; g.lineWidth = 12;
-    g.strokeText(n, 150, y); g.fillStyle = col; g.fillText(n, 150, y);
-    g.font = "900 52px Arial Black, Arial"; g.lineWidth = 8;
-    g.strokeText(txt, 330, y); g.fillStyle = "#2b2b33"; g.fillText(txt, 330, y);
-    p.stroke([[230, y], [280, y]], 8, col);
-    p.poly([[265, y - 16], [265, y + 16], [295, y]], col, 0);
-  };
-  line(380, "1", "TO MUSCLE", "#2b4a8a");
-  line(580, "2", "COPY", "#a32e2e");
-  g.font = "900 36px Arial Black, Arial"; g.lineWidth = 7;
-  g.strokeText("TWO ORDERS", 300, 250); g.fillStyle = "#2b2b33"; g.fillText("TWO ORDERS", 300, 250);
-  g.font = "900 30px Arial Black, Arial"; g.lineWidth = 6;
-  g.strokeText("ONE COPY TO THE", 300, 700); g.fillStyle = "#a32e2e"; g.fillText("ONE COPY TO THE", 300, 700);
-  g.strokeText("CEREBELLUM", 300, 745); g.fillText("CEREBELLUM", 300, 745);
-  g.restore();
-};
-/** Prediction card: what the cerebellum forecasts. */
-export const fxPredict = (p) => {
-  const g = p.g; g.save();
-  p.poly([[60, 170], [540, 170], [540, 830], [60, 830]], "#f7f1de", 12);
-  p.poly([[60, 170], [540, 170], [540, 830], [60, 830]], null, 8);
-  g.textAlign = "center"; g.textBaseline = "middle"; g.lineJoin = "round"; g.strokeStyle = "#241726";
-  g.font = "900 56px Arial Black, Arial"; g.lineWidth = 9;
-  g.strokeText("CEREBELLUM", 300, 280); g.fillStyle = "#2b4a8a"; g.fillText("CEREBELLUM", 300, 280);
-  g.strokeText("PREDICTS:", 300, 350); g.fillStyle = "#2b2b33"; g.fillText("PREDICTS:", 300, 350);
-  const rows = [["WHEN?", "#a32e2e"], ["WHERE?", "#2b4a8a"], ["HOW HARD?", "#2b7a3a"]];
-  rows.forEach(([t, c], i) => {
-    g.font = "900 54px Arial Black, Arial"; g.lineWidth = 8;
-    g.strokeText(t, 300, 470 + i * 95); g.fillStyle = c; g.fillText(t, 300, 470 + i * 95);
-  });
-  g.restore();
-};
-/** Volume dial: k 0..1 = how loud the touch feels (1 = full, 0 = silenced). */
-export const fxVolume = (p, k = 0.3) => {
-  const g = p.g; g.save();
-  p.poly([[60, 170], [540, 170], [540, 830], [60, 830]], "#f7f1de", 12);
-  p.poly([[60, 170], [540, 170], [540, 830], [60, 830]], null, 8);
-  g.textAlign = "center"; g.textBaseline = "middle"; g.lineJoin = "round"; g.strokeStyle = "#241726";
-  g.font = "900 58px Arial Black, Arial"; g.lineWidth = 9;
-  g.strokeText("VOLUME", 300, 280); g.fillStyle = "#2b2b33"; g.fillText("VOLUME", 300, 280);
-  // slider track + fill
-  p.poly([[110, 420], [490, 420], [490, 470], [110, 470]], "#d8d2c2", 6);
-  const fw = 380 * Math.max(0, Math.min(1, k));
-  if (fw > 4) p.poly([[110, 420], [110 + fw, 420], [110 + fw, 470], [110, 470]], "#2b4a8a", 0);
-  // knob
-  const kx = 110 + 380 * Math.max(0, Math.min(1, k));
-  p.ell(kx, 445, 34, 34, "#a32e2e", 8);
-  p.ell(kx, 445, 14, 14, "#f7f1de", 0);
-  // speaker glyph
-  p.poly([[180, 560], [230, 560], [270, 520], [270, 640], [230, 600], [180, 600]], "#2b2b33", 6);
-  const waves = k > 0.45 ? 3 : k > 0.2 ? 2 : 1;
-  for (let i = 0; i < waves; i++) {
-    g.beginPath(); g.arc(300, 580, 30 + i * 26, -0.9, 0.9); g.lineWidth = 8; g.strokeStyle = "#2b2b33"; g.stroke();
-  }
-  if (k <= 0.2) { p.stroke([[330, 540], [400, 620]], 10, "#a32e2e"); p.stroke([[400, 540], [330, 620]], 10, "#a32e2e"); }
-  g.font = "900 40px Arial Black, Arial"; g.lineWidth = 7;
-  g.strokeText("TURNED DOWN", 300, 730); g.fillStyle = "#a32e2e"; g.fillText("TURNED DOWN", 300, 730);
-  g.restore();
-};
-/** Delay gauge: dial + needle + big ms number. ms 100..200. */
-export const fxGauge = (p, ms = 100) => {
-  const g = p.g; g.save();
-  p.poly([[60, 150], [540, 150], [540, 850], [60, 850]], "#f7f1de", 12);
-  p.poly([[60, 150], [540, 150], [540, 850], [60, 850]], null, 8);
-  // dial
-  p.ell(300, 430, 150, 150, "#ffffff", 10);
-  p.ell(300, 430, 150, 150, null, 8);
-  for (let i = 0; i <= 10; i++) {
-    const a = (-210 + i * 24) * Math.PI / 180, x0 = 300 + Math.cos(a) * 128, y0 = 430 + Math.sin(a) * 128, x1 = 300 + Math.cos(a) * 148, y1 = 430 + Math.sin(a) * 148;
-    p.stroke([[x0, y0], [x1, y1]], i % 5 === 0 ? 8 : 4, "#2b2b33");
-  }
-  // needle: 100 ms -> left, 200 ms -> right
-  const na = (-210 + ((Math.max(0, Math.min(200, ms)) - 100) / 100) * 240) * Math.PI / 180;
-  p.stroke([[300, 430], [300 + Math.cos(na) * 115, 430 + Math.sin(na) * 115]], 10, "#a32e2e");
-  p.ell(300, 430, 18, 18, "#2b2b33", 6);
-  // big number
-  g.textAlign = "center"; g.textBaseline = "middle"; g.lineJoin = "round"; g.strokeStyle = "#241726";
-  g.font = "900 120px Arial Black, Arial"; g.lineWidth = 12;
-  const num = Math.round(ms) + " ms";
-  g.strokeText(num, 300, 660); g.fillStyle = "#a32e2e"; g.fillText(num, 300, 660);
-  g.font = "900 40px Arial Black, Arial"; g.lineWidth = 7;
-  g.strokeText("DELAY", 300, 760); g.fillStyle = "#2b2b33"; g.fillText("DELAY", 300, 760);
-  g.restore();
-};
-/** Foot sole + tickling finger: the hook/CTA hero prop (flat drawn card, ECU). */
-export const fxFoot = (p) => {
-  const g = p.g; g.save();
-  // sole: big rounded foot shape, toes at top
-  const sole = [[300, 250], [430, 260], [470, 420], [450, 700], [380, 800], [230, 800], [160, 700], [140, 420], [170, 260]];
-  p.shadedFill(sole, "#f5c9a0", "#d9a075", -2.1, 120, 0.35);
-  p.inkRing(sole, 5, 1);
-  // five toes
-  const toes = [[205, 210, 34, 46], [265, 185, 36, 52], [330, 180, 36, 54], [392, 195, 34, 50], [445, 225, 30, 44]];
-  for (const [x, y, rx, ry] of toes) { p.ell(x, y, rx, ry, "#f5c9a0", 7); p.ell(x, y - ry + 12, rx * 0.55, ry * 0.4, "#f2b48c", 0); }
-  // arch curve
-  p.stroke([[240, 640], [300, 560], [380, 620]], 6, "#c98a5e");
-  // tickling finger reaching in from top-right
-  const finger = [[470, 90], [540, 140], [500, 300], [430, 330], [400, 260], [420, 170]];
-  p.shadedFill(finger, "#f5c9a0", "#d9a075", -2.1, 60, 0.35);
-  p.inkRing(finger, 5, 1);
-  p.ell(505, 150, 22, 26, "#f2b48c", 0); // nail
-  // tickle lines near the sole
-  for (let i = 0; i < 3; i++) p.stroke([[440 + i * 18, 380 + i * 30], [470 + i * 18, 410 + i * 30]], 6, "#a32e2e");
-  // "?" — nothing felt
-  g.textAlign = "center"; g.textBaseline = "middle"; g.lineJoin = "round"; g.strokeStyle = "#241726";
-  g.font = "900 130px Arial Black, Arial"; g.lineWidth = 12;
-  g.strokeText("?", 150, 330); g.fillStyle = "#2b4a8a"; g.fillText("?", 150, 330);
+  g.strokeText("HORMUZ", 380, 605); g.fillStyle = "#ffb46c"; g.fillText("HORMUZ", 380, 605);
+  g.font = "900 26px Arial Black, Arial"; g.lineWidth = 6;
+  g.strokeText("33 KM AT ITS NARROWEST", 300, 775); g.fillStyle = "#8a9ab8"; g.fillText("33 KM AT ITS NARROWEST", 300, 775);
   g.restore();
 };

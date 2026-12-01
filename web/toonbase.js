@@ -790,8 +790,8 @@ const mouth = (p, kind, mx, my, u, k = 1)=>{
             break;
     }
 };
-const faceFront = (p, cx, cy, W, expr, facing, look, lid, brim, skin, moustache, stout = false)=>{
-    const u = W / 100, F = FACE[expr], fx = cx + 7 * u * facing;
+const faceFront = (p, cx, cy, W, expr, facing, look, lid, brim, skin, moustache, stout = false, mouthOpen = 0, turn = 0)=>{
+    const u = W / 100, F = FACE[expr], fx = cx + 7 * u * facing + turn * 8 * u;
     const ex = (F.eye[0] === "shock" ? 12 : 13) * u, ey = cy;
     for (const side of [
         -1,
@@ -810,8 +810,9 @@ const faceFront = (p, cx, cy, W, expr, facing, look, lid, brim, skin, moustache,
             by + dO * u
         ], 5 * u, 2.5 * u);
     }
-    const mx = cx + 8 * u * facing, my = cy + 20 * u;
-    mouth(p, F.mouth, mx, my, u);
+    const mx = cx + 8 * u * facing + turn * 8 * u, my = cy + 20 * u;
+    if (mouthOpen > 0.05) p.ell(mx, my + 2 * u, 9 * u * (0.55 + 0.45 * mouthOpen), 11 * u * mouthOpen, MOUTH, 3.2 * u);
+    else mouth(p, F.mouth, mx, my, u);
     if (moustache) for (const s of [
         -1,
         1
@@ -875,8 +876,9 @@ const hatBehind = (p, o, H, cx, hc, light, thick, ow, side)=>{
     p.shadedFill(bb, BONNET, mul(BONNET, SH_CLOTH), light, H.a * 1.17);
     p.inkRing(bb, ow * 0.85, thick);
 };
-const hatOn = (p, o, hp, H, cx, hc, light, seed, facing, side)=>{
+const hatOn = (p, o, hp, H, cx, hc, light, seed, facing, side, turn = 0)=>{
     const W = 2 * H.a, HH = 2 * H.b, u = W / 100, crown = hc - H.b, ow = 0.85 * 5 * u;
+    const tx = turn * 8 * u;
     const a = H.rot + rad(4 * (rnd(seed, 20) - 0.5));
     const R = (pts)=>rotPts(pts, a, cx, hc);
     const sag = (yb, wb)=>{
@@ -970,7 +972,7 @@ const hatOn = (p, o, hp, H, cx, hc, light, seed, facing, side)=>{
             ...hp.slice(startIdx),
             ...hp.slice(0, startIdx)
         ].filter(([x, y])=>keep(x, y)).map(([x, y])=>[
-                cx + (x - cx) * 1.03,
+                cx + (x - cx) * 1.03 + tx,
                 hc + (y - hc) * 1.03
             ]);
         if (arc.length < 3) return;
@@ -988,11 +990,11 @@ const hatOn = (p, o, hp, H, cx, hc, light, seed, facing, side)=>{
             const s = side ? -1 : facing || 1;
             p.stroke([
                 [
-                    cx + s * 10 * u,
+                    cx + s * 10 * u + tx,
                     cut - 30 * u
                 ],
                 [
-                    cx + s * 2 * u,
+                    cx + s * 2 * u + tx,
                     cut - 12 * u
                 ]
             ], 1.2 * u);
@@ -1020,7 +1022,7 @@ const hatOn = (p, o, hp, H, cx, hc, light, seed, facing, side)=>{
                         cut + 1.5 * u
                     ]
                 ])[0];
-                p.ell(px, py, 32 * u, 0.06 * HH, shade(col, 0.8), ow, 0, 180, deg);
+                p.ell(px + tx, py, 32 * u, 0.06 * HH, shade(col, 0.8), ow, 0, 180, deg);
             }
         }
     } else if (o.hat === "tophat") {
@@ -1112,7 +1114,7 @@ const footStroke = (p, a, b, w, col)=>{
     ], w, col);
 };
 export const bodyFront = (p, o, opts)=>{
-    const { phase = 0, expr = "neutral", mode = "march", look = 0, blink = false, lift = 60, prop = null, tilt = 0, headTilt = 0, wave, light = DEF_LIGHT, facing = 0, seed = 1 } = opts;
+    const { phase = 0, expr = "neutral", mode = "march", look = 0, blink = false, lift = 60, prop = null, tilt = 0, headTilt = 0, wave, light = DEF_LIGHT, facing = 0, seed = 1, mouth = 0, turn = 0 } = opts;
     const Bd = BUILD[o.build ?? "adult"], skin = o.skin ?? SKIN, two = Math.PI * 2, lid = lidOf(blink);
     const H = headBlob(seed, Bd.a, facing), W = 2 * H.a, HH = 2 * H.b, u = W / 100;
     const tall = (1 + Bd.torso + Bd.legs) * HH, sole = 975;
@@ -1632,7 +1634,7 @@ export const bodyFront = (p, o, opts)=>{
     p.inkRing(hp, ow, thick);
     hatOn(p, o, hp, H, 300, hc, light, seed, facing, false);
     const brim = !!o.hat && o.hat !== "hair" && o.hat !== "bonnet" && o.hat !== "cap";
-    faceFront(p, 300, hc, W, expr, facing, look, lid, brim, skin, o.moustache, o.build === "stout");
+    faceFront(p, 300, hc, W, expr, facing, look, lid, brim, skin, o.moustache, o.build === "stout", mouth, turn);
     p.rot = null;
 };
 const ik = (hip, ank, l1, l2)=>{
