@@ -1,252 +1,221 @@
-// #24 — "Why Does Time Feel Faster As You Get Older?"
-// Narration DONE: voice.mp3 86.88s, 32/32 chunks, English (Chatterbox Brian clone, CPU).
-// TOTAL = round(86.88*30) = 2606. Style: retro-anime (Higgsfield rotation #1, first use).
-// Sets: PARK (0,0,0) painted summer | OFF3D (-45,0,0) 3D office | HOME3D (45,0,0) 3D home |
-//       ROOF (-90,0,0) painted rooftop/tower | STREET (90,0,0) painted new city.
-// Cast: generic figures ONLY — no real living person depicted (Paul Janet / William James
-// are named in narration only, never drawn). 'kid' = 'you' outfit at 0.72 scale.
+// #25 — "The Next War Could Be Between Two Nuclear Powers" (India–Pakistan)
+// Narration DONE: voice.mp3 87.72s, 35 sentences / 192 words (Chatterbox Brian clone, GPU).
+// TOTAL = round(87.80*30) = 2634 (spliced 190 sentence +0.08s, 2026-12-02). Style: soviet-toon (Higgsfield rotation #2, first use).
+// Sets: MAPROOM (0,0,0) painted war-room + 3D relief map table | OFF3D (-45,0,0) 3D office
+//       + evidence table | BORDER (90,0,0) painted border post + valley | SEA (-90,0,0)
+//       painted night sea + two ships.
+// Cast: generic figures ONLY — no real living person depicted (Modi/Sharif are never
+// named or drawn; SIPRI is a source, not a person). 'you' = analyst (deep-blue top).
 // Motion: charmotion §4.5a (speak + chained gestures, never-stops) + camera moves §4.5b.
-// SCENE rule: hero props are 3D geometry in the world (pie, book, clock, album, tower,
-// net, brain, ribbon, tape) — FX cards carry ONLY diagram labels (1/10, 1/50, 36%).
+// SCENE rule: hero props are 3D geometry in the world (relief map, warhead cones,
+// border gate + truck + plane + jets + drones, two ships, gavel, treaty scroll,
+// evidence-table missile columns) — FX cards carry ONLY diagram labels (360, 26, 190, 170).
 import { charActor, MOTION_ON } from './charmotion.js';
 import { shotCam, idle, blinkAt, ramp, M } from './motion.js';
 
-export const STYLE = 'retro-anime';
-export const FPS = 30, TOTAL = 2606, DECK = 0;
+export const STYLE = 'soviet-toon';
+export const FPS = 30, TOTAL = 2634, DECK = 0;
 export const SHOTS = [
-  { id: 'hook', a: 0, b: 66, light: 'golden', set: 'park',
+  { id: 'hook', a: 0, b: 94, light: 'warroom', set: 'maproom',
     motion: {
-              kid: [{ type: 'speak', at: 0.161, dur: 0.843, words: [[0.355, 0.861], [0.861, 1.029], [1.029, 1.367], [1.367, 1.704], [1.704, 2.21]] }, { type: 'look', at: 0.045, dur: 0.318, to: 0.6 }, { type: 'turn', at: 0.182, dur: 0.318, to: 0 }, { type: 'nod', at: 0.5, dur: 0.227, n: 2 }]
+              you: [{ type: "speak", at: 0.038, dur: 0.955, words: [[0.121, 0.33], [0.33, 0.75], [1.163, 1.361], [1.361, 1.757], [1.757, 1.955], [1.955, 2.351], [2.351, 2.747], [2.747, 3.144]] }, { type: "look", at: 0.1, dur: 0.2, to: 0.5 }, { type: "point", at: 0.6, dur: 0.3, arm: "R", look: 0.5 }]
             },
-    move: { type: 'push', amount: 0.05 }  },
-  { id: 'wide', a: 67, b: 160, light: 'golden', set: 'park',
+    move: { type: "push", amount: 0.05 }  },
+  { id: 'nodeclare', a: 95, b: 210, light: 'warroom', set: 'maproom',
     motion: {
-              kid: [{ type: 'speak', at: 0.247, dur: 0.757, words: [[0.765, 0.987], [0.987, 1.209], [1.209, 1.43], [1.652, 1.861], [1.861, 2.069], [2.069, 2.487], [2.487, 2.695], [2.695, 3.112]] }, { type: 'look', at: 0.065, dur: 0.258, to: -0.4 }, { type: 'wave', at: 0.323, dur: 0.258 }]
+              you: [{ type: "speak", at: 0.153, dur: 0.846, words: [[0.592, 0.796], [0.796, 1.001], [1.001, 1.205], [1.205, 1.41], [1.41, 1.819], [1.819, 2.023], [2.023, 2.228], [2.228, 2.432], [2.432, 2.637], [2.637, 2.841], [2.841, 3.046], [3.046, 3.864]] }, { type: "shake", at: 0.2, dur: 0.3 }, { type: "look", at: 0.5, dur: 0.3, to: -0.5 }]
+            }  },
+  { id: 'accident', a: 211, b: 264, light: 'warroom', set: 'maproom',
+    motion: {
+              you: [{ type: "speak", at: 0.336, dur: 0.66, words: [[0.605, 0.753], [0.753, 0.902], [0.902, 1.05], [1.05, 1.199], [1.199, 1.347], [1.347, 1.793]] }, { type: "surprise", at: 0.7, dur: 0.25 }]
+            }  },
+  { id: 'april', a: 265, b: 359, light: 'day', set: 'border'  },
+  { id: 'kashmir', a: 360, b: 449, light: 'day', set: 'border',
+    move: { type: "push", amount: 0.05 }  },
+  { id: 'blame', a: 450, b: 512, light: 'day', set: 'border',
+    motion: {
+              guardA: [{ type: "speak", at: 0.225, dur: 0.77, words: [[0.473, 0.935], [0.935, 1.397], [1.397, 2.091]] }, { type: "point", at: 0.5, dur: 0.3, arm: "R", look: 0.5 }],
+              guardB: [{ type: "look", at: 0.2, dur: 0.3, to: -0.5 }]
+            }  },
+  { id: 'denied', a: 513, b: 559, light: 'day', set: 'border',
+    motion: {
+              guardB: [{ type: "speak", at: 0.264, dur: 0.719, words: [[0.413, 0.976], [0.976, 1.351], [1.351, 1.539]] }, { type: "shake", at: 0.3, dur: 0.4 }]
+            }  },
+  { id: 'fourdays', a: 560, b: 603, light: 'day', set: 'border'  },
+  { id: 'jets', a: 604, b: 639, light: 'day', set: 'border'  },
+  { id: 'war', a: 640, b: 710, light: 'day', set: 'border'  },
+  { id: 'may10', a: 711, b: 764, light: 'warroom', set: 'maproom'  },
+  { id: 'ceasefire', a: 765, b: 793, light: 'officeday', set: 'off3d', set3d: true,
+    motion: {
+              you: [{ type: "speak", at: 0.212, dur: 0.764, words: [[0.205, 0.389], [0.389, 0.944]] }, { type: "nod", at: 0.4, dur: 0.3, n: 1 }]
+            }  },
+  { id: 'hourslater', a: 794, b: 824, light: 'officeday', set: 'off3d', set3d: true  },
+  { id: 'srinagar', a: 825, b: 875, light: 'warroom', set: 'maproom'  },
+  { id: 'holds', a: 876, b: 926, light: 'officeday', set: 'off3d', set3d: true,
+    motion: {
+              you: [{ type: "speak", at: 0.242, dur: 0.746, words: [[0.412, 0.666], [0.666, 1.428], [1.428, 1.681]] }, { type: "nod", at: 0.4, dur: 0.3, n: 1 }]
+            }  },
+  { id: 'lookcloser', a: 927, b: 957, light: 'warroom', set: 'maproom',
+    motion: {
+              you: [{ type: "speak", at: 0.328, dur: 0.66, words: [[0.339, 0.509], [0.509, 0.68], [0.68, 1.021]] }, { type: "lean", at: 0.2, dur: 0.3, amt: 0.15 }]
             },
-    move: { type: 'pull', amount: 0.3 }  },
-  { id: 'office-flash', a: 161, b: 226, light: 'officeday', set: 'off3d', set3d: true,
+    move: { type: "push", amount: 0.3 }  },
+  { id: 'trade', a: 958, b: 1004, light: 'day', set: 'border'  },
+  { id: 'borderclosed', a: 1005, b: 1044, light: 'day', set: 'border'  },
+  { id: 'airspace', a: 1045, b: 1093, light: 'day', set: 'border'  },
+  { id: 'river', a: 1094, b: 1174, light: 'warroom', set: 'maproom',
     motion: {
-              you: [{ type: 'speak', at: 0.258, dur: 0.748, words: [[0.558, 0.833], [1.173, 1.374], [1.374, 1.777], [1.777, 1.978], [1.978, 2.179]] }, { type: 'shake', at: 0.185, dur: 0.323 }, { type: 'look', at: 0.462, dur: 0.323, to: 0.4 }]
-            } },
-  { id: 'office-vanish', a: 227, b: 263, light: 'officeday', set: 'off3d', set3d: true,
+              you: [{ type: "speak", at: 0.233, dur: 0.766, words: [[0.628, 0.816], [0.816, 1.004], [1.004, 1.38], [1.38, 1.944], [1.944, 2.508], [2.508, 2.696]] }, { type: "point", at: 0.4, dur: 0.3, arm: "R", look: 0.5 }]
+            }  },
+  { id: 'treaty', a: 1175, b: 1282, light: 'warroom', set: 'maproom',
     motion: {
-              you: [{ type: 'speak', at: 0.462, dur: 0.547, words: [[0.555, 1.211]] }, { type: 'shake', at: 0.167, dur: 0.417 }, { type: 'look', at: 0.5, dur: 0.333, to: 0 }]
+              you: [{ type: "speak", at: 0.216, dur: 0.78, words: [[0.778, 1.21], [1.21, 1.858], [1.858, 2.074], [2.074, 2.29], [2.29, 2.722], [2.722, 2.938], [2.938, 3.37], [3.37, 3.585]] }, { type: "point", at: 0.3, dur: 0.3, arm: "R", look: 0.5 }, { type: "look", at: 0.6, dur: 0.3, to: 0 }]
+            }  },
+  { id: 'hague', a: 1283, b: 1338, light: 'officeday', set: 'off3d', set3d: true,
+    motion: {
+              civA: [{ type: "nod", at: 0.7, dur: 0.2, n: 1 }]
+            }  },
+  { id: 'youcannot', a: 1339, b: 1370, light: 'officeday', set: 'off3d', set3d: true,
+    motion: {
+              civA: [{ type: "shake", at: 0.4, dur: 0.4 }]
+            }  },
+  { id: 'saidno', a: 1371, b: 1420, light: 'officeday', set: 'off3d', set3d: true,
+    motion: {
+              you: [{ type: "speak", at: 0.301, dur: 0.686, words: [[0.501, 0.828], [0.828, 0.991], [0.991, 1.155], [1.155, 1.645]] }, { type: "shake", at: 0.3, dur: 0.4 }]
+            }  },
+  { id: 'september', a: 1421, b: 1458, light: 'day', set: 'sea'  },
+  { id: 'collision', a: 1459, b: 1587, light: 'day', set: 'sea'  },
+  { id: 'blame2', a: 1588, b: 1637, light: 'day', set: 'sea',
+    motion: {
+              captain: [{ type: "point", at: 0.4, dur: 0.3, arm: "R", look: 0.5 }],
+              captain2: [{ type: "point", at: 0.5, dur: 0.3, arm: "L", look: -0.5 }]
+            }  },
+  { id: 'october', a: 1638, b: 1680, light: 'day', set: 'border'  },
+  { id: 'shooting', a: 1681, b: 1749, light: 'dusk', set: 'border',
+    motion: {
+              guardA: [{ type: "look", at: 0.5, dur: 0.3, to: 0 }]
+            }  },
+  { id: 'india190', a: 1750, b: 1839, light: 'officeday', set: 'off3d', set3d: true,
+    move: { type: "push", amount: 0.05 }  },
+  { id: 'pak170', a: 1840, b: 1903, light: 'officeday', set: 'off3d', set3d: true  },
+  { id: 'sipri', a: 1904, b: 2006, light: 'officeday', set: 'off3d', set3d: true,
+    motion: {
+              you: [{ type: "speak", at: 0.173, dur: 0.825, words: [[0.592, 1.143], [1.143, 1.419], [1.734, 2.58], [2.58, 3.425]] }, { type: "point", at: 0.5, dur: 0.3, arm: "R", look: 0.5 }]
+            }  },
+  { id: 'twist', a: 2007, b: 2048, light: 'explain', set: 'off3d', set3d: true,
+    motion: {
+              you: [{ type: "speak", at: 0.342, dur: 0.651, words: [[0.479, 0.661], [0.661, 0.843], [0.843, 1.025], [1.025, 1.207], [1.207, 1.39]] }, { type: "surprise", at: 0.1, dur: 0.3 }, { type: "lean", at: 0.3, dur: 0.3, amt: 0.2 }]
             },
-    move: { type: 'push', amount: 0.3 }  },
-  { id: 'freeze', a: 264, b: 283, light: 'officeday', set: 'off3d', set3d: true,
+    move: { type: "zoom", dfov: -4 }  },
+  { id: 'neither', a: 2049, b: 2105, light: 'warroom', set: 'maproom',
     motion: {
-              you: [{ type: 'speak', at: 0.531, dur: 0.444, words: [[0.336, 0.617]] }, { type: 'look', at: 0.079, dur: 0.474, to: 0 }, { type: 'nod', at: 0.395, dur: 0.395, n: 1 }]
+              you: [{ type: "speak", at: 0.202, dur: 0.786, words: [[0.384, 0.882], [0.882, 1.131], [1.131, 1.38], [1.38, 1.629], [1.629, 1.877]] }, { type: "shake", at: 0.3, dur: 0.3 }],
+              civB: [{ type: "shake", at: 0.4, dur: 0.3 }]
+            }  },
+  { id: 'notplan', a: 2106, b: 2178, light: 'warroom', set: 'maproom',
+    motion: {
+              you: [{ type: "speak", at: 0.243, dur: 0.745, words: [[0.591, 0.85], [0.85, 1.368], [1.368, 1.627], [1.627, 1.886], [1.886, 2.145], [2.145, 2.404]] }, { type: "wave", at: 0.85, dur: 0.15 }]
+            }  },
+  { id: 'mistake', a: 2179, b: 2236, light: 'warroom', set: 'maproom',
+    motion: {
+              you: [{ type: "speak", at: 0.311, dur: 0.688, words: [[0.602, 0.868], [0.868, 1.134], [1.134, 1.4], [1.4, 1.932]] }, { type: "surprise", at: 0.7, dur: 0.25 }]
+            }  },
+  { id: 'attack', a: 2237, b: 2274, light: 'warroom', set: 'maproom',
+    motion: {
+              you: [{ type: "speak", at: 0.453, dur: 0.522, words: [[0.574, 0.794], [0.794, 1.235]] }, { type: "point", at: 0.6, dur: 0.3, arm: "R", look: 0.5 }]
+            }  },
+  { id: 'collision2', a: 2275, b: 2308, light: 'warroom', set: 'maproom',
+    motion: {
+              you: [{ type: "speak", at: 0.271, dur: 0.701, words: [[0.308, 0.507], [0.507, 1.103]] }, { type: "point", at: 0.5, dur: 0.3, arm: "R", look: 0.5 }]
+            }  },
+  { id: 'shooting2', a: 2309, b: 2373, light: 'warroom', set: 'maproom',
+    motion: {
+              you: [{ type: "speak", at: 0.113, dur: 0.873, words: [[0.244, 0.874], [0.874, 2.135]] }, { type: "point", at: 0.4, dur: 0.3, arm: "R", look: 0.5 }]
+            }  },
+  { id: 'fourdays2', a: 2374, b: 2422, light: 'warroom', set: 'maproom',
+    motion: {
+              you: [{ type: "speak", at: 0.156, dur: 0.844, words: [[0.255, 0.408], [0.408, 0.561], [0.561, 0.714], [0.714, 0.867], [0.867, 1.02], [1.02, 1.173], [1.173, 1.326], [1.326, 1.479], [1.479, 1.633]] }, { type: "point", at: 0.25, dur: 0.3, arm: "R", look: 0.5 }]
+            }  },
+  { id: 'tonight', a: 2423, b: 2480, light: 'warroomdusk', set: 'maproom',
+    motion: {
+              you: [{ type: "speak", at: 0.315, dur: 0.675, words: [[0.608, 0.963], [1.244, 1.411], [1.411, 1.578], [1.578, 1.746], [1.746, 1.913]] }, { type: "look", at: 0.3, dur: 0.3, to: 0 }]
             },
-    move: { type: 'zoom', dfov: -4 }  },
-  { id: 'pie10', a: 284, b: 378, light: 'explain', set: 'off3d', set3d: true,
-    move: { type: 'push', amount: 0.05 }  },
-  { id: 'pie50', a: 379, b: 440, light: 'explain', set: 'off3d', set3d: true,
-    move: { type: 'push', amount: 0.1 }  },
-  { id: 'calendar', a: 441, b: 524, light: 'officeday', set: 'off3d', set3d: true,
-    move: { type: 'push', amount: 0.05 }  },
-  { id: 'oldbook', a: 525, b: 617, light: 'candle', set: 'home3d', set3d: true,
-    move: { type: 'push', amount: 0.3 }  },
-  { id: 'clock', a: 618, b: 673, light: 'nightblue', set: 'home3d', set3d: true,
+    move: { type: "pull", amount: 0.3 }  },
+  { id: 'threepoints', a: 2481, b: 2556, light: 'warroomdusk', set: 'maproom',
     motion: {
-              you: [{ type: 'speak', at: 0.397, dur: 0.602, words: [[0.727, 0.948], [0.948, 1.168], [1.168, 1.389], [1.389, 1.609], [1.609, 1.83]] }, { type: 'look', at: 0.109, dur: 0.382, to: 0.5 }, { type: 'point', at: 0.327, dur: 0.545, arm: "R", look: 0.5 }]
+              you: [{ type: "speak", at: 0.213, dur: 0.775, words: [[0.539, 1.12], [1.351, 1.507], [1.507, 1.82], [2.102, 2.302], [2.302, 2.503]] }, { type: "point", at: 0.21, dur: 0.2, arm: "R", look: 0.5 }, { type: "point", at: 0.6, dur: 0.2, arm: "R", look: 0.5 }, { type: "point", at: 0.92, dur: 0.08, arm: "R", look: 0.5 }]
             },
-    move: { type: 'tilt', dy: 0.4 }  },
-  { id: 'clock-b', a: 674, b: 728, light: 'nightblue', set: 'home3d', set3d: true,
+    move: { type: "keys", keys: [{ f: 0, pos: [0, 2.2, 2.8], look: [0, 0.95, -1.85], fov: 30 }, { f: 16, pos: [0, 2.2, 2.8], look: [0, 0.95, -1.85], fov: 30 }, { f: 20, pos: [-0.4, 2.2, 2.8], look: [-0.7, 0.95, -1.0], fov: 30 }, { f: 45, pos: [-0.4, 2.2, 2.8], look: [-0.7, 0.95, -1.0], fov: 30 }, { f: 50, pos: [-0.8, 2.2, 2.8], look: [-1.15, 0.95, -0.3], fov: 30 }, { f: 69, pos: [-0.8, 2.2, 2.8], look: [-1.15, 0.95, -0.3], fov: 30 }, { f: 75, pos: [-0.8, 2.2, 2.8], look: [-1.15, 0.95, -0.3], fov: 30 }] }  },
+  { id: 'comment', a: 2557, b: 2633, light: 'warroom', set: 'maproom',
     motion: {
-              you: [{ type: 'speak', at: 0.062, dur: 0.931, words: [[0.112, 0.351], [0.351, 0.83], [0.83, 1.308], [1.308, 1.547], [1.547, 1.787]] }, { type: 'look', at: 0.111, dur: 0.389, to: -0.5 }, { type: 'point', at: 0.333, dur: 0.556, arm: "L", look: -0.5 }]
+              you: [{ type: "speak", at: 0.279, dur: 0.667, words: [[0.698, 1.365], [1.365, 1.699], [1.699, 2.032], [2.032, 2.366]] }, { type: "point", at: 0.27, dur: 0.3, arm: "R", look: 0 }]
             },
-    move: { type: 'push', amount: 0.1 }  },
-  { id: 'album', a: 729, b: 779, light: 'warm', set: 'home3d', set3d: true,
-    move: { type: 'orbit', deg: 12 }  },
-  { id: 'firsts', a: 780, b: 861, light: 'day', set: 'park',
-    motion: {
-              kid: [{ type: 'speak', at: 0.196, dur: 0.809, words: [[0.528, 0.708], [0.708, 0.888], [0.888, 1.068], [1.068, 1.248], [1.248, 1.428], [1.813, 2.413], [2.413, 2.563], [2.563, 2.713]] }, { type: 'wave', at: 0.074, dur: 0.296 }, { type: 'look', at: 0.222, dur: 0.259, to: 0.5 }]
-            },
-    move: { type: 'push', amount: 0.05 }  },
-  { id: 'inserts', a: 862, b: 936, light: 'day', set: 'park',
-    motion: {
-              kid: [{ type: 'speak', at: 0.144, dur: 0.859, words: [[0.356, 0.641], [0.641, 0.927], [1.13, 1.462], [1.462, 1.793], [1.928, 2.201], [2.201, 2.474]] }, { type: 'look', at: 0.041, dur: 0.243, to: 0.5 }, { type: 'nod', at: 0.486, dur: 0.203, n: 2 }, { type: 'point', at: 0.35, dur: 0.27, arm: 'R', look: 0.5 }],
-              civA: [{ type: 'look', at: 0.122, dur: 0.243, to: -0.5 }, { type: 'nod', at: 0.527, dur: 0.203, n: 1 }, { type: 'point', at: 0.35, dur: 0.27, arm: 'L', look: -0.5 }]
-            }, // REV: handshake key (f26-46) — both kids extend their inner arms so the hands meet center-frame
-    move: { type: 'keys', keys: [{ f: 0, pos: [-1.8, 0.9, 1.2], look: [-1.8, 0.5, -0.8], fov: 30 }, { f: 20, pos: [-1.8, 0.9, 1.2], look: [-1.8, 0.5, -0.8], fov: 30 }, { f: 26, pos: [-1.45, 1.1, 2.2], look: [-1.45, 0.9, -0.8], fov: 34 }, { f: 46, pos: [-1.45, 1.1, 2.2], look: [-1.45, 0.9, -0.8], fov: 34 }, { f: 52, pos: [4.5, 1.6, 2.0], look: [4.5, 1.5, -3.5], fov: 38 }, { f: 74, pos: [4.5, 1.6, 2.0], look: [4.5, 1.5, -3.5], fov: 38 }] }  },
-  { id: 'routine', a: 937, b: 1020, light: 'homeday', set: 'home3d', set3d: true,
-    motion: {
-              you: [{ type: 'speak', at: 0.132, dur: 0.87, words: [[0.365, 0.649], [0.649, 1.215], [1.34, 1.698], [1.698, 2.056], [2.056, 2.414], [2.414, 2.773]] }, { type: 'look', at: 0.072, dur: 0.253, to: 0.4 }, { type: 'nod', at: 0.434, dur: 0.217, n: 2 }]
-            },
-    move: { type: 'keys', keys: [{ f: 0, pos: [51, 1.5, 1.8], look: [51, 0.9, -1.5], fov: 32 }, { f: 24, pos: [51, 1.5, 1.8], look: [51, 0.9, -1.5], fov: 32 }, { f: 30, pos: [48.5, 1.5, 1.5], look: [54, 1.3, -2], fov: 34 }, { f: 54, pos: [48.5, 1.5, 1.5], look: [54, 1.3, -2], fov: 34 }, { f: 60, pos: [42, 2.1, -1.5], look: [40.5, 2.2, -5.86], fov: 32 }, { f: 83, pos: [42, 2.1, -1.5], look: [40.5, 2.2, -5.86], fov: 32 }] }  }, // REV: middle key = the same road/path through the side-window view (was a second angle of the same kitchen table)
-  { id: 'filing', a: 1021, b: 1100, light: 'officeday', set: 'off3d', set3d: true,
-    move: { type: 'push', amount: 0.3 }  },
-  { id: 'empty-a', a: 1101, b: 1172, light: 'empty', set: 'home3d', set3d: true,
-    move: { type: 'pull', amount: 0.5 }  },
-  { id: 'empty-b', a: 1173, b: 1220, light: 'empty', set: 'home3d', set3d: true,
-    move: { type: 'push', amount: 0.05 }  },
-  { id: 'drop-a', a: 1221, b: 1267, light: 'dusk', set: 'roof',
-    motion: {
-              you: [{ type: 'speak', at: 0.305, dur: 0.698, words: [[0.467, 1.002], [1.002, 1.537]] }, { type: 'surprise', at: 0.065, dur: 0.522 }, { type: 'look', at: 0.391, dur: 0.326, to: 0 }]
-            },
-    move: { type: 'tilt', dy: 0.5 }  },
-  { id: 'drop-b', a: 1268, b: 1313, light: 'dusk', set: 'roof',
-    motion: {
-              you: [{ type: 'speak', at: 0.128, dur: 0.894, words: [[0.192, 0.575], [0.575, 0.958], [0.958, 1.533]] }, { type: 'surprise', at: 0.033, dur: 0.467 }]
-            },
-    move: { type: 'keys', keys: [{ f: 0, pos: [-90, 9, 2], look: [-90, 10, -8], fov: 36 }, { f: 65, pos: [-90, 2.5, 3], look: [-90, 1.5, -8], fov: 36 }] }  }, // REV: start look raised so the head is not clipped at the top of the fall
-  { id: 'drop-c', a: 1314, b: 1377, light: 'dusk', set: 'roof',
-    motion: {
-              you: [{ type: 'speak', at: 0.0, dur: 1.003, words: [[0.0, 0.383], [0.383, 0.766], [0.766, 1.149], [1.149, 1.341], [1.341, 1.916], [1.916, 2.107]] }, { type: 'surprise', at: 0.024, dur: 0.333 }, { type: 'look', at: 0.286, dur: 0.238, to: 0 }]
-            },
-    move: { type: 'push', amount: 0.3 }  },
-  { id: 'pct36-a', a: 1378, b: 1434, light: 'nightblue', set: 'roof',
-    motion: {
-              you: [{ type: 'speak', at: 0.412, dur: 0.612, words: [[0.77, 0.961], [0.961, 1.151], [1.151, 1.342], [1.342, 1.913]] }, { type: 'surprise', at: 0.027, dur: 0.375 }]
-            },
-    move: { type: 'keys', keys: [{ f: 0, pos: [-90, 3.5, 2.5], look: [-90, 7.5, -8], fov: 34 }, { f: 56, pos: [-90, 3.5, 2.5], look: [-90, 6.0, -8], fov: 34 }] }  }, // REV: follow-cam — look tracks the falling volunteer so he stays centered (head was clipped)
-  { id: 'pct36-b', a: 1435, b: 1487, light: 'nightblue', set: 'roof',
-    motion: {
-              you: [{ type: 'speak', at: 0.007, dur: 0.989, words: [[0.013, 0.394], [0.394, 0.775], [0.775, 0.965], [0.965, 1.155], [1.155, 1.536], [1.536, 1.727]] }, { type: 'look', at: 0.058, dur: 0.346, to: 0 }, { type: 'nod', at: 0.404, dur: 0.231, n: 1 }]
-            },
-    move: { type: 'keys', keys: [{ f: 0, pos: [-90, 3.5, 2.5], look: [-90, 6.0, -8], fov: 34 }, { f: 52, pos: [-90, 3.5, 2.5], look: [-90, 3.8, -8], fov: 34 }] }  }, // REV: follow-cam continues down with the fall
-  { id: 'braindots-a', a: 1488, b: 1552, light: 'nightblue', set: 'roof',
-    move: { type: 'push', amount: 0.05 }  },
-  { id: 'braindots-b', a: 1553, b: 1649, light: 'nightblue', set: 'roof',
-    move: { type: 'push', amount: 0.3 }  },
-  { id: 'ageline-a', a: 1650, b: 1703, light: 'day', set: 'street',
-    motion: {
-              you: [{ type: 'speak', at: 0.361, dur: 0.649, words: [[0.637, 1.21], [1.21, 1.783]] }, { type: 'look', at: 0.113, dur: 0.396, to: 0.5 }, { type: 'nod', at: 0.566, dur: 0.283, n: 1 }]
-            },
-    move: { type: 'pan', dx: 0.3 }  }, // REV2: small pan — the 1.0 m pan pushed the '14' board out of frame by mid-shot
-  { id: 'ageline-b', a: 1704, b: 1758, light: 'day', set: 'street',
-    motion: {
-              you: [{ type: 'speak', at: 0.152, dur: 0.846, words: [[0.273, 0.442], [0.442, 0.78], [0.78, 1.456], [1.456, 1.795]] }, { type: 'look', at: 0.111, dur: 0.389, to: 0.5 }, { type: 'nod', at: 0.556, dur: 0.278, n: 1 }]
-            },
-    move: { type: 'pan', dx: 1.0 }  },
-  { id: 'ageline-c', a: 1759, b: 1817, light: 'day', set: 'street',
-    motion: {
-              you: [{ type: 'speak', at: 0.142, dur: 0.85, words: [[0.275, 0.64], [0.64, 1.005], [1.005, 1.188], [1.188, 1.918]] }, { type: 'look', at: 0.103, dur: 0.362, to: 0.5 }, { type: 'nod', at: 0.517, dur: 0.259, n: 1 }]
-            },
-    move: { type: 'pan', dx: 1.0 }  },
-  { id: 'ageline-d', a: 1818, b: 1885, light: 'day', set: 'street',
-    motion: {
-              you: [{ type: 'speak', at: 0.121, dur: 0.886, words: [[0.27, 0.517], [0.517, 1.012], [1.012, 1.259], [1.259, 1.507], [1.507, 1.754], [1.754, 2.249]] }, { type: 'look', at: 0.09, dur: 0.313, to: 0.5 }, { type: 'nod', at: 0.448, dur: 0.224, n: 1 }]
-            },
-    move: { type: 'push', amount: 0.05 }  },
-  { id: 'ribbon', a: 1886, b: 1972, light: 'day', set: 'street',
-    move: { type: 'pan', dx: 0.8 }  },
-  { id: 'days-hours', a: 1973, b: 2049, light: 'day', set: 'street',
-    move: { type: 'push', amount: 0.05 }  },
-  { id: 'tape', a: 2050, b: 2143, light: 'explain', set: 'off3d', set3d: true,
-    move: { type: 'push', amount: 0.3 }  },
-  { id: 'twist-a', a: 2144, b: 2224, light: 'warm', set: 'home3d', set3d: true,
-    motion: {
-              you: [{ type: 'speak', at: 0.158, dur: 0.848, words: [[0.422, 0.673], [0.673, 0.925], [0.925, 1.176], [1.176, 1.427], [1.427, 1.678], [1.678, 2.181], [2.181, 2.432], [2.432, 2.683]] }, { type: 'lean', at: 0.075, dur: 0.263, amt: 0.15 }, { type: 'look', at: 0.263, dur: 0.225, to: 0 }]
-            },
-    move: { type: 'push', amount: 0.1 }  },
-  { id: 'twist-b', a: 2225, b: 2266, light: 'warm', set: 'home3d', set3d: true,
-    motion: {
-              you: [{ type: 'speak', at: 0.344, dur: 0.667, words: [[0.47, 0.653], [0.653, 0.835], [0.835, 1.017], [1.017, 1.382]] }, { type: 'lean', at: 0.073, dur: 0.366, amt: 0.2 }, { type: 'look', at: 0.293, dur: 0.293, to: 0 }]
-            },
-    move: [{ type: 'keys', keys: [
-      { f: 0, pos: [42.0, 1.8, 2.8], look: [40.8, 2.1, -5.6], fov: 32 },   // beat 1: glowing calendar (HOLD)
-      { f: 8, pos: [42.0, 1.8, 2.8], look: [40.8, 2.1, -5.6], fov: 32 },
-      { f: 14, pos: [49.5, 1.7, 2.2], look: [51.2, 1.0, -1.4], fov: 32 },  // beat 2: glowing alarm + plate (HOLD)
-      { f: 20, pos: [49.5, 1.7, 2.2], look: [51.2, 1.0, -1.4], fov: 32 },
-      { f: 28, pos: [44.6, 1.6, 2.8], look: [44.6, 1.3, -1.2], fov: 30 },  // beat 3: him, push in
-      { f: 41, pos: [44.6, 1.6, 2.4], look: [44.6, 1.3, -1.2], fov: 28 }] }]  }, // REV2: HOLD on each glowing object before panning (was panning immediately, so f2230 showed empty wall)
-  { id: 'newcity-a', a: 2267, b: 2354, light: 'cityday', set: 'street',
-    motion: {
-              you: [{ type: 'speak', at: 0.178, dur: 0.825, words: [[0.516, 0.689], [0.689, 0.861], [0.861, 1.207], [1.469, 1.949], [1.949, 2.428], [2.428, 2.908]] }, { type: 'look', at: 0.069, dur: 0.241, to: 0.6 }, { type: 'point', at: 0.207, dur: 0.345, arm: "R", look: 0.6 }],
-              civB: [{ type: 'look', at: 0.103, dur: 0.241, to: -0.5 }, { type: 'nod', at: 0.379, dur: 0.172, n: 1 }]
-            },
-    move: { type: 'orbit', deg: 12 }  },
-  { id: 'newcity-b', a: 2355, b: 2396, light: 'cityday', set: 'street',
-    motion: {
-              you: [{ type: 'speak', at: 0.143, dur: 0.853, words: [[0.196, 0.326], [0.326, 0.455], [0.455, 0.714], [0.714, 0.973], [0.973, 1.103], [1.103, 1.232], [1.232, 1.362]] }, { type: 'look', at: 0.146, dur: 0.512, to: -0.5 }, { type: 'nod', at: 0.732, dur: 0.366, n: 2 }, { type: 'point', at: 0.3, dur: 0.4, arm: 'L', look: 0.5 }],
-              civB: [{ type: 'look', at: 0.22, dur: 0.512, to: 0.5 }, { type: 'wave', at: 0.805, dur: 0.439 }]
-            }, // REV: he points at the easel — painting is the new hobby, center-frame
-    move: { type: 'push', amount: 0.1 }  },
-  { id: 'tryit-a', a: 2397, b: 2431, light: 'warm', set: 'home3d', set3d: true,
-    motion: {
-              you: [{ type: 'speak', at: 0.369, dur: 0.623, words: [[0.418, 0.653], [0.653, 0.889], [0.889, 1.124]] }, { type: 'look', at: 0.088, dur: 0.529, to: 0.5 }, { type: 'turn', at: 0.441, dur: 0.441, to: 0 }]
-            },
-    move: { type: 'push', amount: 0.05 }  },
-  { id: 'tryit-b', a: 2432, b: 2497, light: 'warm', set: 'home3d', set3d: true,
-    motion: {
-              you: [{ type: 'speak', at: 0.159, dur: 0.846, words: [[0.344, 0.606], [0.606, 0.868], [0.868, 1.392], [1.392, 1.654], [1.654, 1.916], [1.916, 2.178]] }, { type: 'laugh', at: 0.138, dur: 0.554 }, { type: 'look', at: 0.554, dur: 0.277, to: 0.5 }],
-              civB: [{ type: 'laugh', at: 0.231, dur: 0.462 }, { type: 'nod', at: 0.646, dur: 0.231, n: 2 }]
-            },
-    move: { type: 'push', amount: 0.05 }  },
-  { id: 'payoff', a: 2498, b: 2605, light: 'goldenpayoff', set: 'home3d', set3d: true,
-    motion: {
-              you: [{ type: 'speak', at: 0.135, dur: 0.743, words: [[0.483, 0.907], [0.907, 1.118], [1.118, 1.33], [1.33, 1.542], [1.764, 2.037], [2.037, 2.311], [2.311, 2.585], [2.585, 2.858], [2.858, 3.132]] }, { type: 'look', at: 0.056, dur: 0.196, to: 0 }, { type: 'point', at: 0.196, dur: 0.28, arm: "R", look: 0 }],
-              civB: [{ type: 'look', at: 0.084, dur: 0.196, to: 0 }, { type: 'nod', at: 0.336, dur: 0.14, n: 2 }]
-            },
-    move: { type: 'push', amount: 0.3 }  }, // REV2: was 0.5 — the push narrowed the frame until 'you' and the phone slid out the left edge
+    move: { type: "push", amount: 0.1 }  },
 ];
 export const shotAt = (f) => SHOTS.find((s) => f >= s.a && f <= s.b) || SHOTS[SHOTS.length - 1];
 
 // ---------- lights ----------
-// golden: hook/wide summer. day: park + street. officeday: cool office. explain: night-blue
-// evidence. candle: warm dim book. nightblue: clock/brain/36%. warm: home. homeday: kitchen.
-// empty: desaturated grey. dusk: rooftop tower. cityday: bright new city. goldenpayoff: payoff.
+// warroom: warm dim interior (map room). warroomdusk: the same room at dusk
+// (tonight / threepoints). The rest are the #24 presets, reused as-is.
 export const LIGHTS = {
-  golden: { az: 140, el: 45, sky: "#ffd9a0", ground: "#8a7a5a", hemi: 1.3, sun: "#fff1dc", sunI: 2.8, fog: "#ffd9a0", fogNear: 50, fogFar: 400, skyTop: "#6a8ac8", skyHor: "#ffd9a0", sunDisc: "#fff8e0", sunSize: 0.01, sat: 1.05, contrast: 1.08, warm: "#ffe8c0", cool: "#dfe8ff", vig: 0.24, shadowExt: 16, waterDeep: '#2c6c8c', waterShal: '#5aaec4', glint: '#effaff', },
+  warroom: { az: 200, el: 40, sky: "#d8c8a8", ground: "#6a5a48", hemi: 1.9, sun: "#ffe8c0", sunI: 3.2, fog: "#c8b898", fogNear: 40, fogFar: 200, skyTop: "#7a8ab8", skyHor: "#d8c8a8", sunDisc: "#fff8e0", sunSize: 0.006, sat: 0.95, contrast: 1.07, warm: "#ffe8c0", cool: "#dfe8ff", vig: 0.24, shadowExt: 14, waterDeep: '#2c6c8c', waterShal: '#5aaec4', glint: '#effaff', }, // FIX v2: hemi 1.6→1.9, sunI 2.8→3.2 — maproom stills rendered muddy-dark
+  warroomdusk: { az: 250, el: 20, sky: "#8a6a6a", ground: "#4a3a3a", hemi: 1.7, sun: "#ff9a4c", sunI: 3.0, fog: "#3a2a3a", fogNear: 40, fogFar: 200, skyTop: "#2a1a3a", skyHor: "#ff9a4a", sunDisc: "#ffb46c", sunSize: 0.012, sat: 0.95, contrast: 1.07, warm: "#ffd9a0", cool: "#ffe8d0", vig: 0.26, shadowExt: 14, waterDeep: '#2c6c8c', waterShal: '#5aaec4', glint: '#effaff', }, // FIX v3: hemi 1.3→1.7, sunI 2.4→3.0 — the tonight shot was unreadably dark
   day: { az: 140, el: 50, sky: "#a8c8e8", ground: "#6a6a5a", hemi: 1.2, sun: "#fff1dc", sunI: 2.6, fog: "#c8d8e8", fogNear: 50, fogFar: 500, skyTop: "#5a8ac8", skyHor: "#cfe0f0", sunDisc: "#fff8e0", sunSize: 0.008, sat: 1.0, contrast: 1.07, warm: "#ffe8c0", cool: "#dfe8ff", vig: 0.22, shadowExt: 18, waterDeep: '#2c6c8c', waterShal: '#5aaec4', glint: '#effaff', },
   officeday: { az: 200, el: 40, sky: "#c8d0d8", ground: "#5a5a5a", hemi: 1.4, sun: "#e8f0ff", sunI: 2.2, fog: "#c8d0d8", fogNear: 40, fogFar: 200, skyTop: "#7a8ab8", skyHor: "#d8e0e8", sunDisc: "#fff8e0", sunSize: 0.006, sat: 1.0, contrast: 1.07, warm: "#ffe8c0", cool: "#dfe8ff", vig: 0.22, shadowExt: 14, waterDeep: '#2c6c8c', waterShal: '#5aaec4', glint: '#effaff', },
   explain: { az: 30, el: 35, sky: "#3a4a7a", ground: "#3a3a4a", hemi: 1.5, sun: "#cfe0ff", sunI: 2.0, fog: "#1e2838", fogNear: 40, fogFar: 200, skyTop: "#1a2440", skyHor: "#3a4a6a", sunDisc: "#dfe8ff", sunSize: 0.005, sat: 1.0, contrast: 1.08, warm: "#ffe0b0", cool: "#dfe8ff", vig: 0.26, shadowExt: 14, waterDeep: '#2c6c8c', waterShal: '#5aaec4', glint: '#effaff', },
-  candle: { az: 180, el: 25, sky: "#6a5a4a", ground: "#4a3a2a", hemi: 1.0, sun: "#ffb46c", sunI: 2.4, fog: "#2a2018", fogNear: 40, fogFar: 200, skyTop: "#2a2030", skyHor: "#6a4a30", sunDisc: "#ffb46c", sunSize: 0.012, sat: 1.0, contrast: 1.08, warm: "#ffd9a0", cool: "#ffe8d0", vig: 0.3, shadowExt: 12, waterDeep: '#2c6c8c', waterShal: '#5aaec4', glint: '#effaff', },
-  nightblue: { az: 30, el: 32, sky: "#4a5a8a", ground: "#3a3a4a", hemi: 1.3, sun: "#9fb4ff", sunI: 1.6, fog: "#0e1424", fogNear: 50, fogFar: 400, skyTop: "#0e1428", skyHor: "#2a3a5a", sunDisc: "#dfe8ff", sunSize: 0.005, sat: 1.0, contrast: 1.06, warm: "#ffe0b0", cool: "#dfe8ff", vig: 0.28, shadowExt: 14, waterDeep: '#2c6c8c', waterShal: '#5aaec4', glint: '#effaff', },
-  warm: { az: 160, el: 40, sky: "#f0d8b0", ground: "#6a5a4a", hemi: 1.3, sun: "#ffe0b0", sunI: 2.6, fog: "#f0d8b0", fogNear: 40, fogFar: 200, skyTop: "#7a8ab8", skyHor: "#ffe0b0", sunDisc: "#fff0c8", sunSize: 0.008, sat: 1.05, contrast: 1.07, warm: "#ffe8c8", cool: "#dfe8ff", vig: 0.22, shadowExt: 14, waterDeep: '#2c6c8c', waterShal: '#5aaec4', glint: '#effaff', },
-  homeday: { az: 150, el: 45, sky: "#d8e0e8", ground: "#6a5a4a", hemi: 1.3, sun: "#fff1dc", sunI: 2.5, fog: "#d8e0e8", fogNear: 40, fogFar: 200, skyTop: "#6a8ab8", skyHor: "#e8f0f0", sunDisc: "#fff8e0", sunSize: 0.008, sat: 1.0, contrast: 1.07, warm: "#ffe8c0", cool: "#dfe8ff", vig: 0.22, shadowExt: 14, waterDeep: '#2c6c8c', waterShal: '#5aaec4', glint: '#effaff', },
-  empty: { az: 180, el: 35, sky: "#b8b8c0", ground: "#6a6a6a", hemi: 1.2, sun: "#e8e8e8", sunI: 1.8, fog: "#b8b8c0", fogNear: 40, fogFar: 200, skyTop: "#6a6a72", skyHor: "#b8b8c0", sunDisc: "#f0f0f0", sunSize: 0.006, sat: 0.75, contrast: 1.04, warm: "#e8e0d0", cool: "#d8dce8", vig: 0.26, shadowExt: 14, waterDeep: '#2c6c8c', waterShal: '#5aaec4', glint: '#effaff', },
   dusk: { az: 250, el: 20, sky: "#8a6a8a", ground: "#4a3a3a", hemi: 1.4, sun: "#ff9a4c", sunI: 2.6, fog: "#3a2a3a", fogNear: 40, fogFar: 300, skyTop: "#2a1a3a", skyHor: "#ff9a4a", sunDisc: "#ffb46c", sunSize: 0.012, sat: 1.0, contrast: 1.07, warm: "#ffd9a0", cool: "#ffe8d0", vig: 0.26, shadowExt: 14, waterDeep: '#2c6c8c', waterShal: '#5aaec4', glint: '#effaff', },
-  cityday: { az: 130, el: 48, sky: "#b8d8f0", ground: "#6a6a5a", hemi: 1.3, sun: "#fff1dc", sunI: 2.8, fog: "#c8d8e8", fogNear: 50, fogFar: 500, skyTop: "#5a8ac8", skyHor: "#ffe0b0", sunDisc: "#fff8e0", sunSize: 0.008, sat: 1.1, contrast: 1.08, warm: "#ffe8c0", cool: "#dfe8ff", vig: 0.2, shadowExt: 18, waterDeep: '#2c6c8c', waterShal: '#5aaec4', glint: '#effaff', },
-  goldenpayoff: { az: 140, el: 35, sky: "#ffd9a0", ground: "#8a7a5a", hemi: 1.35, sun: "#ffd9a0", sunI: 3.0, fog: "#ffe0b0", fogNear: 50, fogFar: 400, skyTop: "#6a7ab8", skyHor: "#ffcf8a", sunDisc: "#fff8e0", sunSize: 0.01, sat: 1.1, contrast: 1.09, warm: "#ffe8c0", cool: "#ffe8d0", vig: 0.24, shadowExt: 16, waterDeep: '#2c6c8c', waterShal: '#5aaec4', glint: '#effaff', },
 };
 export const lightFor = (S, f) => ({ ...LIGHTS[S.light] });
 
 // ---------- cameras ----------
 // Static base framing per shot; shotCam applies S.move on top.
-// MS ~4.8 m @ fov 34 (hero ~60%), CU ~3.2-3.8 m @ fov 30, WS ~8.8-13 m @ fov 42-46.
-// Two-person 9:16 shots need ~8 m at fov 34. Kid = 0.72 scale -> closer cameras.
+// MS ~4.8 m @ fov 34, CU ~3.2-3.8 m @ fov 30, WS ~8.8-13 m @ fov 42-46.
+// 9:16 horizontal half-width at distance d, fov v: d*tan(atan(tan(v/2)*9/16)).
+// Two-person shots need the pair within ~1.8 m of the look point at 9 m.
 const CAMS = {
-  'hook': { pos: [0.3, 1.05, 4.3], look: [0.3, 0.85, 0.5], fov: 30 },
-  'wide': { pos: [-0.7, 2.3, 9.8], look: [-0.5, 1.2, -2], fov: 38 }, // REV: bike fully in frame (was clipped at left edge)
-  'office-flash': { pos: [-44.7, 1.6, 5.0], look: [-44.7, 1.4, 0.5], fov: 34 },
-  'office-vanish': { pos: [-44.7, 1.6, 3.0], look: [-44.7, 1.5, 0.5], fov: 30 },
-  'freeze': { pos: [-44.7, 1.6, 3.4], look: [-44.7, 1.5, 0.5], fov: 30 },
-  'pie10': { pos: [-49.5, 4.0, 2.0], look: [-49.5, 0.7, -1.0], fov: 38 },
-  'pie50': { pos: [-49.5, 4.0, 2.0], look: [-49.5, 0.7, -1.0], fov: 38 },
-  'calendar': { pos: [-47.2, 2.2, -0.8], look: [-47.2, 2.2, -5.86], fov: 30 },
-  'oldbook': { pos: [43.8, 1.3, -0.2], look: [43.8, 0.5, -2.4], fov: 30 },
-  'clock': { pos: [48.5, 1.7, 1.2], look: [48.5, 1.9, -5.5], fov: 34 },
-  'clock-b': { pos: [41.5, 1.7, 0.2], look: [41, 2.0, -5.0], fov: 32 },
-  'album': { pos: [43.8, 1.2, -0.4], look: [43.8, 0.5, -2.4], fov: 30 },
-  'firsts': { pos: [-0.2, 1.5, 7.0], look: [-0.3, 1.0, -0.3], fov: 38 }, // REV2: pulled back so bike + ball + kite all fit around the kid
-  'inserts': { pos: [-1.8, 0.9, 1.2], look: [-1.8, 0.5, -0.8], fov: 30 },
-  'routine': { pos: [51, 1.5, 1.8], look: [51, 0.9, -1.5], fov: 32 },
-  'filing': { pos: [-52.7, 1.6, -2.2], look: [-52.7, 1.0, -5.55], fov: 34 },
-  'empty-a': { pos: [42.5, 1.9, 1.5], look: [40.5, 2.1, -5.86], fov: 36 },
-  'empty-b': { pos: [40.5, 2.2, -0.8], look: [40.5, 2.2, -5.86], fov: 30 },
-  'drop-a': { pos: [-90, 4.5, 5.0], look: [-90, 10.5, -8], fov: 36 }, // REV: volunteer on the top platform must be in frame (was above frame top)
-  'drop-b': { pos: [-90, 8, 2], look: [-90, 9, -8], fov: 36 },
-  'drop-c': { pos: [-90, 3.0, 3.5], look: [-90, 1.5, -8], fov: 34 },
-  'pct36-a': { pos: [-90, 3.5, 2.5], look: [-90, 4.5, -8], fov: 34 },
-  'pct36-b': { pos: [-90, 3.5, 2.5], look: [-90, 4.5, -8], fov: 34 },
-  'braindots-a': { pos: [-85.5, 2.2, 0.5], look: [-85.5, 1.4, -4], fov: 36 },
-  'braindots-b': { pos: [-85.5, 2.2, 0.5], look: [-85.5, 1.4, -4], fov: 34 },
-  'ageline-a': { pos: [83.6, 1.9, 7.5], look: [84.5, 1.1, -1.2], fov: 38 }, // REV2: pulled back + fov 38 so the '14' board (83.0..84.0) and 'you' (86.0) both fit the 9:16 frame
-  'ageline-b': { pos: [89, 1.7, 4.5], look: [89, 1.2, -1], fov: 36 },
-  'ageline-c': { pos: [92, 1.7, 4.5], look: [92, 1.2, -1], fov: 36 },
-  'ageline-d': { pos: [95, 1.9, 6.0], look: [95.2, 1.1, -1], fov: 38 }, // REV: 94 end — you + clipboard + elder + '94' board all in frame
-  'ribbon': { pos: [90, 1.6, 7.5], look: [90, 1.0, -2], fov: 36 }, // REV: compact 3.6 m timeline fills the frame (was a thin line in a wide street shot)
-  'days-hours': { pos: [90.6, 1.15, 0.3], look: [90.9, 1.0, -2], fov: 30 }, // REV: close-up on the ribbon's tiny day/hour ticks next to the long gold segment
-  'tape': { pos: [-49.5, 1.6, 1.8], look: [-49.5, 0.9, -1.0], fov: 32 },
-  'twist-a': { pos: [44.6, 1.6, 2.6], look: [44.6, 1.3, -1.2], fov: 32 },
-  'twist-b': { pos: [44.6, 1.6, 2.2], look: [44.6, 1.4, -1.2], fov: 30 },
-  'newcity-a': { pos: [90, 2.2, 7], look: [90, 1.5, -3], fov: 40 },
-  'newcity-b': { pos: [90, 1.6, 4.5], look: [90, 1.3, -1], fov: 32 },
-  'tryit-a': { pos: [45, 1.7, 5.0], look: [44.8, 1.2, -0.8], fov: 36 }, // REV: adult fully in frame (was clipped at the left edge)
-  'tryit-b': { pos: [45, 1.6, 4.0], look: [45, 1.3, -1], fov: 34 },
-  'payoff': { pos: [44.5, 1.7, 3.6], look: [44.6, 1.35, -4.2], fov: 36 }, // REV2: pulled back so 'you' + phone + week strip all fit (was half out of frame left)
+  'hook': { pos: [0, 2.3, 4.6], look: [0, 0.95, -1.1], fov: 40 }, // wide on the map table (analyst enters in nodeclare) — FIX v2: closer + higher so the map reads, wall dressing fills the top
+  'nodeclare': { pos: [1.2, 1.7, 3.2], look: [0.5, 1.0, -0.8], fov: 32 },
+  'accident': { pos: [0, 2.2, 2.8], look: [0, 0.95, -1.85], fov: 30 }, // Kashmir pin (world 0, -1.85)
+  'april': { pos: [87, 2.0, 3.0], look: [87, 1.8, -1], fov: 30 }, // border calendar board (world 87, -1) — FIX v2: board moved to camera side of the fence (was z -3, fence crossed it)
+  'kashmir': { pos: [88, 3.2, -3], look: [88, 0.4, -10], fov: 38 }, // tourist group (world 88, -10) — FIX v2: steeper top-down so all 26 heads show (was y 2.0, rows hid each other)
+  'blame': { pos: [90, 1.6, 6.5], look: [90, 1.0, -0.5], fov: 36 }, // two guards across the gate — FIX v2: guards now stand in front of the fence (z -0.5)
+  'denied': { pos: [90, 1.6, 6.5], look: [90, 1.0, -0.5], fov: 36 },
+  'fourdays': { pos: [87, 2.0, 3.0], look: [87, 1.8, -1], fov: 30 },
+  'jets': { pos: [90, 2.0, 4.0], look: [90, 3.0, -8], fov: 36 },
+  'war': { pos: [90, 1.8, 4.5], look: [90, 2.0, -8], fov: 40 }, // FIX v3: fov 36→40 — the side missiles/drones sat outside the 10.4° half-angle
+  'may10': { pos: [-5.0, 2.4, 0.8], look: [-5.0, 2.4, -3.82], fov: 30 }, // maproom wall calendar — FIX v2: calendar moved to x -5 (was -2.6, hidden behind the framed picture at the same spot)
+  'ceasefire': { pos: [-47.5, 1.6, 3.0], look: [-49.3, 0.9, -1.2], fov: 32 }, // analyst behind the evidence table
+  'hourslater': { pos: [-45, 2.5, -2.8], look: [-45, 2.6, -5.86], fov: 30 }, // office wall clock
+  'srinagar': { pos: [0.3, 2.2, 2.2], look: [0.12, 1.0, -1.72], fov: 30 }, // Srinagar flash (world 0.12, -1.72)
+  'holds': { pos: [-47.5, 1.6, 3.0], look: [-49.3, 0.9, -1.2], fov: 32 },
+  'lookcloser': { pos: [0, 2.0, 4.5], look: [0, 0.9, -1], fov: 32 },
+  'trade': { pos: [90, 2.5, 12.0], look: [89, 1.0, -1.0], fov: 44 }, // FIX v3: pulled back + widened so the truck (now x -2) and the CLOSED sign (x 0) are both in frame, separated
+  'borderclosed': { pos: [90, 1.6, 3.0], look: [90, 1.3, -2], fov: 30 },
+  'airspace': { pos: [90, 2.5, 4.0], look: [90, 4.0, -10], fov: 34 },
+  'river': { pos: [-0.5, 2.4, 3.5], look: [-0.7, 0.9, -1.0], fov: 32 },
+  'treaty': { pos: [0.5, 2.0, 2.8], look: [0.1, 1.0, -0.45], fov: 30 }, // treaty scroll (world 0.1, -0.45)
+  'hague': { pos: [-47.5, 1.6, 3.0], look: [-49.3, 0.9, -1.2], fov: 32 },
+  'youcannot': { pos: [-47.5, 1.6, 3.0], look: [-49.3, 0.9, -1.2], fov: 32 },
+  'saidno': { pos: [-47.5, 1.6, 3.0], look: [-49.3, 0.9, -1.2], fov: 32 },
+  'september': { pos: [-87, 2.5, 2], look: [-90.5, 0.5, -13], fov: 38 }, // two ships converging — FIX v2: closer + slight 3/4 angle, ships shrunk so both fit
+  'collision': { pos: [-88, 2.5, -20], look: [-91, 0.5, -12.6], fov: 40 }, // FIX v3: south view — the boat is on the warship's south side, so a north camera hides it behind the hull; the splash was buried inside the hull too
+  'blame2': { pos: [-88, 2.0, -2], look: [-91, 1.0, -12.5], fov: 34 }, // two captains on the decks
+  'october': { pos: [87, 2.0, 3.0], look: [87, 1.8, -1], fov: 30 }, // FIX v2: board moved to z -1 (fence crossed it)
+  'shooting': { pos: [90, 1.8, 9.0], look: [90, 0.8, -1.0], fov: 44 }, // guard + two civilians — FIX v3: pulled back (z 6→9) + widened (40→44); the guard was cut off left and civ2 was out of frame right
+  'india190': { pos: [-49.5, 4.0, 2.0], look: [-49.5, 0.7, -1.0], fov: 38 }, // 19-missile column, top-down
+  'pak170': { pos: [-48.5, 4.0, 2.0], look: [-49.0, 0.7, -1.0], fov: 38 }, // 17-missile column, top-down
+  'sipri': { pos: [-47.5, 1.6, 3.0], look: [-49.3, 0.9, -1.2], fov: 32 },
+  'twist': { pos: [-49.5, 1.6, 1.0], look: [-49.5, 1.4, -2.2], fov: 28 }, // punch-in on the analyst
+  'neither': { pos: [0, 2.8, 8.5], look: [0, 0.9, -1], fov: 46 }, // two figures + the whole map
+  'notplan': { pos: [-0.5, 2.0, 2.8], look: [-0.7, 1.0, -0.45], fov: 30 }, // plan paper (world -0.7, -0.45)
+  'mistake': { pos: [0, 2.2, 2.8], look: [0, 0.95, -1.85], fov: 30 },
+  'attack': { pos: [0, 2.2, 2.8], look: [0, 0.95, -1.85], fov: 30 },
+  'collision2': { pos: [-0.8, 2.2, 2.8], look: [-1.15, 0.95, -0.3], fov: 30 }, // sea flashpoint (world -1.15, -0.3)
+  'shooting2': { pos: [0, 2.2, 2.8], look: [0, 0.95, -1.2], fov: 30 }, // border flashpoint (world 0, -1.2)
+  'fourdays2': { pos: [0, 2.2, 3.2], look: [0, 0.95, 0.02], fov: 30 }, // 4-day strip (world 0, 0.02)
+  'tonight': { pos: [0, 2.8, 7.5], look: [0, 0.9, -1], fov: 40 },
+  'threepoints': { pos: [0, 2.2, 2.8], look: [0, 0.95, -1.85], fov: 30 }, // keys override; base kept in sync with the first key
+  'comment': { pos: [0.5, 1.8, 4.0], look: [0.9, 1.0, 0.2], fov: 34 }, // analyst + phone at the table's south edge
 };
 export const camAt = (f) => {
   const S = shotAt(f);
@@ -260,7 +229,7 @@ export const camAt = (f) => {
     }
   }
   c.flash = fl;
-  const SH = { park: [0, 1.5, 0], off3d: [-45, 1.5, 0], home3d: [45, 1.5, 0], roof: [-90, 1.5, 0], street: [90, 1.5, 0] };
+  const SH = { maproom: [0, 1.5, 0], off3d: [-45, 1.5, 0], border: [90, 1.5, 0], sea: [-90, 1.5, 0] };
   c.shadowAt = SH[S.set];
   return c;
 };
@@ -269,142 +238,134 @@ export const camAt = (f) => {
 const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
 export const dofAt = (f) => {
   const S = shotAt(f), C = camAt(f);
-  const WS = ['wide', 'empty-a', 'newcity-a', 'drop-a', 'drop-b', 'ageline-a', 'ageline-b', 'ageline-c', 'ribbon', 'clock-b'];
+  const WS = ['hook', 'kashmir', 'september', 'neither', 'tonight', 'threepoints', 'comment', 'war', 'trade', 'blame', 'airspace']; // FIX v2: airspace added — DOF blurred the WAGAH sign while the plane was sharp
   const cinf = WS.includes(S.id) ? 0 : 11;
   return { focus: dist(C.pos, C.look), cinf };
 };
 
 // ---------- world state ----------
-const DROP_A = 1221, DROP_B = 1377;
-const DOTS_A = 1488, DOTS_B = 1649;
-const EMPTY_A = 1101, EMPTY_B = 1220;
-const PCT_A = 1378, PCT_B = 1487;
-const TRY_A = 2397, TRY_B = 2497;
+// Key-word timing (from work/words.json — animations land on these frames):
+// "sixty" f58–70 (360 grid full) · "accident." f251–264 (pin topples) · "26" f402
+// (tourist marker) · "bombed" f613–623 (jets' bombs) · "ceasefire." f776–793 (stamp)
+// "explosions" f829–849 (Srinagar flash) · "ruled:" f1322–1326 (gavel strikes)
+// "cannot." f1352–1360 (red X) · "collided" f1539 (ships touch + splash)
+// "shot" f1715–1722 (muzzle flash) · "190" f1802 · "170" f1895 · "plan." f2170–2178
+// (paper swept) · "mistake." f2220–2236 (pin topples) · "four days" f2386–2422.
 export const worldAt = (f) => {
   const S = shotAt(f);
   const sm = (t) => M.smooth(t);
   return {
     id: S.id, set: S.set, set3d: !!S.set3d, helmet: null,
-    calK: S.id === 'calendar' ? sm(ramp(f, S.a, S.b)) : 0,
-    emptyK: (S.id === 'empty-a' || S.id === 'empty-b') ? sm(ramp(f, EMPTY_A, EMPTY_B)) : 0,
-    dropK: (S.id === 'drop-a' || S.id === 'drop-b' || S.id === 'drop-c') ? sm(ramp(f, DROP_A, DROP_B)) : 0,
-    pctK: (S.id === 'pct36-a' || S.id === 'pct36-b') ? sm(ramp(f, PCT_A, PCT_B)) : 0,
-    dotsK: (S.id === 'braindots-a' || S.id === 'braindots-b') ? sm(ramp(f, DOTS_A, DOTS_B)) : 0,
-    ribbonK: S.id === 'ribbon' ? sm(ramp(f, S.a, S.b)) : (S.id === 'days-hours' ? 1 : 0),
-    tapeK: S.id === 'tape' ? sm(ramp(f, S.a, S.b)) : 0,
-    twistK: S.id === 'twist-b' ? sm(ramp(f, S.a, S.b)) : 0,
-    flashK: S.id === 'office-flash' ? sm(ramp(f, S.a, S.b)) : 0, // REV: calendar pages tear off one by one
-    vanishK: S.id === 'office-vanish' ? sm(ramp(f, S.a, S.b)) : 0, // REV: pages burst across the frame
-    dotsKb: S.id === 'braindots-b' ? sm(ramp(f, S.a, S.b)) : 0, // REV: dots pop in FAST inside braindots-b (dotsK spans both a+b, too slow)
-    paintK: (S.id === 'tryit-a' || S.id === 'tryit-b') ? sm(ramp(f, TRY_A, TRY_B)) : 0,
-    stretchK: S.id === 'payoff' ? sm(ramp(f, S.a, S.b)) : 0,
-    clockK: S.id === 'routine' ? ramp(f, S.a, S.b) : 0,
-    albumK: S.id === 'album' ? sm(ramp(f, S.a, S.b)) : 0,
-    fileK: S.id === 'filing' ? sm(ramp(f, S.a, S.b)) : 0,
+    gridK: S.id === 'hook' ? sm(ramp(f, 0, 58)) : 0,
+    paperK: S.id === 'nodeclare' ? sm(ramp(f, S.a, S.b)) : 0,
+    pinK: S.id === 'accident' ? sm(ramp(f, 251, 264)) : 0,
+    pinK2: S.id === 'mistake' ? sm(ramp(f, 2220, 2236)) : 0,
+    calK: S.id === 'fourdays' ? sm(ramp(f, S.a, S.b)) : 0,
+    jetK: S.id === 'jets' ? ramp(f, S.a, S.b) : 0,
+    bombK: S.id === 'jets' ? ramp(f, 613, 623) : 0,
+    missileK: S.id === 'war' ? ramp(f, S.a, S.b) : 0,
+    shellK: S.id === 'war' ? sm(ramp(f, S.a, S.b)) : 0,
+    stampK: S.id === 'ceasefire' ? ramp(f, 776, 793) : 0,
+    clockK: S.id === 'hourslater' ? ramp(f, S.a, S.b) : 0,
+    srinK: S.id === 'srinagar' ? sm(ramp(f, 829, 849)) : 0,
+    checkK: S.id === 'holds' ? sm(ramp(f, 895, 918)) : 0,
+    treatyK: S.id === 'treaty' ? sm(ramp(f, S.a, S.b)) : 0,
+    gavelK: S.id === 'hague' ? ramp(f, 1320, 1326) : 0,
+    xK: S.id === 'youcannot' ? ramp(f, 1352, 1360) : 0,
+    slideK: S.id === 'saidno' ? sm(ramp(f, S.a, S.b)) : 0,
+    impactK: S.id === 'collision' ? sm(ramp(f, 1539, 1587)) : 0,
+    splashK: S.id === 'collision' ? ramp(f, 1539, 1548) : 0, // FIX v3: bursts in 9 frames (was 16 — still small at f1545)
+    rifleK: S.id === 'shooting' ? ramp(f, S.a, 1715) : 0,
+    muzzleK: S.id === 'shooting' && f >= 1715 && f <= 1724 ? 1 : 0,
+    downK: S.id === 'shooting' ? sm(ramp(f, 1715, 1749)) : 0,
+    sweepK: S.id === 'notplan' ? sm(ramp(f, 2170, 2178)) : 0,
+    dayK: S.id === 'fourdays2' ? sm(ramp(f, 2386, 2422)) : (f > 2422 && S.set === 'maproom' ? 1 : 0),
+    planeK: S.id === 'airspace' ? ramp(f, S.a, S.b) : 0,
   };
 };
 
 // ---------- actors ----------
-// Generic figures only — NO real named people as characters (narration names real people as facts).
+// Generic figures only — NO real named people as characters (narration names
+// no living person; SIPRI is a source, not a person).
 const R = (T, who, o, pos, extra = {}) => ({ key: who + JSON.stringify(o), draw: (p) => T.romanFront(p, who, o), x: pos[0], y: pos[1], z: pos[2], ...extra });
 export const actorsAt = (f, T) => {
   const S = shotAt(f), fs = f - S.a, len = S.b - S.a + 1, out = [];
   const W = worldAt(f);
   const m = S.motion || {};
-  const tint = S.light === 'nightblue' || S.light === 'explain' ? '#c8d4ff' : S.light === 'dusk' ? '#ffd9a8' : S.light === 'candle' ? '#ffdcb0' : '#ffffff';
+  const tint = S.light === 'explain' ? '#c8d4ff' : S.light === 'dusk' || S.light === 'warroomdusk' ? '#ffd9a8' : '#ffffff';
   const A = (who, base, pos, track, extra = {}) => {
     if (MOTION_ON) out.push(charActor(T, who, { ...base, blink: blinkAt(f, base.seed) }, pos, track, fs, len, f, { tint, ...extra }));
     else out.push(R(T, who, { ...base, blink: blinkAt(f, base.seed), ...idle(f, base.seed) }, pos, { tint, ...extra }));
   };
   switch (S.id) {
-    case 'hook':
-      A('kid', { seed: 7, expr: 'neutral', facing: 1 }, [0.3, 0, 0.5], m.kid, { s: 0.72 });
+    case 'nodeclare':
+    case 'accident':
+    case 'lookcloser':
+    case 'river':
+    case 'treaty':
+    case 'mistake':
+    case 'attack':
+    case 'collision2':
+    case 'shooting2':
+    case 'fourdays2':
+    case 'tonight':
+    case 'threepoints':
+      A('you', { seed: 3, expr: 'neutral', facing: 1 }, [2.4, 0, -0.5], m.you);
       break;
-    case 'wide':
-      A('kid', { seed: 7, expr: 'neutral', facing: 1 }, [0.3, 0, 0.5], m.kid, { s: 0.72 });
+    case 'neither':
+      A('you', { seed: 3, expr: 'neutral', facing: 1 }, [1.9, 0, -0.5], m.you);
+      A('civB', { seed: 5, expr: 'neutral', facing: 1 }, [-1.9, 0, -0.5], m.civB);
       break;
-    case 'office-flash':
-      A('you', { seed: 3, expr: 'nervous', facing: 1 }, [-44.7, 0, 0.5], m.you);
+    case 'comment':
+      A('you', { seed: 3, expr: 'neutral', facing: 1 }, [0.8, 0, 0.6], m.you);
       break;
-    case 'office-vanish':
-      A('you', { seed: 3, expr: 'nervous', facing: 1 }, [-44.7, 0, 0.5], m.you);
+    case 'blame':
+      // FIX v2: guards stand on the CAMERA side of the fence (z -0.5) — at z -3 the wire
+      // plane hid their bodies and only heads + feet showed.
+      A('guardA', { seed: 11, expr: 'stern', facing: 1 }, [89.0, 0, -0.5], m.guardA);
+      A('guardB', { seed: 13, expr: 'neutral', facing: 1 }, [91.0, 0, -0.5], m.guardB);
       break;
-    case 'freeze':
-      A('you', { seed: 3, expr: 'shock', facing: 1 }, [-44.7, 0, 0.5], m.you);
+    case 'denied':
+      A('guardB', { seed: 13, expr: 'neutral', facing: 1 }, [91.0, 0, -0.5], m.guardB);
       break;
-    case 'clock':
-      A('you', { seed: 3, expr: 'neutral', facing: 1 }, [48.5, 0, -3.5], m.you);
+    case 'borderclosed':
+      A('guardA', { seed: 11, expr: 'neutral', facing: 1 }, [89.0, 0, -0.5], null);
       break;
-    case 'clock-b':
-      A('you', { seed: 3, expr: 'neutral', facing: 1 }, [41.5, 0, -3.5], m.you);
+    case 'ceasefire':
+    case 'holds':
+    case 'saidno':
+    case 'sipri':
+      A('you', { seed: 3, expr: 'neutral', facing: 1 }, [-49.5, 0, -2.2], m.you);
       break;
-    case 'firsts':
-      A('kid', { seed: 7, expr: 'neutral', facing: 1 }, [0.3, 0, 0.5], m.kid, { s: 0.72 });
+    case 'twist':
+      A('you', { seed: 3, expr: 'shock', facing: 1 }, [-49.5, 0, -2.2], m.you);
       break;
-    case 'inserts':
-      A('kid', { seed: 7, expr: 'neutral', facing: 1 }, [-1.8, 0, -0.8], m.kid, { s: 0.72 });
-      A('civA', { seed: 9, expr: 'neutral', facing: 1 }, [-1.1, 0, -0.8], m.civA, { s: 0.72 });
+    case 'hague':
+    case 'youcannot':
+      A('civA', { seed: 17, expr: 'stern', facing: 1 }, [-49.5, 0, -2.6], m.civA);
       break;
-    case 'routine':
-      A('you', { seed: 3, expr: 'neutral', facing: 1 }, [50.2, 0, -0.6], m.you);
+    case 'blame2':
+      // captains stand on the decks (no ground blob — they are on the ships)
+      // FIX v2: deck heights after the 0.8/0.85 ship scale-down (warship deck ~1.03, boat deck ~0.83)
+      A('captain', { seed: 19, expr: 'stern', facing: 1 }, [-92, 1.05, -12], m.captain, { blob: false });
+      A('captain', { seed: 23, expr: 'stern', facing: 1 }, [-90.2, 0.85, -12.8], m.captain2, { blob: false });
       break;
-    case 'drop-a':
-      A('you', { seed: 3, expr: 'shock', facing: 1 }, [-90, 11, -8], m.you);
+    case 'shooting': {
+      // FIX v2: guard + civilians on the CAMERA side of the fence (z -0.5) — at z -3.5 the
+      // civilians were hidden behind the fence wire plane.
+      A('guardA', { seed: 11, expr: 'stern', facing: 1 }, [88.5, 0, -0.5], m.guardA);
+      // the two civilians fall after the shot (downK): they lie prone.
+      const fall = (who, seed, x) => {
+        const base = { seed, expr: 'neutral', facing: 1 };
+        if (MOTION_ON) {
+          const a = charActor(T, who, { ...base, blink: blinkAt(f, seed) }, [x, 0.05, -0.5], null, fs, len, f, { tint });
+          a.roll = W.downK * Math.PI / 2; a.y = 0.05 + (1 - W.downK) * 0; out.push(a);
+        } else out.push(R(T, who, { ...base, blink: blinkAt(f, seed), ...idle(f, seed) }, [x, 0.05, -0.5], { tint }));
+      };
+      fall('civA', 29, 91.0);
+      fall('civC', 31, 91.8);
       break;
-    case 'drop-b':
-      A('you', { seed: 3, expr: 'shock', facing: 1 }, [-90, 11 - W.dropK * 9.7, -8], m.you);
-      break;
-    case 'drop-c':
-      A('you', { seed: 3, expr: 'shock', facing: 1 }, [-90, 11 - W.dropK * 9.7, -8], m.you);
-      break;
-    case 'pct36-a':
-      A('you', { seed: 3, expr: 'shock', facing: 1 }, [-90, 8 - W.pctK * 5, -8], m.you);
-      break;
-    case 'pct36-b':
-      A('you', { seed: 3, expr: 'shock', facing: 1 }, [-90, 8 - W.pctK * 5, -8], m.you);
-      break;
-    case 'ageline-a':
-      A('kid', { seed: 7, expr: 'neutral', facing: 1 }, [84.8, 0, -1], m.kid, { s: 0.72 }); // REV: kid at the 14 end
-      A('you', { seed: 3, expr: 'neutral', facing: 1 }, [86.0, 0, -1], m.you);
-      break;
-    case 'ageline-b':
-      A('workA', { seed: 17, expr: 'neutral', facing: 1 }, [89.5, 0, -1], m.workA);
-      A('civB', { seed: 5, expr: 'neutral', facing: 1 }, [91, 0, -1], m.civB);
-      A('workB', { seed: 19, expr: 'neutral', facing: 1 }, [92.5, 0, -1], m.workB);
-      break;
-    case 'ageline-c':
-      A('workB', { seed: 19, expr: 'neutral', facing: 1 }, [93.5, 0, -1], m.workB);
-      A('civB', { seed: 5, expr: 'neutral', facing: 1 }, [95, 0, -1], m.civB);
-      break;
-    case 'ageline-d':
-      A('you', { seed: 3, expr: 'neutral', facing: 1 }, [94.2, 0, -1], m.you);
-      A('elder', { seed: 21, expr: 'neutral', facing: 1 }, [95.5, 0, -1], m.elder); // REV: elder at the 94 end
-      break;
-    case 'twist-a':
-      A('youOld', { seed: 3, expr: 'stern', facing: 1 }, [44.6, 0, -1.2], m.you); // REV: grey hair — "not your age" reads on him, routine objects around
-      break;
-    case 'twist-b':
-      A('you', { seed: 3, expr: 'shock', facing: 1 }, [44.6, 0, -1.2], m.you);
-      break;
-    case 'newcity-a':
-      A('you', { seed: 3, expr: 'neutral', facing: 1 }, [89.2, 0, 0.5], m.you);
-      A('civB', { seed: 5, expr: 'neutral', facing: 1 }, [90.8, 0, 0.5], m.civB);
-      break;
-    case 'newcity-b':
-      A('you', { seed: 3, expr: 'neutral', facing: 1 }, [89.4, 0, -0.9], m.you); // REV: beside the street easel — painting is the hobby
-      A('civB', { seed: 5, expr: 'neutral', facing: 1 }, [90.8, 0, 0.5], m.civB);
-      break;
-    case 'tryit-a':
-      A('you', { seed: 3, expr: 'neutral', facing: 1 }, [44.5, 0, -0.2], m.you);
-      break;
-    case 'tryit-b':
-      A('you', { seed: 3, expr: 'laugh', facing: 1 }, [44.5, 0, -0.2], m.you);
-      A('civB', { seed: 5, expr: 'laugh', facing: 1 }, [45.7, 0, -0.2], m.civB);
-      break;
-    case 'payoff':
-      A('you', { seed: 3, expr: 'neutral', facing: 1 }, [43.8, 0, -3.6], m.you);
-      A('civB', { seed: 5, expr: 'neutral', facing: 1 }, [45.2, 0, -3.6], m.civB);
-      break;
+    }
     default:
       break; // prop-only shots
   }
@@ -412,19 +373,22 @@ export const actorsAt = (f, T) => {
 };
 
 // ---------- 2D effects ----------
-// Diagram labels ONLY (numbers): 1/10, 1/50, 36%. Never narration words.
+// Diagram labels ONLY (numbers): 360, 26, 190, 170. Never narration words.
 // FX Y rule: design centre (dy 500) lands at mesh.y + scale*1.065.
 const FX = (key, draw, pos, s, extra = {}) => ({ key, draw, x: pos[0], y: pos[1], z: pos[2], s, blob: false, shadow: false, order: 5, ...extra });
 export const fxAt = (f, T) => {
   const S = shotAt(f), out = [];
-  if (S.id === 'pie10') {
-    out.push(FX('pie10-fxFrac', (p) => T.fxFrac(p, "1/10"), [-48.9, 0.97, -1.6], 0.5));
+  if (S.id === 'hook' && f >= 58) {
+    out.push(FX('hook-fxGoldNum', (p) => T.fxGoldNum(p, "360"), [0, 1.9, -1], 0.55)); // FIX v3: y 2.3→1.9 — the label was clipped at the top edge
   }
-  if (S.id === 'pie50') {
-    out.push(FX('pie50-fxFrac', (p) => T.fxFrac(p, "1/50"), [-48.9, 0.97, -1.6], 0.5));
+  if (S.id === 'kashmir' && f >= 402) {
+    out.push(FX('kashmir-fxGoldNum', (p) => T.fxGoldNum(p, "26"), [88, 1.9, -10], 0.5)); // FIX v2: was y 2.3 — sat on the top frame edge
   }
-  if (S.id === 'pct36-b') {
-    out.push(FX('pct36-b-fxGoldNum', (p) => T.fxGoldNum(p, "36%"), [-90.9, 3.86, -6], 0.6));
+  if (S.id === 'india190' && f >= 1802) {
+    out.push(FX('india190-fxGoldNum', (p) => T.fxGoldNum(p, "190"), [-49.5, 1.6, -1.0], 0.5));
+  }
+  if (S.id === 'pak170' && f >= 1895) {
+    out.push(FX('pak170-fxGoldNum', (p) => T.fxGoldNum(p, "170"), [-49.0, 1.6, -1.0], 0.5));
   }
   return out;
 };

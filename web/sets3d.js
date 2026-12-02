@@ -9,6 +9,7 @@
 // furniture line; FY = floor height; ZB = back wall z, ZF = front edge z.
 // People stand at z = Z + 2.4, facing -z (toward the back wall / furniture).
 import * as THREE from './lib/three.module.js';
+import { RoundedBoxGeometry } from './lib/addons/geometries/RoundedBoxGeometry.js';
 
 // ---------- furniture loader (port of put() / kitScale() / load() from main.js) ----------
 // Kits: 'polyhaven' (Poly Haven CC0 scans, fetched — see scripts/fetch-polyhaven.py),
@@ -227,11 +228,6 @@ export function buildRoom(scene, set = 'office', origin = { x: 0, z: 0, fy: 0 })
     map: gradT, transparent: true, blending: THREE.AdditiveBlending,
     depthWrite: false, side: THREE.DoubleSide, fog: false,
   });
-  // #24 REV 2026-12-02: sun shafts are set dressing for WIDE shots only — in
-  // close-ups the camera sits inside the shaft's floor end and the additive
-  // plane washes out the frame (calendar f0482). Collect the shaft + patch
-  // meshes so main.js can hide them per shot (S.shafts === false).
-  const sunShafts = [];
   const patchT = (() => {
     const c = document.createElement('canvas'); c.width = c.height = 128;
     const g = c.getContext('2d');
@@ -241,6 +237,11 @@ export function buildRoom(scene, set = 'office', origin = { x: 0, z: 0, fy: 0 })
     g.fillStyle = gr; g.fillRect(0, 0, 128, 128);
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
   })();
+  // #24 REV 2026-12-02: sun shafts are set dressing for WIDE shots only — in
+  // close-ups the camera sits inside the shaft's floor end and the additive
+  // plane washes out the frame (calendar f0482). Collect the shaft + patch
+  // meshes so main.js can hide them per shot (S.shafts === false).
+  const sunShafts = [];
   for (const x of [-6.2, -3.2]) { // sunlight shaft: window -> floor, plus the bright patch where it lands
     const yT = FY + 3.2, yB = FY + 1.4, zW = ZB + 0.2, zF = ZB + 5.6;
     const g = new THREE.BufferGeometry();
@@ -377,4 +378,337 @@ export async function layoutHome(put, R) {
   await P('kenney', 'pottedPlant', -8.4, ZB + 1.0, 0, { k: 1.4 });
   await P('kaykit', 'cactus_medium_A', 8.4, Z + 1.5, 0, { k: 1.3 });
   await P('kenney', 'ceilingFan', -1.2, Z - 2.4, 0, { y: FY + 3.4 });
+}
+
+// ---------- generic street (outdoor 3D set — landed 2026-12-02, skill-upgrade-street trial, user-approved) ----------
+// Generic city street, usable for any 'why' video that needs a street:
+// asphalt road with lane dashes + zebra crossing, concrete sidewalks with
+// curbs, a row of shop buildings with canvas-texture facades (window grids,
+// lit windows, ground-floor shops with lettered signs + striped awnings),
+// procedural street lamps + traffic light, two parked cars, sidewalk trees,
+// instanced bollards (also exercises the ndMat instancing fix in a third
+// context), distant skyline + clouds. Outdoor set: lit by the kit sun +
+// hemisphere light (no RoomEnvironment), like the park.
+// Actors stand on the near sidewalk at z ~ 0.8, facing +z (toward the
+// camera); road runs along x at z -2..-9; shop facades at z ~ -11.5;
+// camera wide [0,1.6,8.0] (same as park/lab).
+export function buildStreet(scene, origin = { x: 0, z: 0, fy: 0 }) {
+  const { x: OX, z: Z, fy: FY } = origin;
+  const O = new THREE.Group();
+  O.position.set(OX, 0, 0);
+  scene.add(O);
+  const tm = (c, r = 0.9) => new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: 0 });
+  const ob = (w, h, d, c, x, y, z, o = {}) => {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), o.mat || tm(c));
+    m.position.set(x, y, z);
+    m.castShadow = !!o.cast; m.receiveShadow = true;
+    if (o.ry) m.rotation.y = o.ry;
+    if (o.rx) m.rotation.x = o.rx;
+    if (o.rz) m.rotation.z = o.rz;
+    O.add(m); return m;
+  };
+  const mesh = (geo, mat, x, y, z, o = {}) => {
+    const m = new THREE.Mesh(geo, mat);
+    m.position.set(x, y, z);
+    m.castShadow = o.cast ?? true; m.receiveShadow = true;
+    if (o.ry) m.rotation.y = o.ry;
+    if (o.rx) m.rotation.x = o.rx;
+    if (o.rz) m.rotation.z = o.rz;
+    O.add(m); return m;
+  };
+  let sd = 2026;
+  const R = () => (sd = (sd * 9301 + 49297) % 233280) / 233280;
+
+  // --- base ground: dull city ground under everything (no void at frame edges) ---
+  const gc = document.createElement('canvas'); gc.width = gc.height = 256;
+  { const g = gc.getContext('2d');
+    g.fillStyle = '#8d8f8a'; g.fillRect(0, 0, 256, 256);
+    for (let i = 0; i < 1500; i++) {
+      g.fillStyle = ['#7f817c', '#9a9c97', '#868882'][i % 3];
+      g.globalAlpha = 0.5;
+      g.fillRect(R() * 256, R() * 256, 2 + R() * 4, 2 + R() * 3);
+    }
+    g.globalAlpha = 1; }
+  const gt = new THREE.CanvasTexture(gc);
+  gt.wrapS = gt.wrapT = THREE.RepeatWrapping; gt.repeat.set(40, 40);
+  gt.colorSpace = THREE.SRGBColorSpace;
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(300, 300),
+    new THREE.MeshStandardMaterial({ map: gt, roughness: 1, metalness: 0 }));
+  ground.rotation.x = -Math.PI / 2; ground.position.set(0, FY, Z - 40);
+  ground.receiveShadow = true; O.add(ground);
+
+  // --- sidewalks: pale concrete with speckle + expansion joints ---
+  const sc = document.createElement('canvas'); sc.width = sc.height = 256;
+  { const g = sc.getContext('2d');
+    g.fillStyle = '#b9b6ae'; g.fillRect(0, 0, 256, 256);
+    for (let i = 0; i < 1200; i++) {
+      g.fillStyle = ['#a9a69e', '#c6c3bb', '#b0ada5'][i % 3];
+      g.globalAlpha = 0.5; g.fillRect(R() * 256, R() * 256, 2, 2);
+    }
+    g.globalAlpha = 1; g.fillStyle = 'rgba(90,88,80,0.55)';
+    for (let i = 0; i <= 4; i++) g.fillRect(i * 64 - 1, 0, 2, 256); }
+  const st = new THREE.CanvasTexture(sc);
+  st.wrapS = st.wrapT = THREE.RepeatWrapping; st.repeat.set(12, 1);
+  st.colorSpace = THREE.SRGBColorSpace;
+  const swMat = new THREE.MeshStandardMaterial({ map: st, roughness: 0.95, metalness: 0 });
+  // near sidewalk runs from the curb (z -1.8) all the way to the camera
+  // (z +6.2) — R1 left the foreground as featureless base ground.
+  const sw1 = new THREE.Mesh(new THREE.PlaneGeometry(60, 8), swMat);
+  sw1.rotation.x = -Math.PI / 2; sw1.position.set(0, FY + 0.01, 2.2); sw1.receiveShadow = true; O.add(sw1);
+  const sw2 = new THREE.Mesh(new THREE.PlaneGeometry(60, 2.2), swMat);
+  sw2.rotation.x = -Math.PI / 2; sw2.position.set(0, FY + 0.01, -10); sw2.receiveShadow = true; O.add(sw2);
+  // curbs: raised concrete edges between sidewalk and road
+  ob(60, 0.16, 0.18, '#a3a099', 0, FY + 0.08, -1.85);
+  ob(60, 0.16, 0.18, '#a3a099', 0, FY + 0.08, -9.05);
+
+  // --- road: dark asphalt, speckle + faint patch stains ---
+  const ac = document.createElement('canvas'); ac.width = ac.height = 256;
+  { const g = ac.getContext('2d');
+    g.fillStyle = '#4a4a4d'; g.fillRect(0, 0, 256, 256);
+    for (let i = 0; i < 2200; i++) {
+      g.fillStyle = ['#3d3d40', '#565659', '#434346'][i % 3];
+      g.globalAlpha = 0.6; g.fillRect(R() * 256, R() * 256, 2, 2);
+    }
+    g.globalAlpha = 0.16;
+    for (let i = 0; i < 14; i++) {
+      g.fillStyle = '#2e2e31';
+      g.beginPath(); g.ellipse(R() * 256, R() * 256, 12 + R() * 26, 8 + R() * 18, R() * 3, 0, 7); g.fill();
+    }
+    g.globalAlpha = 1; }
+  const at = new THREE.CanvasTexture(ac);
+  at.wrapS = at.wrapT = THREE.RepeatWrapping; at.repeat.set(10, 1.2);
+  at.colorSpace = THREE.SRGBColorSpace;
+  const road = new THREE.Mesh(new THREE.PlaneGeometry(60, 7),
+    new THREE.MeshStandardMaterial({ map: at, roughness: 0.95, metalness: 0 }));
+  road.rotation.x = -Math.PI / 2; road.position.set(0, FY + 0.005, -5.5);
+  road.receiveShadow = true; O.add(road);
+  // centre lane dashes (yellow) + zebra crossing at x 2..6.5
+  for (let x = -28; x <= 28; x += 4) ob(1.6, 0.02, 0.18, '#d8b93a', x, FY + 0.02, -5.5, { mat: tm('#d8b93a', 0.7) });
+  for (let k = 0; k < 6; k++) ob(0.55, 0.02, 3.6, '#e8e6df', 2.0 + k * 0.9, FY + 0.02, -5.5, { mat: tm('#e8e6df', 0.7) });
+
+  // --- shop buildings: plain box + canvas-texture facade plane on the front ---
+  // Facade canvas: plaster base, window grid (a few warm-lit), ground-floor
+  // shopfront (glass + door) and a lettered sign band — in-world text, the
+  // kind the kit's show-don't-write rule explicitly allows (street sign).
+  const facadeTex = (base, trim, sign, signBg, floors, cols) => {
+    const c = document.createElement('canvas'); c.width = 256; c.height = 512;
+    const g = c.getContext('2d');
+    g.fillStyle = base; g.fillRect(0, 0, 256, 512);
+    for (let i = 0; i < 500; i++) {
+      g.fillStyle = R() < 0.5 ? 'rgba(0,0,0,0.05)' : 'rgba(255,255,255,0.06)';
+      g.fillRect(R() * 256, R() * 512, 3, 3);
+    }
+    // window grid (top floors)
+    const ww = 256 / cols;
+    for (let fl = 1; fl < floors; fl++) {
+      const y = 30 + fl * ((512 - 170 - 30) / floors);
+      for (let co = 0; co < cols; co++) {
+        const lit = R() < 0.22;
+        g.fillStyle = trim; g.fillRect(co * ww + 6, y - 6, ww - 12, 62);
+        g.fillStyle = lit ? '#ffd98a' : ['#2b3542', '#33404f', '#25303c'][Math.floor(R() * 3)];
+        g.fillRect(co * ww + 10, y - 2, ww - 20, 54);
+        g.fillStyle = 'rgba(255,255,255,0.25)'; g.fillRect(co * ww + 10, y - 2, ww - 20, 8);
+        g.fillStyle = trim; g.fillRect(co * ww + ww / 2 - 2, y - 2, 4, 54); // mullion
+      }
+    }
+    // shopfront: glass band + door + sign band with the shop name
+    const sy = 512 - 150;
+    g.fillStyle = signBg; g.fillRect(0, sy, 256, 52);
+    g.fillStyle = '#ffffff'; g.font = 'bold 34px sans-serif'; g.textAlign = 'center';
+    g.fillText(sign, 128, sy + 37);
+    g.fillStyle = '#20262e'; g.fillRect(10, sy + 62, 150, 78); // shop glass
+    g.fillStyle = 'rgba(180,220,255,0.35)'; g.fillRect(16, sy + 68, 138, 66);
+    g.fillStyle = '#5a3a24'; g.fillRect(172, sy + 62, 74, 78); // door
+    g.fillStyle = '#d8b93a'; g.beginPath(); g.arc(226, sy + 100, 5, 0, 7); g.fill(); // door knob
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+    return t;
+  };
+  const shops = [
+    // x, w, h, base, trim, sign, signBg, floors, cols
+    [-16, 7, 11, '#c9a06a', '#8a6a44', 'BAKERY', '#7a3b2e', 3, 3],
+    [-9, 6, 14, '#b8c4c9', '#6e7f88', 'BOOKS', '#2f4a6b', 4, 3],
+    [-2.5, 6, 9, '#d8cbb2', '#a08c66', 'COFFEE', '#3d5a3a', 3, 3],
+    [3.5, 6, 12, '#c98f7a', '#96584a', 'FLOWERS', '#6b3a5e', 4, 3],
+    [9.5, 6, 10, '#a8b89a', '#6e8262', 'PHARMACY', '#2e6b4f', 3, 3],
+    [15.5, 6, 13, '#c2b49a', '#8f7f62', 'TOYS', '#b3541e', 4, 3],
+  ];
+  for (const [x, w, h, base, trim, sign, signBg, floors, cols] of shops) {
+    ob(w, h, 3, base, x, FY + h / 2, -12.5, { mat: tm(base, 0.95) });
+    const fp = new THREE.Mesh(new THREE.PlaneGeometry(w, h),
+      new THREE.MeshStandardMaterial({ map: facadeTex(base, trim, sign, signBg, floors, cols), roughness: 0.9, metalness: 0 }));
+    fp.position.set(x, FY + h / 2, -10.98); fp.receiveShadow = true; O.add(fp);
+    ob(w + 0.3, 0.25, 3.3, trim, x, FY + h + 0.12, -12.5); // roofline trim
+  }
+  // striped awnings over three shopfronts (canvas stripes, rail lean-to pattern)
+  const awnTex = (c1, c2) => {
+    const c = document.createElement('canvas'); c.width = 256; c.height = 32;
+    const g = c.getContext('2d');
+    for (let i = 0; i < 8; i++) { g.fillStyle = i % 2 ? c1 : c2; g.fillRect(i * 32, 0, 32, 32); }
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+  };
+  for (const [x, c1, c2] of [[-16, '#7a3b2e', '#f3e7cf'], [-2.5, '#3d5a3a', '#f3e7cf'], [9.5, '#2e6b4f', '#f3e7cf']]) {
+    const aw = new THREE.Mesh(new THREE.BoxGeometry(5.2, 0.06, 1.2),
+      new THREE.MeshStandardMaterial({ map: awnTex(c1, c2), roughness: 0.85, metalness: 0 }));
+    aw.position.set(x, FY + 3.35, -10.5); aw.rotation.x = 0.4;
+    aw.castShadow = true; aw.receiveShadow = true; O.add(aw);
+  }
+
+  // --- street lamps: dark pole + glowing globe (park pattern) ---
+  const poleM = tm('#2e3236', 0.6);
+  const globeM = new THREE.MeshBasicMaterial({ color: new THREE.Color(1.8, 1.6, 1.0) });
+  for (const [x, z] of [[-6.5, -1.2], [-3.2, -1.2], [3.5, -1.2], [8.5, -1.2], [-3.5, -9.6], [2, -9.6], [7, -9.6]]) {
+    mesh(new THREE.CylinderGeometry(0.06, 0.09, 3.4, 8), poleM, x, FY + 1.7, z);
+    mesh(new THREE.SphereGeometry(0.2, 12, 10), globeM, x, FY + 3.55, z, { cast: false });
+    mesh(new THREE.ConeGeometry(0.26, 0.18, 8), poleM, x, FY + 3.75, z, { cast: false });
+  }
+
+  // --- traffic light at the crosswalk corner (green lit, facing the camera) ---
+  {
+    const g = new THREE.Group(); g.position.set(6.9, FY, -1.9); O.add(g);
+    const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.09, 3.4, 8), poleM);
+    pole.position.y = 1.7; pole.castShadow = true; g.add(pole);
+    const head = new THREE.Mesh(new THREE.BoxGeometry(0.42, 1.05, 0.3), tm('#22252b', 0.6));
+    head.position.set(0, 3.3, 0); head.castShadow = true; g.add(head);
+    const visor = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.08, 0.42), tm('#22252b', 0.6));
+    visor.position.set(0, 3.86, 0.02); g.add(visor);
+    const lamp = (y, col, on) => {
+      const m = new THREE.Mesh(new THREE.CircleGeometry(0.13, 16),
+        new THREE.MeshBasicMaterial({ color: on ? new THREE.Color(col).multiplyScalar(2.2) : new THREE.Color(col).multiplyScalar(0.25) }));
+      m.position.set(0, y, 0.16); g.add(m);
+    };
+    lamp(3.62, '#ff3b2e', false); lamp(3.3, '#ffb02e', false); lamp(2.98, '#2fd45a', true);
+  }
+
+  // --- parked cars (procedural toon): one red hatchback, one blue sedan ---
+  const car = (x, z, ry, bodyCol) => {
+    const g = new THREE.Group(); g.position.set(x, FY, z); g.rotation.y = ry; O.add(g);
+    const bm = tm(bodyCol, 0.45);
+    const body = new THREE.Mesh(new RoundedBoxGeometry(1.7, 0.62, 4.1, 3, 0.14), bm);
+    body.position.y = 0.55; body.castShadow = body.receiveShadow = true; g.add(body);
+    const cab = new THREE.Mesh(new RoundedBoxGeometry(1.5, 0.55, 2.1, 3, 0.12), bm);
+    cab.position.set(0, 1.08, -0.25); cab.castShadow = cab.receiveShadow = true; g.add(cab);
+    const glassM = tm('#1b2a3a', 0.25);
+    for (const [wx, wz] of [[-0.76, -0.25], [0.76, -0.25]]) {
+      const w = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.42, 1.9), glassM);
+      w.position.set(wx, 1.08, -0.25); g.add(w);
+    }
+    const shield = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.42, 0.02), glassM);
+    shield.position.set(0, 1.08, 0.82); shield.rotation.x = -0.25; g.add(shield);
+    const wheelM = tm('#22252b', 0.8);
+    const hubM = tm('#c8ccd2', 0.4);
+    for (const [wx, wz] of [[-0.82, 1.35], [0.82, 1.35], [-0.82, -1.35], [0.82, -1.35]]) {
+      const wh = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.34, 0.24, 16), wheelM);
+      wh.rotation.z = Math.PI / 2; wh.position.set(wx, 0.34, wz); wh.castShadow = true; g.add(wh);
+      const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.26, 12), hubM);
+      hub.rotation.z = Math.PI / 2; hub.position.set(wx, 0.34, wz); g.add(hub);
+    }
+    const lightM = new THREE.MeshBasicMaterial({ color: new THREE.Color(2.2, 2.0, 1.4) });
+    for (const sx of [-0.55, 0.55]) {
+      const hl = new THREE.Mesh(new THREE.CircleGeometry(0.11, 12), lightM);
+      hl.position.set(sx, 0.62, 2.06); g.add(hl);
+    }
+    const tailM = new THREE.MeshBasicMaterial({ color: new THREE.Color(1.6, 0.15, 0.12) });
+    for (const sx of [-0.55, 0.55]) {
+      const tl = new THREE.Mesh(new THREE.CircleGeometry(0.09, 12), tailM);
+      tl.position.set(sx, 0.62, -2.06); tl.rotation.y = Math.PI; g.add(tl);
+    }
+    return g;
+  };
+  car(-6, -7.4, Math.PI / 2, '#c8352f'); // parked along the far side, facing +x
+  car(10.5, -7.4, Math.PI / 2, '#2f5f9e');
+
+  // --- sidewalk trees (park pattern: trunk + blob/pine canopy) ---
+  const trunkM = tm('#6b4a32', 0.95);
+  const leafMs = ['#4f8a3c', '#5d9c46', '#6fae52', '#558f3e'].map((c) => tm(c, 0.95));
+  const pickLeaf = () => leafMs[Math.floor(R() * leafMs.length)];
+  const tree = (x, z, s = 1, pine = false) => {
+    const g = new THREE.Group(); g.position.set(x, FY, z); O.add(g);
+    const tr = new THREE.Mesh(new THREE.CylinderGeometry(0.14 * s, 0.22 * s, 1.7 * s, 7), trunkM);
+    tr.position.y = 0.85 * s; tr.castShadow = tr.receiveShadow = true; g.add(tr);
+    if (pine) {
+      for (let k = 0; k < 3; k++) {
+        const c = new THREE.Mesh(new THREE.ConeGeometry((1.15 - k * 0.25) * s, 1.5 * s, 8), pickLeaf());
+        c.position.y = (1.9 + k * 0.9) * s;
+        c.castShadow = c.receiveShadow = true; g.add(c);
+      }
+    } else {
+      const blobs = [[0, 2.5, 0, 1.25], [-0.7, 2.0, 0.3, 0.85], [0.7, 2.1, -0.3, 0.9], [0, 3.2, 0, 0.85]];
+      for (const [bx, by, bz, br] of blobs) {
+        const b = new THREE.Mesh(new THREE.IcosahedronGeometry(br * s, 1), pickLeaf());
+        b.position.set(bx * s, by * s, bz * s);
+        b.castShadow = b.receiveShadow = true; g.add(b);
+      }
+    }
+    return g;
+  };
+  for (const [x, z, s, pine] of [
+    [-10, -0.9, 1.0, false], [12, -0.9, 1.1, true],
+    [-12, -10.3, 1.0, false], [-5, -10.3, 1.15, true], [6, -10.3, 1.0, false], [13, -10.3, 1.2, false],
+  ]) tree(x, z, s, pine);
+
+  // --- bollards along the near curb (InstancedMesh — ndMat fix, 3rd context) ---
+  {
+    const bg = new THREE.CylinderGeometry(0.09, 0.11, 0.75, 10);
+    const bm = tm('#3a3f45', 0.6);
+    const spots = [];
+    for (let k = 0; k < 11; k++) { const x = -7.2 + k * 1.6; if (Math.abs(x) < 1.2) continue; spots.push(x); }
+    const n = spots.length, inst = new THREE.InstancedMesh(bg, bm, n);
+    const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(),
+      p3 = new THREE.Vector3(), s3 = new THREE.Vector3();
+    for (let k = 0; k < n; k++) {
+      e.set(0, 0, 0); q.setFromEuler(e);
+      p3.set(spots[k], FY + 0.375, -1.7); s3.set(1, 1, 1);
+      m4.compose(p3, q, s3); inst.setMatrixAt(k, m4);
+    }
+    inst.castShadow = true; inst.receiveShadow = true; O.add(inst);
+    // reflective band on each bollard would need a second mesh; the dark
+    // cylinders read fine at street distance — skip.
+  }
+
+  // --- distant skyline: taller grey-blue blocks beyond the shop row ---
+  for (let i = 0; i < 8; i++) {
+    const w = 10 + R() * 10, h = 18 + R() * 22, x = -55 + i * 16 + R() * 6, z = -48 - R() * 30;
+    const b = mesh(new THREE.BoxGeometry(w, h, 8), tm(i % 2 ? '#8a97a8' : '#7d8b9c', 1), x, FY + h / 2, z, { cast: false });
+    b.receiveShadow = false;
+  }
+
+  // --- clouds (park pattern: flat white puffs, y 30-42, z -150..-210) ---
+  const cloudM = new THREE.MeshBasicMaterial({ color: '#ffffff', fog: false });
+  for (const [x, y, z, s] of [
+    [-60, 34, -160, 1.2], [40, 40, -180, 1.6], [90, 30, -150, 1.0],
+    [-100, 38, -170, 1.4], [0, 42, -210, 1.8], [-30, 32, -150, 0.9],
+  ]) {
+    const c = new THREE.Group(); c.position.set(x, y, z); O.add(c);
+    for (const [ox, oy, oz, r] of [[0, 0, 0, 9], [-8, -1, 0, 6], [8, -1, 0, 7], [0, 3, 0, 6]]) {
+      const b = new THREE.Mesh(new THREE.IcosahedronGeometry(r * s, 1), cloudM);
+      b.position.set(ox * s, oy * s, oz * s); b.scale.y = 0.55; c.add(b);
+    }
+  }
+  return { group: O, Z, FY };
+}
+
+// Street furniture from the CC0 pool (benches, bins, planters, coffee cart).
+// The cart is the hero prop: a real street-food cart on the far sidewalk.
+export async function layoutStreet(put, R) {
+  const { Z, FY } = R;
+  const P = (kit, name, x, z, ry = 0, o = {}) => safePut(put, R.group, kit, name, x, z, ry, { floorY: FY, ...o });
+  // benches on the near sidewalk, facing the road (-z)
+  await P('kenney', 'bench', -3.4, -0.6, Math.PI);
+  await P('kenney', 'bench', 5.5, -0.6, Math.PI);
+  // bins at both ends of the near sidewalk
+  await P('kenney', 'trashcan', -7.5, -1.2, 0.3);
+  await P('kenney', 'trashcan', 8.2, -1.2, -0.4);
+  // coffee cart on the far sidewalk (hero prop) + stools beside it
+  await P('polyhaven', 'CoffeeCart_01', -2, -10.2, 0);
+  await P('kaykit', 'chair_stool', -3.4, -9.5, 0.3, { k: 1.1 });
+  await P('kaykit', 'chair_stool', -0.6, -9.5, -0.3, { k: 1.1 });
+  // planters + tree at the sidewalk ends
+  await P('kenney', 'pottedPlant', -13.5, -10.3, 0, { k: 1.3 });
+  await P('kenney', 'pottedPlant', 14.5, -10.3, 0, { k: 1.3 });
+  await P('polyhaven', 'potted_plant_01', -8.8, -0.7, 0);
+  await P('polyhaven', 'potted_plant_02', 11.5, -0.7, 0);
+  await P('polyhaven', 'pachira_aquatica_01', -14.5, -10.2, 0);
+  // cardboard boxes stacked by a shop door (delivery clutter)
+  await P('kenney', 'cardboardBoxClosed', 8.6, -10.4, 0.2);
+  await P('kenney', 'cardboardBoxOpen', 8.6, -10.4, -0.3, { y: FY + 0.32 });
 }

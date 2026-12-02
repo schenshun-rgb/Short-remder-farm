@@ -2,7 +2,7 @@ import * as THREE from './lib/three.module.js';
 import * as T from './toon.js';
 import * as P from './paint.js';
 import { SHOTS, TOTAL, shotAt, camAt, dofAt, LIGHTS, lightFor, actorsAt, worldAt, fxAt } from './story.js';
-import { buildRoom, layoutOffice, layoutHome, makePropLoader, setupRoomLight } from './sets3d.js';
+import { buildRoom, layoutOffice, makePropLoader, setupRoomLight } from './sets3d.js';
 import * as _STORY from './story.js';
 import { styleFor } from './styles.js';
 
@@ -125,554 +125,533 @@ const pine = (parent, x, z, h = 6) => {
   return g;
 };
 
-// ---------- PARK (0,0,0): painted summer park ----------
-// Camera looks -z from z~4. Centre aisle x -0.75..+0.75 is the safe zone.
-const park = new THREE.Group(); park.position.set(0, 0, 0); world.add(park);
+// ---------- MAPROOM (0,0,0): painted war-room + 3D relief map table ----------
+// Back wall z -4; the map table is the hero. Camera looks -z from z~4-7.
+// Centre aisle x -0.75..+0.75 is the safe zone for the analyst.
+const maproom = new THREE.Group(); maproom.position.set(0, 0, 0); world.add(maproom);
 {
-  const gnd = add(new THREE.PlaneGeometry(90, 60), M.grass, 0, 0, -8, park, { cast: false }); gnd.rotation.x = -Math.PI / 2;
-  const path = add(new THREE.PlaneGeometry(2.2, 40), M.dirt, -1.5, 0.01, -6, park, { cast: false }); path.rotation.x = -Math.PI / 2;
-  const rh = P.rng(7);
-  for (let i = 0; i < 9; i++) { const h = add(new THREE.SphereGeometry(16 + rh() * 12, 16, 10), i % 2 ? M.hill : M.hillFar, -44 + i * 11, -5, -30 - rh() * 8, park, { cast: false }); h.scale.y = 0.4; }
-  cypress(park, -6, -6, 8); cypress(park, -8, -2, 6); pine(park, 6.5, -7, 7); pine(park, 8, -3, 5); cypress(park, -3.5, -10, 7);
-  for (let i = 0; i < 14; i++) { const b = add(new THREE.SphereGeometry(0.7 + rh() * 0.6, 10, 8), M.bush, -12 + rh() * 24, 0.25, -14 + rh() * 16, park); b.scale.y = 0.7; }
-  // flowers
-  for (let i = 0; i < 24; i++) {
-    const x = -9 + rh() * 18, z = -12 + rh() * 14, c = ['#e84a6a', '#f2c230', '#ffffff', '#e87ab0'][i % 4];
-    add(new THREE.SphereGeometry(0.09, 8, 6), toon({ color: c }), x, 0.32, z, park, { cast: false });
-    add(new THREE.CylinderGeometry(0.02, 0.02, 0.3, 5), toon({ color: '#3a6a2a' }), x, 0.15, z, park, { cast: false });
+  const wallM = toon({ color: '#9a8870' }), floorM = texM(P.planks(1), 4, 4), woodM = toon({ color: '#6a4a2e' }); // FIX v2: wall was #8a7a62 — rendered flat dark olive, >15% of the hook frame
+  const fl = add(new THREE.PlaneGeometry(16, 14), floorM, 0, 0, -1, maproom, { cast: false }); fl.rotation.x = -Math.PI / 2;
+  add(tbox(16, 4.2, 0.3, 2), wallM, 0, 2.1, -4, maproom, { cast: false });
+  add(tbox(0.3, 4.2, 14, 2), wallM, -8, 2.1, -1, maproom, { cast: false });
+  add(tbox(0.3, 4.2, 14, 2), wallM, 8, 2.1, -1, maproom, { cast: false });
+  // rug under the map table
+  const rug = add(new THREE.PlaneGeometry(6.5, 4.5), toon({ color: '#5a3a3a' }), 0, 0.015, -0.5, maproom, { cast: false }); rug.rotation.x = -Math.PI / 2;
+  // framed pictures + wall clock on the back wall
+  for (const [x, y, c] of [[-2.6, 2.4, '#3a6a8a'], [2.6, 2.4, '#8a6a3a']]) {
+    add(tbox(1.1, 1.4, 0.08, 1), toon({ color: '#2a2a2a' }), x, y, -3.82, maproom, { cast: false });
+    add(tbox(0.9, 1.2, 0.05, 1), toon({ color: c }), x, y, -3.77, maproom, { cast: false });
   }
-  // bike (3D hero prop for the firsts shots): two wheels + frame tubes + bars
-  const bike = new THREE.Group(); bike.position.set(-1.2, 0, -1.5); bike.rotation.y = 0.35; park.add(bike); // REV2: was (-1.8,0,-0.8) — too far left for the 9:16 firsts frame, and its wheel filled the inserts foreground
-  const tyreM = toon({ color: '#1a1a1a' }), frameM = toon({ color: '#c03028' }), metalM = toon({ color: '#c8c8c8' });
-  for (const z of [-0.55, 0.55]) {
-    const w = add(new THREE.TorusGeometry(0.34, 0.045, 8, 20), tyreM, 0, 0.34, z, bike);
-    const hub = add(new THREE.CylinderGeometry(0.05, 0.05, 0.06, 8), metalM, 0, 0.34, z, bike); hub.rotation.x = Math.PI / 2;
-    for (let k = 0; k < 6; k++) { const sp = add(new THREE.CylinderGeometry(0.012, 0.012, 0.62, 5), metalM, 0, 0.34, z, bike); sp.rotation.x = Math.PI / 2; sp.rotation.z = k * Math.PI / 6; }
+  // FIX v2: big framed wall map, centre back wall — the hook wide was ~50% flat empty wall
+  add(tbox(2.0, 1.5, 0.08, 1), toon({ color: '#2a2a2a' }), 0, 2.4, -3.82, maproom, { cast: false });
+  {
+    const wm = new THREE.Mesh(new THREE.PlaneGeometry(1.85, 1.35), new THREE.MeshStandardMaterial({ map: labelTex((g, w, h) => {
+      g.fillStyle = '#2a4a6a'; g.fillRect(0, 0, w, h);
+      g.fillStyle = '#c8a860'; // two landmasses + river + pins, painted, not a card of words
+      g.beginPath(); g.ellipse(w * 0.32, h * 0.42, 52, 70, 0.3, 0, 7); g.fill();
+      g.beginPath(); g.ellipse(w * 0.72, h * 0.55, 62, 80, -0.2, 0, 7); g.fill();
+      g.strokeStyle = '#3d8ab8'; g.lineWidth = 10; g.beginPath(); g.moveTo(w * 0.48, h * 0.2); g.lineTo(w * 0.52, h * 0.8); g.stroke();
+      g.fillStyle = '#c03028'; g.beginPath(); g.arc(w * 0.5, h * 0.38, 9, 0, 7); g.fill();
+      g.beginPath(); g.arc(w * 0.68, h * 0.62, 9, 0, 7); g.fill();
+      g.strokeStyle = '#f7f1de'; g.lineWidth = 3; g.strokeRect(8, 8, w - 16, h - 16);
+    }, 320, 240) }));
+    wm.position.set(0, 2.4, -3.77); maproom.add(wm);
   }
-  const tube = (x1, y1, z1, x2, y2, z2) => {
-    const dx = x2 - x1, dy = y2 - y1, dz = z2 - z1, len = Math.hypot(dx, dy, dz);
-    const m = add(new THREE.CylinderGeometry(0.03, 0.03, len, 8), frameM, (x1 + x2) / 2, (y1 + y2) / 2, (z1 + z2) / 2, bike);
-    m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3(dx / len, dy / len, dz / len));
-  };
-  tube(0, 0.34, -0.55, 0, 0.72, -0.1); tube(0, 0.72, -0.1, 0, 0.34, 0.55); tube(0, 0.72, -0.1, 0, 0.68, 0.42);
-  tube(0, 0.34, -0.55, 0, 0.34, 0.55); tube(0, 0.68, 0.42, 0, 0.78, 0.5);
-  add(new THREE.CylinderGeometry(0.025, 0.025, 0.5, 8), metalM, 0, 0.78, 0.52, bike).rotation.x = Math.PI / 2;
-  add(tbox(0.28, 0.06, 0.12, 1), toon({ color: '#5a3a24' }), 0, 0.68, 0.42, bike);
-  // school facade (back right): wall + door + windows + SCHOOL sign
-  const sch = new THREE.Group(); sch.position.set(4.5, 0, -3.5); park.add(sch);
-  add(tbox(4.2, 3.0, 0.3, 2), M.plaster, 0, 1.5, 0, sch, { cast: false });
-  add(tbox(4.4, 0.25, 0.5, 2), M.roof, 0, 3.1, 0, sch);
-  add(tbox(1.1, 2.0, 0.12, 1), M.door, 0, 1.0, 0.18, sch);
-  for (const x of [-1.4, 1.4]) add(tbox(0.9, 0.9, 0.08, 1), M.window, x, 1.9, 0.18, sch, { cast: false });
-  const sign = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 0.5), new THREE.MeshBasicMaterial({ map: textTex('SCHOOL', '#a32e2e', '#f7f1de', 64, 512, 128) }));
-  sign.position.set(0, 2.75, 0.2); sch.add(sign);
-  // bench
-  const bench = new THREE.Group(); bench.position.set(3.2, 0, 1.2); bench.rotation.y = -0.4; park.add(bench);
-  add(tbox(1.8, 0.08, 0.5, 1), M.beam, 0, 0.45, 0, bench);
-  add(tbox(1.8, 0.5, 0.08, 1), M.beam, 0, 0.75, -0.22, bench);
-  for (const x of [-0.8, 0.8]) add(tbox(0.08, 0.45, 0.45, 1), M.iron, x, 0.22, 0, bench);
-  // REV: new things around the kid (firsts) — ball + kite, always in the park
-  // REV2: ball moved to (0.8,0.18,0.9) so it is visible right of the kid in the
-  // firsts frame instead of hiding behind him / out of frame right
-  add(new THREE.SphereGeometry(0.18, 14, 10), toon({ color: '#e84a6a' }), 0.8, 0.18, 0.9, park);
-  add(new THREE.TorusGeometry(0.18, 0.02, 6, 16), toon({ color: '#f7f1de' }), 0.8, 0.18, 0.9, park).rotation.x = Math.PI / 2;
-  const kiteTex = labelTex((g, w, h) => {
-    g.clearRect(0, 0, w, h);
-    g.fillStyle = '#e84a6a'; g.beginPath(); g.moveTo(w / 2, 0); g.lineTo(w, h / 2); g.lineTo(w / 2, h); g.lineTo(0, h / 2); g.closePath(); g.fill();
-    g.fillStyle = '#f2c230'; g.beginPath(); g.moveTo(w / 2, 0); g.lineTo(w, h / 2); g.lineTo(w / 2, h / 2); g.closePath(); g.fill();
-    g.strokeStyle = '#2b2b33'; g.lineWidth = 4; g.beginPath(); g.moveTo(w / 2, 0); g.lineTo(w / 2, h); g.moveTo(0, h / 2); g.lineTo(w, h / 2); g.stroke();
-  });
-  const kite = new THREE.Mesh(new THREE.PlaneGeometry(0.55, 0.55), new THREE.MeshBasicMaterial({ map: kiteTex, transparent: true, side: THREE.DoubleSide }));
-  kite.position.set(1.0, 2.2, -1.0); kite.rotation.set(-0.15, 0.3, 0.2); park.add(kite);
-  const kstr = add(new THREE.CylinderGeometry(0.008, 0.008, 2.5, 5), toon({ color: '#2b2b33' }), 0.93, 1.1, -0.45, park, { cast: false });
-  kstr.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3(0.15, 2.2, -1.1).normalize());
+  const clock = add(new THREE.CylinderGeometry(0.4, 0.4, 0.08, 20), toon({ color: '#f0ede6' }), 3.6, 3.0, -3.82, maproom, { cast: false }); clock.rotation.x = Math.PI / 2;
+  add(tbox(0.05, 0.3, 0.05, 1), toon({ color: '#222222' }), 3.6, 3.1, -3.76, maproom, { cast: false });
+  // bookshelf (left wall) with books
+  add(tbox(0.5, 3.2, 2.6, 1), woodM, -7.7, 1.6, -2.5, maproom);
+  const bookCols = ['#a03030', '#3050a0', '#308040', '#c08020', '#703080'];
+  for (let s = 0; s < 3; s++) for (let i = 0; i < 8; i++)
+    add(tbox(0.3, 0.5, 0.22, 1), toon({ color: bookCols[(i + s) % 5] }), -7.7, 0.6 + s * 0.9, -3.5 + i * 0.28, maproom, { cast: false });
+  // floor lamp (right side)
+  add(new THREE.CylinderGeometry(0.06, 0.09, 1.8, 8), toon({ color: '#2a2a2a' }), 3.2, 0.9, -2.8, maproom);
+  add(new THREE.ConeGeometry(0.35, 0.4, 10), toon({ color: '#e8c860' }), 3.2, 1.95, -2.8, maproom);
+  // desk + papers + lamp (left side, dressing)
+  add(tbox(2.6, 0.12, 1.3, 1), woodM, -0.5, 0.78, -1.6, maproom);
+  for (const [x, z] of [[-1.7, -2.1], [0.7, -2.1], [-1.7, -1.1], [0.7, -1.1]])
+    add(tbox(0.12, 0.78, 0.12, 1), woodM, x, 0.39, z, maproom);
+  add(tbox(0.5, 0.03, 0.7, 1), toon({ color: '#f0ede6' }), -0.9, 0.86, -1.6, maproom, { cast: false });
+  add(tbox(0.5, 0.03, 0.7, 1), toon({ color: '#e8e2d0' }), -0.2, 0.86, -1.4, maproom, { cast: false });
+}
+// wall calendar — two versions, gated by shot (APR 22 for 'april' is on the
+// BORDER board; here MAY 10 for 'may10'). Texture: month grid + circled day.
+// FIX v2: year is a parameter — APRIL/MAY are 2025, OCTOBER is 2026 (was hardcoded 2026).
+const mapCalTex = (month, day, year) => labelTex((g, w, h) => {
+  g.fillStyle = '#f7f1de'; g.fillRect(0, 0, w, h);
+  g.fillStyle = '#a32e2e'; g.fillRect(0, 0, w, 52);
+  g.fillStyle = '#f7f1de'; g.font = '900 30px Arial'; g.textAlign = 'center'; g.fillText(month + ' ' + year, w / 2, 36);
+  g.strokeStyle = '#2b2b33'; g.lineWidth = 2;
+  for (let r = 0; r < 5; r++) for (let c = 0; c < 7; c++) g.strokeRect(12 + c * 32, 64 + r * 40, 30, 38);
+  g.fillStyle = '#2b2b33'; g.font = '900 22px Arial';
+  let d = 1;
+  for (let r = 0; r < 5; r++) for (let c = 0; c < 7; c++) {
+    if (d > 31) break;
+    g.fillText(String(d), 27 + c * 32, 92 + r * 40);
+    if (d === day) { g.strokeStyle = '#c03028'; g.lineWidth = 5; g.beginPath(); g.arc(27 + c * 32, 84 + r * 40, 17, 0, 7); g.stroke(); g.strokeStyle = '#2b2b33'; g.lineWidth = 2; }
+    d++;
+  }
+}, 256, 288);
+var mapCalMay = new THREE.Group(); mapCalMay.position.set(-5.0, 2.4, -3.82); maproom.add(mapCalMay); mapCalMay.visible = false; // FIX v2: was x -2.6 — the framed picture at the same spot hid the calendar face (blank dark board in f0735)
+{
+  add(tbox(1.1, 1.4, 0.06, 1), toon({ color: '#8a6a4a' }), 0, 0, 0, mapCalMay, { cast: false });
+  const face = new THREE.Mesh(new THREE.PlaneGeometry(1.0, 1.24), new THREE.MeshStandardMaterial({ map: mapCalTex('MAY', 10, 2025) }));
+  face.position.set(0, 0, 0.04); mapCalMay.add(face);
+}
+
+// ---------- map table (hero): table + relief map + territories + river + sea ----------
+const mapTable = new THREE.Group(); mapTable.position.set(0, 0, -1); maproom.add(mapTable);
+var warCones = [], flashPts = [], dayBlocks = [];
+var kashPin, srinFlash, declarePaper, treatyScroll, planPaper, mapPhone;
+{
+  const woodM = toon({ color: '#6a4a2e' });
+  add(tbox(3.4, 0.1, 2.2, 1), woodM, 0, 0.78, 0, mapTable);
+  for (const [x, z] of [[-1.5, -0.95], [1.5, -0.95], [-1.5, 0.95], [1.5, 0.95]])
+    add(tbox(0.12, 0.78, 0.12, 1), woodM, x, 0.39, z, mapTable);
+  // map board (paper-tan base)
+  add(tbox(3.2, 0.06, 2.0, 1), toon({ color: '#e8dcc0' }), 0, 0.84, 0, mapTable, { cast: false });
+  // India block (right/east, saffron-tan) + Pakistan block (left/west, green)
+  add(tbox(1.5, 0.1, 1.8, 1), toon({ color: '#d97a2a' }), 0.8, 0.9, 0, mapTable);
+  add(tbox(1.5, 0.1, 1.8, 1), toon({ color: '#4a8a4a' }), -0.8, 0.9, 0, mapTable);
+  // border line (north = -z)
+  add(tbox(0.06, 0.12, 1.8, 1), toon({ color: '#2b2b33' }), 0, 0.9, 0, mapTable, { cast: false });
+  // mountains (north edge)
+  for (const [x, h] of [[-0.9, 0.4], [0.2, 0.55], [1.0, 0.38]])
+    add(new THREE.ConeGeometry(0.3, h, 8), toon({ color: '#8a8a86' }), x, 0.95 + h / 2, -0.85, mapTable);
+  // river (Indus): blue ribbon from the mountains down the Pakistan side to the sea corner
+  const riverPts = [[0.1, -0.8], [-0.15, -0.55], [-0.5, -0.25], [-0.75, 0.05], [-0.95, 0.35], [-1.1, 0.6]];
+  for (const [x, z] of riverPts) add(tbox(0.26, 0.11, 0.26, 1), toon({ color: '#3d8ab8' }), x, 0.96, z, mapTable, { cast: false });
+  // sea corner (south-west)
+  add(tbox(0.7, 0.1, 0.5, 1), toon({ color: '#3d8ab8' }), -1.15, 0.96, 0.7, mapTable, { cast: false });
+  // farms: green furrow strips along the river on the Pakistan side
+  for (let i = 0; i < 4; i++) add(tbox(0.32, 0.1, 0.07, 1), toon({ color: '#5da83a' }), -0.95, 0.96, -0.2 + i * 0.15, mapTable, { cast: false });
+  // warhead cones: 19 on India + 17 on Pakistan = 36 cones = 360 warheads
+  // FIX v2: bigger (r 0.075, h 0.30) + lighter steel so they read as 36 objects (were small dark spikes)
+  const coneM = toon({ color: '#8a9098' });
+  for (let i = 0; i < 19; i++) { const r = Math.floor(i / 5), c = i % 5; warCones.push(add(new THREE.ConeGeometry(0.075, 0.3, 8), coneM, 0.35 + c * 0.26, 1.1, -0.65 + r * 0.32, mapTable, { cast: false })); }
+  for (let i = 0; i < 17; i++) { const r = Math.floor(i / 5), c = i % 5; warCones.push(add(new THREE.ConeGeometry(0.075, 0.3, 8), coneM, -1.25 + c * 0.26, 1.1, -0.65 + r * 0.32, mapTable, { cast: false })); }
+  // Kashmir pin (red, at the north end of the border) — topples in 'accident'/'mistake'
+  kashPin = new THREE.Group(); kashPin.position.set(0, 0.95, -0.85); mapTable.add(kashPin);
+  add(new THREE.ConeGeometry(0.08, 0.26, 8), toon({ color: '#c03028' }), 0, 0.13, 0, kashPin);
+  add(new THREE.SphereGeometry(0.08, 10, 8), toon({ color: '#c03028' }), 0, 0.28, 0, kashPin);
+  // Srinagar flash point (red glow sphere, gated to 'srinagar')
+  srinFlash = add(new THREE.SphereGeometry(0.15, 12, 10), new THREE.MeshBasicMaterial({ color: '#ff4030' }), 0.12, 1.05, -0.72, mapTable, { cast: false });
+  srinFlash.visible = false;
+  // three flashpoint markers (attack / collision2 / shooting2 + payoff): Kashmir, sea, border
+  for (const [x, z] of [[0, -0.85], [-1.15, 0.7], [0, -0.2]]) {
+    const g = new THREE.Group(); g.position.set(x, 0.98, z); mapTable.add(g);
+    add(new THREE.SphereGeometry(0.11, 12, 10), new THREE.MeshBasicMaterial({ color: '#ff4030' }), 0, 0.09, 0, g, { cast: false });
+    const glow = new THREE.Mesh(new THREE.PlaneGeometry(0.45, 0.45), new THREE.MeshBasicMaterial({ color: '#ff4030', transparent: true, opacity: 0.5, blending: THREE.AdditiveBlending, depthWrite: false }));
+    glow.rotation.x = -Math.PI / 2; glow.position.y = 0.02; g.add(glow);
+    g.visible = false; flashPts.push(g);
+  }
+  // 4-day strip: four blocks on the table's near edge, light gold in sequence
+  for (let i = 0; i < 4; i++) dayBlocks.push(add(tbox(0.28, 0.12, 0.28, 1), toon({ color: '#f7f1de' }), -0.57 + i * 0.38, 0.9, 1.02, mapTable, { cast: false }));
+  // papers on the map's south edge (flat paper on a table — literally flat in-world)
+  const paperTex = (title, lines) => labelTex((g, w, h) => {
+    g.fillStyle = '#f7f1de'; g.fillRect(0, 0, w, h);
+    g.fillStyle = '#2b2b33'; g.font = '900 24px Arial'; g.textAlign = 'center'; g.fillText(title, w / 2, 36);
+    g.strokeStyle = '#8a8078'; g.lineWidth = 2;
+    for (let i = 0; i < lines; i++) { g.beginPath(); g.moveTo(16, 60 + i * 20); g.lineTo(w - 16, 60 + i * 20); g.stroke(); }
+  }, 256, 320);
+  declarePaper = new THREE.Group(); declarePaper.position.set(0.9, 0.96, 0.55); mapTable.add(declarePaper);
+  {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(0.5, 0.62), new THREE.MeshStandardMaterial({ map: paperTex('DECLARATION', 8), side: THREE.DoubleSide }));
+    m.rotation.x = -Math.PI / 2; declarePaper.add(m);
+  }
+  treatyScroll = new THREE.Group(); treatyScroll.position.set(0.1, 0.96, 0.55); mapTable.add(treatyScroll);
+  {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(0.55, 0.7), new THREE.MeshStandardMaterial({ map: labelTex((g, w, h) => {
+      g.fillStyle = '#f7f1de'; g.fillRect(0, 0, w, h);
+      g.fillStyle = '#2b2b33'; g.font = '900 22px Arial'; g.textAlign = 'center';
+      g.fillText('INDUS WATERS', w / 2, 34); g.fillText('TREATY', w / 2, 62);
+      g.fillStyle = '#a32e2e'; g.font = '900 40px Arial'; g.fillText('1960', w / 2, 120);
+      g.strokeStyle = '#8a8078'; g.lineWidth = 2;
+      for (let i = 0; i < 6; i++) { g.beginPath(); g.moveTo(16, 150 + i * 20); g.lineTo(w - 16, 150 + i * 20); g.stroke(); }
+    }, 256, 320), side: THREE.DoubleSide }));
+    m.rotation.x = -Math.PI / 2; treatyScroll.add(m);
+  }
+  planPaper = new THREE.Group(); planPaper.position.set(-0.7, 0.96, 0.55); mapTable.add(planPaper);
+  {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(0.5, 0.62), new THREE.MeshStandardMaterial({ map: paperTex('BATTLE PLAN', 8), side: THREE.DoubleSide }));
+    m.rotation.x = -Math.PI / 2; planPaper.add(m);
+  }
+  // phone with a comment box — the payoff CTA prop, on the table's south-east corner
+  mapPhone = new THREE.Group(); mapPhone.position.set(1.35, 0.84, 1.05); mapTable.add(mapPhone); mapPhone.visible = false;
+  {
+    add(tbox(0.17, 0.3, 0.02, 1), toon({ color: '#2b2b33' }), 0, 0.15, 0, mapPhone, { cast: false });
+    const cmTex = labelTex((g, w, h) => {
+      g.fillStyle = '#ffffff'; g.fillRect(0, 0, w, h);
+      g.fillStyle = '#f2c230'; g.beginPath(); g.arc(28, 30, 14, 0, 7); g.fill();
+      g.fillStyle = '#c8c0b0'; g.fillRect(52, 20, w - 70, 8); g.fillRect(52, 36, w - 110, 8);
+      g.fillStyle = '#e84a6a'; g.beginPath(); g.moveTo(w / 2, h - 26); g.bezierCurveTo(w / 2 - 26, h - 52, w / 2 - 12, h - 72, w / 2, h - 56); g.bezierCurveTo(w / 2 + 12, h - 72, w / 2 + 26, h - 52, w / 2, h - 26); g.fill();
+      g.fillStyle = '#8a8078'; g.fillRect(20, h - 16, w - 40, 6);
+    }, 128, 224);
+    const scr = new THREE.Mesh(new THREE.PlaneGeometry(0.15, 0.27), new THREE.MeshBasicMaterial({ map: cmTex }));
+    scr.position.set(0, 0.15, 0.012); mapPhone.add(scr);
+    mapPhone.rotation.set(-0.15, 0.25, -0.1);
+  }
 }
 
 // ---------- 3D ROOMS ----------
-// OFFICE (-45,0,0) + HOME (45,0,0). layoutOffice/layoutHome load async below;
+// OFFICE (-45,0,0) only — #25 has no home set. layoutOffice loads async below;
 // worldState() shows exactly one set group per shot.
 const office3dR = buildRoom(scene, 'office', { x: -45, z: 0, fy: 0 });
 office3dR.group.visible = false;
-const home3dR = buildRoom(scene, 'home', { x: 45, z: 0, fy: 0 });
-home3dR.group.visible = false;
 
 // --- office hero props (local coords in office3dR.group) ---
-// pie table at local (-4.5, 0, -1.0): round table + pie10 / pie50 / tape props
-const pieTable = new THREE.Group(); pieTable.position.set(-4.5, 0, -1.0); office3dR.group.add(pieTable);
+// evidence table at local (-4.5, 0, -1.0): round table + document props.
+// The analyst stands BEHIND it (local -4.5, 0, -2.2) facing the camera.
+const evTable = new THREE.Group(); evTable.position.set(-4.5, 0, -1.0); office3dR.group.add(evTable);
 {
-  add(new THREE.CylinderGeometry(0.9, 0.9, 0.08, 24), toon({ color: '#6a4a2e' }), 0, 0.74, 0, pieTable);
-  add(new THREE.CylinderGeometry(0.07, 0.1, 0.74, 10), toon({ color: '#4a3220' }), 0, 0.37, 0, pieTable);
-  const pieTopTex = (n) => labelTex((g, w, h) => {
-    g.fillStyle = '#e8c890'; g.fillRect(0, 0, w, h);
-    for (let i = 0; i < n; i++) {
-      g.fillStyle = i % 2 ? '#e8c890' : '#dfb878';
-      g.beginPath(); g.moveTo(w / 2, h / 2);
-      g.arc(w / 2, h / 2, w / 2 - 4, (i / n) * Math.PI * 2, ((i + 1) / n) * Math.PI * 2); g.fill();
-      g.strokeStyle = '#8a6a3a'; g.lineWidth = 3; g.stroke();
-    }
-    g.fillStyle = '#c09050'; g.beginPath(); g.arc(w / 2, h / 2, 14, 0, 7); g.fill();
-  });
-  const mkPie = (n) => {
-    const g = new THREE.Group(); pieTable.add(g);
-    const top = new THREE.Mesh(new THREE.CircleGeometry(0.8, 32), new THREE.MeshBasicMaterial({ map: pieTopTex(n) }));
-    top.rotation.x = -Math.PI / 2; top.position.y = 0.86; g.add(top);
-    add(new THREE.CylinderGeometry(0.8, 0.8, 0.1, 32), toon({ color: '#b08048' }), 0, 0.8, 0, g);
-    const gold = new THREE.Mesh(new THREE.CylinderGeometry(0.79, 0.79, 0.13, 16, 1, false, -Math.PI / n, 2 * Math.PI / n),
-      new THREE.MeshToonMaterial({ color: '#f2c230', gradientMap: grad }));
-    gold.position.y = 0.81; g.add(gold); // REV: gold wedge is exactly 1/n of the pie — pie50 was 1/10 like pie10
-    return g;
-  };
-  var pie10G = mkPie(10), pie50G = mkPie(50);
-  pie10G.visible = pie50G.visible = false;
-  // tape-measure prop: calendar-year block + yellow tape that grows with tapeK
-  var tapeG = new THREE.Group(); pieTable.add(tapeG); tapeG.visible = false;
-  const yearTex = labelTex((g, w, h) => {
-    g.fillStyle = '#f7f1de'; g.fillRect(0, 0, w, h);
-    g.strokeStyle = '#2b2b33'; g.lineWidth = 2;
-    for (let r = 0; r < 12; r++) for (let c = 0; c < 7; c++) g.strokeRect(14 + c * 32, 14 + r * 19, 30, 17);
-    g.fillStyle = '#a32e2e'; g.font = '900 22px Arial'; g.textAlign = 'center'; g.fillText('A YEAR', w / 2, h - 8);
-  });
-  const yb = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.5, 0.08), new THREE.MeshStandardMaterial({ map: yearTex }));
-  yb.position.set(0, 1.05, 0); yb.rotation.x = -0.15; tapeG.add(yb);
-  // REV: real measurement ticks + numbers on the tape (was plain yellow boxes)
-  const tapeTexH = labelTex((g, w, h) => {
-    g.fillStyle = '#f2cf2c'; g.fillRect(0, 0, w, h);
-    g.fillStyle = '#2b2b33';
-    for (let i = 0; i <= 12; i++) { const x = 8 + i * 20; g.fillRect(x, 0, i % 3 === 0 ? 3 : 2, i % 3 === 0 ? 20 : 11); if (i % 3 === 0) { g.font = '900 15px Arial'; g.textAlign = 'center'; g.fillText(String(i), x, h - 4); } }
-  }, 256, 32);
-  const tapeTexV = labelTex((g, w, h) => {
-    g.fillStyle = '#f2cf2c'; g.fillRect(0, 0, w, h);
-    g.fillStyle = '#2b2b33';
-    for (let i = 0; i <= 8; i++) { const y = 8 + i * 28; g.fillRect(0, y, i % 2 === 0 ? 16 : 9, 2); if (i % 2 === 0) { g.font = '900 13px Arial'; g.textAlign = 'left'; g.fillText(String(i * 5), 18, y + 5); } }
-  }, 32, 256);
-  var tapeH = add(box(0.78, 0.05, 0.1), toon({ map: tapeTexH }), 0, 1.32, 0.02, tapeG);
-  var tapeV = add(box(0.05, 0.55, 0.1), toon({ map: tapeTexV }), 0.36, 1.05, 0.02, tapeG);
+  add(new THREE.CylinderGeometry(0.9, 0.9, 0.08, 24), toon({ color: '#6a4a2e' }), 0, 0.74, 0, evTable);
+  add(new THREE.CylinderGeometry(0.07, 0.1, 0.74, 10), toon({ color: '#4a3220' }), 0, 0.37, 0, evTable);
 }
-// office wall calendar at local (-2.2, 2.2, -5.86): board + 3 flipping pages
-const offCal = new THREE.Group(); offCal.position.set(-2.2, 2.2, -5.86); office3dR.group.add(offCal);
-var offCalPages = [];
+const docTex = (title, sub, lines) => labelTex((g, w, h) => {
+  g.fillStyle = '#f7f1de'; g.fillRect(0, 0, w, h);
+  g.fillStyle = '#2b2b33'; g.font = '900 26px Arial'; g.textAlign = 'center'; g.fillText(title, w / 2, 40);
+  if (sub) { g.fillStyle = '#a32e2e'; g.font = '900 20px Arial'; g.fillText(sub, w / 2, 68); }
+  g.strokeStyle = '#8a8078'; g.lineWidth = 2;
+  for (let i = 0; i < lines; i++) { g.beginPath(); g.moveTo(16, 92 + i * 22); g.lineTo(w - 16, 92 + i * 22); g.stroke(); }
+  g.strokeStyle = '#2b2b33'; g.lineWidth = 3;
+  g.beginPath(); g.moveTo(30, h - 30); g.lineTo(110, h - 30); g.stroke();
+  g.beginPath(); g.moveTo(w - 110, h - 30); g.lineTo(w - 30, h - 30); g.stroke();
+}, 256, 320);
+// ceasefire document + stamp (ceasefire / holds) — on the evidence table
+const ceaseDocG = new THREE.Group(); ceaseDocG.position.set(-4.5, 0.8, -1.0); office3dR.group.add(ceaseDocG); ceaseDocG.visible = false;
+var ceaseStamp, ceaseCheck;
 {
-  const gridTex = labelTex((g, w, h) => {
-    g.fillStyle = '#f7f1de'; g.fillRect(0, 0, w, h);
-    g.fillStyle = '#a32e2e'; g.fillRect(0, 0, w, 44);
-    g.fillStyle = '#f7f1de'; g.font = '900 28px Arial'; g.textAlign = 'center'; g.fillText('2026', w / 2, 32);
-    g.strokeStyle = '#2b2b33'; g.lineWidth = 2;
-    for (let r = 0; r < 5; r++) for (let c = 0; c < 7; c++) g.strokeRect(12 + c * 32, 56 + r * 36, 30, 34);
-  });
-  // REV2: the backing board carries the calendar grid too — when the pages flip up
-  // it must still read as a calendar, not a bare brown slab (f0520)
-  add(box(1.1, 1.4, 0.06), toon({ map: gridTex }), 0, 0, 0, offCal, { cast: false });
-  for (let i = 0; i < 3; i++) {
-    const pg = new THREE.Group(); pg.position.set(0, 0.62, 0.05 + i * 0.012); offCal.add(pg);
-    const m = new THREE.Mesh(new THREE.PlaneGeometry(1.0, 1.24), new THREE.MeshStandardMaterial({ map: gridTex, side: THREE.FrontSide }));
-    m.position.y = -0.62; pg.add(m);
-    // REV: blank back — the old DoubleSide page showed the '2026' texture mirrored on its back when flipped
-    const back = new THREE.Mesh(new THREE.PlaneGeometry(1.0, 1.24), new THREE.MeshStandardMaterial({ color: '#f0ede6', side: THREE.FrontSide }));
-    back.position.set(0, -0.62, -0.008); back.rotation.y = Math.PI; pg.add(back);
-    offCalPages.push(pg);
-  }
-  // flying calendar pages — tear off in office-flash, burst in office-vanish (REV 2026-12-02)
-  var flyPages = [];
-  for (let i = 0; i < 6; i++) {
-    const m = new THREE.Mesh(new THREE.PlaneGeometry(1.0, 1.24), new THREE.MeshStandardMaterial({ map: gridTex, side: THREE.DoubleSide, transparent: true }));
-    m.visible = false; office3dR.group.add(m); flyPages.push(m);
-  }
+  const doc = new THREE.Mesh(new THREE.PlaneGeometry(0.55, 0.68), new THREE.MeshStandardMaterial({ map: docTex('CEASEFIRE', '10 MAY 2025', 7), side: THREE.DoubleSide }));
+  doc.rotation.x = -Math.PI / 2; ceaseDocG.add(doc);
+  // stamp: handle + base, drops onto the document at "ceasefire." (f776)
+  ceaseStamp = new THREE.Group(); ceaseStamp.position.set(0.1, 0.5, 0.1); ceaseDocG.add(ceaseStamp);
+  add(new THREE.CylinderGeometry(0.09, 0.11, 0.06, 14), toon({ color: '#a03030' }), 0, 0.03, 0, ceaseStamp);
+  add(new THREE.CylinderGeometry(0.03, 0.03, 0.16, 8), toon({ color: '#6a4a2e' }), 0, 0.13, 0, ceaseStamp);
+  add(new THREE.SphereGeometry(0.045, 10, 8), toon({ color: '#a03030' }), 0, 0.22, 0, ceaseStamp);
+  // green check stamp — a green check drawn on a small card, appears in 'holds'
+  ceaseCheck = new THREE.Mesh(new THREE.PlaneGeometry(0.3, 0.3), new THREE.MeshBasicMaterial({ map: labelTex((g, w, h) => {
+    g.clearRect(0, 0, w, h);
+    g.strokeStyle = '#2fa36b'; g.lineWidth = 26; g.lineCap = 'round'; g.lineJoin = 'round';
+    g.beginPath(); g.moveTo(48, 140); g.lineTo(108, 200); g.lineTo(210, 60); g.stroke();
+  }, 256, 256), transparent: true, side: THREE.DoubleSide }));
+  ceaseCheck.rotation.x = -Math.PI / 2; ceaseCheck.position.set(-0.15, 0.02, -0.15); ceaseDocG.add(ceaseCheck);
+  ceaseCheck.visible = false;
 }
-// REV 2026-12-02: photo pictures are DRAWN scenes, never word-cards.
-// (SHOW-DON'T-WRITE — the old BIKE/BEACH/FRIEND/SCHOOL text cards are gone.)
-const picSky = (g, w, h, top = '#8ec8e8', bot = '#f2e8c8') => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, top); gr.addColorStop(1, bot); g.fillStyle = gr; g.fillRect(0, 0, w, h); };
-const picSun = (g, x, y, r = 18) => { g.fillStyle = '#f2c230'; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); };
-const picBikeFig = (g, cx, cy, s = 1) => { // simple bike: two wheels + frame
-  g.strokeStyle = '#2b2b33'; g.lineWidth = 5 * s;
-  for (const wx of [cx - 42 * s, cx + 42 * s]) { g.beginPath(); g.arc(wx, cy, 24 * s, 0, 7); g.stroke(); }
-  g.lineWidth = 4 * s; g.beginPath();
-  g.moveTo(cx - 42 * s, cy); g.lineTo(cx - 6 * s, cy - 30 * s); g.lineTo(cx + 42 * s, cy); g.lineTo(cx + 6 * s, cy - 30 * s); g.lineTo(cx - 42 * s, cy);
-  g.moveTo(cx - 6 * s, cy - 30 * s); g.lineTo(cx + 2 * s, cy - 44 * s); g.stroke();
-  g.strokeStyle = '#c03028'; g.lineWidth = 5 * s; g.beginPath(); g.moveTo(cx - 6 * s, cy - 30 * s); g.lineTo(cx + 42 * s, cy); g.stroke();
-};
-const picBike = (g, w, h) => { picSky(g, w, h); picSun(g, w - 40, 36); g.fillStyle = '#7aa64c'; g.fillRect(0, h - 52, w, 52); g.fillStyle = '#b98552'; g.fillRect(0, h - 34, w, 34); picBikeFig(g, w / 2, h - 62, 0.9); g.fillStyle = '#3a6a2a'; g.beginPath(); g.arc(36, h - 52, 26, 0, 7); g.fill(); g.fillRect(32, h - 52, 8, 52); };
-const picBeach = (g, w, h) => { picSky(g, w, h, '#7ab8e8', '#f2e8c8'); picSun(g, 44, 34); g.fillStyle = '#3d8ab8'; g.fillRect(0, h * 0.45, w, h * 0.25); g.strokeStyle = '#e8f4f8'; g.lineWidth = 3; for (let i = 0; i < 3; i++) { g.beginPath(); g.moveTo(10 + i * 30, h * 0.52 + i * 12); g.quadraticCurveTo(60 + i * 30, h * 0.48 + i * 12, 110 + i * 30, h * 0.52 + i * 12); g.stroke(); } g.fillStyle = '#f2dfa8'; g.fillRect(0, h * 0.7, w, h * 0.3); g.fillStyle = '#e84a6a'; g.beginPath(); g.moveTo(w / 2, h * 0.42); g.lineTo(w / 2 - 34, h * 0.62); g.lineTo(w / 2 + 34, h * 0.62); g.closePath(); g.fill(); g.strokeStyle = '#6a4a2e'; g.lineWidth = 4; g.beginPath(); g.moveTo(w / 2, h * 0.42); g.lineTo(w / 2, h * 0.68); g.stroke(); };
-const picFriends = (g, w, h) => { picSky(g, w, h); picSun(g, w - 40, 36); g.fillStyle = '#7aa64c'; g.fillRect(0, h - 48, w, 48); const fig = (x, col) => { g.fillStyle = col; g.beginPath(); g.arc(x, h - 96, 16, 0, 7); g.fill(); g.fillRect(x - 13, h - 80, 26, 34); g.strokeStyle = col; g.lineWidth = 6; g.beginPath(); g.moveTo(x - 12, h - 46); g.lineTo(x - 4, h - 14); g.moveTo(x + 12, h - 46); g.lineTo(x + 4, h - 14); g.stroke(); }; fig(w / 2 - 34, '#3a6a9a'); fig(w / 2 + 34, '#d9a441'); g.strokeStyle = '#2b2b33'; g.lineWidth = 5; g.beginPath(); g.moveTo(w / 2 - 22, h - 66); g.lineTo(w / 2 + 22, h - 66); g.stroke(); };
-const picSummer = (g, w, h) => { picSky(g, w, h); picSun(g, 40, 36, 24); g.fillStyle = '#7aa64c'; g.fillRect(0, h - 52, w, 52); g.fillStyle = '#6a4a32'; g.fillRect(w / 2 - 8, h - 120, 16, 68); g.fillStyle = '#3a7a3a'; g.beginPath(); g.arc(w / 2, h - 130, 44, 0, 7); g.fill(); g.strokeStyle = '#e84a6a'; g.lineWidth = 3; g.beginPath(); g.moveTo(w - 70, 60); g.lineTo(w - 46, 84); g.lineTo(w - 70, 108); g.lineTo(w - 94, 84); g.closePath(); g.stroke(); g.beginPath(); g.moveTo(w - 70, 108); g.lineTo(w - 80, 150); g.stroke(); };
-const picSchool = (g, w, h) => { picSky(g, w, h); g.fillStyle = '#f2e8d8'; g.fillRect(28, h - 130, w - 56, 100); g.fillStyle = '#a32e2e'; g.beginPath(); g.moveTo(20, h - 128); g.lineTo(w / 2, h - 168); g.lineTo(w - 20, h - 128); g.closePath(); g.fill(); g.fillStyle = '#5a3a24'; g.fillRect(w / 2 - 16, h - 78, 32, 48); g.fillStyle = '#2b4a6a'; for (const x of [48, w - 72]) g.fillRect(x, h - 112, 26, 26); };
-// filing folder in front of the drawer cabinet (local -7.7, -5.55)
-const fileG = new THREE.Group(); fileG.position.set(-7.7, 1.0, -4.6); office3dR.group.add(fileG);
-var filePhotos = [];
+// wall clock WITH hands (local 0, 2.6, -5.86) — hands spin in 'hourslater'.
+// (x=0: the free wall space between the -3.2 window and the 2.2 whiteboard)
+const clockG = new THREE.Group(); clockG.position.set(0, 2.6, -5.86); office3dR.group.add(clockG); clockG.visible = false;
+var clockHandM, clockHandH;
 {
-  add(tbox(0.55, 0.7, 0.04, 1), toon({ color: '#8a8a8a' }), 0, 0, 0, fileG);
-  add(tbox(0.55, 0.12, 0.045, 1), toon({ color: '#6a6a6a' }), 0, 0.3, 0, fileG);
-  for (let i = 0; i < 3; i++) {
-    const ph = add(new THREE.PlaneGeometry(0.4, 0.3), new THREE.MeshBasicMaterial({ map: labelTex([picBike, picFriends, picSchool][i], 256, 192), side: THREE.FrontSide, transparent: true }),
-      -8.6 + i * 0.9, 0.4 + i * 0.25, -4.2 + i * 0.3, office3dR.group, { cast: false });
-    ph.userData.base = ph.position.clone(); filePhotos.push(ph);
-  }
-}
-
-// --- home hero props (local coords in home3dR.group) ---
-// old book on the coffee table (local -1.2, 0.42, -2.4)
-const bookG = new THREE.Group(); bookG.position.set(-1.2, 0.42, -2.4); home3dR.group.add(bookG); bookG.visible = false;
-{
-  const cover = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.09, 0.38), new THREE.MeshStandardMaterial({ color: '#5a2a20', roughness: .75 }));
-  cover.position.y = 0.05; bookG.add(cover);
-  // REV: '1877' small on the spine (front edge), not a giant label on the cover
-  const spine = new THREE.Mesh(new THREE.PlaneGeometry(0.2, 0.045), new THREE.MeshBasicMaterial({ map: textTex('1877', '#f2cf2c', '#5a2a20', 40, 256, 64) }));
-  spine.position.set(0, 0.05, 0.192); bookG.add(spine);
-  add(tbox(0.48, 0.05, 0.34, 1), toon({ color: '#f0ead8' }), 0, 0.0, 0, bookG, { cast: false });
-  // REV: open pages on top — right page carries the "1/10" the quill is writing (diagram label, in-world)
-  const pgTex = labelTex((g, w, h) => {
-    g.fillStyle = '#f7f1de'; g.fillRect(0, 0, w, h);
-    g.strokeStyle = '#8a8078'; g.lineWidth = 2;
-    for (let y = 30; y < h - 20; y += 22) { g.beginPath(); g.moveTo(16, y); g.lineTo(w - 16, y); g.stroke(); }
-    g.fillStyle = '#2b2b33'; g.font = 'italic 900 44px Georgia, serif'; g.textAlign = 'center'; g.fillText('1/10', w / 2, h / 2 + 14);
-  });
-  const pgL = new THREE.Mesh(new THREE.PlaneGeometry(0.22, 0.32), new THREE.MeshStandardMaterial({ map: pgTex, side: THREE.DoubleSide }));
-  pgL.rotation.x = -Math.PI / 2 + 0.12; pgL.rotation.y = 0.1; pgL.position.set(-0.11, 0.1, 0); bookG.add(pgL);
-  const pgR = new THREE.Mesh(new THREE.PlaneGeometry(0.22, 0.32), new THREE.MeshStandardMaterial({ map: pgTex, side: THREE.DoubleSide }));
-  pgR.rotation.x = -Math.PI / 2 - 0.12; pgR.rotation.y = -0.1; pgR.position.set(0.11, 0.1, 0); bookG.add(pgR);
-  // REV: quill resting on the right page
-  const quill = add(new THREE.CylinderGeometry(0.008, 0.012, 0.3, 6), toon({ color: '#f7f1de' }), 0.3, 0.11, 0.12, bookG, { cast: false });
-  quill.rotation.set(0.4, 0, 1.1);
-  const feather = add(new THREE.PlaneGeometry(0.05, 0.16), new THREE.MeshBasicMaterial({ color: '#f7f1de', side: THREE.DoubleSide }), 0.38, 0.14, 0.2, bookG, { cast: false });
-  feather.rotation.set(0.4, 0.3, 1.1);
-  add(new THREE.CylinderGeometry(0.05, 0.05, 0.16, 10), toon({ color: '#f2cf2c' }), 0.45, 0.08, 0.3, bookG, { cast: false }); // candle stub
-}
-// wall clock WITHOUT hands (local 3.5, 2.6, -5.86)
-const wallClock = new THREE.Group(); wallClock.position.set(3.5, 2.6, -5.86); home3dR.group.add(wallClock); wallClock.visible = false;
-{
-  const face = add(new THREE.CylinderGeometry(0.7, 0.7, 0.08, 32), toon({ color: '#f7f1de' }), 0, 0, 0, wallClock, { cast: false });
+  const face = add(new THREE.CylinderGeometry(0.5, 0.5, 0.06, 32), toon({ color: '#f7f1de' }), 0, 0, 0, clockG, { cast: false });
   face.rotation.x = Math.PI / 2;
-  const rim = add(new THREE.TorusGeometry(0.7, 0.05, 8, 32), toon({ color: '#2a2a2a' }), 0, 0, 0.05, wallClock, { cast: false });
+  const rim = add(new THREE.TorusGeometry(0.5, 0.04, 8, 32), toon({ color: '#2a2a2a' }), 0, 0, 0.04, clockG, { cast: false });
   for (let i = 0; i < 12; i++) {
     const a = (i / 12) * Math.PI * 2;
-    add(tbox(0.04, 0.12, 0.02, 1), toon({ color: '#2a2a2a' }), Math.sin(a) * 0.58, Math.cos(a) * 0.58, 0.05, wallClock, { cast: false })
-      .rotation.z = -a;
+    add(tbox(0.03, 0.09, 0.02, 1), toon({ color: '#2a2a2a' }), Math.sin(a) * 0.42, Math.cos(a) * 0.42, 0.04, clockG, { cast: false }).rotation.z = -a;
+  }
+  clockHandM = add(tbox(0.03, 0.38, 0.015, 1), toon({ color: '#2a2a2a' }), 0, 0.05, 0.05, clockG, { cast: false });
+  clockHandH = add(tbox(0.035, 0.26, 0.015, 1), toon({ color: '#2a2a2a' }), 0.05, 0.05, 0.05, clockG, { cast: false });
+  clockHandM.geometry.translate(0, 0.19, 0); clockHandH.geometry.translate(0, 0.13, 0);
+  clockHandM.position.set(0, 0, 0.05); clockHandH.position.set(0, 0, 0.05);
+}
+// gavel + sound block + court document (hague / youcannot / saidno)
+const gavelG = new THREE.Group(); gavelG.position.set(-4.5, 0.8, -1.0); office3dR.group.add(gavelG); gavelG.visible = false;
+var gavelHead, courtDoc, xStamp;
+{
+  const doc = new THREE.Mesh(new THREE.PlaneGeometry(0.55, 0.68), new THREE.MeshStandardMaterial({ map: docTex('THE HAGUE', 'COURT RULING', 7), side: THREE.DoubleSide }));
+  doc.rotation.x = -Math.PI / 2; doc.position.set(-0.35, 0.01, 0); gavelG.add(doc);
+  courtDoc = doc;
+  // sound block + gavel head on a handle; the head rotates down to strike at "ruled" (f1322)
+  add(new THREE.CylinderGeometry(0.16, 0.18, 0.05, 16), toon({ color: '#6a4a2e' }), 0.45, 0.03, 0, gavelG);
+  gavelHead = new THREE.Group(); gavelHead.position.set(0.45, 0.05, 0); gavelG.add(gavelHead);
+  add(new THREE.CylinderGeometry(0.06, 0.06, 0.3, 10), toon({ color: '#6a4a2e' }), 0, 0.15, 0, gavelHead).rotation.z = Math.PI / 2;
+  add(new THREE.CylinderGeometry(0.07, 0.07, 0.18, 12), toon({ color: '#4a3220' }), 0.18, 0.15, 0, gavelHead).rotation.z = Math.PI / 2;
+  // red X stamp — two crossed red bars, drops onto the court document at "cannot." (f1352)
+  xStamp = new THREE.Group(); xStamp.position.set(-0.35, 0.5, 0); gavelG.add(xStamp); xStamp.visible = false;
+  for (const rz of [Math.PI / 4, -Math.PI / 4]) {
+    const bar = add(tbox(0.4, 0.06, 0.02, 1), toon({ color: '#c03028' }), 0, 0, 0, xStamp, { cast: false });
+    bar.rotation.z = rz;
   }
 }
-// framed brain diagram (local -4.5, 2.4, -5.86) — flat picture on a wall, literally flat in-world
-const brainPic = new THREE.Group(); brainPic.position.set(-4.5, 2.4, -5.86); home3dR.group.add(brainPic); brainPic.visible = false;
+// warhead columns on the evidence table: 19 missiles (India) + 17 (Pakistan)
+// Each missile = body cylinder + nose cone, ~0.32 m tall, in a grid on the table.
+const mkMissile = (parent, x, z) => {
+  const g = new THREE.Group(); g.position.set(x, 0.8, z); parent.add(g);
+  add(new THREE.CylinderGeometry(0.045, 0.045, 0.24, 10), toon({ color: '#8a8f96' }), 0, 0.12, 0, g, { cast: false });
+  add(new THREE.ConeGeometry(0.045, 0.1, 10), toon({ color: '#c03028' }), 0, 0.29, 0, g, { cast: false });
+  add(tbox(0.1, 0.02, 0.02, 1), toon({ color: '#5a5f66' }), 0, 0.02, 0, g, { cast: false });
+  return g;
+};
+const warIndiaG = new THREE.Group(); warIndiaG.position.set(-4.5, 0, -1.0); office3dR.group.add(warIndiaG); warIndiaG.visible = false;
 {
-  add(tbox(1.2, 1.0, 0.06, 1), toon({ color: '#2a2a2a' }), 0, 0, 0, brainPic, { cast: false });
-  const brainTex = labelTex((g, w, h) => {
-    g.fillStyle = '#e8f0f8'; g.fillRect(0, 0, w, h);
-    g.strokeStyle = '#c25a7a'; g.lineWidth = 10; g.lineCap = 'round';
-    g.beginPath(); g.ellipse(128, 118, 82, 62, -0.2, 0, 7); g.stroke();
-    g.beginPath(); g.moveTo(70, 110); g.bezierCurveTo(100, 70, 150, 70, 180, 105); g.stroke();
-    g.beginPath(); g.moveTo(75, 140); g.bezierCurveTo(110, 110, 160, 115, 185, 140); g.stroke();
-    g.beginPath(); g.moveTo(128, 60); g.lineTo(128, 180); g.stroke();
-    g.fillStyle = '#2b2b33'; g.font = '900 26px Arial'; g.textAlign = 'center'; g.fillText('BRAIN', 128, 232);
-  });
-  const pic = new THREE.Mesh(new THREE.PlaneGeometry(1.05, 0.85), new THREE.MeshStandardMaterial({ map: brainTex }));
-  pic.position.z = 0.04; brainPic.add(pic);
+  for (let i = 0; i < 19; i++) { const r = Math.floor(i / 5), c = i % 5; mkMissile(warIndiaG, -0.55 + c * 0.2, -0.5 + r * 0.22); }
 }
-// REV 2026-12-02: manuscript on a lectern for clock-b ("said William James in 1890") —
-// the BRAIN poster was the wrong visual for that line. Closed book carries the
-// title on its cover (in-world text, allowed); open pages show manuscript lines.
-const msG = new THREE.Group(); msG.position.set(-4.0, 0, -4.9); home3dR.group.add(msG); msG.visible = false;
+const warPakG = new THREE.Group(); warPakG.position.set(-4.5, 0, -1.0); office3dR.group.add(warPakG); warPakG.visible = false;
 {
-  add(new THREE.CylinderGeometry(0.04, 0.06, 1.15, 8), toon({ color: '#5a3a24' }), 0, 0.58, 0, msG);
-  add(tbox(0.5, 0.04, 0.4, 1), toon({ color: '#6a4a2e' }), 0, 1.18, 0, msG);
-  const msTex = labelTex((g, w, h) => {
-    g.fillStyle = '#f7f1de'; g.fillRect(0, 0, w, h);
-    g.strokeStyle = '#5a4a3a'; g.lineWidth = 2;
-    for (let y = 26; y < h - 16; y += 20) { g.beginPath(); g.moveTo(14, y); g.bezierCurveTo(w * 0.3, y - 4, w * 0.6, y + 4, w - 14, y); g.stroke(); }
-  });
-  const mL = new THREE.Mesh(new THREE.PlaneGeometry(0.24, 0.32), new THREE.MeshStandardMaterial({ map: msTex, side: THREE.DoubleSide }));
-  mL.rotation.x = -Math.PI / 2 + 0.5; mL.rotation.y = 0.12; mL.position.set(-0.12, 1.32, -0.02); msG.add(mL);
-  const mR = new THREE.Mesh(new THREE.PlaneGeometry(0.24, 0.32), new THREE.MeshStandardMaterial({ map: msTex, side: THREE.DoubleSide }));
-  mR.rotation.x = -Math.PI / 2 + 0.5; mR.rotation.y = -0.12; mR.position.set(0.12, 1.32, -0.02); msG.add(mR);
-  // REV3: closed book stands UPRIGHT, leaning on the lectern's front-left, cover
-  // facing the camera — the flat book on the top was directly behind 'you' from
-  // the camera and unreadable (f0701 rev2: only a red sliver showed)
-  const bkG = new THREE.Group(); bkG.position.set(-0.3, 0.95, 0.22); bkG.rotation.set(-0.35, 0.15, 0); msG.add(bkG);
-  const closed = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.44, 0.05), new THREE.MeshStandardMaterial({ color: '#a32e2e', roughness: .7 }));
-  bkG.add(closed);
-  const ttl = new THREE.Mesh(new THREE.PlaneGeometry(0.3, 0.4), new THREE.MeshBasicMaterial({ map: labelTex((g, w, h) => {
-    g.fillStyle = '#a32e2e'; g.fillRect(0, 0, w, h);
-    g.strokeStyle = '#f2cf2c'; g.lineWidth = 5; g.strokeRect(10, 10, w - 20, h - 20);
-    g.fillStyle = '#f7f1de'; g.font = '900 28px Georgia, serif'; g.textAlign = 'center';
-    g.fillText('Principles of', w / 2, h / 2 - 34); g.fillText('Psychology', w / 2, h / 2); g.fillText('1890', w / 2, h / 2 + 38);
-  }, 192, 256) }));
-  ttl.position.set(0, 0, 0.028); bkG.add(ttl);
-  const q2 = add(new THREE.CylinderGeometry(0.008, 0.012, 0.28, 6), toon({ color: '#f7f1de' }), -0.35, 1.3, 0.05, msG, { cast: false });
-  q2.rotation.set(0.5, 0, 1.2);
+  for (let i = 0; i < 17; i++) { const r = Math.floor(i / 5), c = i % 5; mkMissile(warPakG, 0.05 + c * 0.2, -0.5 + r * 0.22); }
 }
-const albumG = new THREE.Group(); albumG.position.set(-1.2, 0.42, -2.4); home3dR.group.add(albumG); albumG.visible = false;
-var albumPhotos = [];
+// SIPRI yearbook (sipri) — closed book, cover carries the title (in-world text)
+const sipriG = new THREE.Group(); sipriG.position.set(-4.5, 0.8, -1.0); office3dR.group.add(sipriG); sipriG.visible = false;
 {
-  const pgL = add(tbox(0.3, 0.03, 0.4, 1), toon({ color: '#f7f1de' }), -0.16, 0.02, 0, albumG); pgL.rotation.z = 0.12;
-  const pgR = add(tbox(0.3, 0.03, 0.4, 1), toon({ color: '#f7f1de' }), 0.16, 0.02, 0, albumG); pgR.rotation.z = -0.12;
-  for (let i = 0; i < 4; i++) {
-    const ph = add(new THREE.PlaneGeometry(0.28, 0.2), new THREE.MeshBasicMaterial({ map: labelTex([picSummer, picBike, picBeach, picFriends][i], 256, 192), side: THREE.DoubleSide, transparent: true }),
-      -0.3 + i * 0.2, 0.08, 0, albumG, { cast: false });
-    ph.userData.base = ph.position.clone(); ph.userData.ph = i; albumPhotos.push(ph);
-  }
-}
-// alarm clock + breakfast plate on the kitchen table (local 6, -1.5)
-const alarmG = new THREE.Group(); alarmG.position.set(6, 0.78, -1.5); home3dR.group.add(alarmG); alarmG.visible = false;
-var alarmHandM, alarmHandH;
-{
-  const body = add(new THREE.CylinderGeometry(0.16, 0.16, 0.08, 20), toon({ color: '#c03028' }), 0, 0.05, 0, alarmG); body.rotation.x = Math.PI / 2;
-  const face = add(new THREE.CircleGeometry(0.14, 20), new THREE.MeshBasicMaterial({ color: '#f7f1de' }), 0, 0.05, 0.045, alarmG, { cast: false });
-  alarmHandM = add(tbox(0.015, 0.1, 0.01, 1), toon({ color: '#2a2a2a' }), 0, 0.09, 0.05, alarmG, { cast: false });
-  alarmHandH = add(tbox(0.015, 0.07, 0.01, 1), toon({ color: '#2a2a2a' }), 0.03, 0.07, 0.05, alarmG, { cast: false });
-  alarmHandM.geometry.translate(0, 0.05, 0); alarmHandH.geometry.translate(0, 0.035, 0);
-  alarmHandM.position.set(0, 0.05, 0.05); alarmHandH.position.set(0, 0.05, 0.05);
-}
-const plateG = new THREE.Group(); plateG.position.set(6.7, 0.78, -1.1); home3dR.group.add(plateG); plateG.visible = false;
-{
-  add(new THREE.CylinderGeometry(0.22, 0.18, 0.04, 20), toon({ color: '#f7f1de' }), 0, 0.02, 0, plateG, { cast: false });
-  add(tbox(0.16, 0.03, 0.12, 1), toon({ color: '#c08a4a' }), -0.05, 0.05, 0, plateG, { cast: false });
-  add(tbox(0.14, 0.03, 0.1, 1), toon({ color: '#d8b060' }), 0.07, 0.05, 0.02, plateG, { cast: false });
-}
-// home wall calendar (local -4.5, 2.2, -5.86) — blank pages for the empty-year shots
-const homeCal = new THREE.Group(); homeCal.position.set(-4.5, 2.2, -5.86); home3dR.group.add(homeCal); homeCal.visible = false;
-var homeCalPages = [];
-{
-  add(tbox(1.1, 1.4, 0.06, 1), toon({ color: '#8a6a4a' }), 0, 0, 0, homeCal, { cast: false });
-  const blankTex = labelTex((g, w, h) => {
-    g.fillStyle = '#f0ede6'; g.fillRect(0, 0, w, h);
-    g.strokeStyle = '#b8b0a0'; g.lineWidth = 2;
-    for (let r = 0; r < 5; r++) for (let c = 0; c < 7; c++) g.strokeRect(12 + c * 32, 56 + r * 36, 30, 34);
-  });
-  for (let i = 0; i < 3; i++) {
-    const pg = new THREE.Group(); pg.position.set(0, 0.62, 0.05 + i * 0.012); homeCal.add(pg);
-    const m = new THREE.Mesh(new THREE.PlaneGeometry(1.0, 1.24), new THREE.MeshStandardMaterial({ map: blankTex, side: THREE.DoubleSide }));
-    m.position.y = -0.62; pg.add(m); homeCalPages.push(pg);
-  }
-}
-// easel + canvas (local 0, 0, -1) for the try-it shot
-const easelG = new THREE.Group(); easelG.position.set(0, 0, -1); home3dR.group.add(easelG); easelG.visible = false;
-var paintStrokes = [];
-{
-  for (const [x, z, ry] of [[-0.35, 0.15, 0.2], [0.35, 0.15, -0.2], [0, 0.25, 0]]) {
-    const leg = add(new THREE.CylinderGeometry(0.03, 0.03, 1.7, 8), toon({ color: '#6a4a2e' }), x, 0.85, z, easelG);
-    leg.rotation.x = ry;
-  }
-  add(tbox(0.9, 1.1, 0.05, 1), toon({ color: '#f7f1de' }), 0, 1.15, 0.05, easelG);
-  const cols = ['#e84a6a', '#f2c230', '#3a7ac8', '#5da83a', '#e87ab0'];
-  for (let i = 0; i < 5; i++) {
-    const st = add(new THREE.PlaneGeometry(0.5 - i * 0.05, 0.12), new THREE.MeshBasicMaterial({ color: cols[i], transparent: true, opacity: 0 }),
-      -0.15 + (i % 2) * 0.2, 0.85 + i * 0.14, 0.09, easelG, { cast: false });
-    st.rotation.z = (i % 2 ? -1 : 1) * 0.12; paintStrokes.push(st);
-  }
-}
-// week strip on the back wall (local 0, 1.7, -5.86) — day cells stretch in the payoff (REV: lower + bigger so it reads)
-const weekG = new THREE.Group(); weekG.position.set(0, 1.7, -5.86); home3dR.group.add(weekG); weekG.visible = false;
-var weekCells = [], weekBar;
-{
-  for (let i = 0; i < 7; i++) {
-    const d = add(tbox(0.26, 0.65, 0.04, 1), toon({ color: i === 6 ? '#f2c230' : '#f7f1de' }), -0.9 + i * 0.3, 0, 0, weekG, { cast: false });
-    d.userData.bx = -0.9 + i * 0.3; weekCells.push(d);
-  }
-  weekBar = add(tbox(2.2, 0.08, 0.05, 1), toon({ color: '#8a6a4a' }), 0, 0.38, 0, weekG, { cast: false });
-}
-// phone with a comment box — the payoff CTA prop, held at his left hand (REV2: was
-// local x -1.55, at his right hand — the payoff push slid it out of frame left)
-var phoneG = new THREE.Group(); phoneG.position.set(-0.9, 1.05, -3.35); home3dR.group.add(phoneG); phoneG.visible = false;
-{
-  add(tbox(0.17, 0.3, 0.02, 1), toon({ color: '#2b2b33' }), 0, 0, 0, phoneG, { cast: false });
-  const cmTex = labelTex((g, w, h) => {
-    g.fillStyle = '#ffffff'; g.fillRect(0, 0, w, h);
-    g.fillStyle = '#f2c230'; g.beginPath(); g.arc(28, 30, 14, 0, 7); g.fill();
-    g.fillStyle = '#c8c0b0'; g.fillRect(52, 20, w - 70, 8); g.fillRect(52, 36, w - 110, 8);
-    g.fillStyle = '#e84a6a'; g.beginPath(); g.moveTo(w / 2, h - 26); g.bezierCurveTo(w / 2 - 26, h - 52, w / 2 - 12, h - 72, w / 2, h - 56); g.bezierCurveTo(w / 2 + 12, h - 72, w / 2 + 26, h - 52, w / 2, h - 26); g.fill();
-    g.fillStyle = '#8a8078'; g.fillRect(20, h - 16, w - 40, 6);
-  }, 128, 224);
-  const scr = new THREE.Mesh(new THREE.PlaneGeometry(0.15, 0.27), new THREE.MeshBasicMaterial({ map: cmTex }));
-  scr.position.set(0, 0, 0.012); phoneG.add(scr);
-  phoneG.rotation.set(-0.15, 0.25, -0.1);
-}
-// side-window road view — the "same road" for the routine middle key (REV)
-{
-  const roadTex = labelTex((g, w, h) => {
-    picSky(g, w, h, '#7ab8e8', '#f2e8c8');
-    g.fillStyle = '#7aa64c'; g.fillRect(0, h * 0.55, w, h * 0.45);
-    g.fillStyle = '#b98552';
-    g.beginPath(); g.moveTo(w * 0.42, h); g.lineTo(w * 0.48, h * 0.55); g.lineTo(w * 0.54, h * 0.55); g.lineTo(w * 0.62, h); g.closePath(); g.fill();
-    g.fillStyle = '#f2e8c8';
-    for (let i = 0; i < 4; i++) { const y = h * (0.62 + i * 0.1), s = 2 + i * 2; g.fillRect(w / 2 - s / 2, y, s, 8); }
-    g.fillStyle = '#3a7a3a'; for (const x of [40, w - 50]) { g.beginPath(); g.arc(x, h * 0.5, 34, 0, 7); g.fill(); g.fillRect(x - 5, h * 0.5, 10, h * 0.2); }
-    picSun(g, w - 50, 44, 20);
-  }, 512, 320);
-  const winF = new THREE.Group(); winF.position.set(8.88, 1.6, -2); home3dR.group.add(winF);
-  const win = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 1.5), new THREE.MeshBasicMaterial({ map: roadTex }));
-  win.rotation.y = -Math.PI / 2; winF.add(win);
-  const fm = toon({ color: '#5a3a24' });
-  for (const y of [-0.79, 0.79]) { const b = add(tbox(2.56, 0.09, 0.07, 1), fm, 0, y, 0, winF, { cast: false }); b.rotation.y = Math.PI / 2; }
-  for (const z of [-1.24, 1.24]) { const b = add(tbox(0.09, 1.66, 0.07, 1), fm, 0, 0, z, winF, { cast: false }); b.rotation.y = Math.PI / 2; }
-  const mullV = add(tbox(0.05, 1.5, 0.05, 1), fm, 0, 0, 0, winF, { cast: false }); mullV.rotation.y = Math.PI / 2;
-  const mullH = add(tbox(2.4, 0.05, 0.05, 1), fm, 0, 0, 0, winF, { cast: false }); mullH.rotation.y = Math.PI / 2;
-}
-// twist glow: gold light-planes over the routine objects (alarm, plate, calendar)
-const twistGlow = new THREE.Group(); home3dR.group.add(twistGlow); twistGlow.visible = false;
-var glowMats = [];
-for (const [x, y, z, w, h] of [[6, 1.0, -1.5, 1.2, 1.0], [6.7, 1.0, -1.1, 0.9, 0.8], [-4.5, 2.2, -5.7, 1.6, 1.8]]) {
-  const m = new THREE.MeshBasicMaterial({ color: '#f2c230', transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide });
-  const pl = new THREE.Mesh(new THREE.PlaneGeometry(w, h), m); pl.position.set(x, y, z); twistGlow.add(pl); glowMats.push(m);
+  add(tbox(0.5, 0.09, 0.38, 1), toon({ color: '#2a3a5a' }), 0, 0.05, 0, sipriG);
+  const cover = new THREE.Mesh(new THREE.PlaneGeometry(0.46, 0.34), new THREE.MeshBasicMaterial({ map: labelTex((g, w, h) => {
+    g.fillStyle = '#2a3a5a'; g.fillRect(0, 0, w, h);
+    g.strokeStyle = '#f2c230'; g.lineWidth = 5; g.strokeRect(10, 10, w - 20, h - 20);
+    g.fillStyle = '#f7f1de'; g.font = '900 34px Arial'; g.textAlign = 'center';
+    g.fillText('SIPRI', w / 2, h / 2 - 30); g.fillText('YEARBOOK', w / 2, h / 2 + 8);
+    g.fillStyle = '#f2c230'; g.font = '900 30px Arial'; g.fillText('2026', w / 2, h / 2 + 48);
+  }, 256, 192) }));
+  cover.rotation.x = -Math.PI / 2; cover.position.set(0, 0.1, 0); sipriG.add(cover);
 }
 
-// ---------- ROOF (-90,0,0): painted rooftop + tower + net + brain ----------
-const roof = new THREE.Group(); roof.position.set(-90, 0, 0); world.add(roof);
+// ---------- SEA (-90,0,0): painted night sea + warship + patrol boat ----------
+// Sea shader (from #23): animated noise water with glint streaks.
+const waterMat = new THREE.ShaderMaterial({
+  uniforms: { ...THREE.UniformsUtils.clone(THREE.UniformsLib.fog), ...waterU }, fog: true,
+  vertexShader: `#include <fog_pars_vertex>
+    varying vec3 vW; void main(){ vec4 w = modelMatrix*vec4(position,1.); vW = w.xyz; vec4 mvPosition = viewMatrix*w; gl_Position = projectionMatrix*mvPosition;
+    #include <fog_vertex>
+    }`,
+  fragmentShader: `#include <fog_pars_fragment>
+    uniform float t; uniform vec3 deep, shal, glint; varying vec3 vW;
+    float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7)))*43758.5453); }
+    float noise(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f); return mix(mix(hash(i),hash(i+vec2(1,0)),f.x), mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x), f.y); }
+    void main(){ vec2 p = vW.xz*vec2(.35,.12) + vec2(0., -t*.25);
+      float n = noise(p) * .6 + noise(p*2.3 + 7.) * .4;
+      vec3 c = mix(deep, shal, .35 + .4*n);
+      float streak = smoothstep(.80, .86, noise(vW.xz*vec2(5.0, 2.0) + vec2(0., -t*.6))); // FIX v2: was vec2(1.8,.6) + (.72,.78) — the glint rendered as giant pale landmasses
+      c = mix(c, glint, streak*.35);
+      gl_FragColor = vec4(c,1.);
+      #include <fog_fragment>
+    }`,
+});
+const sea = new THREE.Group(); sea.position.set(-90, 0, 0); world.add(sea);
+var patrolBoat, splashG;
 {
-  const slab = add(tbox(16, 0.4, 12, 2), M.plaster2, 0, -0.2, -2, roof, { cast: false });
-  for (const [x, z, w, d] of [[0, -8.2, 16, 0.4], [0, 4.2, 16, 0.4], [-8.2, -2, 0.4, 12], [8.2, -2, 0.4, 12]])
-    add(tbox(w, 0.9, d, 2), toon({ color: '#7a7f8a' }), x, 0.45, z, roof);
-  // tower: 4 legs + platform at y 10.5 + railing
-  const tower = new THREE.Group(); tower.position.set(0, 0, -8); roof.add(tower);
-  for (const [x, z] of [[-0.9, -0.9], [0.9, -0.9], [-0.9, 0.9], [0.9, 0.9]]) {
-    const leg = add(new THREE.CylinderGeometry(0.09, 0.12, 10.5, 8), toon({ color: '#7a7a76' }), x, 5.25, z, tower);
-  }
-  for (const y of [2.6, 5.2, 7.8]) add(tbox(2.2, 0.12, 2.2, 1), toon({ color: '#8a8a86' }), 0, y, 0, tower);
-  add(tbox(2.4, 0.3, 2.4, 1), toon({ color: '#8a8f9a' }), 0, 10.6, 0, tower);
-  for (const [x, z, w, d] of [[0, -1.15, 2.4, 0.08], [0, 1.15, 2.4, 0.08], [-1.15, 0, 0.08, 2.4], [1.15, 0, 0.08, 2.4]])
-    add(tbox(w, 0.9, d, 1), toon({ color: '#9aa0a8' }), x, 11.2, z, tower);
-  // ladder
-  for (let y = 0.5; y < 10.4; y += 0.5) add(tbox(0.5, 0.05, 0.05, 1), toon({ color: '#9aa0a8' }), 1.15, y, 0, tower, { cast: false });
-  // safety net at y 1.0 (sags with dropK)
-  var netG = new THREE.Group(); netG.position.set(0, 1.0, -8); roof.add(netG);
-  const netTex = labelTex((g, w, h) => {
-    g.clearRect(0, 0, w, h);
-    g.strokeStyle = '#f7f1de'; g.lineWidth = 4;
-    for (let i = 0; i <= 10; i++) { g.beginPath(); g.moveTo(i * 25.6, 0); g.lineTo(i * 25.6, h); g.stroke(); g.beginPath(); g.moveTo(0, i * 25.6); g.lineTo(w, i * 25.6); g.stroke(); }
-  });
-  const net = new THREE.Mesh(new THREE.PlaneGeometry(5, 5), new THREE.MeshBasicMaterial({ map: netTex, transparent: true, side: THREE.DoubleSide }));
-  net.rotation.x = -Math.PI / 2; netG.add(net);
-  for (const [x, z] of [[-2.5, -2.5], [2.5, -2.5], [-2.5, 2.5], [2.5, 2.5]])
-    add(new THREE.CylinderGeometry(0.08, 0.08, 1.0, 8), toon({ color: '#5a5a57' }), x, 0.5, z, netG);
-  // brain on a pedestal (local 0, 0, -4): cluster of spheres + gold dots
-  const ped = new THREE.Group(); ped.position.set(4.5, 0, -4); roof.add(ped);
-  add(new THREE.CylinderGeometry(0.5, 0.65, 1.2, 16), M.marble, 0, 0.6, 0, ped);
-  var brainG = new THREE.Group(); brainG.position.set(0, 1.35, 0); brainG.scale.set(0.85, 0.62, 0.85); ped.add(brainG);
-  const br = P.rng(31);
-  const brainM = new THREE.MeshBasicMaterial({ color: '#e8a0b0' });
-  for (let i = 0; i < 14; i++) {
-    const a = br() * Math.PI * 2, r = 0.25 + br() * 0.35;
-    add(new THREE.SphereGeometry(0.22 + br() * 0.12, 10, 8), brainM, Math.cos(a) * r, 0.1 + br() * 0.25, Math.sin(a) * r * 0.8, brainG);
-  }
-  // REV: gyri — darker-pink fold arcs on the brain surface so it reads as a brain, not a blob
-  const foldM = new THREE.MeshBasicMaterial({ color: '#c86a80' });
-  for (let i = 0; i < 8; i++) {
-    const a = br() * Math.PI * 2, rr = 0.3 + br() * 0.2;
-    const arc = new THREE.Mesh(new THREE.TorusGeometry(rr, 0.028, 6, 20, Math.PI * (0.7 + br() * 0.5)), foldM);
-    arc.position.set(Math.cos(a) * 0.12, 0.22 + br() * 0.12, Math.sin(a) * 0.1);
-    arc.rotation.set(br() * 2.4 - 1.2, br() * 2.4 - 1.2, br() * Math.PI);
-    brainG.add(arc);
-  }
-  var brainDots = [];
-  const dotM = new THREE.MeshBasicMaterial({ color: '#f2c230' });
-  // REV2: 40 dots, all on the camera-facing hemisphere (z >= 0) so the brain
-  // visibly glitters in braindots-b — with 30 spread over the whole brain only
-  // ~10 showed (f1640)
-  for (let i = 0; i < 40; i++) {
-    const a = br() * Math.PI * 2, r = 0.3 + br() * 0.4;
-    const d = add(new THREE.SphereGeometry(0.05, 8, 6), dotM, Math.cos(a) * r, 0.15 + br() * 0.3, Math.abs(Math.sin(a)) * r * 0.8, brainG, { cast: false });
-    d.scale.setScalar(0.01); d.userData.ph = i; brainDots.push(d);
-  }
-  // city skyline silhouettes + vents
-  const sk = P.rng(5);
-  for (let i = 0; i < 8; i++) {
-    const h = 4 + sk() * 9;
-    add(tbox(3 + sk() * 3, h, 3, 2), toon({ color: '#2a2438' }), -22 + i * 6.5, h / 2 - 0.4, -22 - sk() * 6, roof, { cast: false });
-  }
-  add(new THREE.CylinderGeometry(0.25, 0.3, 1.4, 10), toon({ color: '#7a7f8a' }), 5.5, 0.7, 1.5, roof);
-  add(new THREE.CylinderGeometry(0.04, 0.04, 3.2, 6), toon({ color: '#5a5a57' }), -5.5, 1.6, 2.5, roof);
-}
-
-// ---------- STREET (90,0,0): painted new city street ----------
-const street = new THREE.Group(); street.position.set(90, 0, 0); world.add(street);
-{
-  const rd = add(new THREE.PlaneGeometry(46, 7), toon({ color: '#3d3d42' }), 0, 0, 0, street, { cast: false }); rd.rotation.x = -Math.PI / 2;
-  for (let x = -20; x <= 20; x += 4) add(tbox(1.6, 0.02, 0.25, 1), toon({ color: '#f0ede6' }), x, 0.015, 0, street, { cast: false });
-  for (const z of [-5.5, 5.5]) { const sw = add(new THREE.PlaneGeometry(46, 4), toon({ color: '#8a8a86' }), 0, 0.01, z, street, { cast: false }); sw.rotation.x = -Math.PI / 2; }
-  const br = P.rng(12);
-  for (const side of [-1, 1]) for (let i = 0; i < 6; i++) {
-    const x = -18 + i * 7.5, h = 6 + br() * 7, w = 5 + br() * 2;
-    add(tbox(w, h, 4, 2), toon({ color: ['#7a7f8a', '#8a6a5a', '#6a7a8a'][i % 3] }), x, h / 2, side * 9.5, street, { cast: false });
-    for (let wy = 2; wy < h - 1; wy += 2.2) for (let wx = -w / 2 + 0.8; wx < w / 2 - 0.6; wx += 1.4)
-      add(tbox(0.7, 0.9, 0.05, 1), toon({ color: br() > 0.5 ? '#f2cf2c' : '#2b2430' }), x + wx, wy, side * 9.5 - side * 2.03, street, { cast: false });
-  }
-  for (const x of [-9, 0, 9]) {
-    add(new THREE.CylinderGeometry(0.07, 0.09, 4.4, 8), toon({ color: '#2a2a2a' }), x, 2.2, -4.2, street);
-    add(tbox(1.2, 0.1, 0.1, 1), toon({ color: '#2a2a2a' }), x - 0.5, 4.35, -4.2, street);
-    add(tbox(0.4, 0.2, 0.25, 1), toon({ color: '#ffe9a8' }), x - 1.0, 4.25, -4.2, street);
-  }
-  // age line on the ground (z -1): white line + ticks + big upright 14 / 94 boards at the ends
-  // (REV: the old flat ground labels were unreadable from the camera)
-  add(tbox(13, 0.03, 0.3, 1), toon({ color: '#f7f1de' }), 0, 0.03, -1, street, { cast: false });
-  for (let i = 0; i <= 12; i++) add(tbox(0.06, 0.03, 0.7, 1), toon({ color: '#f7f1de' }), -6 + i, 0.03, -1, street, { cast: false });
-  var ageBoards = [];
-  for (const [x, txt] of [[-6.5, '14'], [6.3, '94']]) {
-    const bd = new THREE.Group(); bd.position.set(x, 0, -1); street.add(bd); ageBoards.push(bd);
-    add(tbox(1.0, 1.25, 0.06, 1), toon({ color: '#8a6a4a' }), 0, 0.72, 0, bd, { cast: false });
-    const face = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 1.15), new THREE.MeshBasicMaterial({ map: textTex(txt, '#2b2b33', '#f7f1de', 130, 128, 160) }));
-    face.position.set(0, 0.72, 0.04); bd.add(face);
-    for (const lx of [-0.4, 0.4]) add(new THREE.CylinderGeometry(0.03, 0.03, 0.35, 6), toon({ color: '#5a5a57' }), lx, 0.17, 0, bd);
-  }
-  // clipboard on a stand at the 94 end — the question + tick boxes (REV)
-  var cbG = new THREE.Group(); cbG.position.set(5.0, 0, -0.8); street.add(cbG);
-  add(new THREE.CylinderGeometry(0.04, 0.04, 1.2, 8), toon({ color: '#5a5a57' }), 0, 0.6, 0, cbG);
-  const cbTex = labelTex((g, w, h) => {
-    g.fillStyle = '#f7f1de'; g.fillRect(0, 0, w, h);
-    g.fillStyle = '#2b2b33'; g.font = '900 26px Arial'; g.textAlign = 'center';
-    g.fillText('How fast does', w / 2, 44); g.fillText('time pass?', w / 2, 76);
-    for (let i = 0; i < 3; i++) {
-      const y = 120 + i * 52;
-      g.strokeStyle = '#2b2b33'; g.lineWidth = 4; g.strokeRect(24, y, 34, 34);
-      g.fillStyle = '#8a8078'; g.fillRect(74, y + 12, w - 100, 8);
-    }
-    g.strokeStyle = '#2b2b33'; g.lineWidth = 6; g.beginPath(); g.moveTo(28, 138); g.lineTo(36, 148); g.lineTo(54, 126); g.stroke();
-  }, 256, 320);
-  const cbBoard = new THREE.Mesh(new THREE.PlaneGeometry(0.65, 0.85), new THREE.MeshStandardMaterial({ map: cbTex }));
-  cbBoard.position.set(0, 1.35, 0.03); cbG.add(cbBoard);
-  add(tbox(0.16, 0.06, 0.05, 1), toon({ color: '#8a8a8a' }), 0, 1.8, 0, cbG, { cast: false });
-  // crowd — dozens of simple figures on the far sidewalk, the 499 people (REV)
-  var crowdG = new THREE.Group(); street.add(crowdG); crowdG.visible = false;
+  const water = new THREE.Mesh(new THREE.PlaneGeometry(140, 140), waterMat); water.rotation.x = -Math.PI / 2; water.position.set(0, 0, -12);
+  water.userData.nd = waterNd; water.receiveShadow = false; sea.add(water);
+  const shipM = toon({ color: '#6a7078' }), shipDark = toon({ color: '#3a3f46' }), boatM = toon({ color: '#4a6a5a' }); // FIX v2: hulls were #5a5f66 — flat near-black boxes on screen
+  const warship = (x, z, rot) => {
+    const g = new THREE.Group(); g.position.set(x, 0.15, z); g.rotation.y = rot; g.scale.setScalar(0.8); sea.add(g); // FIX v2: 0.8 scale — 6.5 m hull overflowed the 9:16 frame
+    add(tbox(6.5, 1.1, 1.9, 2), shipM, 0, 0.55, 0, g);
+    add(tbox(1.6, 1.1, 1.3, 1), shipDark, -0.8, 1.6, 0, g);
+    add(tbox(0.9, 0.7, 1.0, 1), shipM, 1.4, 1.45, 0, g);
+    add(new THREE.CylinderGeometry(0.06, 0.08, 1.6, 8), shipDark, 2.2, 1.9, 0, g);
+    add(tbox(0.25, 0.9, 0.25, 1), shipDark, -2.6, 1.6, 0, g);
+    // FIX v2: bridge windows + flag + wake — the hulls read as featureless boxes
+    add(tbox(1.2, 0.25, 0.06, 1), toon({ color: '#ffd970' }), -0.8, 1.75, 0.68, g, { cast: false });
+    const fl = new THREE.Mesh(new THREE.PlaneGeometry(0.5, 0.3), new THREE.MeshBasicMaterial({ color: '#c03028', side: THREE.DoubleSide }));
+    fl.position.set(2.2, 2.7, 0); g.add(fl);
+    const wk = new THREE.Mesh(new THREE.PlaneGeometry(3.5, 1.6), new THREE.MeshBasicMaterial({ color: '#e8f4f8', transparent: true, opacity: 0.35, depthWrite: false }));
+    wk.rotation.x = -Math.PI / 2; wk.position.set(-4.2, -0.1, 0); g.add(wk);
+    return g;
+  };
+  warship(-2, -12, 0.15); // INS Kolkata stand-in (generic grey destroyer, no name)
+  // patrol boat (smaller, green-grey) — sails toward the destroyer and collides
+  patrolBoat = new THREE.Group(); patrolBoat.position.set(3, 0.15, -16); patrolBoat.rotation.y = -0.5; patrolBoat.scale.setScalar(0.85); sea.add(patrolBoat); // FIX v2: 0.85 scale
+  add(tbox(3.2, 0.8, 1.2, 1), boatM, 0, 0.4, 0, patrolBoat);
+  add(tbox(1.0, 0.7, 0.9, 1), shipDark, -0.4, 1.1, 0, patrolBoat);
+  add(new THREE.CylinderGeometry(0.05, 0.06, 1.0, 8), shipDark, 0.9, 1.2, 0, patrolBoat);
+  // FIX v2: windows + flag + wake on the patrol boat too
+  add(tbox(0.7, 0.2, 0.06, 1), toon({ color: '#ffd970' }), -0.4, 1.2, 0.48, patrolBoat, { cast: false });
   {
-    const cr = P.rng(77);
-    const cols = ['#4f7fb8', '#d9a441', '#5d8a3a', '#8a5d3b', '#3f6a6f', '#b8322f', '#7a6a8a', '#c2733a'];
-    const skins = ['#f5c9a0', '#c99067', '#ecd0b6', '#f3d6bb'];
-    for (let r = 0; r < 2; r++) for (let i = 0; i < 16; i++) {
-      const x = -5.8 + i * 0.78 + (cr() - 0.5) * 0.3, z = -3.7 - r * 1.0, s = 0.85 + cr() * 0.2;
-      const fig = new THREE.Group(); fig.position.set(x, 0, z); fig.scale.setScalar(s); crowdG.add(fig);
-      const col = cols[Math.floor(cr() * cols.length)];
-      add(new THREE.CylinderGeometry(0.13, 0.16, 0.72, 8), toon({ color: col }), 0, 0.36, 0, fig, { cast: false });
-      add(new THREE.SphereGeometry(0.13, 10, 8), toon({ color: skins[Math.floor(cr() * skins.length)] }), 0, 0.86, 0, fig, { cast: false });
-      const hr = add(new THREE.SphereGeometry(0.135, 10, 8), toon({ color: '#2b211c' }), 0, 0.9, 0, fig, { cast: false });
+    const fl = new THREE.Mesh(new THREE.PlaneGeometry(0.4, 0.25), new THREE.MeshBasicMaterial({ color: '#2fa36b', side: THREE.DoubleSide }));
+    fl.position.set(0.9, 1.8, 0); patrolBoat.add(fl);
+    const wk = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 1.1), new THREE.MeshBasicMaterial({ color: '#e8f4f8', transparent: true, opacity: 0.35, depthWrite: false }));
+    wk.rotation.x = -Math.PI / 2; wk.position.set(-2.4, -0.1, 0); patrolBoat.add(wk);
+  }
+  // splash burst at the impact point (-1, -12.5) — scales in with splashK (16 frames)
+  splashG = new THREE.Group(); splashG.position.set(-0.5, 0.15, -13.4); sea.add(splashG); splashG.visible = false; // FIX v3: was (-1, 0.3, -12.5) — inside the warship's hull; now just south of the hull at the waterline, where the boat's stern meets it
+  const spM = new THREE.MeshBasicMaterial({ color: '#e8f4f8' });
+  for (let i = 0; i < 14; i++) {
+    const a = (i / 14) * Math.PI * 2;
+    const s = add(new THREE.SphereGeometry(0.32 + (i % 3) * 0.12, 8, 6), spM, Math.cos(a) * 0.9, 0.25 + (i % 4) * 0.3, Math.sin(a) * 0.9, splashG, { cast: false }); // FIX v4: reverted to v2 radii/spread — v3 (r 0.5–0.8, spread 1.2, scale ×2.0) filled the whole frame and hid both ships
+    s.userData.a = a;
+  }
+  // buoys
+  for (const [x, z] of [[-6, -4], [5, -6], [-3, -14]])
+    add(new THREE.ConeGeometry(0.35, 0.7, 8), toon({ color: '#e8641e' }), x, 0.35, z, sea);
+  // distant dark coastline silhouette — FIX v2: was #0e1420, a harsh black band
+  add(tbox(60, 1.8, 2, 2), toon({ color: '#2a3648' }), 0, 0.8, -42, sea, { cast: false });
+}
+
+// ---------- BORDER (90,0,0): painted border post + valley + gate + fence ----------
+// Camera looks -z from z~4. Centre aisle x -0.75..+0.75 is the safe zone.
+const border = new THREE.Group(); border.position.set(90, 0, 0); world.add(border);
+var borderCalApr, borderCalOct, borderCalPages = [], touristsG, touristMarker;
+var truckG, planeG, jetsG, dronesG, missileG, shellG, rifleG, flashG, closedSign;
+{
+  const gnd = add(new THREE.PlaneGeometry(46, 30), M.dirt, 0, 0, -2, border, { cast: false }); gnd.rotation.x = -Math.PI / 2;
+  const grassP = add(new THREE.PlaneGeometry(46, 10), M.grass, 0, 0.01, -14, border, { cast: false }); grassP.rotation.x = -Math.PI / 2;
+  // mountains behind (north)
+  const rh = P.rng(7);
+  for (let i = 0; i < 7; i++) { const h = add(new THREE.SphereGeometry(14 + rh() * 10, 16, 10), i % 2 ? M.hill : M.hillFar, -36 + i * 12, -4, -24 - rh() * 4, border, { cast: false }); h.scale.y = 0.45; }
+  for (const [x, h] of [[-8, 9], [2, 11], [10, 8]]) {
+    const m = add(new THREE.ConeGeometry(4.5, h, 8), M.mount, x, h / 2 - 0.5, -20, border, { cast: false });
+    const sn = add(new THREE.ConeGeometry(1.6, h * 0.3, 8), M.snow, x, h - 0.5 - h * 0.15, -20, border, { cast: false });
+  }
+  // fence along z=-2: posts + two rails + wire
+  const fenceM = toon({ color: '#5a5a57' });
+  for (let x = -12; x <= 12; x += 2) add(tbox(0.12, 1.6, 0.12, 1), fenceM, x, 0.8, -2, border);
+  for (const y of [0.6, 1.4]) add(tbox(24.5, 0.08, 0.08, 1), fenceM, 0, y, -2, border);
+  const wire = add(new THREE.PlaneGeometry(24, 1.2), new THREE.MeshBasicMaterial({ color: '#8a8a86', transparent: true, opacity: 0.35, side: THREE.DoubleSide }), 0, 1.0, -2, border, { cast: false });
+  // gate at x=0: two tall posts + barrier arm (DOWN — the border is closed) + signs
+  for (const x of [-1.6, 1.6]) add(tbox(0.25, 2.4, 0.25, 1), toon({ color: '#8a6a4a' }), x, 1.2, -2, border);
+  const arm = add(tbox(3.4, 0.12, 0.12, 1), toon({ color: '#c03028' }), 0, 1.05, -2, border);
+  add(tbox(0.5, 0.12, 0.13, 1), toon({ color: '#f7f1de' }), -0.8, 1.05, -2, border, { cast: false });
+  add(tbox(0.5, 0.12, 0.13, 1), toon({ color: '#f7f1de' }), 0.8, 1.05, -2, border, { cast: false });
+  const wagah = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 0.4), new THREE.MeshBasicMaterial({ map: textTex('WAGAH', '#2b2b33', '#f7f1de', 64, 512, 128) }));
+  wagah.position.set(0, 2.6, -1.98); border.add(wagah);
+  closedSign = new THREE.Group(); closedSign.position.set(0, 1.7, -1.95); border.add(closedSign); closedSign.visible = false;
+  {
+    add(tbox(1.2, 0.6, 0.05, 1), toon({ color: '#a32e2e' }), 0, 0, 0, closedSign, { cast: false });
+    const face = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 0.5), new THREE.MeshBasicMaterial({ map: textTex('CLOSED', '#f7f1de', '#a32e2e', 64, 512, 128) }));
+    face.position.set(0, 0, 0.03); closedSign.add(face);
+  }
+  // watchtower (left, -6, -6): 4 legs + cabin + roof
+  const tower = new THREE.Group(); tower.position.set(-6, 0, -6); border.add(tower);
+  for (const [x, z] of [[-0.9, -0.9], [0.9, -0.9], [-0.9, 0.9], [0.9, 0.9]])
+    add(new THREE.CylinderGeometry(0.09, 0.12, 4.5, 8), toon({ color: '#7a7a76' }), x, 2.25, z, tower);
+  add(tbox(2.4, 0.25, 2.4, 1), toon({ color: '#8a8f9a' }), 0, 4.6, 0, tower);
+  add(tbox(2.0, 1.4, 2.0, 1), toon({ color: '#6a7a8a' }), 0, 5.4, 0, tower);
+  add(tbox(2.4, 0.2, 2.4, 1), toon({ color: '#5a3a24' }), 0, 6.2, 0, tower);
+  // border post building (right, 6, -5): walls + roof + door + window
+  const post = new THREE.Group(); post.position.set(6, 0, -5); border.add(post);
+  add(tbox(4.2, 3.0, 0.3, 2), M.plaster, 0, 1.5, 0, post, { cast: false });
+  add(tbox(4.4, 0.25, 0.5, 2), M.roof, 0, 3.1, 0, post);
+  add(tbox(1.1, 2.0, 0.12, 1), M.door, 0, 1.0, 0.18, post);
+  for (const x of [-1.4, 1.4]) add(tbox(0.9, 0.9, 0.08, 1), M.window, x, 1.9, 0.18, post, { cast: false });
+  // calendar board on a stand (-3, -1): APR 22 + OCT versions, 4 flipping pages
+  // FIX v2: board was at z -3, BEHIND the fence — the wire plane + rail crossed the
+  // calendar and half-hid the circled 22 (f0310/f0580). Now on the camera side of the fence.
+  const calBoard = (month, day, year) => {
+    const g = new THREE.Group(); g.position.set(-3, 0, -1); border.add(g); g.visible = false;
+    add(tbox(1.1, 1.4, 0.06, 1), toon({ color: '#8a6a4a' }), 0, 1.5, 0, g, { cast: false });
+    const face = new THREE.Mesh(new THREE.PlaneGeometry(1.0, 1.24), new THREE.MeshStandardMaterial({ map: mapCalTex(month, day, year) }));
+    face.position.set(0, 1.5, 0.04); g.add(face);
+    for (const lx of [-0.4, 0.4]) add(new THREE.CylinderGeometry(0.03, 0.03, 1.0, 6), toon({ color: '#5a5a57' }), lx, 0.5, 0, g);
+    return g;
+  };
+  borderCalApr = calBoard('APRIL', 22, 2025); // FIX v2: was 2026 — the attack was 22 Apr 2025
+  borderCalOct = calBoard('OCTOBER', 0, 2026); // Oct 2026 is correct (BSF shooting 2 Oct 2026)
+  for (let i = 0; i < 4; i++) {
+    const pg = new THREE.Group(); pg.position.set(-3, 2.12, -0.94); border.add(pg); pg.visible = false;
+    // FIX v2: the flipping page was a DoubleSide calendar texture — its back showed
+    // MIRRORED text (f0580). Now a cream page box + front-only calendar face.
+    add(tbox(1.0, 1.24, 0.02, 1), toon({ color: '#f7f1de' }), 0, -0.62, 0, pg, { cast: false });
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(0.98, 1.22), new THREE.MeshStandardMaterial({ map: mapCalTex('APRIL', 22, 2025) }));
+    m.position.set(0, -0.62, 0.012); pg.add(m); borderCalPages.push(pg);
+  }
+  // valley path into the mountains (Kashmir) + 26 tourist figures + red marker
+  const path = add(new THREE.PlaneGeometry(2.0, 14), M.dirt, -2, 0.01, -9, border, { cast: false }); path.rotation.x = -Math.PI / 2;
+  touristsG = new THREE.Group(); touristsG.position.set(-2, 0, -10); border.add(touristsG); touristsG.visible = false;
+  {
+    const tr = P.rng(26);
+    const cols = ['#c25a7a', '#4f7fb8', '#d9a441', '#5d8a3a', '#3f6a6f', '#b8322f', '#7a6a8a'];
+    const skins = ['#f5c9a0', '#c99067', '#ecd0b6'];
+    for (let i = 0; i < 26; i++) {
+      // FIX v2: wider stagger (was 0.45 x 0.55 — back rows hid behind front rows, ~16 heads visible)
+      const x = (i % 5) * 0.55 - 1.1 + (tr() - 0.5) * 0.2, z = Math.floor(i / 5) * 0.7 - 1.6 + (tr() - 0.5) * 0.2;
+      const fig = new THREE.Group(); fig.position.set(x, 0, z); touristsG.add(fig);
+      add(new THREE.CylinderGeometry(0.13, 0.16, 0.62, 8), toon({ color: cols[Math.floor(tr() * cols.length)] }), 0, 0.31, 0, fig, { cast: false });
+      add(new THREE.SphereGeometry(0.12, 10, 8), toon({ color: skins[Math.floor(tr() * skins.length)] }), 0, 0.74, 0, fig, { cast: false });
+      const hr = add(new THREE.SphereGeometry(0.125, 10, 8), toon({ color: '#2b211c' }), 0, 0.78, 0, fig, { cast: false });
       hr.scale.set(1, 0.7, 1);
     }
   }
-  // timeline ribbon between two posts (z -2) — COMPACT 3.6 m hero (REV): earlier
-  // years bunched short on the left, the last 10 years in gold stretching from the right post
-  var ribbonG = new THREE.Group(); ribbonG.position.set(0, 0, -2); street.add(ribbonG); ribbonG.visible = false;
-  for (const x of [-1.8, 1.8]) add(new THREE.CylinderGeometry(0.05, 0.05, 1.3, 8), toon({ color: '#5a5a57' }), x, 0.65, 0, ribbonG);
-  add(tbox(3.6, 0.14, 0.04, 1), toon({ color: '#e8e2d0' }), 0, 1.0, 0, ribbonG, { cast: false });
-  for (let i = 0; i < 10; i++) add(tbox(0.04, 0.3, 0.05, 1), toon({ color: '#8a8a8a' }), -1.7 + i * 0.15, 1.0, 0.03, ribbonG, { cast: false }); // earlier years: short, bunched
-  var ribbonGold = add(tbox(1.8, 0.2, 0.06, 1), toon({ color: '#f2c230' }), 1.8, 1.0, 0.04, ribbonG);
-  ribbonGold.geometry.translate(-0.9, 0, 0); ribbonGold.position.x = 1.8; // grows leftward from the right post
-  // tiny day/hour ticks under the gold segment (days-hours close-up)
-  for (let i = 0; i < 24; i++) add(tbox(0.02, 0.1, 0.03, 1), toon({ color: '#8a8a8a' }), 0.35 + i * 0.06, 0.82, 0.03, ribbonG, { cast: false });
-  for (let i = 0; i < 48; i++) add(tbox(0.012, 0.05, 0.03, 1), toon({ color: '#b0a890' }), 0.35 + i * 0.03, 0.72, 0.03, ribbonG, { cast: false });
-  // street easel — painting is the new hobby in newcity-b (REV)
-  var streetEaselG = new THREE.Group(); streetEaselG.position.set(0.4, 0, -1.3); street.add(streetEaselG); streetEaselG.visible = false;
+  // FIX v2: bushes + grass tufts on the valley sides — the hill behind the tourists was one flat green sheet
+  for (const [x, z, s] of [[-5.5, -8, 0.9], [-4.2, -12.5, 1.2], [1.5, -13, 1.0], [3.0, -9, 0.8], [-6.0, -11, 0.7], [0.5, -7.5, 0.6]]) {
+    add(new THREE.SphereGeometry(0.5 * s, 10, 8), toon({ color: '#3a6a2a' }), x, 0.3 * s, z, border, { cast: false }).scale.y = 0.7;
+  }
+  for (const [x, z] of [[-4.5, -7], [-1, -13.5], [2.5, -11], [-5, -13], [0, -8.5], [3.5, -12]]) {
+    add(new THREE.ConeGeometry(0.18, 0.55, 6), toon({ color: '#4a7a2a' }), x, 0.27, z, border, { cast: false });
+  }
+  touristMarker = new THREE.Group(); touristMarker.position.set(-2, 0, -10); border.add(touristMarker); touristMarker.visible = false;
   {
-    for (const [x, z, ry] of [[-0.35, 0.15, 0.2], [0.35, 0.15, -0.2], [0, 0.25, 0]]) {
-      const leg = add(new THREE.CylinderGeometry(0.03, 0.03, 1.7, 8), toon({ color: '#6a4a2e' }), x, 0.85, z, streetEaselG);
-      leg.rotation.x = ry;
-    }
-    add(tbox(0.9, 1.1, 0.05, 1), toon({ color: '#f7f1de' }), 0, 1.15, 0.05, streetEaselG);
-    const cols = ['#e84a6a', '#f2c230', '#3a7ac8', '#5da83a', '#e87ab0'];
-    for (let i = 0; i < 5; i++) {
-      const st = add(new THREE.PlaneGeometry(0.5 - i * 0.05, 0.12), new THREE.MeshBasicMaterial({ color: cols[i] }),
-        -0.15 + (i % 2) * 0.2, 0.85 + i * 0.14, 0.09, streetEaselG, { cast: false });
-      st.rotation.z = (i % 2 ? -1 : 1) * 0.12;
+    add(new THREE.ConeGeometry(0.22, 0.6, 8), toon({ color: '#c03028' }), 0, 1.3, 0, touristMarker);
+    add(new THREE.SphereGeometry(0.2, 10, 8), toon({ color: '#c03028' }), 0, 1.7, 0, touristMarker);
+  }
+  // cargo truck at the gate (trade) — cab + cargo box + wheels, turned away
+  // FIX v2: was at (0.5, 0, 1.5) with the camera 2.5 m from its corner — the cargo box
+  // filled the frame as a flat wall (f0980). Now at the gate, camera pulled back (story.js).
+  truckG = new THREE.Group(); truckG.position.set(-2.0, 0, -0.5); truckG.rotation.y = 0.3; border.add(truckG); truckG.visible = false; // FIX v3: x -0.5→-2.0 — the truck's cargo box swallowed the CLOSED sign (sign at local x 0, z -1.95 sat inside the box)
+  {
+    add(tbox(1.9, 1.6, 2.6, 1), toon({ color: '#8a8a86' }), 0, 1.3, -0.8, truckG);
+    add(tbox(1.8, 1.0, 1.4, 1), toon({ color: '#2a6a7a' }), 0, 0.7, 1.4, truckG);
+    add(tbox(1.6, 0.6, 0.1, 1), toon({ color: '#2b2430' }), 0, 1.0, 2.12, truckG, { cast: false });
+    for (const [x, z] of [[-0.85, 1.8], [0.85, 1.8], [-0.85, -1.6], [0.85, -1.6]]) {
+      const w = add(new THREE.CylinderGeometry(0.34, 0.34, 0.2, 12), toon({ color: '#1a1a1a' }), x, 0.34, z, truckG); w.rotation.z = Math.PI / 2;
     }
   }
-  // suitcase (new city prop)
-  var suitcaseG = new THREE.Group(); suitcaseG.position.set(-1, 0, 0.5); street.add(suitcaseG);
-  add(tbox(0.55, 0.7, 0.22, 1), toon({ color: '#a32e2e' }), 0, 0.38, 0, suitcaseG);
-  add(tbox(0.57, 0.08, 0.24, 1), toon({ color: '#7a2020' }), 0, 0.38, 0, suitcaseG);
-  const hd = add(new THREE.TorusGeometry(0.14, 0.025, 6, 12, Math.PI), toon({ color: '#2a2a2a' }), 0, 0.76, 0, suitcaseG);
-  for (const x of [-0.2, 0.2]) add(new THREE.CylinderGeometry(0.05, 0.05, 0.05, 8), toon({ color: '#1a1a1a' }), x, 0.03, 0.1, suitcaseG);
+  // plane in the sky (airspace) — banks away from the border
+  planeG = new THREE.Group(); planeG.position.set(0, 6, -10); border.add(planeG); planeG.visible = false;
+  {
+    add(new THREE.CylinderGeometry(0.25, 0.25, 3.2, 10), toon({ color: '#e8e2d0' }), 0, 0, 0, planeG).rotation.x = Math.PI / 2;
+    add(tbox(4.2, 0.08, 1.0, 1), toon({ color: '#c03028' }), 0, 0, 0, planeG, { cast: false });
+    add(tbox(1.2, 0.08, 0.7, 1), toon({ color: '#c03028' }), 0, 0, -1.7, planeG, { cast: false });
+    add(new THREE.ConeGeometry(0.25, 0.6, 10), toon({ color: '#c03028' }), 0, 0, 1.9, planeG).rotation.x = Math.PI / 2;
+    // FIX v2: cockpit windows + wing engines — the fuselage read as a blank tube
+    add(tbox(0.3, 0.12, 0.25, 1), toon({ color: '#2b2b33' }), 0, 0.1, 1.55, planeG, { cast: false });
+    for (const sx of [-1, 1]) {
+      add(tbox(0.5, 0.1, 0.5, 1), toon({ color: '#2b2b33' }), sx * 0.9, -0.12, 0.3, planeG, { cast: false });
+      const e = add(new THREE.CylinderGeometry(0.09, 0.09, 0.5, 8), toon({ color: '#8a8f96' }), sx * 0.9, -0.2, 0.3, planeG, { cast: false }); e.rotation.x = Math.PI / 2;
+    }
+  }
+  // two jets (jets shot) — delta wings, fly across the sky above the fence
+  // FIX v2: lighter grey + closer path (were dark #5a5f66 crosses, 12 m out, read as black silhouettes)
+  jetsG = new THREE.Group(); border.add(jetsG); jetsG.visible = false;
+  {
+    for (const dz of [-1.2, 1.2]) {
+      const jet = new THREE.Group(); jet.position.set(0, 4, -7 + dz); jetsG.add(jet);
+      add(new THREE.ConeGeometry(0.18, 1.0, 8), toon({ color: '#7a8089' }), 0, 0, 0.5, jet).rotation.x = Math.PI / 2;
+      add(new THREE.CylinderGeometry(0.16, 0.16, 1.6, 8), toon({ color: '#7a8089' }), 0, 0, -0.5, jet).rotation.x = Math.PI / 2;
+      add(tbox(2.2, 0.06, 0.7, 1), toon({ color: '#7a8089' }), 0, 0, -0.6, jet, { cast: false });
+    }
+  }
+  // missile streaks + drones + shell puffs (war shot) — gated, animated by worldState
+  // FIX v2: missiles were 0.08 m white threads at 12 m (invisible; one read as a floating "!");
+  // now 0.16 m with smoke trails, closer (z -6..-7). Drones 1.5x, closer. Shell puffs 1.1 m, closer, faster.
+  missileG = new THREE.Group(); border.add(missileG); missileG.visible = false;
+  {
+    for (const [x, y, z] of [[-1.5, 4.5, -8], [0, 4.75, -9], [1.5, 4.7, -8]]) { // FIX v4: z -5/-6→-8/-9 (further — v3 missiles read as giant boxes at 10 m), y up into the sky
+      const mg = new THREE.Group(); mg.position.set(x, y, z); missileG.add(mg);
+      const m = add(tbox(0.16, 0.16, 1.8, 1), new THREE.MeshBasicMaterial({ color: '#2a2e33' }), 0, 0, 0, mg, { cast: false });
+      m.rotation.x = 0.4;
+      add(new THREE.SphereGeometry(0.18, 8, 6), new THREE.MeshBasicMaterial({ color: '#ff8c2a' }), 0, 0, 1.05, mg, { cast: false }); // orange flame at the tail
+      const tr = add(tbox(0.25, 0.25, 2.0, 1), new THREE.MeshBasicMaterial({ color: '#c8c8c8', transparent: true, opacity: 0.4 }), 0, 0, 1.8, mg, { cast: false }); // FIX v4: trail 0.4→0.25 wide, opacity 0.7→0.4 — v3 trail read as a solid box
+      tr.rotation.x = 0.4;
+    }
+  }
+  dronesG = new THREE.Group(); border.add(dronesG); dronesG.visible = false;
+  {
+    for (const [x, y, z] of [[-1.2, 3.0, -4], [0.5, 3.4, -4], [1.2, 2.8, -4]]) { // FIX v4: z -2.5→-4 (v3 drones were huge + clipped at the frame edges), x ±1.8→±1.2
+      const d = new THREE.Group(); d.position.set(x, y, z); d.scale.setScalar(1.5); dronesG.add(d);
+      add(tbox(0.4, 0.1, 0.4, 1), toon({ color: '#3a3f46' }), 0, 0, 0, d, { cast: false });
+      for (const [rx, rz] of [[-0.25, -0.25], [0.25, -0.25], [-0.25, 0.25], [0.25, 0.25]]) {
+        const r = add(new THREE.CylinderGeometry(0.16, 0.16, 0.02, 10), toon({ color: '#8a8f96' }), rx, 0.06, rz, d, { cast: false });
+      }
+    }
+  }
+  shellG = new THREE.Group(); border.add(shellG); shellG.visible = false;
+  {
+    for (const [x, z] of [[-1.5, -6], [0.5, -7], [1.8, -6]]) { // FIX v3: x ±4/5→±1.8 (outside the fov), z -8/-9→-6/-7 (closer)
+      const p = add(new THREE.SphereGeometry(0.75, 10, 8), new THREE.MeshBasicMaterial({ color: '#d8cbb0', transparent: true, opacity: 0.85 }), x, 1.5, z, shellG, { cast: false }); // FIX v4: r 1.1→0.75 + semi-transparent — v3 puffs read as solid tan boulders filling the jets frame
+      p.scale.setScalar(0.01);
+    }
+  }
+  // rifle + muzzle flash (shooting shot) — at the guard's position (camera side of fence now)
+  rifleG = new THREE.Group(); rifleG.position.set(-1.5, 1.0, -0.6); border.add(rifleG); rifleG.visible = false; // FIX v2: was z -2.6 (behind the fence with the guard)
+  {
+    add(tbox(0.06, 0.06, 1.1, 1), toon({ color: '#2a2a2a' }), 0, 0, 0, rifleG, { cast: false });
+    add(tbox(0.05, 0.12, 0.3, 1), toon({ color: '#6a4a2e' }), 0, -0.04, 0.25, rifleG, { cast: false });
+  }
+  flashG = new THREE.Group(); flashG.position.set(-1.5, 1.05, -1.2); border.add(flashG); flashG.visible = false; // FIX v2: was z -3.2
+  {
+    const fl = new THREE.Mesh(new THREE.SphereGeometry(0.22, 8, 6), new THREE.MeshBasicMaterial({ color: '#ffe9a8' }));
+    flashG.add(fl);
+    const gl = new THREE.Mesh(new THREE.PlaneGeometry(0.8, 0.8), new THREE.MeshBasicMaterial({ color: '#ffcf4a', transparent: true, opacity: 0.6, blending: THREE.AdditiveBlending, depthWrite: false }));
+    gl.rotation.y = 0.5; flashG.add(gl);
+  }
 }
 
 // clouds: painted billboards far away (no fog, no ink)
@@ -821,115 +800,120 @@ function placeSun(L, focus) {
 function worldState(S, f) {
   // exactly one set group visible; RoomEnvironment only on 3D shots
   const is3d = !!S.set3d;
-  park.visible = S.set === 'park';
-  roof.visible = S.set === 'roof';
-  street.visible = S.set === 'street';
+  maproom.visible = S.set === 'maproom';
+  sea.visible = S.set === 'sea';
+  border.visible = S.set === 'border';
   office3dR.group.visible = is3d && S.set === 'off3d';
-  home3dR.group.visible = is3d && S.set === 'home3d';
   scene.environment = is3d ? (window.__envTex || null) : null;
-  const night = S.set === 'roof' || shotAt(f).light === 'nightblue' || shotAt(f).light === 'explain' || shotAt(f).light === 'dusk';
+  const night = S.set === 'sea';
   for (const c of clouds) c.material.color.set(night ? '#4a5068' : '#ffffff');
   waterU.t.value = f / 30;
-  // REV: sun shafts are wide-shot dressing only — in close-ups the camera sits
-  // inside the shaft's floor end and the additive plane washes out the frame.
-  const SHAFT_OFF = ['calendar', 'filing', 'tape', 'clock', 'clock-b', 'oldbook', 'album', 'empty-a', 'empty-b', 'routine', 'twist-a', 'twist-b', 'tryit-a', 'tryit-b', 'payoff'];
-  const shaftsOn = !SHAFT_OFF.includes(S.id);
+  // sun shafts are wide-shot dressing only — #25's office shots are all
+  // close-ups, so the shafts stay off for the whole office set.
+  const shaftsOn = S.set !== 'off3d';
   (office3dR.shafts || []).forEach((m) => { m.visible = shaftsOn; });
-  (home3dR.shafts || []).forEach((m) => { m.visible = shaftsOn; });
-  // office pie table: exactly one prop per shot
-  pie10G.visible = S.id === 'pie10';
-  pie50G.visible = S.id === 'pie50';
-  tapeG.visible = S.id === 'tape';
-  if (S.id === 'tape') { tapeH.scale.x = Math.max(0.05, S.tapeK); tapeV.scale.y = Math.max(0.05, S.tapeK); }
-  // office calendar pages flip sequentially with calK; they tear off in office-flash
-  // and stay gone until the calendar shot (the year vanished)
-  offCalPages.forEach((pg, i) => {
-    const k = Math.max(0, Math.min(1, S.calK * 2.2 - i * 0.6)); pg.rotation.x = -k * Math.PI;
-    pg.visible = S.id === 'calendar' || (S.id === 'office-flash' && S.flashK < 0.25 + i * 0.25);
+  // --- map table ---
+  // warhead cones scale in staggered in the hook (gridK) — base stays on the
+  // territory surface (cone is 0.30 tall, centred at 0.95 + 0.15k). FIX v2: was 0.12 (0.24 cone).
+  warCones.forEach((c, i) => {
+    const k = Math.max(0, Math.min(1, S.gridK * 1.5 - i / 36));
+    c.scale.setScalar(Math.max(0.01, k));
+    c.position.y = 0.95 + 0.15 * Math.max(0.01, k);
   });
-  // flying calendar pages (REV): tear off one by one in office-flash, burst in office-vanish
-  flyPages.forEach((m, i) => {
-    let show = false;
-    if (S.id === 'office-flash') {
-      const k = Math.max(0, Math.min(1, (S.flashK - i * 0.12) / 0.3));
-      if (k > 0) {
-        show = true;
-        const e = 1 - Math.pow(1 - k, 3);
-        m.position.set(-2.2 + (2.5 + (i - 2.5) * 0.7) * e, 2.2 - 1.0 * e - e * e * 0.5, -5.86 + 9.86 * e);
-        m.rotation.set(e * 3, e * 1.5, e * 2 * (i % 2 ? 1 : -1));
-        m.material.opacity = 1;
-      }
-    } else if (S.id === 'office-vanish') {
-      const k = S.vanishK;
-      if (k > 0) {
-        show = true;
-        const e = 1 - Math.pow(1 - k, 3);
-        const ex = -1.0 + i * 0.8, ey = 1.0 + (i % 3) * 0.5, ez = 2.5 - (i % 2) * 1.0;
-        m.position.set(-2.2 + (ex + 2.2) * e, 2.2 + (ey - 2.2) * e, -5.86 + (ez + 5.86) * e);
-        m.rotation.set(e * 6, e * 3, e * 4 * (i % 2 ? 1 : -1));
-        m.material.opacity = 1 - e * 0.5;
-      }
-    }
-    m.visible = show;
+  // Kashmir pin: upright except in 'accident'/'mistake', where it topples.
+  const pinFall = S.id === 'accident' ? S.pinK : S.id === 'mistake' ? S.pinK2 : 0;
+  kashPin.rotation.x = pinFall * 1.4;
+  kashPin.rotation.z = pinFall * 0.3;
+  // Srinagar flash (srinagar shot): scales in on "explosions" (f829–849).
+  srinFlash.visible = S.id === 'srinagar';
+  srinFlash.scale.setScalar(0.01 + S.srinK * 0.99);
+  // three flashpoints accumulate from their words and stay lit (attack f2260,
+  // collision f2290, shooting f2335) — the map gathers the three sparks.
+  const FLASH_AT = [2260, 2290, 2335];
+  flashPts.forEach((g, i) => {
+    g.visible = f >= FLASH_AT[i];
+    if (g.visible) { const p = 1 + 0.25 * Math.sin((f - FLASH_AT[i]) * 0.25); g.scale.setScalar(Math.max(0.6, p)); }
   });
-  // filing folder slides into the drawer; photos converge into it
-  fileG.position.z = -4.6 - S.fileK * 0.85;
-  filePhotos.forEach((ph, i) => {
-    ph.position.lerpVectors(ph.userData.base, new THREE.Vector3(-7.7, 1.0, -4.6 - S.fileK * 0.85), S.fileK);
-    ph.material.opacity = 1 - S.fileK * 0.7;
-  });
-  // home props by shot
-  bookG.visible = S.id === 'oldbook';
-  wallClock.visible = S.id === 'clock';
-  brainPic.visible = false; // REV: replaced by the manuscript in clock-b
-  msG.visible = S.id === 'clock-b';
-  albumG.visible = S.id === 'album';
-  albumPhotos.forEach((ph, i) => {
-    const k = Math.max(0, Math.min(1, S.albumK * 2 - i * 0.3));
-    ph.position.set(ph.userData.base.x + Math.sin(i * 2.1) * 0.3 * k, ph.userData.base.y + k * (0.5 + i * 0.12), ph.userData.base.z - k * 0.3);
-    ph.rotation.y = k * (i - 1.5) * 0.5; ph.rotation.x = -k * 0.2;
-  });
-  const routineOn = S.id === 'routine' || S.id === 'twist-a' || S.id === 'twist-b';
-  alarmG.visible = routineOn; plateG.visible = routineOn;
-  if (S.id === 'routine') {
-    alarmHandM.rotation.z = -S.clockK * Math.PI * 2 * 3;
-    alarmHandH.rotation.z = -S.clockK * Math.PI * 2 * 0.5;
+  // 4-day strip: blocks turn gold in sequence from "four days" (f2386).
+  dayBlocks.forEach((b, i) => { b.material.color.set(S.dayK > i / 4 ? '#f2c230' : '#f7f1de'); });
+  // declaration paper slides off the table + falls to the floor (nodeclare).
+  declarePaper.visible = S.id === 'nodeclare';
+  declarePaper.position.x = 0.9 + S.paperK * 0.8;
+  declarePaper.position.y = 0.96 - S.paperK * 0.9;
+  declarePaper.rotation.y = S.paperK * 0.8;
+  // treaty scroll lifts and hangs in the air — "suspended" (treaty).
+  treatyScroll.visible = S.id === 'treaty';
+  treatyScroll.position.y = 0.96 + S.treatyK * 0.5;
+  treatyScroll.rotation.x = S.treatyK * 0.3;
+  // plan paper swept off the table at "plan." (notplan).
+  planPaper.visible = S.id === 'notplan';
+  planPaper.position.x = -0.7 - S.sweepK * 0.8;
+  planPaper.position.y = 0.96 - S.sweepK * 0.9;
+  planPaper.rotation.y = -S.sweepK * 0.8;
+  mapPhone.visible = S.id === 'comment';
+  mapCalMay.visible = S.id === 'may10';
+  // --- office props ---
+  ceaseDocG.visible = S.id === 'ceasefire' || S.id === 'holds';
+  ceaseStamp.position.y = 0.5 - S.stampK * 0.45; // lands on "ceasefire." (f776)
+  ceaseCheck.visible = S.id === 'holds' && S.checkK > 0;
+  ceaseCheck.scale.setScalar(Math.max(0.01, S.checkK));
+  clockG.visible = S.id === 'hourslater';
+  if (S.id === 'hourslater') {
+    clockHandM.rotation.z = -S.clockK * Math.PI * 2 * 3; // minute hand: 3 turns
+    clockHandH.rotation.z = -S.clockK * Math.PI * 2 * 0.5;
   }
-  homeCal.visible = S.id === 'routine' || S.id === 'empty-a' || S.id === 'empty-b' || S.id === 'twist-a' || S.id === 'twist-b' || S.id === 'payoff';
-  homeCalPages.forEach((pg, i) => { pg.rotation.x = -Math.sin(f * 0.25 + i * 1.7) * 0.35 * S.emptyK; });
-  easelG.visible = S.id === 'tryit-a' || S.id === 'tryit-b';
-  paintStrokes.forEach((st, i) => { st.material.opacity = Math.max(0, Math.min(1, S.paintK * 2 - i * 0.25)); });
-  weekG.visible = S.id === 'payoff';
-  // REV: day cells widen AND spread so the week visibly stretches
-  weekCells.forEach((c) => { c.scale.x = 1 + S.stretchK * 0.7; c.position.x = c.userData.bx * (1 + S.stretchK * 0.6); });
-  weekBar.scale.x = 1 + S.stretchK * 0.6;
-  phoneG.visible = S.id === 'payoff';
-  twistGlow.visible = S.id === 'twist-b';
-  // REV2: glow reaches full opacity by twistK 0.125 (was linear — near-invisible
-  // during the calendar beat at the shot's start)
-  glowMats.forEach((m) => { m.opacity = Math.min(1, S.twistK * 8) * 0.5; });
-  // rooftop: net sags once the fall is nearly done; brain dots pop in staggered
-  netG.position.y = 1.0 - Math.max(0, S.dropK - 0.9) * 10 * 0.35;
-  netG.rotation.x = Math.max(0, S.dropK - 0.9) * 10 * 0.06;
-  // REV2: dot scale uses ph/40 now (40 dots)
-  brainDots.forEach((d) => {
-    const k = Math.max(0, Math.min(1, S.dotsK * 2 - d.userData.ph / 40));
-    const kb = Math.max(0, Math.min(1, S.dotsKb * 2.2 - (d.userData.ph / 40) * 1.2)); // REV: rapid pop-in inside braindots-b
-    d.scale.setScalar(0.01 + Math.max(k, kb) * 0.99);
+  gavelG.visible = S.id === 'hague' || S.id === 'youcannot' || S.id === 'saidno';
+  gavelHead.rotation.z = (1 - S.gavelK) * 0.9; // strikes on "ruled:" (f1322–1326)
+  xStamp.visible = S.id === 'youcannot';
+  xStamp.position.y = 0.5 - S.xK * 0.45; // drops on "cannot." (f1352)
+  if (S.id === 'saidno') { // court document slides off the table + falls
+    courtDoc.position.x = -0.35 - S.slideK * 0.8;
+    courtDoc.position.y = 0.01 - S.slideK * S.slideK * 0.75;
+  } else { courtDoc.position.x = -0.35; courtDoc.position.y = 0.01; }
+  warIndiaG.visible = S.id === 'india190' || S.id === 'pak170';
+  warPakG.visible = S.id === 'india190' || S.id === 'pak170';
+  sipriG.visible = S.id === 'sipri';
+  // --- sea ---
+  // patrol boat sails from (3, -16) to the destroyer (-0.5, -12.8) and touches
+  // at "collided" (f1539), then drifts back 0.3 m after the impact.
+  const boatK = Math.max(0, Math.min(1, (f - 1421) / (1539 - 1421)));
+  patrolBoat.position.x = 3 - boatK * 3.5 + Math.max(0, S.impactK) * 0.3;
+  patrolBoat.position.z = -16 + boatK * 3.2;
+  patrolBoat.rotation.y = -0.5 + boatK * 0.35;
+  splashG.visible = S.id === 'collision' && S.splashK > 0;
+  splashG.scale.setScalar(Math.max(0.01, S.splashK * 1.0)); // FIX v4: was ×2.0 — the burst hid both ships; ×1.0 with the 9-frame ramp is ~40% of frame width at f1545
+  // --- border ---
+  borderCalApr.visible = S.id === 'april' || S.id === 'fourdays';
+  borderCalOct.visible = S.id === 'october';
+  borderCalPages.forEach((pg, i) => {
+    const k = Math.max(0, Math.min(1, S.calK * 2.2 - i * 0.6)); pg.rotation.x = -k * Math.PI;
+    pg.visible = S.id === 'fourdays';
   });
-  // REV2: the suitcase is a new-city prop — gate it to newcity-a/b (it leaked into
-  // ageline-b as a stray red box at the frame edge, f1731)
-  suitcaseG.visible = S.id === 'newcity-a' || S.id === 'newcity-b';
-  // street: gold 10-year ribbon segment stretches with ribbonK
-  ribbonGold.scale.x = 0.1 + S.ribbonK * 0.9;
-  // REV: street set pieces are gated to their shots (the compact ribbon/easel/crowd
-  // sit center-frame in newcity-a otherwise)
-  const isAgeline = S.id.indexOf('ageline') === 0;
-  crowdG.visible = isAgeline;
-  ageBoards.forEach((b) => { b.visible = isAgeline; });
-  cbG.visible = isAgeline;
-  ribbonG.visible = S.id === 'ribbon' || S.id === 'days-hours';
-  streetEaselG.visible = S.id === 'newcity-b';
+  touristsG.visible = S.id === 'kashmir';
+  touristMarker.visible = S.id === 'kashmir' && f >= 402; // appears on "26" (f402)
+  truckG.visible = S.id === 'trade';
+  closedSign.visible = S.id === 'trade' || S.id === 'borderclosed';
+  planeG.visible = S.id === 'airspace';
+  if (S.id === 'airspace') { // plane banks away from the border
+    planeG.position.x = -2 + S.planeK * 5;
+    planeG.position.y = 6 - S.planeK * 0.5;
+    planeG.rotation.z = -S.planeK * 0.5;
+  }
+  jetsG.visible = S.id === 'jets';
+  if (S.id === 'jets') jetsG.children.forEach((jet, i) => { jet.position.x = -8 + S.jetK * 16; });
+  missileG.visible = S.id === 'war';
+  if (S.id === 'war') missileG.children.forEach((m, i) => { m.position.z = -8 - S.missileK * 1.0 - i * 0.3; m.position.y = 4.5 + i * 0.25 - S.missileK * 0.2; }); // FIX v4: base was z -5, y 3.5 — too close, too low
+  dronesG.visible = S.id === 'war';
+  if (S.id === 'war') dronesG.children.forEach((d, i) => { d.position.y = 2.8 + i * 0.3 + Math.sin(f * 0.3 + i * 2.1) * 0.1; }); // FIX v2: base was 3.0
+  shellG.visible = S.id === 'war' || S.id === 'jets';
+  shellG.children.forEach((p, i) => {
+    const k = S.id === 'war' ? Math.max(0, Math.min(1, S.shellK * 3 - i * 0.4)) // FIX v2: was *2 - i*0.3 — puffs stayed tiny through the shot
+      : S.id === 'jets' ? Math.max(0, Math.min(1, S.bombK * 3 - i * 0.4)) : 0;
+    p.scale.setScalar(Math.max(0.01, k));
+  });
+  rifleG.visible = S.id === 'shooting';
+  if (S.id === 'shooting') rifleG.rotation.x = (1 - S.rifleK) * 0.6; // raises to level by "shot" (f1715)
+  flashG.visible = S.id === 'shooting' && S.muzzleK > 0; // muzzle flash f1715–1724
 }
 
 function drawActors(list, cam) {
@@ -1010,9 +994,8 @@ window.TOTAL = TOTAL;
 // CDN-first (farm has no local assets/props/); local renders fall back to ./assets/props/.
 {
   const { put } = await makePropLoader('./assets/props/');
-  await Promise.all([layoutOffice(put, office3dR), layoutHome(put, home3dR)]);
+  await layoutOffice(put, office3dR);
   window.__envTex = await setupRoomLight(renderer, scene, office3dR.group, { z: 0, fy: 0 });
-  await setupRoomLight(renderer, scene, home3dR.group, { z: 0, fy: 0 });
   scene.environment = null; // worldState() toggles it per shot
 }
 window.ready = true;
