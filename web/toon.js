@@ -2465,14 +2465,13 @@ export const OUTFITS = {
   old: { tunic: "#9c4a3c", cape: "#6e3330", skin: "#f3d6bb", helmet: "old", armor: true, spear: true, shield: false, beard: "#f4f1ea", brows: "#f4f1ea" },
   toga: { tunic: "#f1ead8", skin: "#f5c9a0", toga: "#6b3c8f", hair: "#3b2a20", stout: true },
   civA: { tunic: "#4f7fb8", skin: "#f5c9a0", hair: "#5a3b2a" },
-  civB: { tunic: "#d9a441", skin: SKIN, hair: "#2b211c", jeans: "#3a6ea5" }, // JEANS TRIAL 2026-12-01: was dress "#c25a7a" — the slimmed dress read as ugly purple long pants, so she wears blue denim jeans instead (dress system untouched, still driven by O.dress)
+  civB: { tunic: "#d9a441", skin: SKIN, hair: "#2b211c", jeans: "#3a6ea5" },
+  // #24 — generic figures only, no real living person depicted.
+  you: { tunic: "#3a6a9a", skin: SKIN, hair: "#2b211c" }, // protagonist civilian, deep-blue top (from #22/#23)
+  youOld: { tunic: "#3a6a9a", skin: SKIN, hair: "#c9c9c9" }, // #24 REV: same protagonist, grey hair (twist-a "not your age")
+  elder: { tunic: "#7a6a8a", skin: "#e8c8a8", hair: "#d8d8d8", stout: true }, // #24 REV: generic elder at the 94 end of the age line
+  kid: { tunic: "#3a6a9a", skin: SKIN, hair: "#2b211c" }, // the protagonist at ten — same outfit, drawn at 0.72 scale via actor s // JEANS TRIAL 2026-12-01: was dress "#c25a7a" — the slimmed dress read as ugly purple long pants, so she wears blue denim jeans instead (dress system untouched, still driven by O.dress)
   civC: { tunic: "#5d8a3a", skin: "#c99067", hair: "#1e1714", stout: true },
-  // #25 — generic figures only, no real living person depicted.
-  you: { tunic: "#3a6a9a", skin: SKIN, hair: "#2b211c" }, // analyst / presenter, deep-blue top (from #22/#23/#24)
-  guardA: { tunic: "#6a7a3a", skin: SKIN, hair: "#2b211c", cap: "#4a5a2a" }, // border guard, olive
-  guardB: { tunic: "#7a6a4a", skin: "#c99067", hair: "#1e1714", cap: "#3a3a2a" }, // border guard, khaki
-  captain: { tunic: "#2a3a5a", skin: SKIN, hair: "#2b211c", cap: "#1a2a4a" }, // naval captain
-  tourist: { tunic: "#c25a7a", skin: SKIN, hair: "#5a3b2a" }, // valley tourist, rose top
   workA: { tunic: "#8a5d3b", skin: "#f5c9a0", cap: "#c2733a", apron: "#d8c9a6" },
   workB: { tunic: "#3f6a6f", skin: "#ecd0b6", cap: "#5b4a8a", moustache: "#4a3020" },
 };
@@ -2521,7 +2520,15 @@ const cobweb = (p, cx, cy, r, u) => {
 
 /** front-facing Roman-era character. opts: expr, blink, look, facing, seed, L/R arm poses, tilt, headTilt, bob, nohelmet, light */
 export const romanFront = (p, key, opts = {}) => {
-  const O = typeof key === "string" ? OUTFITS[key] : key;
+  const O0 = typeof key === "string" ? OUTFITS[key] : key;
+  // SAFETY 2026-12-02 (farm run #27): an unknown outfit key used to crash the
+  // whole shard — TypeError reading 'spear', because the farm's toon.js was
+  // #25's version, which lacks kid/elder/youOld. Fall back to the protagonist
+  // outfit so one bad key can never kill a render again; the missing key is
+  // logged for QA. (The real fix is pushing this file's OUTFITS; the guard
+  // only fires when the key is missing, so correct renders are unaffected.)
+  if (!O0) console.warn('[romanFront] unknown outfit key:', key, '— falling back to you');
+  const O = O0 || OUTFITS.you;
   const { expr = "neutral", blink = 0, look = 0, facing = 0, seed = 3, L = "hang", R = O.spear ? "spear" : "hang", tilt = 0, headTilt = 0,
     bob = 0, nohelmet = false, light = rad(-120), web = false, step = 0,
     // FLOWMOTION TRIAL: talking-mouth aperture 0..1, head-turn -1..1
@@ -2786,7 +2793,7 @@ export const fxFrac = (p, txt) => {
   g.strokeText(txt, 300, 500); g.fillStyle = "#f2c230"; g.fillText(txt, 300, 500);
   g.restore();
 };
-/** diagram label: a big gold number ("360", "26", "190", "170"), transparent background — NOT a text card. */
+/** diagram label: a big gold percentage ("36%"), transparent background — NOT a text card. */
 export const fxGoldNum = (p, txt) => {
   const g = p.g; g.save();
   g.textAlign = "center"; g.textBaseline = "middle"; g.lineJoin = "round"; g.strokeStyle = "#241726";
