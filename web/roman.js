@@ -18,6 +18,8 @@ export const OUTFITS = {
   civB: { tunic: "#d9a441", skin: SKIN, hair: "#2b211c", jeans: "#3a6ea5" },
   // #24 — generic figures only, no real living person depicted.
   you: { tunic: "#3a6a9a", skin: SKIN, hair: "#2b211c" }, // protagonist civilian, deep-blue top (from #22/#23)
+  youOld: { tunic: "#3a6a9a", skin: SKIN, hair: "#c9c9c9" }, // #24 REV: same protagonist, grey hair (twist-a "not your age")
+  elder: { tunic: "#7a6a8a", skin: "#e8c8a8", hair: "#d8d8d8", stout: true }, // #24 REV: generic elder at the 94 end of the age line
   kid: { tunic: "#3a6a9a", skin: SKIN, hair: "#2b211c" }, // the protagonist at ten — same outfit, drawn at 0.72 scale via actor s // JEANS TRIAL 2026-12-01: was dress "#c25a7a" — the slimmed dress read as ugly purple long pants, so she wears blue denim jeans instead (dress system untouched, still driven by O.dress)
   civC: { tunic: "#5d8a3a", skin: "#c99067", hair: "#1e1714", stout: true },
   workA: { tunic: "#8a5d3b", skin: "#f5c9a0", cap: "#c2733a", apron: "#d8c9a6" },

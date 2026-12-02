@@ -65,15 +65,15 @@ export const SHOTS = [
     move: { type: 'push', amount: 0.05 }  },
   { id: 'inserts', a: 862, b: 936, light: 'day', set: 'park',
     motion: {
-              kid: [{ type: 'speak', at: 0.144, dur: 0.859, words: [[0.356, 0.641], [0.641, 0.927], [1.13, 1.462], [1.462, 1.793], [1.928, 2.201], [2.201, 2.474]] }, { type: 'look', at: 0.041, dur: 0.243, to: 0.5 }, { type: 'nod', at: 0.486, dur: 0.203, n: 2 }],
-              civA: [{ type: 'look', at: 0.122, dur: 0.243, to: -0.5 }, { type: 'nod', at: 0.527, dur: 0.203, n: 1 }]
-            },
+              kid: [{ type: 'speak', at: 0.144, dur: 0.859, words: [[0.356, 0.641], [0.641, 0.927], [1.13, 1.462], [1.462, 1.793], [1.928, 2.201], [2.201, 2.474]] }, { type: 'look', at: 0.041, dur: 0.243, to: 0.5 }, { type: 'nod', at: 0.486, dur: 0.203, n: 2 }, { type: 'point', at: 0.35, dur: 0.27, arm: 'R', look: 0.5 }],
+              civA: [{ type: 'look', at: 0.122, dur: 0.243, to: -0.5 }, { type: 'nod', at: 0.527, dur: 0.203, n: 1 }, { type: 'point', at: 0.35, dur: 0.27, arm: 'L', look: -0.5 }]
+            }, // REV: handshake key (f26-46) — both kids extend their inner arms so the hands meet center-frame
     move: { type: 'keys', keys: [{ f: 0, pos: [-1.8, 0.9, 1.2], look: [-1.8, 0.5, -0.8], fov: 30 }, { f: 20, pos: [-1.8, 0.9, 1.2], look: [-1.8, 0.5, -0.8], fov: 30 }, { f: 26, pos: [-1.45, 1.1, 2.2], look: [-1.45, 0.9, -0.8], fov: 34 }, { f: 46, pos: [-1.45, 1.1, 2.2], look: [-1.45, 0.9, -0.8], fov: 34 }, { f: 52, pos: [4.5, 1.6, 2.0], look: [4.5, 1.5, -3.5], fov: 38 }, { f: 74, pos: [4.5, 1.6, 2.0], look: [4.5, 1.5, -3.5], fov: 38 }] }  },
   { id: 'routine', a: 937, b: 1020, light: 'homeday', set: 'home3d', set3d: true,
     motion: {
               you: [{ type: 'speak', at: 0.132, dur: 0.87, words: [[0.365, 0.649], [0.649, 1.215], [1.34, 1.698], [1.698, 2.056], [2.056, 2.414], [2.414, 2.773]] }, { type: 'look', at: 0.072, dur: 0.253, to: 0.4 }, { type: 'nod', at: 0.434, dur: 0.217, n: 2 }]
             },
-    move: { type: 'keys', keys: [{ f: 0, pos: [51, 1.5, 1.8], look: [51, 0.9, -1.5], fov: 32 }, { f: 24, pos: [51, 1.5, 1.8], look: [51, 0.9, -1.5], fov: 32 }, { f: 30, pos: [51, 1.2, 0.2], look: [51, 0.8, -1.5], fov: 30 }, { f: 54, pos: [51, 1.2, 0.2], look: [51, 0.8, -1.5], fov: 30 }, { f: 60, pos: [42, 2.1, -1.5], look: [40.5, 2.2, -5.86], fov: 32 }, { f: 83, pos: [42, 2.1, -1.5], look: [40.5, 2.2, -5.86], fov: 32 }] }  },
+    move: { type: 'keys', keys: [{ f: 0, pos: [51, 1.5, 1.8], look: [51, 0.9, -1.5], fov: 32 }, { f: 24, pos: [51, 1.5, 1.8], look: [51, 0.9, -1.5], fov: 32 }, { f: 30, pos: [48.5, 1.5, 1.5], look: [54, 1.3, -2], fov: 34 }, { f: 54, pos: [48.5, 1.5, 1.5], look: [54, 1.3, -2], fov: 34 }, { f: 60, pos: [42, 2.1, -1.5], look: [40.5, 2.2, -5.86], fov: 32 }, { f: 83, pos: [42, 2.1, -1.5], look: [40.5, 2.2, -5.86], fov: 32 }] }  }, // REV: middle key = the same road/path through the side-window view (was a second angle of the same kitchen table)
   { id: 'filing', a: 1021, b: 1100, light: 'officeday', set: 'off3d', set3d: true,
     move: { type: 'push', amount: 0.3 }  },
   { id: 'empty-a', a: 1101, b: 1172, light: 'empty', set: 'home3d', set3d: true,
@@ -89,7 +89,7 @@ export const SHOTS = [
     motion: {
               you: [{ type: 'speak', at: 0.128, dur: 0.894, words: [[0.192, 0.575], [0.575, 0.958], [0.958, 1.533]] }, { type: 'surprise', at: 0.033, dur: 0.467 }]
             },
-    move: { type: 'keys', keys: [{ f: 0, pos: [-90, 8, 2], look: [-90, 9, -8], fov: 36 }, { f: 65, pos: [-90, 2.5, 3], look: [-90, 1.5, -8], fov: 36 }] }  },
+    move: { type: 'keys', keys: [{ f: 0, pos: [-90, 9, 2], look: [-90, 10, -8], fov: 36 }, { f: 65, pos: [-90, 2.5, 3], look: [-90, 1.5, -8], fov: 36 }] }  }, // REV: start look raised so the head is not clipped at the top of the fall
   { id: 'drop-c', a: 1314, b: 1377, light: 'dusk', set: 'roof',
     motion: {
               you: [{ type: 'speak', at: 0.0, dur: 1.003, words: [[0.0, 0.383], [0.383, 0.766], [0.766, 1.149], [1.149, 1.341], [1.341, 1.916], [1.916, 2.107]] }, { type: 'surprise', at: 0.024, dur: 0.333 }, { type: 'look', at: 0.286, dur: 0.238, to: 0 }]
@@ -99,12 +99,12 @@ export const SHOTS = [
     motion: {
               you: [{ type: 'speak', at: 0.412, dur: 0.612, words: [[0.77, 0.961], [0.961, 1.151], [1.151, 1.342], [1.342, 1.913]] }, { type: 'surprise', at: 0.027, dur: 0.375 }]
             },
-    move: { type: 'push', amount: 0.3 }  },
+    move: { type: 'keys', keys: [{ f: 0, pos: [-90, 3.5, 2.5], look: [-90, 7.5, -8], fov: 34 }, { f: 56, pos: [-90, 3.5, 2.5], look: [-90, 6.0, -8], fov: 34 }] }  }, // REV: follow-cam — look tracks the falling volunteer so he stays centered (head was clipped)
   { id: 'pct36-b', a: 1435, b: 1487, light: 'nightblue', set: 'roof',
     motion: {
               you: [{ type: 'speak', at: 0.007, dur: 0.989, words: [[0.013, 0.394], [0.394, 0.775], [0.775, 0.965], [0.965, 1.155], [1.155, 1.536], [1.536, 1.727]] }, { type: 'look', at: 0.058, dur: 0.346, to: 0 }, { type: 'nod', at: 0.404, dur: 0.231, n: 1 }]
             },
-    move: { type: 'push', amount: 0.3 }  },
+    move: { type: 'keys', keys: [{ f: 0, pos: [-90, 3.5, 2.5], look: [-90, 6.0, -8], fov: 34 }, { f: 52, pos: [-90, 3.5, 2.5], look: [-90, 3.8, -8], fov: 34 }] }  }, // REV: follow-cam continues down with the fall
   { id: 'braindots-a', a: 1488, b: 1552, light: 'nightblue', set: 'roof',
     move: { type: 'push', amount: 0.05 }  },
   { id: 'braindots-b', a: 1553, b: 1649, light: 'nightblue', set: 'roof',
@@ -113,7 +113,7 @@ export const SHOTS = [
     motion: {
               you: [{ type: 'speak', at: 0.361, dur: 0.649, words: [[0.637, 1.21], [1.21, 1.783]] }, { type: 'look', at: 0.113, dur: 0.396, to: 0.5 }, { type: 'nod', at: 0.566, dur: 0.283, n: 1 }]
             },
-    move: { type: 'pan', dx: 1.0 }  },
+    move: { type: 'pan', dx: 0.3 }  }, // REV2: small pan — the 1.0 m pan pushed the '14' board out of frame by mid-shot
   { id: 'ageline-b', a: 1704, b: 1758, light: 'day', set: 'street',
     motion: {
               you: [{ type: 'speak', at: 0.152, dur: 0.846, words: [[0.273, 0.442], [0.442, 0.78], [0.78, 1.456], [1.456, 1.795]] }, { type: 'look', at: 0.111, dur: 0.389, to: 0.5 }, { type: 'nod', at: 0.556, dur: 0.278, n: 1 }]
@@ -144,7 +144,13 @@ export const SHOTS = [
     motion: {
               you: [{ type: 'speak', at: 0.344, dur: 0.667, words: [[0.47, 0.653], [0.653, 0.835], [0.835, 1.017], [1.017, 1.382]] }, { type: 'lean', at: 0.073, dur: 0.366, amt: 0.2 }, { type: 'look', at: 0.293, dur: 0.293, to: 0 }]
             },
-    move: [{ type: 'push', amount: 0.6 }, { type: 'zoom', dfov: -2 }]  },
+    move: [{ type: 'keys', keys: [
+      { f: 0, pos: [42.0, 1.8, 2.8], look: [40.8, 2.1, -5.6], fov: 32 },   // beat 1: glowing calendar (HOLD)
+      { f: 8, pos: [42.0, 1.8, 2.8], look: [40.8, 2.1, -5.6], fov: 32 },
+      { f: 14, pos: [49.5, 1.7, 2.2], look: [51.2, 1.0, -1.4], fov: 32 },  // beat 2: glowing alarm + plate (HOLD)
+      { f: 20, pos: [49.5, 1.7, 2.2], look: [51.2, 1.0, -1.4], fov: 32 },
+      { f: 28, pos: [44.6, 1.6, 2.8], look: [44.6, 1.3, -1.2], fov: 30 },  // beat 3: him, push in
+      { f: 41, pos: [44.6, 1.6, 2.4], look: [44.6, 1.3, -1.2], fov: 28 }] }]  }, // REV2: HOLD on each glowing object before panning (was panning immediately, so f2230 showed empty wall)
   { id: 'newcity-a', a: 2267, b: 2354, light: 'cityday', set: 'street',
     motion: {
               you: [{ type: 'speak', at: 0.178, dur: 0.825, words: [[0.516, 0.689], [0.689, 0.861], [0.861, 1.207], [1.469, 1.949], [1.949, 2.428], [2.428, 2.908]] }, { type: 'look', at: 0.069, dur: 0.241, to: 0.6 }, { type: 'point', at: 0.207, dur: 0.345, arm: "R", look: 0.6 }],
@@ -153,9 +159,9 @@ export const SHOTS = [
     move: { type: 'orbit', deg: 12 }  },
   { id: 'newcity-b', a: 2355, b: 2396, light: 'cityday', set: 'street',
     motion: {
-              you: [{ type: 'speak', at: 0.143, dur: 0.853, words: [[0.196, 0.326], [0.326, 0.455], [0.455, 0.714], [0.714, 0.973], [0.973, 1.103], [1.103, 1.232], [1.232, 1.362]] }, { type: 'look', at: 0.146, dur: 0.512, to: -0.5 }, { type: 'nod', at: 0.732, dur: 0.366, n: 2 }],
+              you: [{ type: 'speak', at: 0.143, dur: 0.853, words: [[0.196, 0.326], [0.326, 0.455], [0.455, 0.714], [0.714, 0.973], [0.973, 1.103], [1.103, 1.232], [1.232, 1.362]] }, { type: 'look', at: 0.146, dur: 0.512, to: -0.5 }, { type: 'nod', at: 0.732, dur: 0.366, n: 2 }, { type: 'point', at: 0.3, dur: 0.4, arm: 'L', look: 0.5 }],
               civB: [{ type: 'look', at: 0.22, dur: 0.512, to: 0.5 }, { type: 'wave', at: 0.805, dur: 0.439 }]
-            },
+            }, // REV: he points at the easel — painting is the new hobby, center-frame
     move: { type: 'push', amount: 0.1 }  },
   { id: 'tryit-a', a: 2397, b: 2431, light: 'warm', set: 'home3d', set3d: true,
     motion: {
@@ -173,7 +179,7 @@ export const SHOTS = [
               you: [{ type: 'speak', at: 0.135, dur: 0.743, words: [[0.483, 0.907], [0.907, 1.118], [1.118, 1.33], [1.33, 1.542], [1.764, 2.037], [2.037, 2.311], [2.311, 2.585], [2.585, 2.858], [2.858, 3.132]] }, { type: 'look', at: 0.056, dur: 0.196, to: 0 }, { type: 'point', at: 0.196, dur: 0.28, arm: "R", look: 0 }],
               civB: [{ type: 'look', at: 0.084, dur: 0.196, to: 0 }, { type: 'nod', at: 0.336, dur: 0.14, n: 2 }]
             },
-    move: { type: 'push', amount: 0.5 }  },
+    move: { type: 'push', amount: 0.3 }  }, // REV2: was 0.5 — the push narrowed the frame until 'you' and the phone slid out the left edge
 ];
 export const shotAt = (f) => SHOTS.find((s) => f >= s.a && f <= s.b) || SHOTS[SHOTS.length - 1];
 
@@ -203,7 +209,7 @@ export const lightFor = (S, f) => ({ ...LIGHTS[S.light] });
 // Two-person 9:16 shots need ~8 m at fov 34. Kid = 0.72 scale -> closer cameras.
 const CAMS = {
   'hook': { pos: [0.3, 1.05, 4.3], look: [0.3, 0.85, 0.5], fov: 30 },
-  'wide': { pos: [0, 2.2, 9.5], look: [0, 1.2, -2], fov: 38 },
+  'wide': { pos: [-0.7, 2.3, 9.8], look: [-0.5, 1.2, -2], fov: 38 }, // REV: bike fully in frame (was clipped at left edge)
   'office-flash': { pos: [-44.7, 1.6, 5.0], look: [-44.7, 1.4, 0.5], fov: 34 },
   'office-vanish': { pos: [-44.7, 1.6, 3.0], look: [-44.7, 1.5, 0.5], fov: 30 },
   'freeze': { pos: [-44.7, 1.6, 3.4], look: [-44.7, 1.5, 0.5], fov: 30 },
@@ -214,33 +220,33 @@ const CAMS = {
   'clock': { pos: [48.5, 1.7, 1.2], look: [48.5, 1.9, -5.5], fov: 34 },
   'clock-b': { pos: [41.5, 1.7, 0.2], look: [41, 2.0, -5.0], fov: 32 },
   'album': { pos: [43.8, 1.2, -0.4], look: [43.8, 0.5, -2.4], fov: 30 },
-  'firsts': { pos: [0.3, 0.6, 4.6], look: [0.3, 1.0, 0.5], fov: 34 },
+  'firsts': { pos: [-0.2, 1.5, 7.0], look: [-0.3, 1.0, -0.3], fov: 38 }, // REV2: pulled back so bike + ball + kite all fit around the kid
   'inserts': { pos: [-1.8, 0.9, 1.2], look: [-1.8, 0.5, -0.8], fov: 30 },
   'routine': { pos: [51, 1.5, 1.8], look: [51, 0.9, -1.5], fov: 32 },
   'filing': { pos: [-52.7, 1.6, -2.2], look: [-52.7, 1.0, -5.55], fov: 34 },
   'empty-a': { pos: [42.5, 1.9, 1.5], look: [40.5, 2.1, -5.86], fov: 36 },
   'empty-b': { pos: [40.5, 2.2, -0.8], look: [40.5, 2.2, -5.86], fov: 30 },
-  'drop-a': { pos: [-90, 2.0, 4.0], look: [-90, 6.0, -8], fov: 36 },
+  'drop-a': { pos: [-90, 4.5, 5.0], look: [-90, 10.5, -8], fov: 36 }, // REV: volunteer on the top platform must be in frame (was above frame top)
   'drop-b': { pos: [-90, 8, 2], look: [-90, 9, -8], fov: 36 },
   'drop-c': { pos: [-90, 3.0, 3.5], look: [-90, 1.5, -8], fov: 34 },
   'pct36-a': { pos: [-90, 3.5, 2.5], look: [-90, 4.5, -8], fov: 34 },
   'pct36-b': { pos: [-90, 3.5, 2.5], look: [-90, 4.5, -8], fov: 34 },
   'braindots-a': { pos: [-85.5, 2.2, 0.5], look: [-85.5, 1.4, -4], fov: 36 },
   'braindots-b': { pos: [-85.5, 2.2, 0.5], look: [-85.5, 1.4, -4], fov: 34 },
-  'ageline-a': { pos: [86, 1.7, 4.5], look: [86, 1.2, -1], fov: 36 },
+  'ageline-a': { pos: [83.6, 1.9, 7.5], look: [84.5, 1.1, -1.2], fov: 38 }, // REV2: pulled back + fov 38 so the '14' board (83.0..84.0) and 'you' (86.0) both fit the 9:16 frame
   'ageline-b': { pos: [89, 1.7, 4.5], look: [89, 1.2, -1], fov: 36 },
   'ageline-c': { pos: [92, 1.7, 4.5], look: [92, 1.2, -1], fov: 36 },
-  'ageline-d': { pos: [94.5, 1.7, 3.5], look: [94.5, 1.2, -1], fov: 32 },
-  'ribbon': { pos: [90, 1.8, 3.5], look: [90, 1.0, -2], fov: 36 },
-  'days-hours': { pos: [90, 1.3, 1.0], look: [90, 1.0, -2], fov: 30 },
+  'ageline-d': { pos: [95, 1.9, 6.0], look: [95.2, 1.1, -1], fov: 38 }, // REV: 94 end — you + clipboard + elder + '94' board all in frame
+  'ribbon': { pos: [90, 1.6, 7.5], look: [90, 1.0, -2], fov: 36 }, // REV: compact 3.6 m timeline fills the frame (was a thin line in a wide street shot)
+  'days-hours': { pos: [90.6, 1.15, 0.3], look: [90.9, 1.0, -2], fov: 30 }, // REV: close-up on the ribbon's tiny day/hour ticks next to the long gold segment
   'tape': { pos: [-49.5, 1.6, 1.8], look: [-49.5, 0.9, -1.0], fov: 32 },
   'twist-a': { pos: [44.6, 1.6, 2.6], look: [44.6, 1.3, -1.2], fov: 32 },
   'twist-b': { pos: [44.6, 1.6, 2.2], look: [44.6, 1.4, -1.2], fov: 30 },
   'newcity-a': { pos: [90, 2.2, 7], look: [90, 1.5, -3], fov: 40 },
   'newcity-b': { pos: [90, 1.6, 4.5], look: [90, 1.3, -1], fov: 32 },
-  'tryit-a': { pos: [45, 1.6, 4.0], look: [45, 1.3, -1], fov: 34 },
+  'tryit-a': { pos: [45, 1.7, 5.0], look: [44.8, 1.2, -0.8], fov: 36 }, // REV: adult fully in frame (was clipped at the left edge)
   'tryit-b': { pos: [45, 1.6, 4.0], look: [45, 1.3, -1], fov: 34 },
-  'payoff': { pos: [44.5, 1.6, 2.2], look: [44.5, 1.3, -3.8], fov: 32 },
+  'payoff': { pos: [44.5, 1.7, 3.6], look: [44.6, 1.35, -4.2], fov: 36 }, // REV2: pulled back so 'you' + phone + week strip all fit (was half out of frame left)
 };
 export const camAt = (f) => {
   const S = shotAt(f);
@@ -287,6 +293,9 @@ export const worldAt = (f) => {
     ribbonK: S.id === 'ribbon' ? sm(ramp(f, S.a, S.b)) : (S.id === 'days-hours' ? 1 : 0),
     tapeK: S.id === 'tape' ? sm(ramp(f, S.a, S.b)) : 0,
     twistK: S.id === 'twist-b' ? sm(ramp(f, S.a, S.b)) : 0,
+    flashK: S.id === 'office-flash' ? sm(ramp(f, S.a, S.b)) : 0, // REV: calendar pages tear off one by one
+    vanishK: S.id === 'office-vanish' ? sm(ramp(f, S.a, S.b)) : 0, // REV: pages burst across the frame
+    dotsKb: S.id === 'braindots-b' ? sm(ramp(f, S.a, S.b)) : 0, // REV: dots pop in FAST inside braindots-b (dotsK spans both a+b, too slow)
     paintK: (S.id === 'tryit-a' || S.id === 'tryit-b') ? sm(ramp(f, TRY_A, TRY_B)) : 0,
     stretchK: S.id === 'payoff' ? sm(ramp(f, S.a, S.b)) : 0,
     clockK: S.id === 'routine' ? ramp(f, S.a, S.b) : 0,
@@ -355,9 +364,8 @@ export const actorsAt = (f, T) => {
       A('you', { seed: 3, expr: 'shock', facing: 1 }, [-90, 8 - W.pctK * 5, -8], m.you);
       break;
     case 'ageline-a':
-      A('civA', { seed: 9, expr: 'neutral', facing: 1 }, [86, 0, -1], m.civA);
-      A('you', { seed: 3, expr: 'neutral', facing: 1 }, [87.5, 0, -1], m.you);
-      A('civC', { seed: 13, expr: 'neutral', facing: 1 }, [89, 0, -1], m.civC);
+      A('kid', { seed: 7, expr: 'neutral', facing: 1 }, [84.8, 0, -1], m.kid, { s: 0.72 }); // REV: kid at the 14 end
+      A('you', { seed: 3, expr: 'neutral', facing: 1 }, [86.0, 0, -1], m.you);
       break;
     case 'ageline-b':
       A('workA', { seed: 17, expr: 'neutral', facing: 1 }, [89.5, 0, -1], m.workA);
@@ -369,10 +377,11 @@ export const actorsAt = (f, T) => {
       A('civB', { seed: 5, expr: 'neutral', facing: 1 }, [95, 0, -1], m.civB);
       break;
     case 'ageline-d':
-      A('you', { seed: 3, expr: 'neutral', facing: 1 }, [93.8, 0, -1], m.you);
+      A('you', { seed: 3, expr: 'neutral', facing: 1 }, [94.2, 0, -1], m.you);
+      A('elder', { seed: 21, expr: 'neutral', facing: 1 }, [95.5, 0, -1], m.elder); // REV: elder at the 94 end
       break;
     case 'twist-a':
-      A('you', { seed: 3, expr: 'stern', facing: 1 }, [44.6, 0, -1.2], m.you);
+      A('youOld', { seed: 3, expr: 'stern', facing: 1 }, [44.6, 0, -1.2], m.you); // REV: grey hair — "not your age" reads on him, routine objects around
       break;
     case 'twist-b':
       A('you', { seed: 3, expr: 'shock', facing: 1 }, [44.6, 0, -1.2], m.you);
@@ -382,7 +391,7 @@ export const actorsAt = (f, T) => {
       A('civB', { seed: 5, expr: 'neutral', facing: 1 }, [90.8, 0, 0.5], m.civB);
       break;
     case 'newcity-b':
-      A('you', { seed: 3, expr: 'neutral', facing: 1 }, [89.2, 0, 0.5], m.you);
+      A('you', { seed: 3, expr: 'neutral', facing: 1 }, [89.4, 0, -0.9], m.you); // REV: beside the street easel — painting is the hobby
       A('civB', { seed: 5, expr: 'neutral', facing: 1 }, [90.8, 0, 0.5], m.civB);
       break;
     case 'tryit-a':

@@ -142,7 +142,7 @@ const park = new THREE.Group(); park.position.set(0, 0, 0); world.add(park);
     add(new THREE.CylinderGeometry(0.02, 0.02, 0.3, 5), toon({ color: '#3a6a2a' }), x, 0.15, z, park, { cast: false });
   }
   // bike (3D hero prop for the firsts shots): two wheels + frame tubes + bars
-  const bike = new THREE.Group(); bike.position.set(-1.8, 0, -0.8); bike.rotation.y = 0.35; park.add(bike);
+  const bike = new THREE.Group(); bike.position.set(-1.2, 0, -1.5); bike.rotation.y = 0.35; park.add(bike); // REV2: was (-1.8,0,-0.8) — too far left for the 9:16 firsts frame, and its wheel filled the inserts foreground
   const tyreM = toon({ color: '#1a1a1a' }), frameM = toon({ color: '#c03028' }), metalM = toon({ color: '#c8c8c8' });
   for (const z of [-0.55, 0.55]) {
     const w = add(new THREE.TorusGeometry(0.34, 0.045, 8, 20), tyreM, 0, 0.34, z, bike);
@@ -171,6 +171,21 @@ const park = new THREE.Group(); park.position.set(0, 0, 0); world.add(park);
   add(tbox(1.8, 0.08, 0.5, 1), M.beam, 0, 0.45, 0, bench);
   add(tbox(1.8, 0.5, 0.08, 1), M.beam, 0, 0.75, -0.22, bench);
   for (const x of [-0.8, 0.8]) add(tbox(0.08, 0.45, 0.45, 1), M.iron, x, 0.22, 0, bench);
+  // REV: new things around the kid (firsts) — ball + kite, always in the park
+  // REV2: ball moved to (0.8,0.18,0.9) so it is visible right of the kid in the
+  // firsts frame instead of hiding behind him / out of frame right
+  add(new THREE.SphereGeometry(0.18, 14, 10), toon({ color: '#e84a6a' }), 0.8, 0.18, 0.9, park);
+  add(new THREE.TorusGeometry(0.18, 0.02, 6, 16), toon({ color: '#f7f1de' }), 0.8, 0.18, 0.9, park).rotation.x = Math.PI / 2;
+  const kiteTex = labelTex((g, w, h) => {
+    g.clearRect(0, 0, w, h);
+    g.fillStyle = '#e84a6a'; g.beginPath(); g.moveTo(w / 2, 0); g.lineTo(w, h / 2); g.lineTo(w / 2, h); g.lineTo(0, h / 2); g.closePath(); g.fill();
+    g.fillStyle = '#f2c230'; g.beginPath(); g.moveTo(w / 2, 0); g.lineTo(w, h / 2); g.lineTo(w / 2, h / 2); g.closePath(); g.fill();
+    g.strokeStyle = '#2b2b33'; g.lineWidth = 4; g.beginPath(); g.moveTo(w / 2, 0); g.lineTo(w / 2, h); g.moveTo(0, h / 2); g.lineTo(w, h / 2); g.stroke();
+  });
+  const kite = new THREE.Mesh(new THREE.PlaneGeometry(0.55, 0.55), new THREE.MeshBasicMaterial({ map: kiteTex, transparent: true, side: THREE.DoubleSide }));
+  kite.position.set(1.0, 2.2, -1.0); kite.rotation.set(-0.15, 0.3, 0.2); park.add(kite);
+  const kstr = add(new THREE.CylinderGeometry(0.008, 0.008, 2.5, 5), toon({ color: '#2b2b33' }), 0.93, 1.1, -0.45, park, { cast: false });
+  kstr.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3(0.15, 2.2, -1.1).normalize());
 }
 
 // ---------- 3D ROOMS ----------
@@ -202,9 +217,9 @@ const pieTable = new THREE.Group(); pieTable.position.set(-4.5, 0, -1.0); office
     const top = new THREE.Mesh(new THREE.CircleGeometry(0.8, 32), new THREE.MeshBasicMaterial({ map: pieTopTex(n) }));
     top.rotation.x = -Math.PI / 2; top.position.y = 0.86; g.add(top);
     add(new THREE.CylinderGeometry(0.8, 0.8, 0.1, 32), toon({ color: '#b08048' }), 0, 0.8, 0, g);
-    const gold = new THREE.Mesh(new THREE.CylinderGeometry(0.79, 0.79, 0.13, 16, 1, false, -0.32, 0.63),
+    const gold = new THREE.Mesh(new THREE.CylinderGeometry(0.79, 0.79, 0.13, 16, 1, false, -Math.PI / n, 2 * Math.PI / n),
       new THREE.MeshToonMaterial({ color: '#f2c230', gradientMap: grad }));
-    gold.position.y = 0.81; g.add(gold);
+    gold.position.y = 0.81; g.add(gold); // REV: gold wedge is exactly 1/n of the pie — pie50 was 1/10 like pie10
     return g;
   };
   var pie10G = mkPie(10), pie50G = mkPie(50);
@@ -219,14 +234,24 @@ const pieTable = new THREE.Group(); pieTable.position.set(-4.5, 0, -1.0); office
   });
   const yb = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.5, 0.08), new THREE.MeshStandardMaterial({ map: yearTex }));
   yb.position.set(0, 1.05, 0); yb.rotation.x = -0.15; tapeG.add(yb);
-  var tapeH = add(tbox(0.78, 0.05, 0.1, 1), toon({ color: '#f2cf2c' }), 0, 1.32, 0.02, tapeG);
-  var tapeV = add(tbox(0.05, 0.55, 0.1, 1), toon({ color: '#f2cf2c' }), 0.36, 1.05, 0.02, tapeG);
+  // REV: real measurement ticks + numbers on the tape (was plain yellow boxes)
+  const tapeTexH = labelTex((g, w, h) => {
+    g.fillStyle = '#f2cf2c'; g.fillRect(0, 0, w, h);
+    g.fillStyle = '#2b2b33';
+    for (let i = 0; i <= 12; i++) { const x = 8 + i * 20; g.fillRect(x, 0, i % 3 === 0 ? 3 : 2, i % 3 === 0 ? 20 : 11); if (i % 3 === 0) { g.font = '900 15px Arial'; g.textAlign = 'center'; g.fillText(String(i), x, h - 4); } }
+  }, 256, 32);
+  const tapeTexV = labelTex((g, w, h) => {
+    g.fillStyle = '#f2cf2c'; g.fillRect(0, 0, w, h);
+    g.fillStyle = '#2b2b33';
+    for (let i = 0; i <= 8; i++) { const y = 8 + i * 28; g.fillRect(0, y, i % 2 === 0 ? 16 : 9, 2); if (i % 2 === 0) { g.font = '900 13px Arial'; g.textAlign = 'left'; g.fillText(String(i * 5), 18, y + 5); } }
+  }, 32, 256);
+  var tapeH = add(box(0.78, 0.05, 0.1), toon({ map: tapeTexH }), 0, 1.32, 0.02, tapeG);
+  var tapeV = add(box(0.05, 0.55, 0.1), toon({ map: tapeTexV }), 0.36, 1.05, 0.02, tapeG);
 }
 // office wall calendar at local (-2.2, 2.2, -5.86): board + 3 flipping pages
 const offCal = new THREE.Group(); offCal.position.set(-2.2, 2.2, -5.86); office3dR.group.add(offCal);
 var offCalPages = [];
 {
-  add(tbox(1.1, 1.4, 0.06, 1), toon({ color: '#8a6a4a' }), 0, 0, 0, offCal, { cast: false });
   const gridTex = labelTex((g, w, h) => {
     g.fillStyle = '#f7f1de'; g.fillRect(0, 0, w, h);
     g.fillStyle = '#a32e2e'; g.fillRect(0, 0, w, 44);
@@ -234,12 +259,42 @@ var offCalPages = [];
     g.strokeStyle = '#2b2b33'; g.lineWidth = 2;
     for (let r = 0; r < 5; r++) for (let c = 0; c < 7; c++) g.strokeRect(12 + c * 32, 56 + r * 36, 30, 34);
   });
+  // REV2: the backing board carries the calendar grid too — when the pages flip up
+  // it must still read as a calendar, not a bare brown slab (f0520)
+  add(box(1.1, 1.4, 0.06), toon({ map: gridTex }), 0, 0, 0, offCal, { cast: false });
   for (let i = 0; i < 3; i++) {
     const pg = new THREE.Group(); pg.position.set(0, 0.62, 0.05 + i * 0.012); offCal.add(pg);
-    const m = new THREE.Mesh(new THREE.PlaneGeometry(1.0, 1.24), new THREE.MeshStandardMaterial({ map: gridTex, side: THREE.DoubleSide }));
-    m.position.y = -0.62; pg.add(m); offCalPages.push(pg);
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(1.0, 1.24), new THREE.MeshStandardMaterial({ map: gridTex, side: THREE.FrontSide }));
+    m.position.y = -0.62; pg.add(m);
+    // REV: blank back — the old DoubleSide page showed the '2026' texture mirrored on its back when flipped
+    const back = new THREE.Mesh(new THREE.PlaneGeometry(1.0, 1.24), new THREE.MeshStandardMaterial({ color: '#f0ede6', side: THREE.FrontSide }));
+    back.position.set(0, -0.62, -0.008); back.rotation.y = Math.PI; pg.add(back);
+    offCalPages.push(pg);
+  }
+  // flying calendar pages — tear off in office-flash, burst in office-vanish (REV 2026-12-02)
+  var flyPages = [];
+  for (let i = 0; i < 6; i++) {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(1.0, 1.24), new THREE.MeshStandardMaterial({ map: gridTex, side: THREE.DoubleSide, transparent: true }));
+    m.visible = false; office3dR.group.add(m); flyPages.push(m);
   }
 }
+// REV 2026-12-02: photo pictures are DRAWN scenes, never word-cards.
+// (SHOW-DON'T-WRITE — the old BIKE/BEACH/FRIEND/SCHOOL text cards are gone.)
+const picSky = (g, w, h, top = '#8ec8e8', bot = '#f2e8c8') => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, top); gr.addColorStop(1, bot); g.fillStyle = gr; g.fillRect(0, 0, w, h); };
+const picSun = (g, x, y, r = 18) => { g.fillStyle = '#f2c230'; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); };
+const picBikeFig = (g, cx, cy, s = 1) => { // simple bike: two wheels + frame
+  g.strokeStyle = '#2b2b33'; g.lineWidth = 5 * s;
+  for (const wx of [cx - 42 * s, cx + 42 * s]) { g.beginPath(); g.arc(wx, cy, 24 * s, 0, 7); g.stroke(); }
+  g.lineWidth = 4 * s; g.beginPath();
+  g.moveTo(cx - 42 * s, cy); g.lineTo(cx - 6 * s, cy - 30 * s); g.lineTo(cx + 42 * s, cy); g.lineTo(cx + 6 * s, cy - 30 * s); g.lineTo(cx - 42 * s, cy);
+  g.moveTo(cx - 6 * s, cy - 30 * s); g.lineTo(cx + 2 * s, cy - 44 * s); g.stroke();
+  g.strokeStyle = '#c03028'; g.lineWidth = 5 * s; g.beginPath(); g.moveTo(cx - 6 * s, cy - 30 * s); g.lineTo(cx + 42 * s, cy); g.stroke();
+};
+const picBike = (g, w, h) => { picSky(g, w, h); picSun(g, w - 40, 36); g.fillStyle = '#7aa64c'; g.fillRect(0, h - 52, w, 52); g.fillStyle = '#b98552'; g.fillRect(0, h - 34, w, 34); picBikeFig(g, w / 2, h - 62, 0.9); g.fillStyle = '#3a6a2a'; g.beginPath(); g.arc(36, h - 52, 26, 0, 7); g.fill(); g.fillRect(32, h - 52, 8, 52); };
+const picBeach = (g, w, h) => { picSky(g, w, h, '#7ab8e8', '#f2e8c8'); picSun(g, 44, 34); g.fillStyle = '#3d8ab8'; g.fillRect(0, h * 0.45, w, h * 0.25); g.strokeStyle = '#e8f4f8'; g.lineWidth = 3; for (let i = 0; i < 3; i++) { g.beginPath(); g.moveTo(10 + i * 30, h * 0.52 + i * 12); g.quadraticCurveTo(60 + i * 30, h * 0.48 + i * 12, 110 + i * 30, h * 0.52 + i * 12); g.stroke(); } g.fillStyle = '#f2dfa8'; g.fillRect(0, h * 0.7, w, h * 0.3); g.fillStyle = '#e84a6a'; g.beginPath(); g.moveTo(w / 2, h * 0.42); g.lineTo(w / 2 - 34, h * 0.62); g.lineTo(w / 2 + 34, h * 0.62); g.closePath(); g.fill(); g.strokeStyle = '#6a4a2e'; g.lineWidth = 4; g.beginPath(); g.moveTo(w / 2, h * 0.42); g.lineTo(w / 2, h * 0.68); g.stroke(); };
+const picFriends = (g, w, h) => { picSky(g, w, h); picSun(g, w - 40, 36); g.fillStyle = '#7aa64c'; g.fillRect(0, h - 48, w, 48); const fig = (x, col) => { g.fillStyle = col; g.beginPath(); g.arc(x, h - 96, 16, 0, 7); g.fill(); g.fillRect(x - 13, h - 80, 26, 34); g.strokeStyle = col; g.lineWidth = 6; g.beginPath(); g.moveTo(x - 12, h - 46); g.lineTo(x - 4, h - 14); g.moveTo(x + 12, h - 46); g.lineTo(x + 4, h - 14); g.stroke(); }; fig(w / 2 - 34, '#3a6a9a'); fig(w / 2 + 34, '#d9a441'); g.strokeStyle = '#2b2b33'; g.lineWidth = 5; g.beginPath(); g.moveTo(w / 2 - 22, h - 66); g.lineTo(w / 2 + 22, h - 66); g.stroke(); };
+const picSummer = (g, w, h) => { picSky(g, w, h); picSun(g, 40, 36, 24); g.fillStyle = '#7aa64c'; g.fillRect(0, h - 52, w, 52); g.fillStyle = '#6a4a32'; g.fillRect(w / 2 - 8, h - 120, 16, 68); g.fillStyle = '#3a7a3a'; g.beginPath(); g.arc(w / 2, h - 130, 44, 0, 7); g.fill(); g.strokeStyle = '#e84a6a'; g.lineWidth = 3; g.beginPath(); g.moveTo(w - 70, 60); g.lineTo(w - 46, 84); g.lineTo(w - 70, 108); g.lineTo(w - 94, 84); g.closePath(); g.stroke(); g.beginPath(); g.moveTo(w - 70, 108); g.lineTo(w - 80, 150); g.stroke(); };
+const picSchool = (g, w, h) => { picSky(g, w, h); g.fillStyle = '#f2e8d8'; g.fillRect(28, h - 130, w - 56, 100); g.fillStyle = '#a32e2e'; g.beginPath(); g.moveTo(20, h - 128); g.lineTo(w / 2, h - 168); g.lineTo(w - 20, h - 128); g.closePath(); g.fill(); g.fillStyle = '#5a3a24'; g.fillRect(w / 2 - 16, h - 78, 32, 48); g.fillStyle = '#2b4a6a'; for (const x of [48, w - 72]) g.fillRect(x, h - 112, 26, 26); };
 // filing folder in front of the drawer cabinet (local -7.7, -5.55)
 const fileG = new THREE.Group(); fileG.position.set(-7.7, 1.0, -4.6); office3dR.group.add(fileG);
 var filePhotos = [];
@@ -247,7 +302,7 @@ var filePhotos = [];
   add(tbox(0.55, 0.7, 0.04, 1), toon({ color: '#8a8a8a' }), 0, 0, 0, fileG);
   add(tbox(0.55, 0.12, 0.045, 1), toon({ color: '#6a6a6a' }), 0, 0.3, 0, fileG);
   for (let i = 0; i < 3; i++) {
-    const ph = add(new THREE.PlaneGeometry(0.4, 0.3), new THREE.MeshBasicMaterial({ map: textTex(['BIKE', 'FRIEND', 'SCHOOL'][i], '#2b4a8a', '#e8e2d0', 40, 256, 192), side: THREE.DoubleSide, transparent: true }),
+    const ph = add(new THREE.PlaneGeometry(0.4, 0.3), new THREE.MeshBasicMaterial({ map: labelTex([picBike, picFriends, picSchool][i], 256, 192), side: THREE.FrontSide, transparent: true }),
       -8.6 + i * 0.9, 0.4 + i * 0.25, -4.2 + i * 0.3, office3dR.group, { cast: false });
     ph.userData.base = ph.position.clone(); filePhotos.push(ph);
   }
@@ -259,9 +314,26 @@ const bookG = new THREE.Group(); bookG.position.set(-1.2, 0.42, -2.4); home3dR.g
 {
   const cover = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.09, 0.38), new THREE.MeshStandardMaterial({ color: '#5a2a20', roughness: .75 }));
   cover.position.y = 0.05; bookG.add(cover);
-  const coverTop = new THREE.Mesh(new THREE.PlaneGeometry(0.5, 0.36), new THREE.MeshStandardMaterial({ map: textTex('1877', '#f2cf2c', '#5a2a20', 110, 256, 192) }));
-  coverTop.rotation.x = -Math.PI / 2; coverTop.position.y = 0.096; bookG.add(coverTop);
+  // REV: '1877' small on the spine (front edge), not a giant label on the cover
+  const spine = new THREE.Mesh(new THREE.PlaneGeometry(0.2, 0.045), new THREE.MeshBasicMaterial({ map: textTex('1877', '#f2cf2c', '#5a2a20', 40, 256, 64) }));
+  spine.position.set(0, 0.05, 0.192); bookG.add(spine);
   add(tbox(0.48, 0.05, 0.34, 1), toon({ color: '#f0ead8' }), 0, 0.0, 0, bookG, { cast: false });
+  // REV: open pages on top — right page carries the "1/10" the quill is writing (diagram label, in-world)
+  const pgTex = labelTex((g, w, h) => {
+    g.fillStyle = '#f7f1de'; g.fillRect(0, 0, w, h);
+    g.strokeStyle = '#8a8078'; g.lineWidth = 2;
+    for (let y = 30; y < h - 20; y += 22) { g.beginPath(); g.moveTo(16, y); g.lineTo(w - 16, y); g.stroke(); }
+    g.fillStyle = '#2b2b33'; g.font = 'italic 900 44px Georgia, serif'; g.textAlign = 'center'; g.fillText('1/10', w / 2, h / 2 + 14);
+  });
+  const pgL = new THREE.Mesh(new THREE.PlaneGeometry(0.22, 0.32), new THREE.MeshStandardMaterial({ map: pgTex, side: THREE.DoubleSide }));
+  pgL.rotation.x = -Math.PI / 2 + 0.12; pgL.rotation.y = 0.1; pgL.position.set(-0.11, 0.1, 0); bookG.add(pgL);
+  const pgR = new THREE.Mesh(new THREE.PlaneGeometry(0.22, 0.32), new THREE.MeshStandardMaterial({ map: pgTex, side: THREE.DoubleSide }));
+  pgR.rotation.x = -Math.PI / 2 - 0.12; pgR.rotation.y = -0.1; pgR.position.set(0.11, 0.1, 0); bookG.add(pgR);
+  // REV: quill resting on the right page
+  const quill = add(new THREE.CylinderGeometry(0.008, 0.012, 0.3, 6), toon({ color: '#f7f1de' }), 0.3, 0.11, 0.12, bookG, { cast: false });
+  quill.rotation.set(0.4, 0, 1.1);
+  const feather = add(new THREE.PlaneGeometry(0.05, 0.16), new THREE.MeshBasicMaterial({ color: '#f7f1de', side: THREE.DoubleSide }), 0.38, 0.14, 0.2, bookG, { cast: false });
+  feather.rotation.set(0.4, 0.3, 1.1);
   add(new THREE.CylinderGeometry(0.05, 0.05, 0.16, 10), toon({ color: '#f2cf2c' }), 0.45, 0.08, 0.3, bookG, { cast: false }); // candle stub
 }
 // wall clock WITHOUT hands (local 3.5, 2.6, -5.86)
@@ -292,14 +364,45 @@ const brainPic = new THREE.Group(); brainPic.position.set(-4.5, 2.4, -5.86); hom
   const pic = new THREE.Mesh(new THREE.PlaneGeometry(1.05, 0.85), new THREE.MeshStandardMaterial({ map: brainTex }));
   pic.position.z = 0.04; brainPic.add(pic);
 }
-// photo album on the coffee table (local -1.2, 0.42, -2.4)
+// REV 2026-12-02: manuscript on a lectern for clock-b ("said William James in 1890") —
+// the BRAIN poster was the wrong visual for that line. Closed book carries the
+// title on its cover (in-world text, allowed); open pages show manuscript lines.
+const msG = new THREE.Group(); msG.position.set(-4.0, 0, -4.9); home3dR.group.add(msG); msG.visible = false;
+{
+  add(new THREE.CylinderGeometry(0.04, 0.06, 1.15, 8), toon({ color: '#5a3a24' }), 0, 0.58, 0, msG);
+  add(tbox(0.5, 0.04, 0.4, 1), toon({ color: '#6a4a2e' }), 0, 1.18, 0, msG);
+  const msTex = labelTex((g, w, h) => {
+    g.fillStyle = '#f7f1de'; g.fillRect(0, 0, w, h);
+    g.strokeStyle = '#5a4a3a'; g.lineWidth = 2;
+    for (let y = 26; y < h - 16; y += 20) { g.beginPath(); g.moveTo(14, y); g.bezierCurveTo(w * 0.3, y - 4, w * 0.6, y + 4, w - 14, y); g.stroke(); }
+  });
+  const mL = new THREE.Mesh(new THREE.PlaneGeometry(0.24, 0.32), new THREE.MeshStandardMaterial({ map: msTex, side: THREE.DoubleSide }));
+  mL.rotation.x = -Math.PI / 2 + 0.5; mL.rotation.y = 0.12; mL.position.set(-0.12, 1.32, -0.02); msG.add(mL);
+  const mR = new THREE.Mesh(new THREE.PlaneGeometry(0.24, 0.32), new THREE.MeshStandardMaterial({ map: msTex, side: THREE.DoubleSide }));
+  mR.rotation.x = -Math.PI / 2 + 0.5; mR.rotation.y = -0.12; mR.position.set(0.12, 1.32, -0.02); msG.add(mR);
+  // REV3: closed book stands UPRIGHT, leaning on the lectern's front-left, cover
+  // facing the camera — the flat book on the top was directly behind 'you' from
+  // the camera and unreadable (f0701 rev2: only a red sliver showed)
+  const bkG = new THREE.Group(); bkG.position.set(-0.3, 0.95, 0.22); bkG.rotation.set(-0.35, 0.15, 0); msG.add(bkG);
+  const closed = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.44, 0.05), new THREE.MeshStandardMaterial({ color: '#a32e2e', roughness: .7 }));
+  bkG.add(closed);
+  const ttl = new THREE.Mesh(new THREE.PlaneGeometry(0.3, 0.4), new THREE.MeshBasicMaterial({ map: labelTex((g, w, h) => {
+    g.fillStyle = '#a32e2e'; g.fillRect(0, 0, w, h);
+    g.strokeStyle = '#f2cf2c'; g.lineWidth = 5; g.strokeRect(10, 10, w - 20, h - 20);
+    g.fillStyle = '#f7f1de'; g.font = '900 28px Georgia, serif'; g.textAlign = 'center';
+    g.fillText('Principles of', w / 2, h / 2 - 34); g.fillText('Psychology', w / 2, h / 2); g.fillText('1890', w / 2, h / 2 + 38);
+  }, 192, 256) }));
+  ttl.position.set(0, 0, 0.028); bkG.add(ttl);
+  const q2 = add(new THREE.CylinderGeometry(0.008, 0.012, 0.28, 6), toon({ color: '#f7f1de' }), -0.35, 1.3, 0.05, msG, { cast: false });
+  q2.rotation.set(0.5, 0, 1.2);
+}
 const albumG = new THREE.Group(); albumG.position.set(-1.2, 0.42, -2.4); home3dR.group.add(albumG); albumG.visible = false;
 var albumPhotos = [];
 {
   const pgL = add(tbox(0.3, 0.03, 0.4, 1), toon({ color: '#f7f1de' }), -0.16, 0.02, 0, albumG); pgL.rotation.z = 0.12;
   const pgR = add(tbox(0.3, 0.03, 0.4, 1), toon({ color: '#f7f1de' }), 0.16, 0.02, 0, albumG); pgR.rotation.z = -0.12;
   for (let i = 0; i < 4; i++) {
-    const ph = add(new THREE.PlaneGeometry(0.28, 0.2), new THREE.MeshBasicMaterial({ map: textTex(['SUMMER', 'BIKE', 'BEACH', 'FRIEND'][i], '#2b4a8a', '#e8e2d0', 30, 256, 192), side: THREE.DoubleSide, transparent: true }),
+    const ph = add(new THREE.PlaneGeometry(0.28, 0.2), new THREE.MeshBasicMaterial({ map: labelTex([picSummer, picBike, picBeach, picFriends][i], 256, 192), side: THREE.DoubleSide, transparent: true }),
       -0.3 + i * 0.2, 0.08, 0, albumG, { cast: false });
     ph.userData.base = ph.position.clone(); ph.userData.ph = i; albumPhotos.push(ph);
   }
@@ -353,13 +456,52 @@ var paintStrokes = [];
     st.rotation.z = (i % 2 ? -1 : 1) * 0.12; paintStrokes.push(st);
   }
 }
-// week strip on the back wall (local 0, 2.0, -5.86) — stretches in the payoff
-const weekG = new THREE.Group(); weekG.position.set(0, 2.0, -5.86); home3dR.group.add(weekG); weekG.visible = false;
+// week strip on the back wall (local 0, 1.7, -5.86) — day cells stretch in the payoff (REV: lower + bigger so it reads)
+const weekG = new THREE.Group(); weekG.position.set(0, 1.7, -5.86); home3dR.group.add(weekG); weekG.visible = false;
+var weekCells = [], weekBar;
 {
   for (let i = 0; i < 7; i++) {
-    const d = add(tbox(0.22, 0.5, 0.04, 1), toon({ color: i === 6 ? '#f2c230' : '#f7f1de' }), -0.75 + i * 0.25, 0, 0, weekG, { cast: false });
+    const d = add(tbox(0.26, 0.65, 0.04, 1), toon({ color: i === 6 ? '#f2c230' : '#f7f1de' }), -0.9 + i * 0.3, 0, 0, weekG, { cast: false });
+    d.userData.bx = -0.9 + i * 0.3; weekCells.push(d);
   }
-  add(tbox(1.9, 0.08, 0.05, 1), toon({ color: '#8a6a4a' }), 0, 0.32, 0, weekG, { cast: false });
+  weekBar = add(tbox(2.2, 0.08, 0.05, 1), toon({ color: '#8a6a4a' }), 0, 0.38, 0, weekG, { cast: false });
+}
+// phone with a comment box — the payoff CTA prop, held at his left hand (REV2: was
+// local x -1.55, at his right hand — the payoff push slid it out of frame left)
+var phoneG = new THREE.Group(); phoneG.position.set(-0.9, 1.05, -3.35); home3dR.group.add(phoneG); phoneG.visible = false;
+{
+  add(tbox(0.17, 0.3, 0.02, 1), toon({ color: '#2b2b33' }), 0, 0, 0, phoneG, { cast: false });
+  const cmTex = labelTex((g, w, h) => {
+    g.fillStyle = '#ffffff'; g.fillRect(0, 0, w, h);
+    g.fillStyle = '#f2c230'; g.beginPath(); g.arc(28, 30, 14, 0, 7); g.fill();
+    g.fillStyle = '#c8c0b0'; g.fillRect(52, 20, w - 70, 8); g.fillRect(52, 36, w - 110, 8);
+    g.fillStyle = '#e84a6a'; g.beginPath(); g.moveTo(w / 2, h - 26); g.bezierCurveTo(w / 2 - 26, h - 52, w / 2 - 12, h - 72, w / 2, h - 56); g.bezierCurveTo(w / 2 + 12, h - 72, w / 2 + 26, h - 52, w / 2, h - 26); g.fill();
+    g.fillStyle = '#8a8078'; g.fillRect(20, h - 16, w - 40, 6);
+  }, 128, 224);
+  const scr = new THREE.Mesh(new THREE.PlaneGeometry(0.15, 0.27), new THREE.MeshBasicMaterial({ map: cmTex }));
+  scr.position.set(0, 0, 0.012); phoneG.add(scr);
+  phoneG.rotation.set(-0.15, 0.25, -0.1);
+}
+// side-window road view — the "same road" for the routine middle key (REV)
+{
+  const roadTex = labelTex((g, w, h) => {
+    picSky(g, w, h, '#7ab8e8', '#f2e8c8');
+    g.fillStyle = '#7aa64c'; g.fillRect(0, h * 0.55, w, h * 0.45);
+    g.fillStyle = '#b98552';
+    g.beginPath(); g.moveTo(w * 0.42, h); g.lineTo(w * 0.48, h * 0.55); g.lineTo(w * 0.54, h * 0.55); g.lineTo(w * 0.62, h); g.closePath(); g.fill();
+    g.fillStyle = '#f2e8c8';
+    for (let i = 0; i < 4; i++) { const y = h * (0.62 + i * 0.1), s = 2 + i * 2; g.fillRect(w / 2 - s / 2, y, s, 8); }
+    g.fillStyle = '#3a7a3a'; for (const x of [40, w - 50]) { g.beginPath(); g.arc(x, h * 0.5, 34, 0, 7); g.fill(); g.fillRect(x - 5, h * 0.5, 10, h * 0.2); }
+    picSun(g, w - 50, 44, 20);
+  }, 512, 320);
+  const winF = new THREE.Group(); winF.position.set(8.88, 1.6, -2); home3dR.group.add(winF);
+  const win = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 1.5), new THREE.MeshBasicMaterial({ map: roadTex }));
+  win.rotation.y = -Math.PI / 2; winF.add(win);
+  const fm = toon({ color: '#5a3a24' });
+  for (const y of [-0.79, 0.79]) { const b = add(tbox(2.56, 0.09, 0.07, 1), fm, 0, y, 0, winF, { cast: false }); b.rotation.y = Math.PI / 2; }
+  for (const z of [-1.24, 1.24]) { const b = add(tbox(0.09, 1.66, 0.07, 1), fm, 0, 0, z, winF, { cast: false }); b.rotation.y = Math.PI / 2; }
+  const mullV = add(tbox(0.05, 1.5, 0.05, 1), fm, 0, 0, 0, winF, { cast: false }); mullV.rotation.y = Math.PI / 2;
+  const mullH = add(tbox(2.4, 0.05, 0.05, 1), fm, 0, 0, 0, winF, { cast: false }); mullH.rotation.y = Math.PI / 2;
 }
 // twist glow: gold light-planes over the routine objects (alarm, plate, calendar)
 const twistGlow = new THREE.Group(); home3dR.group.add(twistGlow); twistGlow.visible = false;
@@ -407,11 +549,23 @@ const roof = new THREE.Group(); roof.position.set(-90, 0, 0); world.add(roof);
     const a = br() * Math.PI * 2, r = 0.25 + br() * 0.35;
     add(new THREE.SphereGeometry(0.22 + br() * 0.12, 10, 8), brainM, Math.cos(a) * r, 0.1 + br() * 0.25, Math.sin(a) * r * 0.8, brainG);
   }
+  // REV: gyri — darker-pink fold arcs on the brain surface so it reads as a brain, not a blob
+  const foldM = new THREE.MeshBasicMaterial({ color: '#c86a80' });
+  for (let i = 0; i < 8; i++) {
+    const a = br() * Math.PI * 2, rr = 0.3 + br() * 0.2;
+    const arc = new THREE.Mesh(new THREE.TorusGeometry(rr, 0.028, 6, 20, Math.PI * (0.7 + br() * 0.5)), foldM);
+    arc.position.set(Math.cos(a) * 0.12, 0.22 + br() * 0.12, Math.sin(a) * 0.1);
+    arc.rotation.set(br() * 2.4 - 1.2, br() * 2.4 - 1.2, br() * Math.PI);
+    brainG.add(arc);
+  }
   var brainDots = [];
   const dotM = new THREE.MeshBasicMaterial({ color: '#f2c230' });
-  for (let i = 0; i < 30; i++) {
+  // REV2: 40 dots, all on the camera-facing hemisphere (z >= 0) so the brain
+  // visibly glitters in braindots-b — with 30 spread over the whole brain only
+  // ~10 showed (f1640)
+  for (let i = 0; i < 40; i++) {
     const a = br() * Math.PI * 2, r = 0.3 + br() * 0.4;
-    const d = add(new THREE.SphereGeometry(0.05, 8, 6), dotM, Math.cos(a) * r, 0.15 + br() * 0.3, Math.sin(a) * r * 0.8, brainG, { cast: false });
+    const d = add(new THREE.SphereGeometry(0.05, 8, 6), dotM, Math.cos(a) * r, 0.15 + br() * 0.3, Math.abs(Math.sin(a)) * r * 0.8, brainG, { cast: false });
     d.scale.setScalar(0.01); d.userData.ph = i; brainDots.push(d);
   }
   // city skyline silhouettes + vents
@@ -442,25 +596,77 @@ const street = new THREE.Group(); street.position.set(90, 0, 0); world.add(stree
     add(tbox(1.2, 0.1, 0.1, 1), toon({ color: '#2a2a2a' }), x - 0.5, 4.35, -4.2, street);
     add(tbox(0.4, 0.2, 0.25, 1), toon({ color: '#ffe9a8' }), x - 1.0, 4.25, -4.2, street);
   }
-  // age line on the ground (z -1): white line + ticks + 14 / 94 labels
+  // age line on the ground (z -1): white line + ticks + big upright 14 / 94 boards at the ends
+  // (REV: the old flat ground labels were unreadable from the camera)
   add(tbox(13, 0.03, 0.3, 1), toon({ color: '#f7f1de' }), 0, 0.03, -1, street, { cast: false });
   for (let i = 0; i <= 12; i++) add(tbox(0.06, 0.03, 0.7, 1), toon({ color: '#f7f1de' }), -6 + i, 0.03, -1, street, { cast: false });
-  for (const [x, txt] of [[-6, '14'], [6, '94']]) {
-    const lb = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 0.9), new THREE.MeshBasicMaterial({ map: textTex(txt, '#2b2b33', '#f7f1de', 110, 128, 128), transparent: true }));
-    lb.rotation.x = -Math.PI / 2; lb.position.set(x, 0.04, -2.2); street.add(lb);
+  var ageBoards = [];
+  for (const [x, txt] of [[-6.5, '14'], [6.3, '94']]) {
+    const bd = new THREE.Group(); bd.position.set(x, 0, -1); street.add(bd); ageBoards.push(bd);
+    add(tbox(1.0, 1.25, 0.06, 1), toon({ color: '#8a6a4a' }), 0, 0.72, 0, bd, { cast: false });
+    const face = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 1.15), new THREE.MeshBasicMaterial({ map: textTex(txt, '#2b2b33', '#f7f1de', 130, 128, 160) }));
+    face.position.set(0, 0.72, 0.04); bd.add(face);
+    for (const lx of [-0.4, 0.4]) add(new THREE.CylinderGeometry(0.03, 0.03, 0.35, 6), toon({ color: '#5a5a57' }), lx, 0.17, 0, bd);
   }
-  // clipboard on a stand at the end of the line
-  const cb = new THREE.Group(); cb.position.set(4.5, 0, -1); street.add(cb);
-  add(new THREE.CylinderGeometry(0.04, 0.04, 1.2, 8), toon({ color: '#5a5a57' }), 0, 0.6, 0, cb);
-  add(tbox(0.5, 0.7, 0.04, 1), toon({ color: '#f7f1de' }), 0, 1.35, 0, cb);
-  add(tbox(0.16, 0.06, 0.05, 1), toon({ color: '#8a8a8a' }), 0, 1.68, 0, cb, { cast: false });
-  // timeline ribbon between two posts (z -2): long ribbon + gold 10-year segment
-  var ribbonG = new THREE.Group(); ribbonG.position.set(0, 0, -2); street.add(ribbonG);
-  for (const x of [-7, 7]) add(new THREE.CylinderGeometry(0.05, 0.05, 1.3, 8), toon({ color: '#5a5a57' }), x, 0.65, 0, ribbonG);
-  add(tbox(14, 0.14, 0.04, 1), toon({ color: '#e8e2d0' }), 0, 1.0, 0, ribbonG, { cast: false });
-  for (let i = 0; i < 14; i++) add(tbox(0.04, 0.3, 0.05, 1), toon({ color: '#8a8a8a' }), -6.5 + i, 1.0, 0.03, ribbonG, { cast: false });
-  var ribbonGold = add(tbox(1.4, 0.2, 0.06, 1), toon({ color: '#f2c230' }), -5.8, 1.0, 0.04, ribbonG);
-  ribbonGold.geometry.translate(0.7, 0, 0); ribbonGold.position.x = -6.5;
+  // clipboard on a stand at the 94 end — the question + tick boxes (REV)
+  var cbG = new THREE.Group(); cbG.position.set(5.0, 0, -0.8); street.add(cbG);
+  add(new THREE.CylinderGeometry(0.04, 0.04, 1.2, 8), toon({ color: '#5a5a57' }), 0, 0.6, 0, cbG);
+  const cbTex = labelTex((g, w, h) => {
+    g.fillStyle = '#f7f1de'; g.fillRect(0, 0, w, h);
+    g.fillStyle = '#2b2b33'; g.font = '900 26px Arial'; g.textAlign = 'center';
+    g.fillText('How fast does', w / 2, 44); g.fillText('time pass?', w / 2, 76);
+    for (let i = 0; i < 3; i++) {
+      const y = 120 + i * 52;
+      g.strokeStyle = '#2b2b33'; g.lineWidth = 4; g.strokeRect(24, y, 34, 34);
+      g.fillStyle = '#8a8078'; g.fillRect(74, y + 12, w - 100, 8);
+    }
+    g.strokeStyle = '#2b2b33'; g.lineWidth = 6; g.beginPath(); g.moveTo(28, 138); g.lineTo(36, 148); g.lineTo(54, 126); g.stroke();
+  }, 256, 320);
+  const cbBoard = new THREE.Mesh(new THREE.PlaneGeometry(0.65, 0.85), new THREE.MeshStandardMaterial({ map: cbTex }));
+  cbBoard.position.set(0, 1.35, 0.03); cbG.add(cbBoard);
+  add(tbox(0.16, 0.06, 0.05, 1), toon({ color: '#8a8a8a' }), 0, 1.8, 0, cbG, { cast: false });
+  // crowd — dozens of simple figures on the far sidewalk, the 499 people (REV)
+  var crowdG = new THREE.Group(); street.add(crowdG); crowdG.visible = false;
+  {
+    const cr = P.rng(77);
+    const cols = ['#4f7fb8', '#d9a441', '#5d8a3a', '#8a5d3b', '#3f6a6f', '#b8322f', '#7a6a8a', '#c2733a'];
+    const skins = ['#f5c9a0', '#c99067', '#ecd0b6', '#f3d6bb'];
+    for (let r = 0; r < 2; r++) for (let i = 0; i < 16; i++) {
+      const x = -5.8 + i * 0.78 + (cr() - 0.5) * 0.3, z = -3.7 - r * 1.0, s = 0.85 + cr() * 0.2;
+      const fig = new THREE.Group(); fig.position.set(x, 0, z); fig.scale.setScalar(s); crowdG.add(fig);
+      const col = cols[Math.floor(cr() * cols.length)];
+      add(new THREE.CylinderGeometry(0.13, 0.16, 0.72, 8), toon({ color: col }), 0, 0.36, 0, fig, { cast: false });
+      add(new THREE.SphereGeometry(0.13, 10, 8), toon({ color: skins[Math.floor(cr() * skins.length)] }), 0, 0.86, 0, fig, { cast: false });
+      const hr = add(new THREE.SphereGeometry(0.135, 10, 8), toon({ color: '#2b211c' }), 0, 0.9, 0, fig, { cast: false });
+      hr.scale.set(1, 0.7, 1);
+    }
+  }
+  // timeline ribbon between two posts (z -2) — COMPACT 3.6 m hero (REV): earlier
+  // years bunched short on the left, the last 10 years in gold stretching from the right post
+  var ribbonG = new THREE.Group(); ribbonG.position.set(0, 0, -2); street.add(ribbonG); ribbonG.visible = false;
+  for (const x of [-1.8, 1.8]) add(new THREE.CylinderGeometry(0.05, 0.05, 1.3, 8), toon({ color: '#5a5a57' }), x, 0.65, 0, ribbonG);
+  add(tbox(3.6, 0.14, 0.04, 1), toon({ color: '#e8e2d0' }), 0, 1.0, 0, ribbonG, { cast: false });
+  for (let i = 0; i < 10; i++) add(tbox(0.04, 0.3, 0.05, 1), toon({ color: '#8a8a8a' }), -1.7 + i * 0.15, 1.0, 0.03, ribbonG, { cast: false }); // earlier years: short, bunched
+  var ribbonGold = add(tbox(1.8, 0.2, 0.06, 1), toon({ color: '#f2c230' }), 1.8, 1.0, 0.04, ribbonG);
+  ribbonGold.geometry.translate(-0.9, 0, 0); ribbonGold.position.x = 1.8; // grows leftward from the right post
+  // tiny day/hour ticks under the gold segment (days-hours close-up)
+  for (let i = 0; i < 24; i++) add(tbox(0.02, 0.1, 0.03, 1), toon({ color: '#8a8a8a' }), 0.35 + i * 0.06, 0.82, 0.03, ribbonG, { cast: false });
+  for (let i = 0; i < 48; i++) add(tbox(0.012, 0.05, 0.03, 1), toon({ color: '#b0a890' }), 0.35 + i * 0.03, 0.72, 0.03, ribbonG, { cast: false });
+  // street easel — painting is the new hobby in newcity-b (REV)
+  var streetEaselG = new THREE.Group(); streetEaselG.position.set(0.4, 0, -1.3); street.add(streetEaselG); streetEaselG.visible = false;
+  {
+    for (const [x, z, ry] of [[-0.35, 0.15, 0.2], [0.35, 0.15, -0.2], [0, 0.25, 0]]) {
+      const leg = add(new THREE.CylinderGeometry(0.03, 0.03, 1.7, 8), toon({ color: '#6a4a2e' }), x, 0.85, z, streetEaselG);
+      leg.rotation.x = ry;
+    }
+    add(tbox(0.9, 1.1, 0.05, 1), toon({ color: '#f7f1de' }), 0, 1.15, 0.05, streetEaselG);
+    const cols = ['#e84a6a', '#f2c230', '#3a7ac8', '#5da83a', '#e87ab0'];
+    for (let i = 0; i < 5; i++) {
+      const st = add(new THREE.PlaneGeometry(0.5 - i * 0.05, 0.12), new THREE.MeshBasicMaterial({ color: cols[i] }),
+        -0.15 + (i % 2) * 0.2, 0.85 + i * 0.14, 0.09, streetEaselG, { cast: false });
+      st.rotation.z = (i % 2 ? -1 : 1) * 0.12;
+    }
+  }
   // suitcase (new city prop)
   var suitcaseG = new THREE.Group(); suitcaseG.position.set(-1, 0, 0.5); street.add(suitcaseG);
   add(tbox(0.55, 0.7, 0.22, 1), toon({ color: '#a32e2e' }), 0, 0.38, 0, suitcaseG);
@@ -624,13 +830,48 @@ function worldState(S, f) {
   const night = S.set === 'roof' || shotAt(f).light === 'nightblue' || shotAt(f).light === 'explain' || shotAt(f).light === 'dusk';
   for (const c of clouds) c.material.color.set(night ? '#4a5068' : '#ffffff');
   waterU.t.value = f / 30;
+  // REV: sun shafts are wide-shot dressing only — in close-ups the camera sits
+  // inside the shaft's floor end and the additive plane washes out the frame.
+  const SHAFT_OFF = ['calendar', 'filing', 'tape', 'clock', 'clock-b', 'oldbook', 'album', 'empty-a', 'empty-b', 'routine', 'twist-a', 'twist-b', 'tryit-a', 'tryit-b', 'payoff'];
+  const shaftsOn = !SHAFT_OFF.includes(S.id);
+  (office3dR.shafts || []).forEach((m) => { m.visible = shaftsOn; });
+  (home3dR.shafts || []).forEach((m) => { m.visible = shaftsOn; });
   // office pie table: exactly one prop per shot
   pie10G.visible = S.id === 'pie10';
   pie50G.visible = S.id === 'pie50';
   tapeG.visible = S.id === 'tape';
   if (S.id === 'tape') { tapeH.scale.x = Math.max(0.05, S.tapeK); tapeV.scale.y = Math.max(0.05, S.tapeK); }
-  // office calendar pages flip sequentially with calK
-  offCalPages.forEach((pg, i) => { const k = Math.max(0, Math.min(1, S.calK * 2.2 - i * 0.6)); pg.rotation.x = -k * Math.PI; });
+  // office calendar pages flip sequentially with calK; they tear off in office-flash
+  // and stay gone until the calendar shot (the year vanished)
+  offCalPages.forEach((pg, i) => {
+    const k = Math.max(0, Math.min(1, S.calK * 2.2 - i * 0.6)); pg.rotation.x = -k * Math.PI;
+    pg.visible = S.id === 'calendar' || (S.id === 'office-flash' && S.flashK < 0.25 + i * 0.25);
+  });
+  // flying calendar pages (REV): tear off one by one in office-flash, burst in office-vanish
+  flyPages.forEach((m, i) => {
+    let show = false;
+    if (S.id === 'office-flash') {
+      const k = Math.max(0, Math.min(1, (S.flashK - i * 0.12) / 0.3));
+      if (k > 0) {
+        show = true;
+        const e = 1 - Math.pow(1 - k, 3);
+        m.position.set(-2.2 + (2.5 + (i - 2.5) * 0.7) * e, 2.2 - 1.0 * e - e * e * 0.5, -5.86 + 9.86 * e);
+        m.rotation.set(e * 3, e * 1.5, e * 2 * (i % 2 ? 1 : -1));
+        m.material.opacity = 1;
+      }
+    } else if (S.id === 'office-vanish') {
+      const k = S.vanishK;
+      if (k > 0) {
+        show = true;
+        const e = 1 - Math.pow(1 - k, 3);
+        const ex = -1.0 + i * 0.8, ey = 1.0 + (i % 3) * 0.5, ez = 2.5 - (i % 2) * 1.0;
+        m.position.set(-2.2 + (ex + 2.2) * e, 2.2 + (ey - 2.2) * e, -5.86 + (ez + 5.86) * e);
+        m.rotation.set(e * 6, e * 3, e * 4 * (i % 2 ? 1 : -1));
+        m.material.opacity = 1 - e * 0.5;
+      }
+    }
+    m.visible = show;
+  });
   // filing folder slides into the drawer; photos converge into it
   fileG.position.z = -4.6 - S.fileK * 0.85;
   filePhotos.forEach((ph, i) => {
@@ -640,7 +881,8 @@ function worldState(S, f) {
   // home props by shot
   bookG.visible = S.id === 'oldbook';
   wallClock.visible = S.id === 'clock';
-  brainPic.visible = S.id === 'clock-b';
+  brainPic.visible = false; // REV: replaced by the manuscript in clock-b
+  msG.visible = S.id === 'clock-b';
   albumG.visible = S.id === 'album';
   albumPhotos.forEach((ph, i) => {
     const k = Math.max(0, Math.min(1, S.albumK * 2 - i * 0.3));
@@ -658,18 +900,36 @@ function worldState(S, f) {
   easelG.visible = S.id === 'tryit-a' || S.id === 'tryit-b';
   paintStrokes.forEach((st, i) => { st.material.opacity = Math.max(0, Math.min(1, S.paintK * 2 - i * 0.25)); });
   weekG.visible = S.id === 'payoff';
-  weekG.scale.x = 1 + S.stretchK * 0.6;
+  // REV: day cells widen AND spread so the week visibly stretches
+  weekCells.forEach((c) => { c.scale.x = 1 + S.stretchK * 0.7; c.position.x = c.userData.bx * (1 + S.stretchK * 0.6); });
+  weekBar.scale.x = 1 + S.stretchK * 0.6;
+  phoneG.visible = S.id === 'payoff';
   twistGlow.visible = S.id === 'twist-b';
-  glowMats.forEach((m) => { m.opacity = S.twistK * 0.5; });
+  // REV2: glow reaches full opacity by twistK 0.125 (was linear — near-invisible
+  // during the calendar beat at the shot's start)
+  glowMats.forEach((m) => { m.opacity = Math.min(1, S.twistK * 8) * 0.5; });
   // rooftop: net sags once the fall is nearly done; brain dots pop in staggered
   netG.position.y = 1.0 - Math.max(0, S.dropK - 0.9) * 10 * 0.35;
   netG.rotation.x = Math.max(0, S.dropK - 0.9) * 10 * 0.06;
+  // REV2: dot scale uses ph/40 now (40 dots)
   brainDots.forEach((d) => {
-    const k = Math.max(0, Math.min(1, S.dotsK * 2 - d.userData.ph / 30));
-    d.scale.setScalar(0.01 + k * 0.99);
+    const k = Math.max(0, Math.min(1, S.dotsK * 2 - d.userData.ph / 40));
+    const kb = Math.max(0, Math.min(1, S.dotsKb * 2.2 - (d.userData.ph / 40) * 1.2)); // REV: rapid pop-in inside braindots-b
+    d.scale.setScalar(0.01 + Math.max(k, kb) * 0.99);
   });
+  // REV2: the suitcase is a new-city prop — gate it to newcity-a/b (it leaked into
+  // ageline-b as a stray red box at the frame edge, f1731)
+  suitcaseG.visible = S.id === 'newcity-a' || S.id === 'newcity-b';
   // street: gold 10-year ribbon segment stretches with ribbonK
   ribbonGold.scale.x = 0.1 + S.ribbonK * 0.9;
+  // REV: street set pieces are gated to their shots (the compact ribbon/easel/crowd
+  // sit center-frame in newcity-a otherwise)
+  const isAgeline = S.id.indexOf('ageline') === 0;
+  crowdG.visible = isAgeline;
+  ageBoards.forEach((b) => { b.visible = isAgeline; });
+  cbG.visible = isAgeline;
+  ribbonG.visible = S.id === 'ribbon' || S.id === 'days-hours';
+  streetEaselG.visible = S.id === 'newcity-b';
 }
 
 function drawActors(list, cam) {
