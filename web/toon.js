@@ -2469,6 +2469,10 @@ export const OUTFITS = {
   civC: { tunic: "#5d8a3a", skin: "#c99067", hair: "#1e1714", stout: true },
   // #26 goosebumps — generic figures only, no real living person depicted.
   you: { tunic: "#3a6a9a", skin: SKIN, hair: "#2b211c" }, // viewer / presenter, deep-blue top (from #22–#25)
+  // #27 baby-memories — generic figures only, no real living person depicted.
+  toddler: { tunic: "#e8a13a", skin: SKIN, hair: "#6a4a2a" }, // small child, bright amber top (drawn at s ~0.5 in story.js)
+  mum: { tunic: "#b85a6a", dress: "#b85a6a", skin: SKIN, hair: "#2b211c" }, // parent, warm rose dress
+  baby: { tunic: "#f2e8d8", skin: SKIN, hair: "#8a6a4a" }, // baby in the crib, cream onesie (drawn at s ~0.35 in story.js)
   ancestor: { tunic: "#b89a72", skin: "#c99067", hair: "#8a7a62", beard: "#8a7a62", stout: true }, // furry prehistoric ancestor (lightened again for B&W halftone)
   scientist: { tunic: "#f0ede6", skin: "#f5c9a0", hair: "#3b2a20" }, // McGill lab scientist, white coat
   volunteer: { tunic: "#8a9ab0", skin: SKIN, hair: "#5a3b2a" }, // scanner volunteer, grey-blue gown

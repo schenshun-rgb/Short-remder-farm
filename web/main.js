@@ -98,9 +98,10 @@ scene.add(sun); scene.add(sun.target);
 scene.fog = new THREE.Fog('#ffffff', 40, 600);
 
 // ---------- world ----------
-// #26 goosebumps: HOME3D (0,0,0) 3D home | CLEARING (90,0,0) painted prehistoric
-// clearing | LAB (-90,0,0) painted McGill PET lab | MUSIC (45,0,0) painted
-// listening room. Hero props are 3D geometry in the world, never flat cards.
+// #27 baby-memories: HOME3D (0,0,0) 3D home | VAULT (90,0,0) painted memory
+// vault dreamscape | LAB (-90,0,0) painted lab (Magic Shrinking Machine,
+// brain model, mice cage, survey desk). Hero props are 3D geometry in the
+// world, never flat cards.
 const DECK = 0;
 const world = new THREE.Group(); scene.add(world);
 // applyLight() reads waterU every frame even with no water set — keep the uniforms.
@@ -130,144 +131,68 @@ const pine = (parent, x, z, h = 6, y = 0) => {
 
 // ---------- HOME3D (0,0,0): 3D home set (furniture loads async in the init block) ----------
 const home3dR = buildRoom(scene, 'home', { x: 0, z: 0, fy: 0 });
-// Forearm hero prop: a 3D forearm lying on the low table, bumps rise via bumpK.
-// Local frame: +x = elbow -> fingertips, y = 0 at the forearm axis, table
-// surface at y = -0.085. Palm down, fingers slightly curled, thumb toward +z,
-// upper arm bending away from the elbow so the arm reads as an arm, not a tube.
-// Skin is a mid-tone under the B&W newspaper-strip style (sat 0) so it reads
-// against the white couch and the dark table; bumps are darker, hairs near-black.
-// Skin texture: subtle mottling so it is not flat white.
-const skinTex = (() => {
-  const c = document.createElement('canvas'); c.width = c.height = 256;
-  const g = c.getContext('2d');
-  g.fillStyle = '#ffffff'; g.fillRect(0, 0, 256, 256);
-  const r = P.rng(7);
-  for (let i = 0; i < 700; i++) {
-    g.fillStyle = `rgba(96,64,32,${0.03 + r() * 0.06})`;
-    const s = 1 + r() * 1.8;
-    g.fillRect(r() * 256, r() * 256, s, s);
+// Birthday cake hero prop: two tiers + frosting + 2 lit candles on the low
+// table. The flames shrink out (flameK) when you blow them out in the hook.
+// Table top is y ~0.40 (kaykit table_low at (-1.2, -2.4), k 1.2).
+const buildCake = (parent, x, y, z) => {
+  const g = new THREE.Group(); g.position.set(x, y, z); parent.add(g);
+  add(new THREE.CylinderGeometry(0.34, 0.36, 0.03, 20), toon({ color: '#f0ede6' }), 0, 0.015, 0, g, { cast: false }); // plate
+  add(new THREE.CylinderGeometry(0.26, 0.26, 0.14, 20), toon({ color: '#b8707e' }), 0, 0.10, 0, g); // bottom tier (deep pink — must read mid-grey in B&W, not white)
+  add(new THREE.CylinderGeometry(0.27, 0.27, 0.03, 20), toon({ color: '#f7f1de' }), 0, 0.18, 0, g, { cast: false }); // frosting ring
+  add(new THREE.CylinderGeometry(0.17, 0.17, 0.12, 20), toon({ color: '#f7f1de' }), 0, 0.25, 0, g); // top tier (cream)
+  add(new THREE.CylinderGeometry(0.18, 0.18, 0.025, 20), toon({ color: '#e8a8b8' }), 0, 0.32, 0, g, { cast: false });
+  const flames = [];
+  for (const cx of [-0.07, 0.07]) {
+    add(new THREE.CylinderGeometry(0.012, 0.012, 0.11, 8), toon({ color: '#f7f1de' }), cx, 0.38, 0, g, { cast: false }); // candle
+    const fl = add(new THREE.ConeGeometry(0.022, 0.07, 8), new THREE.MeshBasicMaterial({ color: '#ff9a2a' }), cx, 0.47, 0, g, { cast: false });
+    flames.push(fl);
   }
-  for (let i = 0; i < 8; i++) { // faint blotches
-    g.fillStyle = `rgba(120,80,44,${0.02 + r() * 0.02})`;
-    g.beginPath(); g.arc(r() * 256, r() * 256, 6 + r() * 10, 0, 7); g.fill();
+  // sprinkles: tiny coloured dots on the frosting
+  const sprCols = ['#c03028', '#2a6a3a', '#2a4a8a', '#e8a13a'];
+  for (let i = 0; i < 10; i++) {
+    const a = (i / 10) * Math.PI * 2;
+    add(new THREE.SphereGeometry(0.012, 6, 6), new THREE.MeshBasicMaterial({ color: sprCols[i % 4] }), Math.cos(a) * 0.24, 0.19, Math.sin(a) * 0.24, g, { cast: false });
   }
-  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
-  t.wrapS = t.wrapT = THREE.RepeatWrapping; return t;
-})();
-const buildForearm = (parent, x, y, z, ry = 0) => {
-  const g = new THREE.Group(); g.position.set(x, y, z); g.rotation.y = ry; parent.add(g);
-  const skinM = toon({ color: '#b0825a', map: skinTex });
-  const bumpM = toon({ color: '#7a4a28' });
-  const hairM = toon({ color: '#241608' });
-  const V = (a, b, c) => new THREE.Vector3(a, b, c);
-  // tapered cylinder between two points (r0 at `from`, r1 at `to`)
-  const seg = (from, to, r0, r1, mat) => {
-    const dir = new THREE.Vector3().subVectors(to, from);
-    const len = dir.length();
-    const m = add(new THREE.CylinderGeometry(r1, r0, len, 12), mat, 0, 0, 0, g, { cast: false });
-    m.position.copy(from).addScaledVector(dir, 0.5);
-    m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.normalize());
-    return m;
-  };
-  // forearm: elbow (-0.45) -> wrist (0.35), thicker at the elbow
-  seg(V(-0.45, 0.085, 0), V(0.35, 0.085, 0), 0.088, 0.072, skinM);
-  // elbow cap + upper arm bending away (up/back, toward off-frame)
-  const elbow = add(new THREE.SphereGeometry(0.09, 14, 10), skinM, -0.45, 0.085, 0, g, { cast: false });
-  elbow.scale.set(1, 0.95, 1);
-  seg(V(-0.47, 0.09, 0.01), V(-0.78, 0.17, 0.10), 0.088, 0.082, skinM);
-  // wrist taper — runs INTO the palm so the joint reads as one piece, not two
-  seg(V(0.35, 0.082, 0), V(0.55, 0.03, 0), 0.072, 0.055, skinM);
-  // heel of the hand: blends the wrist into the palm
-  add(new THREE.SphereGeometry(0.062, 12, 10), skinM, 0.47, 0.035, 0, g, { cast: false });
-  // palm, flattened, resting on the table
-  const palm = add(new THREE.SphereGeometry(0.085, 14, 10), skinM, 0.56, 0.0, 0, g, { cast: false });
-  palm.scale.set(1.45, 0.72, 1.1);
-  // fingers: 4 tapered segments, fanned, tips curled down to the table
-  const fz = [-0.062, -0.021, 0.021, 0.062], fl = [0.10, 0.115, 0.11, 0.085];
-  fz.forEach((z, i) => {
-    const L = fl[i], tip = V(0.67 + L * 0.96, -0.02 - L * 0.22, z * 1.3);
-    seg(V(0.67, -0.02, z), tip, 0.021, 0.019, skinM);
-    add(new THREE.SphereGeometry(0.019, 10, 8), skinM, tip.x, tip.y, tip.z, g, { cast: false });
+  return { group: g, flames };
+};
+const cakeHome = buildCake(home3dR.group, -1.2, 0.40, -2.4);
+// Crib in the nursery corner: wooden rails + mattress + blanket. The baby
+// card (s ~0.35) stands inside it, rails occluding the lower body.
+const crib = new THREE.Group(); crib.position.set(3.3, 0, -3.4); home3dR.group.add(crib);
+{
+  const woodM = toon({ color: '#a8845a' });
+  add(tbox(1.1, 0.06, 0.6, 1), woodM, 0, 0.35, 0, crib); // mattress base
+  add(tbox(1.0, 0.1, 0.5, 1), toon({ color: '#f7f1de' }), 0, 0.4, 0, crib, { cast: false }); // mattress
+  add(tbox(0.9, 0.06, 0.45, 1), toon({ color: '#b8d8e8' }), 0, 0.46, 0, crib, { cast: false }); // blanket
+  for (const sx of [-0.55, 0.55]) for (const sz of [-0.3, 0.3]) add(tbox(0.06, 0.85, 0.06, 1), woodM, sx, 0.42, sz, crib); // corner posts
+  for (let i = 0; i < 7; i++) { // side rails (front + back)
+    add(tbox(0.04, 0.5, 0.04, 1), woodM, -0.45 + i * 0.15, 0.6, 0.3, crib, { cast: false });
+    add(tbox(0.04, 0.5, 0.04, 1), woodM, -0.45 + i * 0.15, 0.6, -0.3, crib, { cast: false });
+  }
+  add(tbox(1.1, 0.05, 0.05, 1), woodM, 0, 0.85, 0.3, crib, { cast: false });
+  add(tbox(1.1, 0.05, 0.05, 1), woodM, 0, 0.85, -0.3, crib, { cast: false });
+  // mobile above the crib: arm + 3 hanging stars
+  add(tbox(0.04, 0.5, 0.04, 1), woodM, 0, 1.1, 0, crib, { cast: false });
+  for (let i = 0; i < 3; i++) {
+    const a = (i / 3) * Math.PI * 2;
+    add(new THREE.SphereGeometry(0.05, 8, 8), new THREE.MeshBasicMaterial({ color: ['#f2c230', '#e8a8b8', '#7ac8e8'][i] }), Math.cos(a) * 0.25, 0.95, Math.sin(a) * 0.2, crib, { cast: false });
+  }
+}
+// Timeline rail on the home floor: a floor line with year posts 0-3.5.
+// Posts light gold one by one (railK) as the "three and a half" number lands.
+const timelineRail = new THREE.Group(); timelineRail.position.set(0, 0, 0.8); home3dR.group.add(timelineRail);
+var railPosts = [];
+{
+  add(tbox(5.2, 0.04, 0.08, 1), toon({ color: '#8a6a4a' }), 0, 0.03, 0, timelineRail, { cast: false });
+  const years = [0, 1, 2, 3, 3.5];
+  years.forEach((yr, i) => {
+    const x = -2.4 + (yr / 3.5) * 4.8;
+    add(tbox(0.06, 0.5, 0.06, 1), toon({ color: '#5a4a3a' }), x, 0.25, 0, timelineRail, { cast: false });
+    const dot = add(new THREE.SphereGeometry(0.09, 10, 8), new THREE.MeshBasicMaterial({ color: '#f2c230' }), x, 0.56, 0, timelineRail, { cast: false });
+    dot.scale.setScalar(0.01); railPosts.push(dot);
   });
-  // thumb: angled out toward +z, tip on the table
-  const thTip = V(0.56, -0.06, 0.19);
-  seg(V(0.50, -0.03, 0.085), thTip, 0.023, 0.02, skinM);
-  add(new THREE.SphereGeometry(0.02, 10, 8), skinM, thTip.x, thTip.y, thTip.z, g, { cast: false });
-  // bumps: 3 staggered rows across the forearm top + a few on the back of the hand
-  const bumps = [];
-  const rAt = (x) => 0.088 - (x + 0.45) / 0.8 * 0.016;
-  for (let row = 0; row < 3; row++) {
-    const z = (row - 1) * 0.048, off = row === 1 ? 0.047 : 0;
-    for (let j = 0; j < 8; j++) {
-      const x = -0.38 + j * 0.095 + off, r = rAt(x);
-      const sy = 0.085 + Math.sqrt(Math.max(r * r - z * z, 0.0004));
-      const b = add(new THREE.SphereGeometry(0.034, 10, 8), bumpM, x, sy - 0.012, z, g, { cast: false });
-      b.scale.setScalar(0.01); bumps.push(b);
-    }
-  }
-  for (const [x, z] of [[0.48, -0.04], [0.52, 0.03], [0.58, -0.02], [0.60, 0.05], [0.64, 0.0]]) {
-    const b = add(new THREE.SphereGeometry(0.024, 10, 8), bumpM, x, 0.045, z, g, { cast: false });
-    b.scale.setScalar(0.01); bumps.push(b);
-  }
-  // hair stubs: short dark bristles standing up between the bumps, grow with bumpK
-  const hairs = [];
-  const hGeo = new THREE.CylinderGeometry(0.004, 0.0032, 0.05, 6); hGeo.translate(0, 0.025, 0);
-  for (let i = 0; i < 16; i++) {
-    const x = -0.36 + (i % 8) * 0.088 + (i % 2 ? 0.03 : -0.02);
-    const z = (i % 4 < 2 ? 1 : -1) * (0.02 + (i % 3) * 0.018);
-    const r = rAt(x);
-    const sy = 0.085 + Math.sqrt(Math.max(r * r - z * z, 0.0004));
-    const h = add(hGeo, hairM, x, sy - 0.004, z, g, { cast: false });
-    h.rotation.x = ((i % 3) - 1) * 0.5; h.rotation.z = (i % 2 ? 0.42 : -0.38);
-    h.scale.set(1, 0.01, 1); hairs.push(h);
-  }
-  return { group: g, bumps, hairs };
-};
-const forearmHome = buildForearm(home3dR.group, -1.2, 0.48, -2.4, 0.15);
-// Skin cross-section model on a pedestal: slab + hair + arrector muscle + nerve.
-// Hair pivots flat -> upright (hairK); muscle contracts (muscleK); nerve held (nerveK);
-// stem cells glow + new hair sprouts (stemK).
-const buildSkinModel = (parent, x, z) => {
-  const g = new THREE.Group(); g.position.set(x, 0, z); parent.add(g);
-  add(new THREE.CylinderGeometry(0.16, 0.2, 0.95, 12), toon({ color: '#b8a894' }), 0, 0.475, 0, g);
-  add(new THREE.CylinderGeometry(0.24, 0.24, 0.06, 12), toon({ color: '#b8a894' }), 0, 0.98, 0, g);
-  const slab = add(tbox(0.85, 1.05, 0.12, 1), toon({ color: '#e8a88a' }), 0, 1.5, 0, g);
-  // dermis shading: a darker band across the slab (canvas texture would be nicer; keep geometry)
-  add(tbox(0.85, 0.3, 0.13, 1), toon({ color: '#c98a72' }), 0, 1.15, 0, g, { cast: false });
-  const hairPivot = new THREE.Group(); hairPivot.position.set(0, 1.98, 0.08); g.add(hairPivot);
-  const hairGeo = new THREE.CylinderGeometry(0.018, 0.014, 0.55, 8); hairGeo.translate(0, 0.275, 0);
-  const hair = add(hairGeo, toon({ color: '#2b1a10' }), 0, 0, 0, hairPivot, { cast: false });
-  hairPivot.rotation.x = 1.25; // flat at rest
-  const muscleGeo = new THREE.CylinderGeometry(0.03, 0.035, 0.42, 8);
-  const muscle = add(muscleGeo, toon({ color: '#c86a5a' }), -0.14, 1.72, 0.04, g, { cast: false });
-  muscle.rotation.z = 0.65;
-  const nerveGeo = new THREE.CylinderGeometry(0.015, 0.015, 0.7, 8);
-  const nerve = add(nerveGeo, toon({ color: '#e8c832' }), 0.14, 1.62, -0.03, g, { cast: false });
-  const stemDots = [];
-  for (let i = 0; i < 5; i++) {
-    const d = add(new THREE.SphereGeometry(0.026, 8, 8), new THREE.MeshBasicMaterial({ color: '#7ad07a' }), -0.18 + i * 0.09, 1.32, 0.08, g, { cast: false });
-    d.scale.setScalar(0.01); stemDots.push(d);
-  }
-  const sproutGeo = new THREE.CylinderGeometry(0.012, 0.01, 0.25, 8); sproutGeo.translate(0, 0.125, 0);
-  const sproutPivot = new THREE.Group(); sproutPivot.position.set(0.25, 1.98, 0.08); g.add(sproutPivot);
-  const sprout = add(sproutGeo, toon({ color: '#2b1a10' }), 0, 0, 0, sproutPivot, { cast: false });
-  sproutPivot.rotation.x = 0.15; sproutPivot.scale.setScalar(0.01);
-  return { group: g, slab, hairPivot, muscle, nerve, stemDots, sproutPivot };
-};
-const skinHome = buildSkinModel(home3dR.group, 0.6, -2.0);
-// Wall-mounted alarm bell (home back wall) — pulses in the 'alarm' shot.
-const alarmBell = new THREE.Group(); alarmBell.position.set(-1.4, 2.4, -5.8); home3dR.group.add(alarmBell); alarmBell.visible = false;
-{
-  add(tbox(0.3, 0.3, 0.06, 1), toon({ color: '#2a2a2a' }), 0, 0, 0, alarmBell, { cast: false });
-  const dome = add(new THREE.SphereGeometry(0.11, 12, 8, 0, Math.PI * 2, 0, Math.PI / 2), toon({ color: '#c03028' }), 0, 0.02, 0.05, alarmBell, { cast: false });
-  dome.rotation.x = Math.PI / 2;
 }
-// Dusty old book on the coffee table — tossed aside in the 'useless' shot.
-const dustyBook = new THREE.Group(); dustyBook.position.set(-0.75, 0.52, -2.2); home3dR.group.add(dustyBook); dustyBook.visible = false;
-{
-  add(tbox(0.42, 0.09, 0.6, 1), toon({ color: '#6a4a2e' }), 0, 0, 0, dustyBook);
-  add(tbox(0.36, 0.02, 0.54, 1), toon({ color: '#d8c9a6' }), 0, 0.05, 0, dustyBook, { cast: false });
-}
+
 // Phone on the coffee table — the comment CTA prop.
 const phoneProp = new THREE.Group(); phoneProp.position.set(-1.6, 0.5, -2.2); home3dR.group.add(phoneProp); phoneProp.visible = false;
 {
@@ -275,49 +200,63 @@ const phoneProp = new THREE.Group(); phoneProp.position.set(-1.6, 0.5, -2.2); ho
   add(new THREE.PlaneGeometry(0.13, 0.26), new THREE.MeshBasicMaterial({ color: '#7ac8e8' }), 0, 0.012, 0, phoneProp, { cast: false }).rotation.x = -Math.PI / 2;
 }
 
-// ---------- CLEARING (90,0,0): painted prehistoric clearing ----------
-const clearing = new THREE.Group(); clearing.position.set(90, 0, 0); world.add(clearing);
+// ---------- VAULT (90,0,0): painted memory vault dreamscape ----------
+// Dark violet hall, tall shelves of glowing memory orbs — most dim grey,
+// a few lit gold (orbK lights them). A locked gate at the back (lockK pulses
+// the padlock). The twist lives here: memories locked, not lost.
+const vault = new THREE.Group(); vault.position.set(90, 0, 0); world.add(vault);
+var vaultOrbs = [], vaultLit = [];
 {
-  const gnd = add(new THREE.PlaneGeometry(46, 46), M.grass, 0, 0, -2, clearing, { cast: false }); gnd.rotation.x = -Math.PI / 2;
-  const dirt = add(new THREE.CircleGeometry(6.5, 24), M.dirt, 0, 0.01, -2, clearing, { cast: false }); dirt.rotation.x = -Math.PI / 2;
-  // log + stones + bushes
-  const log = add(new THREE.CylinderGeometry(0.25, 0.28, 2.2, 10), M.trunk, 2.5, 0.25, -4, clearing); log.rotation.z = Math.PI / 2; log.rotation.y = 0.4;
-  const rs = P.rng(26);
-  for (let i = 0; i < 5; i++) { const sx = (i % 2 ? 1 : -1) * (4.5 + rs() * 3.5); const s = add(new THREE.SphereGeometry(0.4 + rs() * 0.5, 10, 8), M.stone, sx, 0.15, -6 + rs() * 5, clearing); s.scale.y = 0.6; }
-  for (let i = 0; i < 6; i++) { const b = add(new THREE.SphereGeometry(0.7 + rs() * 0.5, 10, 8), M.bush, -8 + rs() * 16, 0.3, -7 + rs() * 8, clearing); b.scale.y = 0.7; }
-  for (let i = 0; i < 8; i++) { const a = (i / 8) * Math.PI * 2 + 0.3, d = 14 + rs() * 6; const tx = Math.cos(a) * d, tz = -2 + Math.sin(a) * d; if (Math.abs(tx) < 7 && tz > -20) continue; (i % 2 ? cypress : pine)(clearing, tx, tz, 4 + rs() * 2); }
-  for (let i = 0; i < 3; i++) { const h = add(new THREE.SphereGeometry(26 + rs() * 14, 20, 10), i % 2 ? M.hill : M.hillFar, -50 + i * 45, -14, -55 - rs() * 15, clearing, { cast: false }); h.scale.y = 0.3; }
-  for (let i = 0; i < 2; i++) { const g2 = new THREE.Group(); g2.position.set(-70 + i * 130, -5, -90); clearing.add(g2); add(new THREE.ConeGeometry(40, 70, 7), M.mount, 0, 35, 0, g2, { cast: false }); add(new THREE.ConeGeometry(12, 20, 7), M.snow, 0, 60, 0, g2, { cast: false }); }
-}
-// Cat with raising fur (furK) — side profile facing the ancestor.
-const cat = new THREE.Group(); cat.position.set(2.5, 0, -3.5); clearing.add(cat);
-var catFur = [];
-{
-  const furM = toon({ color: '#c0a888' }), darkM = toon({ color: '#8a6a4a' });
-  const body = add(new THREE.SphereGeometry(0.32, 14, 10), furM, 0, 0.42, 0, cat); body.scale.set(1.5, 0.85, 0.8);
-  add(new THREE.SphereGeometry(0.2, 12, 10), furM, -0.52, 0.62, 0, cat);
-  for (const s of [-1, 1]) { const e = add(new THREE.ConeGeometry(0.07, 0.16, 6), darkM, -0.55 + s * 0.08, 0.8, s * 0.09, cat, { cast: false }); e.rotation.z = -s * 0.2; }
-  for (let i = 0; i < 3; i++) { const t = add(new THREE.CylinderGeometry(0.045, 0.05, 0.35, 8), furM, 0.5 + i * 0.1, 0.55 + i * 0.14, 0, cat, { cast: false }); t.rotation.z = -0.9 - i * 0.25; }
-  for (const [x, z] of [[-0.35, -0.15], [-0.35, 0.15], [0.35, -0.15], [0.35, 0.15]]) add(new THREE.CylinderGeometry(0.05, 0.06, 0.3, 8), darkM, x, 0.15, z, cat, { cast: false });
-  for (let i = 0; i < 7; i++) {
-    const sp = add(new THREE.ConeGeometry(0.05, 0.2, 6), darkM, -0.4 + i * 0.13, 0.68, 0, cat, { cast: false });
-    sp.scale.setScalar(0.25); catFur.push(sp);
+  const fl = add(new THREE.PlaneGeometry(22, 18), texM(P.plaster(18, 28), 4, 4), 0, 0, -1, vault, { cast: false }); fl.rotation.x = -Math.PI / 2;
+  // back wall + side walls, deep violet plaster
+  const wallM = texM(P.plaster(8), 4, 1);
+  add(tbox(22, 7, 0.3, 2), wallM, 0, 3.5, -9, vault, { cast: false });
+  add(tbox(0.3, 7, 18, 2), wallM, -11, 3.5, -1, vault, { cast: false });
+  add(tbox(0.3, 7, 18, 2), wallM, 11, 3.5, -1, vault, { cast: false });
+  // tall shelves along the back wall: 3 units, 4 shelves each, orbs on every shelf
+  const shelfM = toon({ color: '#4a3560' });
+  const orbDimM = toon({ color: '#6a6a72' });
+  const orbLitM = new THREE.MeshBasicMaterial({ color: '#f2c230' });
+  const r = P.rng(27);
+  for (const sx of [-6.5, 0, 6.5]) {
+    add(tbox(5.5, 0.18, 0.9, 1), shelfM, sx, 0.1, -8.4, vault, { cast: false });
+    for (let sh = 0; sh < 4; sh++) {
+      const sy = 0.9 + sh * 1.35;
+      add(tbox(5.5, 0.12, 0.9, 1), shelfM, sx, sy, -8.4, vault, { cast: false });
+      for (let k = 0; k < 4; k++) {
+        const ox = sx - 2 + k * 1.35 + (r() - 0.5) * 0.3;
+        const lit = r() < 0.28; // ~1 in 4 orbs glows gold — most memories dim, a few lit
+        const o = add(new THREE.SphereGeometry(0.22, 12, 10), lit ? orbLitM : orbDimM, ox, sy + 0.34, -8.4, vault, { cast: false });
+        if (lit) { o.scale.setScalar(0.01); vaultLit.push(o); }
+        vaultOrbs.push(o);
+      }
+    }
+  }
+  // floor orbs: a few dim ones scattered + two lit ones near the gate
+  for (let i = 0; i < 6; i++) {
+    const ox = -8 + r() * 16, oz = -6 + r() * 5;
+    add(new THREE.SphereGeometry(0.16, 10, 8), orbDimM, ox, 0.16, oz, vault, { cast: false });
+  }
+  // locked gate: arched door at the back centre, iron bars + big gold padlock
+  const gate = new THREE.Group(); gate.position.set(0, 0, -8.6); vault.add(gate);
+  add(tbox(2.6, 3.6, 0.25, 1), toon({ color: '#6a5578' }), 0, 1.8, 0, gate);
+  add(new THREE.CylinderGeometry(1.3, 1.3, 0.25, 20, 1, false, 0, Math.PI), toon({ color: '#6a5578' }), 0, 3.6, 0, gate);
+  for (let i = 0; i < 5; i++) add(tbox(0.09, 3.4, 0.06, 1), toon({ color: '#8a7a9a' }), -0.9 + i * 0.45, 1.7, 0.16, gate, { cast: false });
+  add(tbox(2.6, 0.12, 0.06, 1), toon({ color: '#8a7a9a' }), 0, 1.7, 0.16, gate, { cast: false });
+  var vaultLock = add(tbox(0.34, 0.42, 0.12, 1), new THREE.MeshBasicMaterial({ color: '#f2c230' }), 0, 1.7, 0.26, gate, { cast: false });
+  add(new THREE.TorusGeometry(0.14, 0.035, 8, 16, Math.PI), new THREE.MeshBasicMaterial({ color: '#f2c230' }), 0, 1.95, 0.26, gate, { cast: false });
+  // side pillars for depth
+  for (const sx of [-8.5, 8.5]) {
+    add(tbox(0.8, 6.5, 0.8, 1), toon({ color: '#3a2a4e' }), sx, 3.25, -4, vault);
+    add(tbox(1.1, 0.3, 1.1, 1), toon({ color: '#4a3560' }), sx, 0.15, -4, vault, { cast: false });
+  }
+  // faint stars on the vault ceiling (tiny gold dots, MeshBasic — they read through the B&W halftone)
+  for (let i = 0; i < 24; i++) {
+    add(new THREE.SphereGeometry(0.03, 6, 6), new THREE.MeshBasicMaterial({ color: '#f7f1de' }), -10 + r() * 20, 5.5 + r() * 1.2, -8 + r() * 7, vault, { cast: false });
   }
 }
-// Predator wolf at the treeline, facing the ancestor (+z).
-const wolf = new THREE.Group(); wolf.position.set(0.5, 0, -6.0); clearing.add(wolf);
-{
-  const wM = toon({ color: '#8a8a92' });
-  const body = add(new THREE.SphereGeometry(0.45, 14, 10), wM, 0, 0.62, 0, wolf); body.scale.set(1.7, 0.9, 0.85);
-  add(new THREE.SphereGeometry(0.28, 12, 10), wM, 0, 0.85, 0.85, wolf);
-  add(tbox(0.22, 0.16, 0.3, 1), wM, 0, 0.78, 1.1, wolf, { cast: false });
-  for (const s of [-1, 1]) { const e = add(new THREE.ConeGeometry(0.09, 0.2, 6), wM, s * 0.14, 1.08, 0.8, wolf, { cast: false }); }
-  for (const [x, z] of [[-0.5, -0.25], [-0.5, 0.25], [0.5, -0.25], [0.5, 0.25]]) add(new THREE.CylinderGeometry(0.07, 0.08, 0.42, 8), wM, x, 0.21, z, wolf, { cast: false });
-  const tail = add(new THREE.CylinderGeometry(0.07, 0.04, 0.6, 8), wM, 0, 0.55, -0.85, wolf, { cast: false }); tail.rotation.x = 0.9;
-  for (const s of [-1, 1]) add(new THREE.SphereGeometry(0.035, 8, 8), new THREE.MeshBasicMaterial({ color: '#ff4030' }), s * 0.09, 0.9, 1.1, wolf, { cast: false });
-}
 
-// ---------- LAB (-90,0,0): painted McGill PET lab (local coords: world x = local x - 90) ----------
+// ---------- LAB (-90,0,0): painted neuroscience lab (local coords: world x = local x - 90) ----------
 const lab = new THREE.Group(); lab.position.set(-90, 0, 0); world.add(lab);
 {
   const fl = add(new THREE.PlaneGeometry(18, 16), texM(P.plaster(18, 28), 4, 4), 0, 0, -1, lab, { cast: false }); fl.rotation.x = -Math.PI / 2;
@@ -332,34 +271,44 @@ const lab = new THREE.Group(); lab.position.set(-90, 0, 0); world.add(lab);
   add(tbox(2.4, 1.4, 0.05, 1), toon({ color: '#f4f6fa' }), 5, 2.2, -5.82, lab, { cast: false });
   const clock = add(new THREE.CylinderGeometry(0.4, 0.4, 0.08, 20), toon({ color: '#f0ede6' }), 4, 3.2, -5.82, lab, { cast: false }); clock.rotation.x = Math.PI / 2;
   add(tbox(0.05, 0.3, 0.05, 1), toon({ color: '#222222' }), 4, 3.3, -5.76, lab, { cast: false });
-  // 10 mini scanner beds on the back wall — the 77% proof (scanK lights them gold)
-  var scanPanels = [];
-  for (let i = 0; i < 10; i++) {
-    const px = -1.98 + i * 0.44;
-    add(tbox(0.4, 0.4, 0.06, 1), toon({ color: '#d8dce2' }), px, 2.9, -5.82, lab, { cast: false });
-    add(new THREE.CircleGeometry(0.09, 12), toon({ color: '#f7f1de' }), px, 2.97, -5.76, lab, { cast: false });
-    const lit = new THREE.Mesh(new THREE.PlaneGeometry(0.4, 0.4), new THREE.MeshBasicMaterial({ color: '#2b2b33' }));
-    lit.position.set(px, 2.9, -5.77); lit.visible = false; lab.add(lit);
-    scanPanels.push(lit);
-  }
-  // range line across the crowd (rangeK grows it 55 -> 86)
-  var rangeLine = add(tbox(1, 0.06, 0.06, 1), toon({ color: '#f2c230' }), 0, 2.6, -0.2, lab, { cast: false });
-  rangeLine.scale.x = 0.01; rangeLine.visible = false;
 }
-// PET scanner: donut + base + sliding bed (slideK) with the volunteer lying on it.
-const scannerBed = new THREE.Group(); scannerBed.position.set(0, 0, -1.0); lab.add(scannerBed);
+// Magic Shrinking Machine: box with lever, chute, lights + a toy duck that
+// slides along the front track and shrinks (machineK 0..1: lever pulls,
+// toy x -1.0 -> +1.0, scale 1 -> 0.35, green light lands at the end).
+const machine = new THREE.Group(); machine.position.set(-5.5, 0, -3.0); lab.add(machine);
+var machineLever, machineToy, machineGreen;
 {
-  add(new THREE.TorusGeometry(0.95, 0.28, 12, 32), toon({ color: '#f0ede6' }), 0, 1.15, -3.5, lab);
-  add(tbox(2.0, 0.5, 1.2, 1), toon({ color: '#c8ccd2' }), 0, 0.25, -3.5, lab);
-  add(tbox(0.8, 0.18, 2.4, 1), toon({ color: '#8a9098' }), 0, 0.8, 0, scannerBed);
-  const bodyM = toon({ color: '#8a9ab0' });
-  const vb = add(new THREE.CylinderGeometry(0.16, 0.16, 1.3, 10), bodyM, 0, 1.0, 0.1, scannerBed, { cast: false }); vb.rotation.x = Math.PI / 2;
-  add(new THREE.SphereGeometry(0.14, 12, 10), toon({ color: '#f5c9a0' }), 0, 1.02, -0.65, scannerBed, { cast: false });
-  // control panel
-  add(tbox(0.9, 1.1, 0.5, 1), toon({ color: '#5a6a7a' }), 2.2, 0.55, -4.5, lab);
-  add(new THREE.PlaneGeometry(0.6, 0.4), new THREE.MeshBasicMaterial({ color: '#7ac8e8' }), 2.2, 1.0, -4.24, lab, { cast: false });
+  const bodyM = toon({ color: '#c8ccd2' }), darkM = toon({ color: '#5a6a7a' });
+  add(tbox(1.5, 1.6, 1.0, 1), bodyM, 0, 0.8, 0, machine); // body
+  add(tbox(1.6, 0.12, 1.1, 1), darkM, 0, 1.66, 0, machine, { cast: false }); // top cap
+  add(tbox(1.0, 0.8, 0.1, 1), toon({ color: '#2a2a33' }), 0, 0.95, 0.5, machine, { cast: false }); // front opening (dark)
+  add(new THREE.TorusGeometry(0.5, 0.06, 8, 20, Math.PI), toon({ color: '#f2c230' }), 0, 0.95, 0.55, machine, { cast: false }); // arch trim
+  // track rail the toy slides on, in front of the opening
+  add(tbox(2.6, 0.06, 0.12, 1), darkM, 0, 0.52, 0.62, machine, { cast: false });
+  // label plate on the front (in-world text — a machine label, allowed)
+  const plate = new THREE.Mesh(new THREE.PlaneGeometry(0.7, 0.18), new THREE.MeshStandardMaterial({ map: textTex('SHRINK', '#2b2b33', '#f7f1de', 64, 256, 64) }));
+  plate.position.set(0, 1.45, 0.51); machine.add(plate);
+  // lever on the left side (pivot group; rotates with machineK)
+  machineLever = new THREE.Group(); machineLever.position.set(-0.8, 1.15, 0.2); machine.add(machineLever);
+  add(new THREE.CylinderGeometry(0.05, 0.06, 0.1, 10), darkM, 0, 0, 0, machineLever, { cast: false });
+  const leverArm = add(tbox(0.05, 0.55, 0.05, 1), toon({ color: '#c03028' }), 0, 0.28, 0, machineLever, { cast: false });
+  add(new THREE.SphereGeometry(0.07, 10, 8), toon({ color: '#c03028' }), 0, 0.58, 0, machineLever, { cast: false });
+  machineLever.rotation.z = 0.5;
+  // lights on top: red + yellow always on, green lights when the shrink lands
+  add(new THREE.SphereGeometry(0.06, 10, 8), new THREE.MeshBasicMaterial({ color: '#ff4030' }), -0.4, 1.78, 0, machine, { cast: false });
+  add(new THREE.SphereGeometry(0.06, 10, 8), new THREE.MeshBasicMaterial({ color: '#f2c230' }), 0, 1.78, 0, machine, { cast: false });
+  machineGreen = add(new THREE.SphereGeometry(0.06, 10, 8), new THREE.MeshBasicMaterial({ color: '#3a8a3a' }), 0.4, 1.78, 0, machine, { cast: false });
+  machineGreen.scale.setScalar(0.01);
+  // toy duck: yellow body + head + orange beak, slides + shrinks on the track
+  machineToy = new THREE.Group(); machineToy.position.set(-1.0, 0.62, 0.62); machine.add(machineToy);
+  const duckM = toon({ color: '#f2c230' });
+  const db = add(new THREE.SphereGeometry(0.2, 14, 10), duckM, 0, 0, 0, machineToy, { cast: false }); db.scale.set(1.15, 0.9, 1);
+  add(new THREE.SphereGeometry(0.12, 12, 10), duckM, 0.16, 0.16, 0, machineToy, { cast: false });
+  const bk = add(new THREE.ConeGeometry(0.05, 0.12, 8), toon({ color: '#e8641e' }), 0.3, 0.15, 0, machineToy, { cast: false }); bk.rotation.z = -Math.PI / 2;
+  add(new THREE.SphereGeometry(0.025, 8, 8), new THREE.MeshBasicMaterial({ color: '#1a1a1a' }), 0.22, 0.2, 0.07, machineToy, { cast: false });
+  add(new THREE.SphereGeometry(0.025, 8, 8), new THREE.MeshBasicMaterial({ color: '#1a1a1a' }), 0.22, 0.2, -0.07, machineToy, { cast: false });
 }
-// Brain model on a pedestal — reward nodes light gold (rewardK).
+// Brain model on a pedestal — hippocampus nodes light gold (brainK).// Brain model on a pedestal — hippocampus nodes light gold (brainK).
 const brainModel = new THREE.Group(); brainModel.position.set(2, 0, -2.5); lab.add(brainModel);
 var brainNodes = [];
 {
@@ -371,82 +320,55 @@ var brainNodes = [];
     n.scale.setScalar(0.01); brainNodes.push(n);
   }
 }
-// Food props on a side table (the "same circuit as food" beat).
-{
-  add(tbox(1.2, 0.08, 0.8, 1), toon({ color: '#6a4a2e' }), 3.2, 0.78, -3.2, lab);
-  for (const [x, z] of [[2.7, -3.4], [3.7, -3.4], [2.7, -3.0], [3.7, -3.0]]) add(tbox(0.08, 0.78, 0.08, 1), toon({ color: '#6a4a2e' }), x, 0.39, z, lab);
-  add(new THREE.SphereGeometry(0.12, 12, 10), toon({ color: '#c03028' }), 3.0, 0.94, -3.2, lab, { cast: false });
-  add(tbox(0.3, 0.12, 0.18, 1), toon({ color: '#d9a441' }), 3.45, 0.88, -3.2, lab, { cast: false });
-}
-// Lab desk with the two journals (diegetic text — papers lying flat, literally flat in-world).
+// Lab desk: the Simcock & Hayne 2002 journal (diegetic text — a paper lying
+// flat, literally flat in-world) + a stack of survey forms (the 6,313-adult
+// survey; the gold "6,313" number is an FX card in story.js).
 {
   add(tbox(1.6, 0.08, 0.9, 1), toon({ color: '#6a4a2e' }), -2.5, 0.78, -1.5, lab);
   for (const [x, z] of [[-3.2, -1.85], [-1.8, -1.85], [-3.2, -1.15], [-1.8, -1.15]]) add(tbox(0.08, 0.78, 0.08, 1), toon({ color: '#6a4a2e' }), x, 0.39, z, lab);
   const journalTex = (title, sub, year, bg) => labelTex((g, w, h) => {
     g.fillStyle = bg; g.fillRect(0, 0, w, h);
-    g.fillStyle = '#f7f1de'; g.font = '900 26px Arial'; g.textAlign = 'center';
+    g.fillStyle = '#f7f1de'; g.font = '900 22px Arial'; g.textAlign = 'center';
     g.fillText(title, w / 2, 52);
-    g.font = '900 20px Arial'; g.fillText(sub, w / 2, 88);
+    g.font = '900 18px Arial'; g.fillText(sub, w / 2, 86);
     g.font = '900 44px Arial'; g.fillText(year, w / 2, h - 40);
     g.strokeStyle = '#f7f1de'; g.lineWidth = 4; g.strokeRect(10, 10, w - 20, h - 20);
   }, 256, 320);
-  const mkJournal = (tex, x) => {
-    add(tbox(0.45, 0.04, 0.62, 1), toon({ color: '#f7f1de' }), x, 0.84, -1.5, lab, { cast: false });
-    const face = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 0.58), new THREE.MeshStandardMaterial({ map: tex }));
-    face.rotation.x = -Math.PI / 2; face.position.set(x, 0.865, -1.5); lab.add(face);
-  };
-  mkJournal(journalTex('BLOOD & ZATORRE', 'PNAS · MUSIC & CHILLS', '2001', '#1a3a5a'), -2.8);
-  mkJournal(journalTex('CELL', 'THE SECOND JOB', '2020', '#a32e2e'), -2.2);
-}
-// Second skin model in the lab (nerve / stem-cells shots) + the glowing nerve wire
-// from the brain model to the skin model (the "wiring never changed" beat).
-const skinLab = buildSkinModel(lab, 3.5, -2.0);
-const nerveWire = (() => {
-  const pts = [new THREE.Vector3(2, 1.32, -2.5), new THREE.Vector3(2.6, 1.8, -2.2), new THREE.Vector3(3.5, 1.6, -2.0)];
-  const curve = new THREE.CatmullRomCurve3(pts);
-  const m = new THREE.Mesh(new THREE.TubeGeometry(curve, 16, 0.03, 8), new THREE.MeshBasicMaterial({ color: '#f2c230' }));
-  m.visible = false; lab.add(m); return m;
-})();
-
-// ---------- MUSIC (45,0,0): painted evening listening room (local coords: world x = local x + 45) ----------
-const music = new THREE.Group(); music.position.set(45, 0, 0); world.add(music);
-var vinylDisc;
-{
-  const fl = add(new THREE.PlaneGeometry(14, 12), texM(P.planks(1), 4, 4), 0, 0, -1, music, { cast: false }); fl.rotation.x = -Math.PI / 2;
-  add(tbox(14, 4.2, 0.3, 2), texM(P.plaster(8), 4, 1), 0, 2.1, -6, music, { cast: false });
-  add(tbox(0.3, 4.2, 12, 2), texM(P.plaster(8), 4, 1), -7, 2.1, -1, music, { cast: false });
-  add(tbox(0.3, 4.2, 12, 2), texM(P.plaster(8), 4, 1), 7, 2.1, -1, music, { cast: false });
-  const rug = add(new THREE.PlaneGeometry(3.2, 2.2), toon({ color: '#c89888' }), 0, 0.02, -1, music, { cast: false }); rug.rotation.x = -Math.PI / 2;
-  // turntable table + platter + vinyl + tonearm + headphones
-  // FIX R1: table wood + platter lightened — the old dark wood rendered near-black
-  // in the B&W style and the black vinyl vanished against it.
-  add(tbox(1.7, 0.09, 1.0, 1), toon({ color: '#a8845a' }), 0, 0.78, -2, music);
-  for (const [x, z] of [[-0.75, -2.4], [0.75, -2.4], [-0.75, -1.6], [0.75, -1.6]]) add(tbox(0.08, 0.78, 0.08, 1), toon({ color: '#a8845a' }), x, 0.39, z, music);
-  add(new THREE.CylinderGeometry(0.36, 0.36, 0.05, 24), toon({ color: '#55555e' }), 0, 0.86, -2, music, { cast: false });
-  vinylDisc = add(new THREE.CylinderGeometry(0.31, 0.31, 0.015, 24), toon({ color: '#14141a' }), 0, 0.895, -2, music, { cast: false });
-  add(new THREE.CylinderGeometry(0.1, 0.1, 0.02, 16), toon({ color: '#f2c230' }), 0, 0.905, -2, music, { cast: false });
-  // tonearm on the LEFT of the platter: pivot post + arm resting on the vinyl.
-  // (The old right-side arm had its pivot out of the erupts close-up frame, so
-  // the bar read as a floating white block. The left-side pivot is in frame.)
-  add(new THREE.CylinderGeometry(0.035, 0.045, 0.09, 12), toon({ color: '#c8ccd2' }), -0.45, 0.87, -2.32, music, { cast: false });
-  const arm = add(tbox(0.05, 0.03, 0.48, 1), toon({ color: '#c8ccd2' }), -0.315, 0.915, -2.12, music, { cast: false }); arm.rotation.y = 0.59;
-  add(new THREE.SphereGeometry(0.02, 8, 8), toon({ color: '#2a2a2a' }), -0.18, 0.905, -1.92, music, { cast: false }); // stylus tip on the vinyl
-  // headphones resting on the table's front-left corner (was overlapping the forearm)
-  const hp = add(new THREE.TorusGeometry(0.11, 0.02, 8, 20), toon({ color: '#2a2a2a' }), -0.72, 0.845, -1.62, music, { cast: false }); hp.rotation.x = -Math.PI / 2;
-  for (const s of [-1, 1]) add(new THREE.CylinderGeometry(0.05, 0.05, 0.04, 10), toon({ color: '#3a3a42' }), -0.72 + s * 0.11, 0.845, -1.62, music, { cast: false });
-  // wall records (framed vinyls) + floor lamp + bench + plant
-  for (const [x, y] of [[-1.6, 2.4], [0, 2.6], [1.6, 2.4]]) {
-    const r = add(new THREE.CylinderGeometry(0.28, 0.28, 0.03, 20), toon({ color: '#14141a' }), x, y, -5.82, music, { cast: false }); r.rotation.x = Math.PI / 2;
-    add(new THREE.CylinderGeometry(0.08, 0.08, 0.04, 12), toon({ color: '#f2c230' }), x, y, -5.8, music, { cast: false }).rotation.x = Math.PI / 2;
+  add(tbox(0.45, 0.04, 0.62, 1), toon({ color: '#f7f1de' }), -2.8, 0.84, -1.5, lab, { cast: false });
+  const jface = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 0.58), new THREE.MeshStandardMaterial({ map: journalTex('SIMCOCK & HAYNE', 'PSYCHOLOGICAL SCIENCE', '2002', '#1a3a5a') }));
+  jface.rotation.x = -Math.PI / 2; jface.position.set(-2.8, 0.865, -1.5); lab.add(jface);
+  // survey forms stack on the desk's right side
+  for (let i = 0; i < 5; i++) {
+    const f = add(tbox(0.42, 0.012, 0.58, 1), toon({ color: '#f7f1de' }), -2.2, 0.83 + i * 0.014, -1.5, lab, { cast: false });
+    f.rotation.y = (i % 2 ? 1 : -1) * 0.06 * i;
   }
-  add(new THREE.CylinderGeometry(0.05, 0.07, 1.7, 8), toon({ color: '#2a2a2a' }), 2.5, 0.85, -3.5, music);
-  add(new THREE.ConeGeometry(0.32, 0.36, 10), toon({ color: '#e8c860' }), 2.5, 1.85, -3.5, music);
-  add(tbox(2.2, 0.5, 0.9, 1), toon({ color: '#b8a8c8' }), -2.5, 0.25, -3, music);
-  add(tbox(2.2, 0.7, 0.25, 1), toon({ color: '#b8a8c8' }), -2.5, 0.85, -3.4, music);
-  add(new THREE.CylinderGeometry(0.18, 0.22, 0.35, 10), toon({ color: '#a34a3a' }), -3.5, 0.18, -4.5, music);
-  const pl = add(new THREE.SphereGeometry(0.35, 10, 8), M.bush, -3.5, 0.7, -4.5, music); pl.scale.y = 1.1;
+  add(tbox(0.46, 0.02, 0.62, 1), toon({ color: '#8a6a4a' }), -2.2, 0.82, -1.5, lab, { cast: false }); // clipboard under the stack
 }
-const forearmMusic = buildForearm(music, 0.0, 0.91, -1.75, -0.25); // table top 0.825 + axis 0.085
+// Mice cage on the left bench (bench top y 0.9): wire bars + 2 small mice
+// that scurry (miceK) when the neurogenesis beat lands.
+const miceCage = new THREE.Group(); miceCage.position.set(-8.2, 0.9, -2); lab.add(miceCage);
+var cageMice = [];
+{
+  const barM = toon({ color: '#5a6a7a' });
+  add(tbox(1.1, 0.06, 0.7, 1), toon({ color: '#8a8078' }), 0, 0.03, 0, miceCage, { cast: false }); // tray
+  add(tbox(1.1, 0.05, 0.7, 1), barM, 0, 0.62, 0, miceCage, { cast: false }); // top frame
+  for (let i = 0; i < 6; i++) {
+    const x = -0.5 + i * 0.2;
+    add(tbox(0.03, 0.55, 0.03, 1), barM, x, 0.33, 0.33, miceCage, { cast: false });
+    add(tbox(0.03, 0.55, 0.03, 1), barM, x, 0.33, -0.33, miceCage, { cast: false });
+  }
+  for (const sx of [-0.55, 0.55]) for (const sz of [-0.33, 0.33]) add(tbox(0.03, 0.55, 0.03, 1), barM, sx, 0.33, sz, miceCage, { cast: false });
+  const mkMouse = (x, z) => {
+    const g = new THREE.Group(); g.position.set(x, 0.12, z); miceCage.add(g);
+    const mM = toon({ color: '#9a9aa2' });
+    const b = add(new THREE.SphereGeometry(0.09, 12, 10), mM, 0, 0, 0, g, { cast: false }); b.scale.set(1.3, 0.9, 1);
+    add(new THREE.SphereGeometry(0.05, 10, 8), mM, 0.12, 0.03, 0, g, { cast: false });
+    for (const s of [-1, 1]) add(new THREE.SphereGeometry(0.025, 8, 8), mM, 0.1, 0.09, s * 0.045, g, { cast: false });
+    const tail = add(new THREE.CylinderGeometry(0.008, 0.005, 0.2, 6), toon({ color: '#c9a0a0' }), -0.2, 0, 0, g, { cast: false }); tail.rotation.z = Math.PI / 2;
+    cageMice.push(g); return g;
+  };
+  mkMouse(-0.25, 0.1); mkMouse(0.25, -0.12);
+}
 
 // clouds: painted billboards far away (no fog, no ink)
 const clouds = [];
@@ -595,73 +517,44 @@ function worldState(S, f) {
   // exactly one set group visible; RoomEnvironment only on 3D shots
   const is3d = !!S.set3d;
   home3dR.group.visible = S.set === 'home3d';
-  clearing.visible = S.set === 'clearing';
+  vault.visible = S.set === 'vault';
   lab.visible = S.set === 'lab';
-  music.visible = S.set === 'music';
   scene.environment = is3d ? (window.__envTex || null) : null;
   waterU.t.value = f / 30;
   const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
-  // --- forearm bumps (home + music): staggered scale-in (bumps + hairs grow) ---
-  const bumpSet = (fa, k) => {
-    const n = fa.bumps.length;
-    fa.bumps.forEach((b, i) => {
-      const kk = cl(k * 1.6 - i / n * 1.4);
-      b.scale.setScalar(Math.max(0.01, kk));
-    });
-    (fa.hairs || []).forEach((h, i) => {
-      const kk = cl(k * 1.6 - i / fa.hairs.length * 1.4);
-      h.scale.set(1, Math.max(0.01, kk), 1);
-    });
-  };
-  bumpSet(forearmHome, S.bumpK);
-  bumpSet(forearmMusic, S.bumpK2);
-  // --- skin models: muscle contracts, hair stands, nerve held, stem cells glow ---
-  const skinAnim = (sk, muscleK, hairK, nerveK, stemK) => {
-    sk.muscle.scale.y = 1 - muscleK * 0.35;
-    sk.muscle.rotation.z = 0.65 + muscleK * 0.35;
-    sk.hairPivot.rotation.x = 1.25 - hairK * 1.17; // flat -> upright
-    sk.nerve.position.x = 0.14 - nerveK * 0.08; // the muscle pulls the nerve into place
-    sk.nerve.scale.y = 0.9 + nerveK * 0.1;
-    sk.stemDots.forEach((d, i) => d.scale.setScalar(Math.max(0.01, cl(stemK * 1.8 - i * 0.15))));
-    sk.sproutPivot.scale.setScalar(Math.max(0.01, stemK));
-  };
-  skinAnim(skinHome, S.muscleK, S.hairK, 0, 0);
-  skinAnim(skinLab, 0, 0, S.nerveK, S.stemK);
-  // --- cat fur spikes rise ---
-  catFur.forEach((sp, i) => {
-    const k = cl(S.furK * 1.5 - i / 14);
-    sp.scale.setScalar(Math.max(0.25, 0.25 + k));
-    sp.scale.y = Math.max(0.25, 0.25 + k * 1.4);
+  // --- birthday cake candles: lit (1) until you blow them out (flameK -> 0),
+  // with a tiny flicker while lit ---
+  const flick = 1 + 0.08 * Math.sin(f * 0.9) + 0.05 * Math.sin(f * 2.3);
+  cakeHome.flames.forEach((fl) => fl.scale.setScalar(Math.max(0.01, (S.flameK ?? 1) * flick)));
+  // --- timeline rail posts light gold one by one (railK 0..1 across the 5 posts) ---
+  railPosts.forEach((p, i) => {
+    const k = cl(S.railK * 1.6 - i / 5 * 1.2);
+    p.scale.setScalar(Math.max(0.01, k));
   });
-  // --- vinyl spins ---
-  vinylDisc.rotation.y = S.vinylK * Math.PI * 4;
-  // --- scanner bed slides the volunteer into the donut ---
-  scannerBed.position.z = -1.0 - S.slideK * 2.2;
-  // --- brain reward nodes light gold one by one ---
+  // --- Magic Shrinking Machine: lever pulls, toy slides + shrinks, green light lands ---
+  const mk = S.machineK ?? 0;
+  machineLever.rotation.z = 0.5 - mk * 1.0;
+  machineToy.position.x = -1.0 + mk * 2.0;
+  machineToy.position.y = 0.62 - Math.sin(mk * Math.PI) * 0.06; // dips through the arch
+  machineToy.scale.setScalar(Math.max(0.05, 1 - mk * 0.65));
+  machineGreen.scale.setScalar(Math.max(0.01, cl((mk - 0.8) * 5)));
+  // --- brain hippocampus nodes light gold one by one ---
   brainNodes.forEach((n, i) => {
-    const k = cl(S.rewardK * 2 - i * 0.25);
+    const k = cl((S.brainK ?? 0) * 2 - i * 0.25);
     n.scale.setScalar(Math.max(0.01, k));
   });
-  // --- 10-scan row: panels light gold in sequence (77% = 8 of 10) ---
-  scanPanels.forEach((p, i) => {
-    p.visible = S.scanK * 1.3 - i / 10 > 0;
+  // --- mice scurry in the cage (small position wiggle while miceK is on) ---
+  cageMice.forEach((m, i) => {
+    m.position.x = (i === 0 ? -0.25 : 0.25) + Math.sin(f * 0.35 + i * 2.1) * 0.12 * (S.miceK ?? 0);
+    m.rotation.y = Math.sin(f * 0.2 + i) * 0.6 * (S.miceK ?? 0);
   });
-  // --- range line grows 55 -> 86 ---
-  rangeLine.visible = S.id === 'range';
-  if (S.id === 'range') rangeLine.scale.x = Math.max(0.01, S.rangeK * 3.6);
-  // --- nerve wire: brain model -> skin model (wiring shot only) ---
-  nerveWire.visible = S.id === 'wiring';
-  // --- alarm bell pulses; dusty book tosses; phone waits ---
-  alarmBell.visible = S.id === 'alarm';
-  if (S.id === 'alarm') alarmBell.scale.setScalar(1 + S.alarmK * 0.15);
-  dustyBook.visible = S.id === 'useless';
-  if (S.id === 'useless') {
-    dustyBook.position.x = -0.75 + S.tossK * 0.9;
-    dustyBook.position.y = 0.52 - S.tossK * S.tossK * 0.5;
-    dustyBook.rotation.z = -S.tossK * 0.8;
-  } else {
-    dustyBook.position.x = -0.75; dustyBook.position.y = 0.52; dustyBook.rotation.z = 0;
-  }
+  // --- vault orbs: lit ones grow in (orbK) on the twist; padlock pulses (lockK) ---
+  vaultLit.forEach((o, i) => {
+    const k = cl((S.orbK ?? 0) * 1.8 - i / vaultLit.length * 1.2);
+    o.scale.setScalar(Math.max(0.01, k));
+  });
+  vaultLock.scale.setScalar(1 + (S.lockK ?? 0) * 0.12);
+  // --- phone waits for the comment CTA ---
   phoneProp.visible = S.id === 'comment';
 }
 
