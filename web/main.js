@@ -2,9 +2,9 @@ import * as THREE from './lib/three.module.js';
 import * as T from './toon.js';
 import * as P from './paint.js';
 import { SHOTS, TOTAL, shotAt, camAt, dofAt, LIGHTS, lightFor, actorsAt, worldAt, fxAt } from './story.js';
-import { buildRoom, layoutOffice, layoutHome, makePropLoader, setupRoomLight } from './sets3d.js';
 import * as _STORY from './story.js';
 import { styleFor } from './styles.js';
+import { buildRoom, layoutHome, makePropLoader, setupRoomLight } from './sets3d.js';
 
 // HIGGSFIELD TRIAL 2026-12-01: per-video look preset from story.js
 // (`export const STYLE = '<name>'`). Old story.js files without STYLE
@@ -35,7 +35,7 @@ const M = {
   stone: texM(P.stone(4), 1, 1), stoneMoss: texM(P.mossy(P.stone(4), 5, 1.2), 1, 1),
   grass: texM(P.grass(6), 40, 40), dirt: texM(P.dirt(7), 6, 30), plaster: texM(P.plaster(8), 1, 1), plaster2: texM(P.plaster(18, 28), 1, 1),
   roof: texM(P.roof(9), 2, 2), marble: texM(P.marble(10), 1, 1), marbleTop: toon({ color: '#ece2cf' }),
-  trunk: texM(P.texFlat('#6a4a32', 29), 1, 1), cypress: texM(P.grass(26), 2, 2), pine: texM(P.grass(27), 2, 2), bush: texM(P.grass(28), 2, 2),
+  trunk: texM(P.texFlat('#8a6a42', 29), 1, 1), cypress: texM(P.grass(26), 2, 2), pine: texM(P.grass(27), 2, 2), bush: texM(P.grass(28), 2, 2),
   hill: texM(P.texFlat('#7aa64c', 21), 2, 2), hillFar: texM(P.texFlat('#86ad60', 22), 2, 2), mount: texM(P.stone(24, 210, 12, 58), 2, 2), snow: texM(P.texFlat('#f4f6fa', 25), 1, 1),
   iron: toon({ color: '#5c5a57' }), bronze: toon({ color: '#b08a4a' }), wood: toon({ color: '#7a5434' }), door: toon({ color: '#5a3a24' }),
   window: toon({ color: '#2b2430' }), red: toon({ color: '#b8282b' }),
@@ -98,7 +98,10 @@ scene.add(sun); scene.add(sun.target);
 scene.fog = new THREE.Fog('#ffffff', 40, 600);
 
 // ---------- world ----------
-const DECK = 0; // ground level for all five sets (blob shadows sit at y 0.02)
+// #26 goosebumps: HOME3D (0,0,0) 3D home | CLEARING (90,0,0) painted prehistoric
+// clearing | LAB (-90,0,0) painted McGill PET lab | MUSIC (45,0,0) painted
+// listening room. Hero props are 3D geometry in the world, never flat cards.
+const DECK = 0;
 const world = new THREE.Group(); scene.add(world);
 // applyLight() reads waterU every frame even with no water set — keep the uniforms.
 const waterU = { t: { value: 0 }, deep: { value: new THREE.Color('#2f6f8f') }, shal: { value: new THREE.Color('#5fa8bf') }, glint: { value: new THREE.Color('#e9f6ff') } };
@@ -112,625 +115,338 @@ const textTex = (txt, fg = '#2b2b33', bg = '#f7f1de', px = 90, w = 256, h = 256)
   g.fillStyle = fg; g.font = `900 ${px}px Arial Black, Arial`; g.textAlign = 'center'; g.textBaseline = 'middle';
   g.fillText(txt, w / 2, h / 2 + px * 0.06);
 }, w, h);
-const cypress = (parent, x, z, h = 7) => {
-  const g = new THREE.Group(); g.position.set(x, 0, z); parent.add(g);
+const cypress = (parent, x, z, h = 7, y = 0) => {
+  const g = new THREE.Group(); g.position.set(x, y, z); parent.add(g);
   add(new THREE.CylinderGeometry(0.15, 0.2, 1, 6), M.trunk, 0, 0.5, 0, g);
   const c = add(new THREE.SphereGeometry(1, 10, 10), M.cypress, 0, 0.9 + h / 2, 0, g); c.scale.set(0.95, h / 2, 0.95);
   return g;
 };
-const pine = (parent, x, z, h = 6) => {
-  const g = new THREE.Group(); g.position.set(x, 0, z); parent.add(g);
+const pine = (parent, x, z, h = 6, y = 0) => {
+  const g = new THREE.Group(); g.position.set(x, y, z); parent.add(g);
   const t = add(new THREE.CylinderGeometry(0.2, 0.3, h, 6), M.trunk, 0, h / 2, 0, g); t.rotation.z = 0.08;
   const c = add(new THREE.SphereGeometry(1, 12, 8), M.pine, 0.3, h + 0.3, 0, g); c.scale.set(3.2, 1.1, 3.2);
   return g;
 };
 
-// ---------- PARK (0,0,0): painted summer park ----------
-// Camera looks -z from z~4. Centre aisle x -0.75..+0.75 is the safe zone.
-const park = new THREE.Group(); park.position.set(0, 0, 0); world.add(park);
-{
-  const gnd = add(new THREE.PlaneGeometry(90, 60), M.grass, 0, 0, -8, park, { cast: false }); gnd.rotation.x = -Math.PI / 2;
-  const path = add(new THREE.PlaneGeometry(2.2, 40), M.dirt, -1.5, 0.01, -6, park, { cast: false }); path.rotation.x = -Math.PI / 2;
-  const rh = P.rng(7);
-  for (let i = 0; i < 9; i++) { const h = add(new THREE.SphereGeometry(16 + rh() * 12, 16, 10), i % 2 ? M.hill : M.hillFar, -44 + i * 11, -5, -30 - rh() * 8, park, { cast: false }); h.scale.y = 0.4; }
-  cypress(park, -6, -6, 8); cypress(park, -8, -2, 6); pine(park, 6.5, -7, 7); pine(park, 8, -3, 5); cypress(park, -3.5, -10, 7);
-  for (let i = 0; i < 14; i++) { const b = add(new THREE.SphereGeometry(0.7 + rh() * 0.6, 10, 8), M.bush, -12 + rh() * 24, 0.25, -14 + rh() * 16, park); b.scale.y = 0.7; }
-  // flowers
-  for (let i = 0; i < 24; i++) {
-    const x = -9 + rh() * 18, z = -12 + rh() * 14, c = ['#e84a6a', '#f2c230', '#ffffff', '#e87ab0'][i % 4];
-    add(new THREE.SphereGeometry(0.09, 8, 6), toon({ color: c }), x, 0.32, z, park, { cast: false });
-    add(new THREE.CylinderGeometry(0.02, 0.02, 0.3, 5), toon({ color: '#3a6a2a' }), x, 0.15, z, park, { cast: false });
+// ---------- HOME3D (0,0,0): 3D home set (furniture loads async in the init block) ----------
+const home3dR = buildRoom(scene, 'home', { x: 0, z: 0, fy: 0 });
+// Forearm hero prop: a 3D forearm lying on the low table, bumps rise via bumpK.
+// Local frame: +x = elbow -> fingertips, y = 0 at the forearm axis, table
+// surface at y = -0.085. Palm down, fingers slightly curled, thumb toward +z,
+// upper arm bending away from the elbow so the arm reads as an arm, not a tube.
+// Skin is a mid-tone under the B&W newspaper-strip style (sat 0) so it reads
+// against the white couch and the dark table; bumps are darker, hairs near-black.
+// Skin texture: subtle mottling so it is not flat white.
+const skinTex = (() => {
+  const c = document.createElement('canvas'); c.width = c.height = 256;
+  const g = c.getContext('2d');
+  g.fillStyle = '#ffffff'; g.fillRect(0, 0, 256, 256);
+  const r = P.rng(7);
+  for (let i = 0; i < 700; i++) {
+    g.fillStyle = `rgba(96,64,32,${0.03 + r() * 0.06})`;
+    const s = 1 + r() * 1.8;
+    g.fillRect(r() * 256, r() * 256, s, s);
   }
-  // bike (3D hero prop for the firsts shots): two wheels + frame tubes + bars
-  const bike = new THREE.Group(); bike.position.set(-1.2, 0, -1.5); bike.rotation.y = 0.35; park.add(bike); // REV2: was (-1.8,0,-0.8) — too far left for the 9:16 firsts frame, and its wheel filled the inserts foreground
-  const tyreM = toon({ color: '#1a1a1a' }), frameM = toon({ color: '#c03028' }), metalM = toon({ color: '#c8c8c8' });
-  for (const z of [-0.55, 0.55]) {
-    const w = add(new THREE.TorusGeometry(0.34, 0.045, 8, 20), tyreM, 0, 0.34, z, bike);
-    const hub = add(new THREE.CylinderGeometry(0.05, 0.05, 0.06, 8), metalM, 0, 0.34, z, bike); hub.rotation.x = Math.PI / 2;
-    for (let k = 0; k < 6; k++) { const sp = add(new THREE.CylinderGeometry(0.012, 0.012, 0.62, 5), metalM, 0, 0.34, z, bike); sp.rotation.x = Math.PI / 2; sp.rotation.z = k * Math.PI / 6; }
+  for (let i = 0; i < 8; i++) { // faint blotches
+    g.fillStyle = `rgba(120,80,44,${0.02 + r() * 0.02})`;
+    g.beginPath(); g.arc(r() * 256, r() * 256, 6 + r() * 10, 0, 7); g.fill();
   }
-  const tube = (x1, y1, z1, x2, y2, z2) => {
-    const dx = x2 - x1, dy = y2 - y1, dz = z2 - z1, len = Math.hypot(dx, dy, dz);
-    const m = add(new THREE.CylinderGeometry(0.03, 0.03, len, 8), frameM, (x1 + x2) / 2, (y1 + y2) / 2, (z1 + z2) / 2, bike);
-    m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3(dx / len, dy / len, dz / len));
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+  t.wrapS = t.wrapT = THREE.RepeatWrapping; return t;
+})();
+const buildForearm = (parent, x, y, z, ry = 0) => {
+  const g = new THREE.Group(); g.position.set(x, y, z); g.rotation.y = ry; parent.add(g);
+  const skinM = toon({ color: '#b0825a', map: skinTex });
+  const bumpM = toon({ color: '#7a4a28' });
+  const hairM = toon({ color: '#241608' });
+  const V = (a, b, c) => new THREE.Vector3(a, b, c);
+  // tapered cylinder between two points (r0 at `from`, r1 at `to`)
+  const seg = (from, to, r0, r1, mat) => {
+    const dir = new THREE.Vector3().subVectors(to, from);
+    const len = dir.length();
+    const m = add(new THREE.CylinderGeometry(r1, r0, len, 12), mat, 0, 0, 0, g, { cast: false });
+    m.position.copy(from).addScaledVector(dir, 0.5);
+    m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.normalize());
+    return m;
   };
-  tube(0, 0.34, -0.55, 0, 0.72, -0.1); tube(0, 0.72, -0.1, 0, 0.34, 0.55); tube(0, 0.72, -0.1, 0, 0.68, 0.42);
-  tube(0, 0.34, -0.55, 0, 0.34, 0.55); tube(0, 0.68, 0.42, 0, 0.78, 0.5);
-  add(new THREE.CylinderGeometry(0.025, 0.025, 0.5, 8), metalM, 0, 0.78, 0.52, bike).rotation.x = Math.PI / 2;
-  add(tbox(0.28, 0.06, 0.12, 1), toon({ color: '#5a3a24' }), 0, 0.68, 0.42, bike);
-  // school facade (back right): wall + door + windows + SCHOOL sign
-  const sch = new THREE.Group(); sch.position.set(4.5, 0, -3.5); park.add(sch);
-  add(tbox(4.2, 3.0, 0.3, 2), M.plaster, 0, 1.5, 0, sch, { cast: false });
-  add(tbox(4.4, 0.25, 0.5, 2), M.roof, 0, 3.1, 0, sch);
-  add(tbox(1.1, 2.0, 0.12, 1), M.door, 0, 1.0, 0.18, sch);
-  for (const x of [-1.4, 1.4]) add(tbox(0.9, 0.9, 0.08, 1), M.window, x, 1.9, 0.18, sch, { cast: false });
-  const sign = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 0.5), new THREE.MeshBasicMaterial({ map: textTex('SCHOOL', '#a32e2e', '#f7f1de', 64, 512, 128) }));
-  sign.position.set(0, 2.75, 0.2); sch.add(sign);
-  // bench
-  const bench = new THREE.Group(); bench.position.set(3.2, 0, 1.2); bench.rotation.y = -0.4; park.add(bench);
-  add(tbox(1.8, 0.08, 0.5, 1), M.beam, 0, 0.45, 0, bench);
-  add(tbox(1.8, 0.5, 0.08, 1), M.beam, 0, 0.75, -0.22, bench);
-  for (const x of [-0.8, 0.8]) add(tbox(0.08, 0.45, 0.45, 1), M.iron, x, 0.22, 0, bench);
-  // REV: new things around the kid (firsts) — ball + kite, always in the park
-  // REV2: ball moved to (0.8,0.18,0.9) so it is visible right of the kid in the
-  // firsts frame instead of hiding behind him / out of frame right
-  add(new THREE.SphereGeometry(0.18, 14, 10), toon({ color: '#e84a6a' }), 0.8, 0.18, 0.9, park);
-  add(new THREE.TorusGeometry(0.18, 0.02, 6, 16), toon({ color: '#f7f1de' }), 0.8, 0.18, 0.9, park).rotation.x = Math.PI / 2;
-  const kiteTex = labelTex((g, w, h) => {
-    g.clearRect(0, 0, w, h);
-    g.fillStyle = '#e84a6a'; g.beginPath(); g.moveTo(w / 2, 0); g.lineTo(w, h / 2); g.lineTo(w / 2, h); g.lineTo(0, h / 2); g.closePath(); g.fill();
-    g.fillStyle = '#f2c230'; g.beginPath(); g.moveTo(w / 2, 0); g.lineTo(w, h / 2); g.lineTo(w / 2, h / 2); g.closePath(); g.fill();
-    g.strokeStyle = '#2b2b33'; g.lineWidth = 4; g.beginPath(); g.moveTo(w / 2, 0); g.lineTo(w / 2, h); g.moveTo(0, h / 2); g.lineTo(w, h / 2); g.stroke();
+  // forearm: elbow (-0.45) -> wrist (0.35), thicker at the elbow
+  seg(V(-0.45, 0.085, 0), V(0.35, 0.085, 0), 0.088, 0.072, skinM);
+  // elbow cap + upper arm bending away (up/back, toward off-frame)
+  const elbow = add(new THREE.SphereGeometry(0.09, 14, 10), skinM, -0.45, 0.085, 0, g, { cast: false });
+  elbow.scale.set(1, 0.95, 1);
+  seg(V(-0.47, 0.09, 0.01), V(-0.78, 0.17, 0.10), 0.088, 0.082, skinM);
+  // wrist taper — runs INTO the palm so the joint reads as one piece, not two
+  seg(V(0.35, 0.082, 0), V(0.55, 0.03, 0), 0.072, 0.055, skinM);
+  // heel of the hand: blends the wrist into the palm
+  add(new THREE.SphereGeometry(0.062, 12, 10), skinM, 0.47, 0.035, 0, g, { cast: false });
+  // palm, flattened, resting on the table
+  const palm = add(new THREE.SphereGeometry(0.085, 14, 10), skinM, 0.56, 0.0, 0, g, { cast: false });
+  palm.scale.set(1.45, 0.72, 1.1);
+  // fingers: 4 tapered segments, fanned, tips curled down to the table
+  const fz = [-0.062, -0.021, 0.021, 0.062], fl = [0.10, 0.115, 0.11, 0.085];
+  fz.forEach((z, i) => {
+    const L = fl[i], tip = V(0.67 + L * 0.96, -0.02 - L * 0.22, z * 1.3);
+    seg(V(0.67, -0.02, z), tip, 0.021, 0.019, skinM);
+    add(new THREE.SphereGeometry(0.019, 10, 8), skinM, tip.x, tip.y, tip.z, g, { cast: false });
   });
-  const kite = new THREE.Mesh(new THREE.PlaneGeometry(0.55, 0.55), new THREE.MeshBasicMaterial({ map: kiteTex, transparent: true, side: THREE.DoubleSide }));
-  kite.position.set(1.0, 2.2, -1.0); kite.rotation.set(-0.15, 0.3, 0.2); park.add(kite);
-  const kstr = add(new THREE.CylinderGeometry(0.008, 0.008, 2.5, 5), toon({ color: '#2b2b33' }), 0.93, 1.1, -0.45, park, { cast: false });
-  kstr.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3(0.15, 2.2, -1.1).normalize());
-}
-
-// ---------- 3D ROOMS ----------
-// OFFICE (-45,0,0) + HOME (45,0,0). layoutOffice/layoutHome load async below;
-// worldState() shows exactly one set group per shot.
-const office3dR = buildRoom(scene, 'office', { x: -45, z: 0, fy: 0 });
-office3dR.group.visible = false;
-const home3dR = buildRoom(scene, 'home', { x: 45, z: 0, fy: 0 });
-home3dR.group.visible = false;
-
-// --- office hero props (local coords in office3dR.group) ---
-// pie table at local (-4.5, 0, -1.0): round table + pie10 / pie50 / tape props
-const pieTable = new THREE.Group(); pieTable.position.set(-4.5, 0, -1.0); office3dR.group.add(pieTable);
-{
-  add(new THREE.CylinderGeometry(0.9, 0.9, 0.08, 24), toon({ color: '#6a4a2e' }), 0, 0.74, 0, pieTable);
-  add(new THREE.CylinderGeometry(0.07, 0.1, 0.74, 10), toon({ color: '#4a3220' }), 0, 0.37, 0, pieTable);
-  const pieTopTex = (n) => labelTex((g, w, h) => {
-    g.fillStyle = '#e8c890'; g.fillRect(0, 0, w, h);
-    for (let i = 0; i < n; i++) {
-      g.fillStyle = i % 2 ? '#e8c890' : '#dfb878';
-      g.beginPath(); g.moveTo(w / 2, h / 2);
-      g.arc(w / 2, h / 2, w / 2 - 4, (i / n) * Math.PI * 2, ((i + 1) / n) * Math.PI * 2); g.fill();
-      g.strokeStyle = '#8a6a3a'; g.lineWidth = 3; g.stroke();
+  // thumb: angled out toward +z, tip on the table
+  const thTip = V(0.56, -0.06, 0.19);
+  seg(V(0.50, -0.03, 0.085), thTip, 0.023, 0.02, skinM);
+  add(new THREE.SphereGeometry(0.02, 10, 8), skinM, thTip.x, thTip.y, thTip.z, g, { cast: false });
+  // bumps: 3 staggered rows across the forearm top + a few on the back of the hand
+  const bumps = [];
+  const rAt = (x) => 0.088 - (x + 0.45) / 0.8 * 0.016;
+  for (let row = 0; row < 3; row++) {
+    const z = (row - 1) * 0.048, off = row === 1 ? 0.047 : 0;
+    for (let j = 0; j < 8; j++) {
+      const x = -0.38 + j * 0.095 + off, r = rAt(x);
+      const sy = 0.085 + Math.sqrt(Math.max(r * r - z * z, 0.0004));
+      const b = add(new THREE.SphereGeometry(0.034, 10, 8), bumpM, x, sy - 0.012, z, g, { cast: false });
+      b.scale.setScalar(0.01); bumps.push(b);
     }
-    g.fillStyle = '#c09050'; g.beginPath(); g.arc(w / 2, h / 2, 14, 0, 7); g.fill();
-  });
-  const mkPie = (n) => {
-    const g = new THREE.Group(); pieTable.add(g);
-    const top = new THREE.Mesh(new THREE.CircleGeometry(0.8, 32), new THREE.MeshBasicMaterial({ map: pieTopTex(n) }));
-    top.rotation.x = -Math.PI / 2; top.position.y = 0.86; g.add(top);
-    add(new THREE.CylinderGeometry(0.8, 0.8, 0.1, 32), toon({ color: '#b08048' }), 0, 0.8, 0, g);
-    const gold = new THREE.Mesh(new THREE.CylinderGeometry(0.79, 0.79, 0.13, 16, 1, false, -Math.PI / n, 2 * Math.PI / n),
-      new THREE.MeshToonMaterial({ color: '#f2c230', gradientMap: grad }));
-    gold.position.y = 0.81; g.add(gold); // REV: gold wedge is exactly 1/n of the pie — pie50 was 1/10 like pie10
-    return g;
-  };
-  var pie10G = mkPie(10), pie50G = mkPie(50);
-  pie10G.visible = pie50G.visible = false;
-  // tape-measure prop: calendar-year block + yellow tape that grows with tapeK
-  var tapeG = new THREE.Group(); pieTable.add(tapeG); tapeG.visible = false;
-  const yearTex = labelTex((g, w, h) => {
-    g.fillStyle = '#f7f1de'; g.fillRect(0, 0, w, h);
-    g.strokeStyle = '#2b2b33'; g.lineWidth = 2;
-    for (let r = 0; r < 12; r++) for (let c = 0; c < 7; c++) g.strokeRect(14 + c * 32, 14 + r * 19, 30, 17);
-    g.fillStyle = '#a32e2e'; g.font = '900 22px Arial'; g.textAlign = 'center'; g.fillText('A YEAR', w / 2, h - 8);
-  });
-  const yb = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.5, 0.08), new THREE.MeshStandardMaterial({ map: yearTex }));
-  yb.position.set(0, 1.05, 0); yb.rotation.x = -0.15; tapeG.add(yb);
-  // REV: real measurement ticks + numbers on the tape (was plain yellow boxes)
-  const tapeTexH = labelTex((g, w, h) => {
-    g.fillStyle = '#f2cf2c'; g.fillRect(0, 0, w, h);
-    g.fillStyle = '#2b2b33';
-    for (let i = 0; i <= 12; i++) { const x = 8 + i * 20; g.fillRect(x, 0, i % 3 === 0 ? 3 : 2, i % 3 === 0 ? 20 : 11); if (i % 3 === 0) { g.font = '900 15px Arial'; g.textAlign = 'center'; g.fillText(String(i), x, h - 4); } }
-  }, 256, 32);
-  const tapeTexV = labelTex((g, w, h) => {
-    g.fillStyle = '#f2cf2c'; g.fillRect(0, 0, w, h);
-    g.fillStyle = '#2b2b33';
-    for (let i = 0; i <= 8; i++) { const y = 8 + i * 28; g.fillRect(0, y, i % 2 === 0 ? 16 : 9, 2); if (i % 2 === 0) { g.font = '900 13px Arial'; g.textAlign = 'left'; g.fillText(String(i * 5), 18, y + 5); } }
-  }, 32, 256);
-  var tapeH = add(box(0.78, 0.05, 0.1), toon({ map: tapeTexH }), 0, 1.32, 0.02, tapeG);
-  var tapeV = add(box(0.05, 0.55, 0.1), toon({ map: tapeTexV }), 0.36, 1.05, 0.02, tapeG);
-}
-// office wall calendar at local (-2.2, 2.2, -5.86): board + 3 flipping pages
-const offCal = new THREE.Group(); offCal.position.set(-2.2, 2.2, -5.86); office3dR.group.add(offCal);
-var offCalPages = [];
-{
-  const gridTex = labelTex((g, w, h) => {
-    g.fillStyle = '#f7f1de'; g.fillRect(0, 0, w, h);
-    g.fillStyle = '#a32e2e'; g.fillRect(0, 0, w, 44);
-    g.fillStyle = '#f7f1de'; g.font = '900 28px Arial'; g.textAlign = 'center'; g.fillText('2026', w / 2, 32);
-    g.strokeStyle = '#2b2b33'; g.lineWidth = 2;
-    for (let r = 0; r < 5; r++) for (let c = 0; c < 7; c++) g.strokeRect(12 + c * 32, 56 + r * 36, 30, 34);
-  });
-  // REV2: the backing board carries the calendar grid too — when the pages flip up
-  // it must still read as a calendar, not a bare brown slab (f0520)
-  // REV2 (#24-rev2, 2026-12-02): the board is now a YEAR calendar — "365 DAYS"
-  // header + 12 mini-months — so "Same three hundred sixty-five days" (f454–515)
-  // has visual proof. The flipping pages keep the monthly "2026" grid.
-  const yearTex = labelTex((g, w, h) => {
-    g.fillStyle = '#f7f1de'; g.fillRect(0, 0, w, h);
-    g.fillStyle = '#a32e2e'; g.fillRect(0, 0, w, 64);
-    g.fillStyle = '#f7f1de'; g.font = '900 34px Arial'; g.textAlign = 'center'; g.fillText('365 DAYS', w / 2, 44);
-    const months = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
-    for (let r = 0; r < 3; r++) for (let c = 0; c < 4; c++) {
-      const x0 = 8 + c * 62, y0 = 76 + r * 80;
-      g.fillStyle = '#a32e2e'; g.font = '900 13px Arial'; g.fillText(months[r * 4 + c], x0 + 27, y0 + 12);
-      g.strokeStyle = '#8a8078'; g.lineWidth = 1;
-      for (let rr = 0; rr < 4; rr++) for (let cc = 0; cc < 6; cc++) g.strokeRect(x0 + 2 + cc * 9, y0 + 18 + rr * 11, 8, 10);
-    }
-  }, 256, 320);
-  add(box(1.1, 1.4, 0.06), toon({ map: yearTex }), 0, 0, 0, offCal, { cast: false });
-  for (let i = 0; i < 3; i++) {
-    const pg = new THREE.Group(); pg.position.set(0, 0.62, 0.05 + i * 0.012); offCal.add(pg);
-    const m = new THREE.Mesh(new THREE.PlaneGeometry(1.0, 1.24), new THREE.MeshStandardMaterial({ map: gridTex, side: THREE.FrontSide }));
-    m.position.y = -0.62; pg.add(m);
-    // REV: blank back — the old DoubleSide page showed the '2026' texture mirrored on its back when flipped
-    const back = new THREE.Mesh(new THREE.PlaneGeometry(1.0, 1.24), new THREE.MeshStandardMaterial({ color: '#f0ede6', side: THREE.FrontSide }));
-    back.position.set(0, -0.62, -0.008); back.rotation.y = Math.PI; pg.add(back);
-    offCalPages.push(pg);
   }
-  // flying calendar pages — tear off in office-flash, burst in office-vanish (REV 2026-12-02)
-  var flyPages = [];
-  for (let i = 0; i < 6; i++) {
-    const m = new THREE.Mesh(new THREE.PlaneGeometry(1.0, 1.24), new THREE.MeshStandardMaterial({ map: gridTex, side: THREE.DoubleSide, transparent: true }));
-    m.visible = false; office3dR.group.add(m); flyPages.push(m);
+  for (const [x, z] of [[0.48, -0.04], [0.52, 0.03], [0.58, -0.02], [0.60, 0.05], [0.64, 0.0]]) {
+    const b = add(new THREE.SphereGeometry(0.024, 10, 8), bumpM, x, 0.045, z, g, { cast: false });
+    b.scale.setScalar(0.01); bumps.push(b);
   }
-}
-// REV 2026-12-02: photo pictures are DRAWN scenes, never word-cards.
-// (SHOW-DON'T-WRITE — the old BIKE/BEACH/FRIEND/SCHOOL text cards are gone.)
-const picSky = (g, w, h, top = '#8ec8e8', bot = '#f2e8c8') => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, top); gr.addColorStop(1, bot); g.fillStyle = gr; g.fillRect(0, 0, w, h); };
-const picSun = (g, x, y, r = 18) => { g.fillStyle = '#f2c230'; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); };
-const picBikeFig = (g, cx, cy, s = 1) => { // simple bike: two wheels + frame
-  g.strokeStyle = '#2b2b33'; g.lineWidth = 5 * s;
-  for (const wx of [cx - 42 * s, cx + 42 * s]) { g.beginPath(); g.arc(wx, cy, 24 * s, 0, 7); g.stroke(); }
-  g.lineWidth = 4 * s; g.beginPath();
-  g.moveTo(cx - 42 * s, cy); g.lineTo(cx - 6 * s, cy - 30 * s); g.lineTo(cx + 42 * s, cy); g.lineTo(cx + 6 * s, cy - 30 * s); g.lineTo(cx - 42 * s, cy);
-  g.moveTo(cx - 6 * s, cy - 30 * s); g.lineTo(cx + 2 * s, cy - 44 * s); g.stroke();
-  g.strokeStyle = '#c03028'; g.lineWidth = 5 * s; g.beginPath(); g.moveTo(cx - 6 * s, cy - 30 * s); g.lineTo(cx + 42 * s, cy); g.stroke();
+  // hair stubs: short dark bristles standing up between the bumps, grow with bumpK
+  const hairs = [];
+  const hGeo = new THREE.CylinderGeometry(0.004, 0.0032, 0.05, 6); hGeo.translate(0, 0.025, 0);
+  for (let i = 0; i < 16; i++) {
+    const x = -0.36 + (i % 8) * 0.088 + (i % 2 ? 0.03 : -0.02);
+    const z = (i % 4 < 2 ? 1 : -1) * (0.02 + (i % 3) * 0.018);
+    const r = rAt(x);
+    const sy = 0.085 + Math.sqrt(Math.max(r * r - z * z, 0.0004));
+    const h = add(hGeo, hairM, x, sy - 0.004, z, g, { cast: false });
+    h.rotation.x = ((i % 3) - 1) * 0.5; h.rotation.z = (i % 2 ? 0.42 : -0.38);
+    h.scale.set(1, 0.01, 1); hairs.push(h);
+  }
+  return { group: g, bumps, hairs };
 };
-const picBike = (g, w, h) => { picSky(g, w, h); picSun(g, w - 40, 36); g.fillStyle = '#7aa64c'; g.fillRect(0, h - 52, w, 52); g.fillStyle = '#b98552'; g.fillRect(0, h - 34, w, 34); picBikeFig(g, w / 2, h - 62, 0.9); g.fillStyle = '#3a6a2a'; g.beginPath(); g.arc(36, h - 52, 26, 0, 7); g.fill(); g.fillRect(32, h - 52, 8, 52); };
-const picBeach = (g, w, h) => { picSky(g, w, h, '#7ab8e8', '#f2e8c8'); picSun(g, 44, 34); g.fillStyle = '#3d8ab8'; g.fillRect(0, h * 0.45, w, h * 0.25); g.strokeStyle = '#e8f4f8'; g.lineWidth = 3; for (let i = 0; i < 3; i++) { g.beginPath(); g.moveTo(10 + i * 30, h * 0.52 + i * 12); g.quadraticCurveTo(60 + i * 30, h * 0.48 + i * 12, 110 + i * 30, h * 0.52 + i * 12); g.stroke(); } g.fillStyle = '#f2dfa8'; g.fillRect(0, h * 0.7, w, h * 0.3); g.fillStyle = '#e84a6a'; g.beginPath(); g.moveTo(w / 2, h * 0.42); g.lineTo(w / 2 - 34, h * 0.62); g.lineTo(w / 2 + 34, h * 0.62); g.closePath(); g.fill(); g.strokeStyle = '#6a4a2e'; g.lineWidth = 4; g.beginPath(); g.moveTo(w / 2, h * 0.42); g.lineTo(w / 2, h * 0.68); g.stroke(); };
-const picFriends = (g, w, h) => { picSky(g, w, h); picSun(g, w - 40, 36); g.fillStyle = '#7aa64c'; g.fillRect(0, h - 48, w, 48); const fig = (x, col) => { g.fillStyle = col; g.beginPath(); g.arc(x, h - 96, 16, 0, 7); g.fill(); g.fillRect(x - 13, h - 80, 26, 34); g.strokeStyle = col; g.lineWidth = 6; g.beginPath(); g.moveTo(x - 12, h - 46); g.lineTo(x - 4, h - 14); g.moveTo(x + 12, h - 46); g.lineTo(x + 4, h - 14); g.stroke(); }; fig(w / 2 - 34, '#3a6a9a'); fig(w / 2 + 34, '#d9a441'); g.strokeStyle = '#2b2b33'; g.lineWidth = 5; g.beginPath(); g.moveTo(w / 2 - 22, h - 66); g.lineTo(w / 2 + 22, h - 66); g.stroke(); };
-const picSummer = (g, w, h) => { picSky(g, w, h); picSun(g, 40, 36, 24); g.fillStyle = '#7aa64c'; g.fillRect(0, h - 52, w, 52); g.fillStyle = '#6a4a32'; g.fillRect(w / 2 - 8, h - 120, 16, 68); g.fillStyle = '#3a7a3a'; g.beginPath(); g.arc(w / 2, h - 130, 44, 0, 7); g.fill(); g.strokeStyle = '#e84a6a'; g.lineWidth = 3; g.beginPath(); g.moveTo(w - 70, 60); g.lineTo(w - 46, 84); g.lineTo(w - 70, 108); g.lineTo(w - 94, 84); g.closePath(); g.stroke(); g.beginPath(); g.moveTo(w - 70, 108); g.lineTo(w - 80, 150); g.stroke(); };
-const picSchool = (g, w, h) => { picSky(g, w, h); g.fillStyle = '#f2e8d8'; g.fillRect(28, h - 130, w - 56, 100); g.fillStyle = '#a32e2e'; g.beginPath(); g.moveTo(20, h - 128); g.lineTo(w / 2, h - 168); g.lineTo(w - 20, h - 128); g.closePath(); g.fill(); g.fillStyle = '#5a3a24'; g.fillRect(w / 2 - 16, h - 78, 32, 48); g.fillStyle = '#2b4a6a'; for (const x of [48, w - 72]) g.fillRect(x, h - 112, 26, 26); };
-// filing folder in front of the drawer cabinet (local -7.7, -5.55)
-const fileG = new THREE.Group(); fileG.position.set(-7.7, 1.0, -4.6); office3dR.group.add(fileG);
-var filePhotos = [];
-{
-  add(tbox(0.55, 0.7, 0.04, 1), toon({ color: '#8a8a8a' }), 0, 0, 0, fileG);
-  add(tbox(0.55, 0.12, 0.045, 1), toon({ color: '#6a6a6a' }), 0, 0.3, 0, fileG);
-  for (let i = 0; i < 3; i++) {
-    const ph = add(new THREE.PlaneGeometry(0.4, 0.3), new THREE.MeshBasicMaterial({ map: labelTex([picBike, picFriends, picSchool][i], 256, 192), side: THREE.FrontSide, transparent: true }),
-      -8.6 + i * 0.9, 0.4 + i * 0.25, -4.2 + i * 0.3, office3dR.group, { cast: false });
-    ph.userData.base = ph.position.clone(); filePhotos.push(ph);
-  }
-}
-
-// --- home hero props (local coords in home3dR.group) ---
-// old book on the coffee table (local -1.2, 0.42, -2.4)
-const bookG = new THREE.Group(); bookG.position.set(-1.2, 0.42, -2.4); home3dR.group.add(bookG); bookG.visible = false;
-{
-  const cover = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.09, 0.38), new THREE.MeshStandardMaterial({ color: '#5a2a20', roughness: .75 }));
-  cover.position.y = 0.05; bookG.add(cover);
-  // REV: '1877' small on the spine (front edge), not a giant label on the cover
-  const spine = new THREE.Mesh(new THREE.PlaneGeometry(0.2, 0.045), new THREE.MeshBasicMaterial({ map: textTex('1877', '#f2cf2c', '#5a2a20', 40, 256, 64) }));
-  spine.position.set(0, 0.05, 0.192); bookG.add(spine);
-  add(tbox(0.48, 0.05, 0.34, 1), toon({ color: '#f0ead8' }), 0, 0.0, 0, bookG, { cast: false });
-  // REV: open pages on top — right page carries the "1/10" the quill is writing (diagram label, in-world)
-  const pgTex = labelTex((g, w, h) => {
-    g.fillStyle = '#f7f1de'; g.fillRect(0, 0, w, h);
-    g.strokeStyle = '#8a8078'; g.lineWidth = 2;
-    for (let y = 30; y < h - 20; y += 22) { g.beginPath(); g.moveTo(16, y); g.lineTo(w - 16, y); g.stroke(); }
-    g.fillStyle = '#2b2b33'; g.font = 'italic 900 44px Georgia, serif'; g.textAlign = 'center'; g.fillText('1/10', w / 2, h / 2 + 14);
-  });
-  const pgL = new THREE.Mesh(new THREE.PlaneGeometry(0.22, 0.32), new THREE.MeshStandardMaterial({ map: pgTex, side: THREE.DoubleSide }));
-  pgL.rotation.x = -Math.PI / 2 + 0.12; pgL.rotation.y = 0.1; pgL.position.set(-0.11, 0.1, 0); bookG.add(pgL);
-  const pgR = new THREE.Mesh(new THREE.PlaneGeometry(0.22, 0.32), new THREE.MeshStandardMaterial({ map: pgTex, side: THREE.DoubleSide }));
-  pgR.rotation.x = -Math.PI / 2 - 0.12; pgR.rotation.y = -0.1; pgR.position.set(0.11, 0.1, 0); bookG.add(pgR);
-  // REV: quill resting on the right page
-  const quill = add(new THREE.CylinderGeometry(0.008, 0.012, 0.3, 6), toon({ color: '#f7f1de' }), 0.3, 0.11, 0.12, bookG, { cast: false });
-  quill.rotation.set(0.4, 0, 1.1);
-  const feather = add(new THREE.PlaneGeometry(0.05, 0.16), new THREE.MeshBasicMaterial({ color: '#f7f1de', side: THREE.DoubleSide }), 0.38, 0.14, 0.2, bookG, { cast: false });
-  feather.rotation.set(0.4, 0.3, 1.1);
-  add(new THREE.CylinderGeometry(0.05, 0.05, 0.16, 10), toon({ color: '#f2cf2c' }), 0.45, 0.08, 0.3, bookG, { cast: false }); // candle stub
-}
-// wall clock WITHOUT hands (local 3.5, 2.6, -5.86)
-const wallClock = new THREE.Group(); wallClock.position.set(3.5, 2.6, -5.86); home3dR.group.add(wallClock); wallClock.visible = false;
-{
-  const face = add(new THREE.CylinderGeometry(0.7, 0.7, 0.08, 32), toon({ color: '#f7f1de' }), 0, 0, 0, wallClock, { cast: false });
-  face.rotation.x = Math.PI / 2;
-  const rim = add(new THREE.TorusGeometry(0.7, 0.05, 8, 32), toon({ color: '#2a2a2a' }), 0, 0, 0.05, wallClock, { cast: false });
-  for (let i = 0; i < 12; i++) {
-    const a = (i / 12) * Math.PI * 2;
-    add(tbox(0.04, 0.12, 0.02, 1), toon({ color: '#2a2a2a' }), Math.sin(a) * 0.58, Math.cos(a) * 0.58, 0.05, wallClock, { cast: false })
-      .rotation.z = -a;
-  }
-}
-// framed brain diagram (local -4.5, 2.4, -5.86) — flat picture on a wall, literally flat in-world
-const brainPic = new THREE.Group(); brainPic.position.set(-4.5, 2.4, -5.86); home3dR.group.add(brainPic); brainPic.visible = false;
-{
-  add(tbox(1.2, 1.0, 0.06, 1), toon({ color: '#2a2a2a' }), 0, 0, 0, brainPic, { cast: false });
-  const brainTex = labelTex((g, w, h) => {
-    g.fillStyle = '#e8f0f8'; g.fillRect(0, 0, w, h);
-    g.strokeStyle = '#c25a7a'; g.lineWidth = 10; g.lineCap = 'round';
-    g.beginPath(); g.ellipse(128, 118, 82, 62, -0.2, 0, 7); g.stroke();
-    g.beginPath(); g.moveTo(70, 110); g.bezierCurveTo(100, 70, 150, 70, 180, 105); g.stroke();
-    g.beginPath(); g.moveTo(75, 140); g.bezierCurveTo(110, 110, 160, 115, 185, 140); g.stroke();
-    g.beginPath(); g.moveTo(128, 60); g.lineTo(128, 180); g.stroke();
-    g.fillStyle = '#2b2b33'; g.font = '900 26px Arial'; g.textAlign = 'center'; g.fillText('BRAIN', 128, 232);
-  });
-  const pic = new THREE.Mesh(new THREE.PlaneGeometry(1.05, 0.85), new THREE.MeshStandardMaterial({ map: brainTex }));
-  pic.position.z = 0.04; brainPic.add(pic);
-}
-// REV 2026-12-02: manuscript on a lectern for clock-b ("said William James in 1890") —
-// the BRAIN poster was the wrong visual for that line. Closed book carries the
-// title on its cover (in-world text, allowed); open pages show manuscript lines.
-const msG = new THREE.Group(); msG.position.set(-4.0, 0, -4.9); home3dR.group.add(msG); msG.visible = false;
-{
-  add(new THREE.CylinderGeometry(0.04, 0.06, 1.15, 8), toon({ color: '#5a3a24' }), 0, 0.58, 0, msG);
-  add(tbox(0.5, 0.04, 0.4, 1), toon({ color: '#6a4a2e' }), 0, 1.18, 0, msG);
-  const msTex = labelTex((g, w, h) => {
-    g.fillStyle = '#f7f1de'; g.fillRect(0, 0, w, h);
-    g.strokeStyle = '#5a4a3a'; g.lineWidth = 2;
-    for (let y = 26; y < h - 16; y += 20) { g.beginPath(); g.moveTo(14, y); g.bezierCurveTo(w * 0.3, y - 4, w * 0.6, y + 4, w - 14, y); g.stroke(); }
-  });
-  const mL = new THREE.Mesh(new THREE.PlaneGeometry(0.24, 0.32), new THREE.MeshStandardMaterial({ map: msTex, side: THREE.DoubleSide }));
-  mL.rotation.x = -Math.PI / 2 + 0.5; mL.rotation.y = 0.12; mL.position.set(-0.12, 1.32, -0.02); msG.add(mL);
-  const mR = new THREE.Mesh(new THREE.PlaneGeometry(0.24, 0.32), new THREE.MeshStandardMaterial({ map: msTex, side: THREE.DoubleSide }));
-  mR.rotation.x = -Math.PI / 2 + 0.5; mR.rotation.y = -0.12; mR.position.set(0.12, 1.32, -0.02); msG.add(mR);
-  // REV3: closed book stands UPRIGHT, leaning on the lectern's front-left, cover
-  // facing the camera — the flat book on the top was directly behind 'you' from
-  // the camera and unreadable (f0701 rev2: only a red sliver showed)
-  const bkG = new THREE.Group(); bkG.position.set(-0.3, 0.95, 0.22); bkG.rotation.set(-0.35, 0.15, 0); msG.add(bkG);
-  const closed = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.44, 0.05), new THREE.MeshStandardMaterial({ color: '#a32e2e', roughness: .7 }));
-  bkG.add(closed);
-  const ttl = new THREE.Mesh(new THREE.PlaneGeometry(0.3, 0.4), new THREE.MeshBasicMaterial({ map: labelTex((g, w, h) => {
-    g.fillStyle = '#a32e2e'; g.fillRect(0, 0, w, h);
-    g.strokeStyle = '#f2cf2c'; g.lineWidth = 5; g.strokeRect(10, 10, w - 20, h - 20);
-    g.fillStyle = '#f7f1de'; g.font = '900 28px Georgia, serif'; g.textAlign = 'center';
-    g.fillText('Principles of', w / 2, h / 2 - 34); g.fillText('Psychology', w / 2, h / 2); g.fillText('1890', w / 2, h / 2 + 38);
-  }, 192, 256) }));
-  ttl.position.set(0, 0, 0.028); bkG.add(ttl);
-  const q2 = add(new THREE.CylinderGeometry(0.008, 0.012, 0.28, 6), toon({ color: '#f7f1de' }), -0.35, 1.3, 0.05, msG, { cast: false });
-  q2.rotation.set(0.5, 0, 1.2);
-}
-const albumG = new THREE.Group(); albumG.position.set(-1.2, 0.42, -2.4); home3dR.group.add(albumG); albumG.visible = false;
-var albumPhotos = [];
-{
-  const pgL = add(tbox(0.3, 0.03, 0.4, 1), toon({ color: '#f7f1de' }), -0.16, 0.02, 0, albumG); pgL.rotation.z = 0.12;
-  const pgR = add(tbox(0.3, 0.03, 0.4, 1), toon({ color: '#f7f1de' }), 0.16, 0.02, 0, albumG); pgR.rotation.z = -0.12;
-  for (let i = 0; i < 4; i++) {
-    const ph = add(new THREE.PlaneGeometry(0.28, 0.2), new THREE.MeshBasicMaterial({ map: labelTex([picSummer, picBike, picBeach, picFriends][i], 256, 192), side: THREE.DoubleSide, transparent: true }),
-      -0.3 + i * 0.2, 0.08, 0, albumG, { cast: false });
-    ph.userData.base = ph.position.clone(); ph.userData.ph = i; albumPhotos.push(ph);
-  }
-}
-// alarm clock + breakfast plate on the kitchen table (local 6, -1.5)
-const alarmG = new THREE.Group(); alarmG.position.set(6, 0.78, -1.5); home3dR.group.add(alarmG); alarmG.visible = false;
-var alarmHandM, alarmHandH;
-{
-  const body = add(new THREE.CylinderGeometry(0.16, 0.16, 0.08, 20), toon({ color: '#c03028' }), 0, 0.05, 0, alarmG); body.rotation.x = Math.PI / 2;
-  const face = add(new THREE.CircleGeometry(0.14, 20), new THREE.MeshBasicMaterial({ color: '#f7f1de' }), 0, 0.05, 0.045, alarmG, { cast: false });
-  alarmHandM = add(tbox(0.015, 0.1, 0.01, 1), toon({ color: '#2a2a2a' }), 0, 0.09, 0.05, alarmG, { cast: false });
-  alarmHandH = add(tbox(0.015, 0.07, 0.01, 1), toon({ color: '#2a2a2a' }), 0.03, 0.07, 0.05, alarmG, { cast: false });
-  alarmHandM.geometry.translate(0, 0.05, 0); alarmHandH.geometry.translate(0, 0.035, 0);
-  alarmHandM.position.set(0, 0.05, 0.05); alarmHandH.position.set(0, 0.05, 0.05);
-}
-const plateG = new THREE.Group(); plateG.position.set(6.7, 0.78, -1.1); home3dR.group.add(plateG); plateG.visible = false;
-{
-  add(new THREE.CylinderGeometry(0.22, 0.18, 0.04, 20), toon({ color: '#f7f1de' }), 0, 0.02, 0, plateG, { cast: false });
-  add(tbox(0.16, 0.03, 0.12, 1), toon({ color: '#c08a4a' }), -0.05, 0.05, 0, plateG, { cast: false });
-  add(tbox(0.14, 0.03, 0.1, 1), toon({ color: '#d8b060' }), 0.07, 0.05, 0.02, plateG, { cast: false });
-}
-// home wall calendar (local -4.5, 2.2, -5.86) — blank pages for the empty-year shots
-const homeCal = new THREE.Group(); homeCal.position.set(-4.5, 2.2, -5.86); home3dR.group.add(homeCal); homeCal.visible = false;
-var homeCalPages = [];
-{
-  add(tbox(1.1, 1.4, 0.06, 1), toon({ color: '#8a6a4a' }), 0, 0, 0, homeCal, { cast: false });
-  const blankTex = labelTex((g, w, h) => {
-    g.fillStyle = '#f0ede6'; g.fillRect(0, 0, w, h);
-    g.strokeStyle = '#b8b0a0'; g.lineWidth = 2;
-    for (let r = 0; r < 5; r++) for (let c = 0; c < 7; c++) g.strokeRect(12 + c * 32, 56 + r * 36, 30, 34);
-  });
-  for (let i = 0; i < 3; i++) {
-    const pg = new THREE.Group(); pg.position.set(0, 0.62, 0.05 + i * 0.012); homeCal.add(pg);
-    const m = new THREE.Mesh(new THREE.PlaneGeometry(1.0, 1.24), new THREE.MeshStandardMaterial({ map: blankTex, side: THREE.DoubleSide }));
-    m.position.y = -0.62; pg.add(m); homeCalPages.push(pg);
-  }
-}
-// easel + canvas (local 0, 0, -1) for the try-it shot
-const easelG = new THREE.Group(); easelG.position.set(0, 0, -1); home3dR.group.add(easelG); easelG.visible = false;
-var paintStrokes = [];
-{
-  for (const [x, z, ry] of [[-0.35, 0.15, 0.2], [0.35, 0.15, -0.2], [0, 0.25, 0]]) {
-    const leg = add(new THREE.CylinderGeometry(0.03, 0.03, 1.7, 8), toon({ color: '#6a4a2e' }), x, 0.85, z, easelG);
-    leg.rotation.x = ry;
-  }
-  add(tbox(0.9, 1.1, 0.05, 1), toon({ color: '#f7f1de' }), 0, 1.15, 0.05, easelG);
-  const cols = ['#e84a6a', '#f2c230', '#3a7ac8', '#5da83a', '#e87ab0'];
+const forearmHome = buildForearm(home3dR.group, -1.2, 0.48, -2.4, 0.15);
+// Skin cross-section model on a pedestal: slab + hair + arrector muscle + nerve.
+// Hair pivots flat -> upright (hairK); muscle contracts (muscleK); nerve held (nerveK);
+// stem cells glow + new hair sprouts (stemK).
+const buildSkinModel = (parent, x, z) => {
+  const g = new THREE.Group(); g.position.set(x, 0, z); parent.add(g);
+  add(new THREE.CylinderGeometry(0.16, 0.2, 0.95, 12), toon({ color: '#b8a894' }), 0, 0.475, 0, g);
+  add(new THREE.CylinderGeometry(0.24, 0.24, 0.06, 12), toon({ color: '#b8a894' }), 0, 0.98, 0, g);
+  const slab = add(tbox(0.85, 1.05, 0.12, 1), toon({ color: '#e8a88a' }), 0, 1.5, 0, g);
+  // dermis shading: a darker band across the slab (canvas texture would be nicer; keep geometry)
+  add(tbox(0.85, 0.3, 0.13, 1), toon({ color: '#c98a72' }), 0, 1.15, 0, g, { cast: false });
+  const hairPivot = new THREE.Group(); hairPivot.position.set(0, 1.98, 0.08); g.add(hairPivot);
+  const hairGeo = new THREE.CylinderGeometry(0.018, 0.014, 0.55, 8); hairGeo.translate(0, 0.275, 0);
+  const hair = add(hairGeo, toon({ color: '#2b1a10' }), 0, 0, 0, hairPivot, { cast: false });
+  hairPivot.rotation.x = 1.25; // flat at rest
+  const muscleGeo = new THREE.CylinderGeometry(0.03, 0.035, 0.42, 8);
+  const muscle = add(muscleGeo, toon({ color: '#c86a5a' }), -0.14, 1.72, 0.04, g, { cast: false });
+  muscle.rotation.z = 0.65;
+  const nerveGeo = new THREE.CylinderGeometry(0.015, 0.015, 0.7, 8);
+  const nerve = add(nerveGeo, toon({ color: '#e8c832' }), 0.14, 1.62, -0.03, g, { cast: false });
+  const stemDots = [];
   for (let i = 0; i < 5; i++) {
-    const st = add(new THREE.PlaneGeometry(0.5 - i * 0.05, 0.12), new THREE.MeshBasicMaterial({ color: cols[i], transparent: true, opacity: 0 }),
-      -0.15 + (i % 2) * 0.2, 0.85 + i * 0.14, 0.09, easelG, { cast: false });
-    st.rotation.z = (i % 2 ? -1 : 1) * 0.12; paintStrokes.push(st);
+    const d = add(new THREE.SphereGeometry(0.026, 8, 8), new THREE.MeshBasicMaterial({ color: '#7ad07a' }), -0.18 + i * 0.09, 1.32, 0.08, g, { cast: false });
+    d.scale.setScalar(0.01); stemDots.push(d);
   }
-}
-// week strip on the back wall (local 0, 1.7, -5.86) — day cells stretch in the payoff (REV: lower + bigger so it reads)
-const weekG = new THREE.Group(); weekG.position.set(0, 1.7, -5.86); home3dR.group.add(weekG); weekG.visible = false;
-var weekCells = [], weekBar;
+  const sproutGeo = new THREE.CylinderGeometry(0.012, 0.01, 0.25, 8); sproutGeo.translate(0, 0.125, 0);
+  const sproutPivot = new THREE.Group(); sproutPivot.position.set(0.25, 1.98, 0.08); g.add(sproutPivot);
+  const sprout = add(sproutGeo, toon({ color: '#2b1a10' }), 0, 0, 0, sproutPivot, { cast: false });
+  sproutPivot.rotation.x = 0.15; sproutPivot.scale.setScalar(0.01);
+  return { group: g, slab, hairPivot, muscle, nerve, stemDots, sproutPivot };
+};
+const skinHome = buildSkinModel(home3dR.group, 0.6, -2.0);
+// Wall-mounted alarm bell (home back wall) — pulses in the 'alarm' shot.
+const alarmBell = new THREE.Group(); alarmBell.position.set(-1.4, 2.4, -5.8); home3dR.group.add(alarmBell); alarmBell.visible = false;
 {
+  add(tbox(0.3, 0.3, 0.06, 1), toon({ color: '#2a2a2a' }), 0, 0, 0, alarmBell, { cast: false });
+  const dome = add(new THREE.SphereGeometry(0.11, 12, 8, 0, Math.PI * 2, 0, Math.PI / 2), toon({ color: '#c03028' }), 0, 0.02, 0.05, alarmBell, { cast: false });
+  dome.rotation.x = Math.PI / 2;
+}
+// Dusty old book on the coffee table — tossed aside in the 'useless' shot.
+const dustyBook = new THREE.Group(); dustyBook.position.set(-0.75, 0.52, -2.2); home3dR.group.add(dustyBook); dustyBook.visible = false;
+{
+  add(tbox(0.42, 0.09, 0.6, 1), toon({ color: '#6a4a2e' }), 0, 0, 0, dustyBook);
+  add(tbox(0.36, 0.02, 0.54, 1), toon({ color: '#d8c9a6' }), 0, 0.05, 0, dustyBook, { cast: false });
+}
+// Phone on the coffee table — the comment CTA prop.
+const phoneProp = new THREE.Group(); phoneProp.position.set(-1.6, 0.5, -2.2); home3dR.group.add(phoneProp); phoneProp.visible = false;
+{
+  add(tbox(0.16, 0.02, 0.3, 1), toon({ color: '#1a1a22' }), 0, 0, 0, phoneProp, { cast: false });
+  add(new THREE.PlaneGeometry(0.13, 0.26), new THREE.MeshBasicMaterial({ color: '#7ac8e8' }), 0, 0.012, 0, phoneProp, { cast: false }).rotation.x = -Math.PI / 2;
+}
+
+// ---------- CLEARING (90,0,0): painted prehistoric clearing ----------
+const clearing = new THREE.Group(); clearing.position.set(90, 0, 0); world.add(clearing);
+{
+  const gnd = add(new THREE.PlaneGeometry(46, 46), M.grass, 0, 0, -2, clearing, { cast: false }); gnd.rotation.x = -Math.PI / 2;
+  const dirt = add(new THREE.CircleGeometry(6.5, 24), M.dirt, 0, 0.01, -2, clearing, { cast: false }); dirt.rotation.x = -Math.PI / 2;
+  // log + stones + bushes
+  const log = add(new THREE.CylinderGeometry(0.25, 0.28, 2.2, 10), M.trunk, 2.5, 0.25, -4, clearing); log.rotation.z = Math.PI / 2; log.rotation.y = 0.4;
+  const rs = P.rng(26);
+  for (let i = 0; i < 5; i++) { const sx = (i % 2 ? 1 : -1) * (4.5 + rs() * 3.5); const s = add(new THREE.SphereGeometry(0.4 + rs() * 0.5, 10, 8), M.stone, sx, 0.15, -6 + rs() * 5, clearing); s.scale.y = 0.6; }
+  for (let i = 0; i < 6; i++) { const b = add(new THREE.SphereGeometry(0.7 + rs() * 0.5, 10, 8), M.bush, -8 + rs() * 16, 0.3, -7 + rs() * 8, clearing); b.scale.y = 0.7; }
+  for (let i = 0; i < 8; i++) { const a = (i / 8) * Math.PI * 2 + 0.3, d = 14 + rs() * 6; const tx = Math.cos(a) * d, tz = -2 + Math.sin(a) * d; if (Math.abs(tx) < 7 && tz > -20) continue; (i % 2 ? cypress : pine)(clearing, tx, tz, 4 + rs() * 2); }
+  for (let i = 0; i < 3; i++) { const h = add(new THREE.SphereGeometry(26 + rs() * 14, 20, 10), i % 2 ? M.hill : M.hillFar, -50 + i * 45, -14, -55 - rs() * 15, clearing, { cast: false }); h.scale.y = 0.3; }
+  for (let i = 0; i < 2; i++) { const g2 = new THREE.Group(); g2.position.set(-70 + i * 130, -5, -90); clearing.add(g2); add(new THREE.ConeGeometry(40, 70, 7), M.mount, 0, 35, 0, g2, { cast: false }); add(new THREE.ConeGeometry(12, 20, 7), M.snow, 0, 60, 0, g2, { cast: false }); }
+}
+// Cat with raising fur (furK) — side profile facing the ancestor.
+const cat = new THREE.Group(); cat.position.set(2.5, 0, -3.5); clearing.add(cat);
+var catFur = [];
+{
+  const furM = toon({ color: '#c0a888' }), darkM = toon({ color: '#8a6a4a' });
+  const body = add(new THREE.SphereGeometry(0.32, 14, 10), furM, 0, 0.42, 0, cat); body.scale.set(1.5, 0.85, 0.8);
+  add(new THREE.SphereGeometry(0.2, 12, 10), furM, -0.52, 0.62, 0, cat);
+  for (const s of [-1, 1]) { const e = add(new THREE.ConeGeometry(0.07, 0.16, 6), darkM, -0.55 + s * 0.08, 0.8, s * 0.09, cat, { cast: false }); e.rotation.z = -s * 0.2; }
+  for (let i = 0; i < 3; i++) { const t = add(new THREE.CylinderGeometry(0.045, 0.05, 0.35, 8), furM, 0.5 + i * 0.1, 0.55 + i * 0.14, 0, cat, { cast: false }); t.rotation.z = -0.9 - i * 0.25; }
+  for (const [x, z] of [[-0.35, -0.15], [-0.35, 0.15], [0.35, -0.15], [0.35, 0.15]]) add(new THREE.CylinderGeometry(0.05, 0.06, 0.3, 8), darkM, x, 0.15, z, cat, { cast: false });
   for (let i = 0; i < 7; i++) {
-    const d = add(tbox(0.26, 0.65, 0.04, 1), toon({ color: i === 6 ? '#f2c230' : '#f7f1de' }), -0.9 + i * 0.3, 0, 0, weekG, { cast: false });
-    d.userData.bx = -0.9 + i * 0.3; weekCells.push(d);
+    const sp = add(new THREE.ConeGeometry(0.05, 0.2, 6), darkM, -0.4 + i * 0.13, 0.68, 0, cat, { cast: false });
+    sp.scale.setScalar(0.25); catFur.push(sp);
   }
-  weekBar = add(tbox(2.2, 0.08, 0.05, 1), toon({ color: '#8a6a4a' }), 0, 0.38, 0, weekG, { cast: false });
 }
-// phone with a comment box — the payoff CTA prop, held at his left hand (REV2: was
-// local x -1.55, at his right hand — the payoff push slid it out of frame left)
-var phoneG = new THREE.Group(); phoneG.position.set(-0.9, 1.05, -3.35); home3dR.group.add(phoneG); phoneG.visible = false;
+// Predator wolf at the treeline, facing the ancestor (+z).
+const wolf = new THREE.Group(); wolf.position.set(0.5, 0, -6.0); clearing.add(wolf);
 {
-  add(tbox(0.17, 0.3, 0.02, 1), toon({ color: '#2b2b33' }), 0, 0, 0, phoneG, { cast: false });
-  const cmTex = labelTex((g, w, h) => {
-    g.fillStyle = '#ffffff'; g.fillRect(0, 0, w, h);
-    g.fillStyle = '#f2c230'; g.beginPath(); g.arc(28, 30, 14, 0, 7); g.fill();
-    g.fillStyle = '#c8c0b0'; g.fillRect(52, 20, w - 70, 8); g.fillRect(52, 36, w - 110, 8);
-    g.fillStyle = '#e84a6a'; g.beginPath(); g.moveTo(w / 2, h - 26); g.bezierCurveTo(w / 2 - 26, h - 52, w / 2 - 12, h - 72, w / 2, h - 56); g.bezierCurveTo(w / 2 + 12, h - 72, w / 2 + 26, h - 52, w / 2, h - 26); g.fill();
-    g.fillStyle = '#8a8078'; g.fillRect(20, h - 16, w - 40, 6);
-  }, 128, 224);
-  const scr = new THREE.Mesh(new THREE.PlaneGeometry(0.15, 0.27), new THREE.MeshBasicMaterial({ map: cmTex }));
-  scr.position.set(0, 0, 0.012); phoneG.add(scr);
-  phoneG.rotation.set(-0.15, 0.25, -0.1);
-}
-// side-window road view — the "same road" for the routine middle key (REV)
-{
-  const roadTex = labelTex((g, w, h) => {
-    picSky(g, w, h, '#7ab8e8', '#f2e8c8');
-    g.fillStyle = '#7aa64c'; g.fillRect(0, h * 0.55, w, h * 0.45);
-    g.fillStyle = '#b98552';
-    g.beginPath(); g.moveTo(w * 0.42, h); g.lineTo(w * 0.48, h * 0.55); g.lineTo(w * 0.54, h * 0.55); g.lineTo(w * 0.62, h); g.closePath(); g.fill();
-    g.fillStyle = '#f2e8c8';
-    for (let i = 0; i < 4; i++) { const y = h * (0.62 + i * 0.1), s = 2 + i * 2; g.fillRect(w / 2 - s / 2, y, s, 8); }
-    g.fillStyle = '#3a7a3a'; for (const x of [40, w - 50]) { g.beginPath(); g.arc(x, h * 0.5, 34, 0, 7); g.fill(); g.fillRect(x - 5, h * 0.5, 10, h * 0.2); }
-    picSun(g, w - 50, 44, 20);
-  }, 512, 320);
-  const winF = new THREE.Group(); winF.position.set(8.88, 1.6, -2); home3dR.group.add(winF);
-  const win = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 1.5), new THREE.MeshBasicMaterial({ map: roadTex }));
-  win.rotation.y = -Math.PI / 2; winF.add(win);
-  const fm = toon({ color: '#5a3a24' });
-  for (const y of [-0.79, 0.79]) { const b = add(tbox(2.56, 0.09, 0.07, 1), fm, 0, y, 0, winF, { cast: false }); b.rotation.y = Math.PI / 2; }
-  for (const z of [-1.24, 1.24]) { const b = add(tbox(0.09, 1.66, 0.07, 1), fm, 0, 0, z, winF, { cast: false }); b.rotation.y = Math.PI / 2; }
-  const mullV = add(tbox(0.05, 1.5, 0.05, 1), fm, 0, 0, 0, winF, { cast: false }); mullV.rotation.y = Math.PI / 2;
-  const mullH = add(tbox(2.4, 0.05, 0.05, 1), fm, 0, 0, 0, winF, { cast: false }); mullH.rotation.y = Math.PI / 2;
-}
-// twist glow: gold light-planes over the routine objects (alarm, plate, calendar)
-const twistGlow = new THREE.Group(); home3dR.group.add(twistGlow); twistGlow.visible = false;
-var glowMats = [];
-for (const [x, y, z, w, h] of [[6, 1.0, -1.5, 1.2, 1.0], [6.7, 1.0, -1.1, 0.9, 0.8], [-4.5, 2.2, -5.7, 1.6, 1.8]]) {
-  const m = new THREE.MeshBasicMaterial({ color: '#f2c230', transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide });
-  const pl = new THREE.Mesh(new THREE.PlaneGeometry(w, h), m); pl.position.set(x, y, z); twistGlow.add(pl); glowMats.push(m);
+  const wM = toon({ color: '#8a8a92' });
+  const body = add(new THREE.SphereGeometry(0.45, 14, 10), wM, 0, 0.62, 0, wolf); body.scale.set(1.7, 0.9, 0.85);
+  add(new THREE.SphereGeometry(0.28, 12, 10), wM, 0, 0.85, 0.85, wolf);
+  add(tbox(0.22, 0.16, 0.3, 1), wM, 0, 0.78, 1.1, wolf, { cast: false });
+  for (const s of [-1, 1]) { const e = add(new THREE.ConeGeometry(0.09, 0.2, 6), wM, s * 0.14, 1.08, 0.8, wolf, { cast: false }); }
+  for (const [x, z] of [[-0.5, -0.25], [-0.5, 0.25], [0.5, -0.25], [0.5, 0.25]]) add(new THREE.CylinderGeometry(0.07, 0.08, 0.42, 8), wM, x, 0.21, z, wolf, { cast: false });
+  const tail = add(new THREE.CylinderGeometry(0.07, 0.04, 0.6, 8), wM, 0, 0.55, -0.85, wolf, { cast: false }); tail.rotation.x = 0.9;
+  for (const s of [-1, 1]) add(new THREE.SphereGeometry(0.035, 8, 8), new THREE.MeshBasicMaterial({ color: '#ff4030' }), s * 0.09, 0.9, 1.1, wolf, { cast: false });
 }
 
-// ---------- ROOF (-90,0,0): painted rooftop + tower + net + brain ----------
-const roof = new THREE.Group(); roof.position.set(-90, 0, 0); world.add(roof);
+// ---------- LAB (-90,0,0): painted McGill PET lab (local coords: world x = local x - 90) ----------
+const lab = new THREE.Group(); lab.position.set(-90, 0, 0); world.add(lab);
 {
-  const slab = add(tbox(16, 0.4, 12, 2), M.plaster2, 0, -0.2, -2, roof, { cast: false });
-  for (const [x, z, w, d] of [[0, -8.2, 16, 0.4], [0, 4.2, 16, 0.4], [-8.2, -2, 0.4, 12], [8.2, -2, 0.4, 12]])
-    add(tbox(w, 0.9, d, 2), toon({ color: '#7a7f8a' }), x, 0.45, z, roof);
-  // tower: 4 legs + platform at y 10.5 + railing
-  const tower = new THREE.Group(); tower.position.set(0, 0, -8); roof.add(tower);
-  for (const [x, z] of [[-0.9, -0.9], [0.9, -0.9], [-0.9, 0.9], [0.9, 0.9]]) {
-    const leg = add(new THREE.CylinderGeometry(0.09, 0.12, 10.5, 8), toon({ color: '#7a7a76' }), x, 5.25, z, tower);
+  const fl = add(new THREE.PlaneGeometry(18, 16), texM(P.plaster(18, 28), 4, 4), 0, 0, -1, lab, { cast: false }); fl.rotation.x = -Math.PI / 2;
+  add(tbox(18, 5.5, 0.3, 2), texM(P.plaster(8), 4, 1), 0, 2.75, -6, lab, { cast: false });
+  add(tbox(0.3, 5.5, 16, 2), texM(P.plaster(8), 4, 1), -9, 2.75, -1, lab, { cast: false });
+  add(tbox(0.3, 5.5, 16, 2), texM(P.plaster(8), 4, 1), 9, 2.75, -1, lab, { cast: false });
+  // benches with bottles along the left wall
+  add(tbox(1.0, 0.9, 6, 1), toon({ color: '#8a8078' }), -8.2, 0.45, -2, lab);
+  const bottleCols = ['#3a8a5a', '#3a6a9a', '#c08020', '#a03030'];
+  for (let i = 0; i < 6; i++) add(new THREE.CylinderGeometry(0.07, 0.07, 0.3 + (i % 3) * 0.1, 8), toon({ color: bottleCols[i % 4] }), -8.2, 1.05, -4.2 + i * 0.85, lab, { cast: false });
+  // whiteboard + wall clock on the back wall
+  add(tbox(2.4, 1.4, 0.05, 1), toon({ color: '#f4f6fa' }), 5, 2.2, -5.82, lab, { cast: false });
+  const clock = add(new THREE.CylinderGeometry(0.4, 0.4, 0.08, 20), toon({ color: '#f0ede6' }), 4, 3.2, -5.82, lab, { cast: false }); clock.rotation.x = Math.PI / 2;
+  add(tbox(0.05, 0.3, 0.05, 1), toon({ color: '#222222' }), 4, 3.3, -5.76, lab, { cast: false });
+  // 10 mini scanner beds on the back wall — the 77% proof (scanK lights them gold)
+  var scanPanels = [];
+  for (let i = 0; i < 10; i++) {
+    const px = -1.98 + i * 0.44;
+    add(tbox(0.4, 0.4, 0.06, 1), toon({ color: '#d8dce2' }), px, 2.9, -5.82, lab, { cast: false });
+    add(new THREE.CircleGeometry(0.09, 12), toon({ color: '#f7f1de' }), px, 2.97, -5.76, lab, { cast: false });
+    const lit = new THREE.Mesh(new THREE.PlaneGeometry(0.4, 0.4), new THREE.MeshBasicMaterial({ color: '#2b2b33' }));
+    lit.position.set(px, 2.9, -5.77); lit.visible = false; lab.add(lit);
+    scanPanels.push(lit);
   }
-  // REV2: intermediate platforms — hidden once the fall starts (dropK > 0.02),
-  // so the fast fall never reads as "standing on successive ledges"
-  var towerMidPlats = [];
-  for (const y of [2.6, 5.2, 7.8]) towerMidPlats.push(add(tbox(2.2, 0.12, 2.2, 1), toon({ color: '#8a8a86' }), 0, y, 0, tower));
-  add(tbox(2.4, 0.3, 2.4, 1), toon({ color: '#8a8f9a' }), 0, 10.6, 0, tower);
-  for (const [x, z, w, d] of [[0, -1.15, 2.4, 0.08], [0, 1.15, 2.4, 0.08], [-1.15, 0, 0.08, 2.4], [1.15, 0, 0.08, 2.4]])
-    add(tbox(w, 0.9, d, 1), toon({ color: '#9aa0a8' }), x, 11.2, z, tower);
-  // ladder
-  for (let y = 0.5; y < 10.4; y += 0.5) add(tbox(0.5, 0.05, 0.05, 1), toon({ color: '#9aa0a8' }), 1.15, y, 0, tower, { cast: false });
-  // safety net at y 1.0 (sags with dropK)
-  var netG = new THREE.Group(); netG.position.set(0, 1.0, -8); roof.add(netG);
-  const netTex = labelTex((g, w, h) => {
-    g.clearRect(0, 0, w, h);
-    g.strokeStyle = '#f7f1de'; g.lineWidth = 4;
-    for (let i = 0; i <= 10; i++) { g.beginPath(); g.moveTo(i * 25.6, 0); g.lineTo(i * 25.6, h); g.stroke(); g.beginPath(); g.moveTo(0, i * 25.6); g.lineTo(w, i * 25.6); g.stroke(); }
-  });
-  const net = new THREE.Mesh(new THREE.PlaneGeometry(5, 5), new THREE.MeshBasicMaterial({ map: netTex, transparent: true, side: THREE.DoubleSide }));
-  net.rotation.x = -Math.PI / 2; netG.add(net);
-  for (const [x, z] of [[-2.5, -2.5], [2.5, -2.5], [-2.5, 2.5], [2.5, 2.5]])
-    add(new THREE.CylinderGeometry(0.08, 0.08, 1.0, 8), toon({ color: '#5a5a57' }), x, 0.5, z, netG);
-  // brain on a pedestal (local 0, 0, -4): cluster of spheres + gold dots
-  const ped = new THREE.Group(); ped.position.set(4.5, 0, -4); roof.add(ped);
-  add(new THREE.CylinderGeometry(0.5, 0.65, 1.2, 16), M.marble, 0, 0.6, 0, ped);
-  var brainG = new THREE.Group(); brainG.position.set(0, 1.35, 0); brainG.scale.set(0.85, 0.62, 0.85); ped.add(brainG);
-  const br = P.rng(31);
-  const brainM = new THREE.MeshBasicMaterial({ color: '#e8a0b0' });
-  for (let i = 0; i < 14; i++) {
-    const a = br() * Math.PI * 2, r = 0.25 + br() * 0.35;
-    add(new THREE.SphereGeometry(0.22 + br() * 0.12, 10, 8), brainM, Math.cos(a) * r, 0.1 + br() * 0.25, Math.sin(a) * r * 0.8, brainG);
-  }
-  // REV: gyri — darker-pink fold arcs on the brain surface so it reads as a brain, not a blob
-  const foldM = new THREE.MeshBasicMaterial({ color: '#c86a80' });
-  for (let i = 0; i < 8; i++) {
-    const a = br() * Math.PI * 2, rr = 0.3 + br() * 0.2;
-    const arc = new THREE.Mesh(new THREE.TorusGeometry(rr, 0.028, 6, 20, Math.PI * (0.7 + br() * 0.5)), foldM);
-    arc.position.set(Math.cos(a) * 0.12, 0.22 + br() * 0.12, Math.sin(a) * 0.1);
-    arc.rotation.set(br() * 2.4 - 1.2, br() * 2.4 - 1.2, br() * Math.PI);
-    brainG.add(arc);
-  }
-  var brainDots = [];
-  const dotM = new THREE.MeshBasicMaterial({ color: '#f2c230' });
-  // REV2: 40 dots, all on the camera-facing hemisphere (z >= 0) so the brain
-  // visibly glitters in braindots-b — with 30 spread over the whole brain only
-  // ~10 showed (f1640)
-  for (let i = 0; i < 40; i++) {
-    const a = br() * Math.PI * 2, r = 0.3 + br() * 0.4;
-    const d = add(new THREE.SphereGeometry(0.05, 8, 6), dotM, Math.cos(a) * r, 0.15 + br() * 0.3, Math.abs(Math.sin(a)) * r * 0.8, brainG, { cast: false });
-    d.scale.setScalar(0.01); d.userData.ph = i; brainDots.push(d);
-  }
-  // city skyline silhouettes + vents
-  const sk = P.rng(5);
-  for (let i = 0; i < 8; i++) {
-    const h = 4 + sk() * 9;
-    add(tbox(3 + sk() * 3, h, 3, 2), toon({ color: '#2a2438' }), -22 + i * 6.5, h / 2 - 0.4, -22 - sk() * 6, roof, { cast: false });
-  }
-  add(new THREE.CylinderGeometry(0.25, 0.3, 1.4, 10), toon({ color: '#7a7f8a' }), 5.5, 0.7, 1.5, roof);
-  add(new THREE.CylinderGeometry(0.04, 0.04, 3.2, 6), toon({ color: '#5a5a57' }), -5.5, 1.6, 2.5, roof);
+  // range line across the crowd (rangeK grows it 55 -> 86)
+  var rangeLine = add(tbox(1, 0.06, 0.06, 1), toon({ color: '#f2c230' }), 0, 2.6, -0.2, lab, { cast: false });
+  rangeLine.scale.x = 0.01; rangeLine.visible = false;
 }
-
-// ---------- STREET (90,0,0): painted new city street ----------
-const street = new THREE.Group(); street.position.set(90, 0, 0); world.add(street);
+// PET scanner: donut + base + sliding bed (slideK) with the volunteer lying on it.
+const scannerBed = new THREE.Group(); scannerBed.position.set(0, 0, -1.0); lab.add(scannerBed);
 {
-  const rd = add(new THREE.PlaneGeometry(46, 7), toon({ color: '#3d3d42' }), 0, 0, 0, street, { cast: false }); rd.rotation.x = -Math.PI / 2;
-  for (let x = -20; x <= 20; x += 4) add(tbox(1.6, 0.02, 0.25, 1), toon({ color: '#f0ede6' }), x, 0.015, 0, street, { cast: false });
-  for (const z of [-5.5, 5.5]) { const sw = add(new THREE.PlaneGeometry(46, 4), toon({ color: '#8a8a86' }), 0, 0.01, z, street, { cast: false }); sw.rotation.x = -Math.PI / 2; }
-  const br = P.rng(12);
-  for (const side of [-1, 1]) for (let i = 0; i < 6; i++) {
-    const x = -18 + i * 7.5, h = 6 + br() * 7, w = 5 + br() * 2;
-    add(tbox(w, h, 4, 2), toon({ color: ['#7a7f8a', '#8a6a5a', '#6a7a8a'][i % 3] }), x, h / 2, side * 9.5, street, { cast: false });
-    for (let wy = 2; wy < h - 1; wy += 2.2) for (let wx = -w / 2 + 0.8; wx < w / 2 - 0.6; wx += 1.4)
-      add(tbox(0.7, 0.9, 0.05, 1), toon({ color: br() > 0.5 ? '#f2cf2c' : '#2b2430' }), x + wx, wy, side * 9.5 - side * 2.03, street, { cast: false });
+  add(new THREE.TorusGeometry(0.95, 0.28, 12, 32), toon({ color: '#f0ede6' }), 0, 1.15, -3.5, lab);
+  add(tbox(2.0, 0.5, 1.2, 1), toon({ color: '#c8ccd2' }), 0, 0.25, -3.5, lab);
+  add(tbox(0.8, 0.18, 2.4, 1), toon({ color: '#8a9098' }), 0, 0.8, 0, scannerBed);
+  const bodyM = toon({ color: '#8a9ab0' });
+  const vb = add(new THREE.CylinderGeometry(0.16, 0.16, 1.3, 10), bodyM, 0, 1.0, 0.1, scannerBed, { cast: false }); vb.rotation.x = Math.PI / 2;
+  add(new THREE.SphereGeometry(0.14, 12, 10), toon({ color: '#f5c9a0' }), 0, 1.02, -0.65, scannerBed, { cast: false });
+  // control panel
+  add(tbox(0.9, 1.1, 0.5, 1), toon({ color: '#5a6a7a' }), 2.2, 0.55, -4.5, lab);
+  add(new THREE.PlaneGeometry(0.6, 0.4), new THREE.MeshBasicMaterial({ color: '#7ac8e8' }), 2.2, 1.0, -4.24, lab, { cast: false });
+}
+// Brain model on a pedestal — reward nodes light gold (rewardK).
+const brainModel = new THREE.Group(); brainModel.position.set(2, 0, -2.5); lab.add(brainModel);
+var brainNodes = [];
+{
+  add(new THREE.CylinderGeometry(0.16, 0.2, 1.0, 12), toon({ color: '#b8a894' }), 0, 0.5, 0, brainModel);
+  const brain = add(new THREE.SphereGeometry(0.32, 16, 12), toon({ color: '#d98a9a' }), 0, 1.32, 0, brainModel);
+  brain.scale.set(1, 0.85, 1.1);
+  for (const [nx, ny, nz] of [[0.2, 0.15, 0.15], [-0.18, 0.2, 0.1], [0.1, -0.1, 0.25], [-0.1, 0.05, -0.28]]) {
+    const n = add(new THREE.SphereGeometry(0.07, 10, 8), new THREE.MeshBasicMaterial({ color: '#f2c230' }), nx, 1.32 + ny, nz, brainModel, { cast: false });
+    n.scale.setScalar(0.01); brainNodes.push(n);
   }
-  for (const x of [-9, 0, 9]) {
-    add(new THREE.CylinderGeometry(0.07, 0.09, 4.4, 8), toon({ color: '#2a2a2a' }), x, 2.2, -4.2, street);
-    add(tbox(1.2, 0.1, 0.1, 1), toon({ color: '#2a2a2a' }), x - 0.5, 4.35, -4.2, street);
-    add(tbox(0.4, 0.2, 0.25, 1), toon({ color: '#ffe9a8' }), x - 1.0, 4.25, -4.2, street);
-  }
-  // age line on the ground (z -1): white line + ticks + big upright 14 / 94 boards at the ends
-  // (REV: the old flat ground labels were unreadable from the camera)
-  add(tbox(13, 0.03, 0.3, 1), toon({ color: '#f7f1de' }), 0, 0.03, -1, street, { cast: false });
-  for (let i = 0; i <= 12; i++) add(tbox(0.06, 0.03, 0.7, 1), toon({ color: '#f7f1de' }), -6 + i, 0.03, -1, street, { cast: false });
-  var ageBoards = [];
-  for (const [x, txt] of [[-6.5, '14'], [6.3, '94']]) {
-    const bd = new THREE.Group(); bd.position.set(x, 0, -1); street.add(bd); ageBoards.push(bd);
-    add(tbox(1.0, 1.25, 0.06, 1), toon({ color: '#8a6a4a' }), 0, 0.72, 0, bd, { cast: false });
-    const face = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 1.15), new THREE.MeshBasicMaterial({ map: textTex(txt, '#2b2b33', '#f7f1de', 130, 128, 160) }));
-    face.position.set(0, 0.72, 0.04); bd.add(face);
-    for (const lx of [-0.4, 0.4]) add(new THREE.CylinderGeometry(0.03, 0.03, 0.35, 6), toon({ color: '#5a5a57' }), lx, 0.17, 0, bd);
-  }
-  // clipboard on a stand at the 94 end — the question + tick boxes (REV)
-  var cbG = new THREE.Group(); cbG.position.set(5.0, 0, -0.8); street.add(cbG);
-  add(new THREE.CylinderGeometry(0.04, 0.04, 1.2, 8), toon({ color: '#5a5a57' }), 0, 0.6, 0, cbG);
-  const cbTex = labelTex((g, w, h) => {
-    g.fillStyle = '#f7f1de'; g.fillRect(0, 0, w, h);
-    g.fillStyle = '#2b2b33'; g.font = '900 26px Arial'; g.textAlign = 'center';
-    g.fillText('How fast does', w / 2, 44); g.fillText('time pass?', w / 2, 76);
-    for (let i = 0; i < 3; i++) {
-      const y = 120 + i * 52;
-      g.strokeStyle = '#2b2b33'; g.lineWidth = 4; g.strokeRect(24, y, 34, 34);
-      g.fillStyle = '#8a8078'; g.fillRect(74, y + 12, w - 100, 8);
-    }
-    g.strokeStyle = '#2b2b33'; g.lineWidth = 6; g.beginPath(); g.moveTo(28, 138); g.lineTo(36, 148); g.lineTo(54, 126); g.stroke();
+}
+// Food props on a side table (the "same circuit as food" beat).
+{
+  add(tbox(1.2, 0.08, 0.8, 1), toon({ color: '#6a4a2e' }), 3.2, 0.78, -3.2, lab);
+  for (const [x, z] of [[2.7, -3.4], [3.7, -3.4], [2.7, -3.0], [3.7, -3.0]]) add(tbox(0.08, 0.78, 0.08, 1), toon({ color: '#6a4a2e' }), x, 0.39, z, lab);
+  add(new THREE.SphereGeometry(0.12, 12, 10), toon({ color: '#c03028' }), 3.0, 0.94, -3.2, lab, { cast: false });
+  add(tbox(0.3, 0.12, 0.18, 1), toon({ color: '#d9a441' }), 3.45, 0.88, -3.2, lab, { cast: false });
+}
+// Lab desk with the two journals (diegetic text — papers lying flat, literally flat in-world).
+{
+  add(tbox(1.6, 0.08, 0.9, 1), toon({ color: '#6a4a2e' }), -2.5, 0.78, -1.5, lab);
+  for (const [x, z] of [[-3.2, -1.85], [-1.8, -1.85], [-3.2, -1.15], [-1.8, -1.15]]) add(tbox(0.08, 0.78, 0.08, 1), toon({ color: '#6a4a2e' }), x, 0.39, z, lab);
+  const journalTex = (title, sub, year, bg) => labelTex((g, w, h) => {
+    g.fillStyle = bg; g.fillRect(0, 0, w, h);
+    g.fillStyle = '#f7f1de'; g.font = '900 26px Arial'; g.textAlign = 'center';
+    g.fillText(title, w / 2, 52);
+    g.font = '900 20px Arial'; g.fillText(sub, w / 2, 88);
+    g.font = '900 44px Arial'; g.fillText(year, w / 2, h - 40);
+    g.strokeStyle = '#f7f1de'; g.lineWidth = 4; g.strokeRect(10, 10, w - 20, h - 20);
   }, 256, 320);
-  const cbBoard = new THREE.Mesh(new THREE.PlaneGeometry(0.65, 0.85), new THREE.MeshStandardMaterial({ map: cbTex }));
-  cbBoard.position.set(0, 1.35, 0.03); cbG.add(cbBoard);
-  add(tbox(0.16, 0.06, 0.05, 1), toon({ color: '#8a8a8a' }), 0, 1.8, 0, cbG, { cast: false });
-  // crowd — the 499 people (REV2: re-packed 4 rows × 8 — the old 2 × 16 line
-  // spanned 11.7 m, so a 9:16 close-up showed only ~10 figures per shot and
-  // the number had no proof; the dense block fits ONE wide shot in ageline-b)
-  var crowdG = new THREE.Group(); street.add(crowdG); crowdG.visible = false;
-  crowdG.position.x = 0.31; // REV2f: +0.31 (half a column) so the center lamp post (x 0, z -4.2) falls between columns instead of hiding a row-1 head; risers move with the figures
-  {
-    const cr = P.rng(77);
-    const cols = ['#4f7fb8', '#d9a441', '#5d8a3a', '#8a5d3b', '#3f6a6f', '#b8322f', '#7a6a8a', '#c2733a'];
-    const skins = ['#f5c9a0', '#c99067', '#ecd0b6', '#f3d6bb'];
-    // REV2e: riser per row — each row stands on a platform step +0.32 m higher
-    // than the row in front (row 0 ground, row 3 +0.96), so the 4 bands read as
-    // distinct steps instead of collapsing into one row; feet sit on the riser tops.
-    // (Was +0.18 — back-row heads sat nearly on top of row-2 heads in screen x
-    // and the ~1.9° head-row gap was too small; 0.32 roughly doubles the gap.)
-    const rowZ = [-3.2, -4.8, -6.4, -7.0]; // REV2f: row 3 pulled to -7.0 (was -8.0 — INSIDE the far-side buildings, z -11.5..-7.5, so 5 of 8 back-row figures were never visible; no riser/camera fix could ever work). 0.5 m clear of the building face; figure backs reach -7.17, still clear. Riser box back pokes into the building, invisible.
-    for (let r = 1; r < 4; r++) add(tbox(5.6, r * 0.32, 1.58, 1), toon({ color: '#6f6e6a' }), 0.18, r * 0.16, rowZ[r], crowdG, { cast: false });
-    for (let r = 0; r < 4; r++) for (let i = 0; i < 8; i++) {
-      const x = -2.17 + i * 0.62 + (r % 2) * 0.36 + (cr() - 0.5) * 0.2, z = rowZ[r], s = 0.85 + cr() * 0.2; // REV2c: re-centred 8 cols at 0.62 spacing (was -2.52/0.72, off-centre and cropped at the edges); rows 1.6 apart so the 4 bands separate from the raised camera
-      const fig = new THREE.Group(); fig.position.set(x, r * 0.32, z); fig.scale.setScalar(s); crowdG.add(fig); // REV2e: figures stand on the +0.32 m riser tops
-      const col = cols[Math.floor(cr() * cols.length)];
-      add(new THREE.CylinderGeometry(0.13, 0.16, 0.72, 8), toon({ color: col }), 0, 0.36, 0, fig, { cast: false });
-      add(new THREE.SphereGeometry(0.13, 10, 8), toon({ color: skins[Math.floor(cr() * skins.length)] }), 0, 0.86, 0, fig, { cast: false });
-      const hr = add(new THREE.SphereGeometry(0.135, 10, 8), toon({ color: '#2b211c' }), 0, 0.9, 0, fig, { cast: false });
-      hr.scale.set(1, 0.7, 1);
-    }
-  }
-  // REV2: "499 PEOPLE" count board — the number proof for ageline-b's wide shot.
-  // Stands in front of the crowd (z −2.0), RIGHT side (x 1.9) — clear of 'you'
-  // (left, x −1.7). REV2d: shrunk to 1.1×1.4 (was 1.5×1.9) so it hides ~3–4
-  // figures instead of 8; center placement hid the middle 2 columns (~8 figures).
-  // Gated to ageline-b only.
-  var count499G = new THREE.Group(); count499G.position.set(1.9, 0, -2.0); street.add(count499G); count499G.visible = false;
-  {
-    add(tbox(1.1, 1.4, 0.08, 1), toon({ color: '#8a6a4a' }), 0, 0.9, 0, count499G, { cast: false }); // REV2d: shrunk 1.5×1.9 → 1.1×1.4 so it hides ~3–4 figures instead of 8
-    const face499 = new THREE.Mesh(new THREE.PlaneGeometry(1.0, 1.25), new THREE.MeshBasicMaterial({ map: labelTex((g, w, h) => {
-      g.fillStyle = '#f7f1de'; g.fillRect(0, 0, w, h);
-      g.strokeStyle = '#a32e2e'; g.lineWidth = 6; g.strokeRect(8, 8, w - 16, h - 16);
-      g.fillStyle = '#a32e2e'; g.font = '900 104px Arial'; g.textAlign = 'center';
-      g.fillText('499', w / 2, h / 2 - 8);
-      g.fillStyle = '#2b2b33'; g.font = '900 40px Arial';
-      g.fillText('PEOPLE', w / 2, h / 2 + 64);
-    }, 256, 320) }));
-    face499.position.set(0, 0.9, 0.05); count499G.add(face499);
-    for (const lx of [-0.4, 0.4]) add(new THREE.CylinderGeometry(0.04, 0.04, 0.35, 6), toon({ color: '#5a5a57' }), lx, 0.17, 0, count499G);
-  }
-  // REV2: small "14" / "94" boards flanking the age-progression trio in ageline-c.
-  // The big end boards (local −6.5 / +6.3) are 13 m apart — never both in a 9:16 frame.
-  var ageMiniBoards = [];
-  for (const [x, txt] of [[0.8, '14'], [4.2, '94']]) {
-    const bd = new THREE.Group(); bd.position.set(x, 0, -2.2); street.add(bd); ageMiniBoards.push(bd);
-    add(tbox(0.7, 0.9, 0.06, 1), toon({ color: '#8a6a4a' }), 0, 0.55, 0, bd, { cast: false });
-    const face = new THREE.Mesh(new THREE.PlaneGeometry(0.62, 0.82), new THREE.MeshBasicMaterial({ map: textTex(txt, '#2b2b33', '#f7f1de', 90, 128, 160) }));
-    face.position.set(0, 0.55, 0.04); bd.add(face);
-    for (const lx of [-0.25, 0.25]) add(new THREE.CylinderGeometry(0.025, 0.025, 0.25, 6), toon({ color: '#5a5a57' }), lx, 0.12, 0, bd);
-  }
-  // timeline ribbon between two posts (z -2) — COMPACT 3.6 m hero (REV): earlier
-  // years bunched short on the left, the last 10 years in gold stretching from the right post
-  var ribbonG = new THREE.Group(); ribbonG.position.set(0, 0, -2); street.add(ribbonG); ribbonG.visible = false;
-  for (const x of [-1.8, 1.8]) add(new THREE.CylinderGeometry(0.05, 0.05, 1.3, 8), toon({ color: '#5a5a57' }), x, 0.65, 0, ribbonG);
-  add(tbox(3.6, 0.14, 0.04, 1), toon({ color: '#e8e2d0' }), 0, 1.0, 0, ribbonG, { cast: false });
-  for (let i = 0; i < 10; i++) add(tbox(0.04, 0.3, 0.05, 1), toon({ color: '#8a8a8a' }), -1.7 + i * 0.15, 1.0, 0.03, ribbonG, { cast: false }); // earlier years: short, bunched
-  var ribbonGold = add(tbox(1.8, 0.2, 0.06, 1), toon({ color: '#f2c230' }), 1.8, 1.0, 0.04, ribbonG);
-  ribbonGold.geometry.translate(-0.9, 0, 0); ribbonGold.position.x = 1.8; // grows leftward from the right post
-  // tiny day/hour ticks under the gold segment (days-hours close-up)
-  for (let i = 0; i < 24; i++) add(tbox(0.02, 0.1, 0.03, 1), toon({ color: '#8a8a8a' }), 0.35 + i * 0.06, 0.82, 0.03, ribbonG, { cast: false });
-  for (let i = 0; i < 48; i++) add(tbox(0.012, 0.05, 0.03, 1), toon({ color: '#b0a890' }), 0.35 + i * 0.03, 0.72, 0.03, ribbonG, { cast: false });
-  // street easel — painting is the new hobby in newcity-b (REV)
-  var streetEaselG = new THREE.Group(); streetEaselG.position.set(0.4, 0, -1.3); street.add(streetEaselG); streetEaselG.visible = false;
-  {
-    for (const [x, z, ry] of [[-0.35, 0.15, 0.2], [0.35, 0.15, -0.2], [0, 0.25, 0]]) {
-      const leg = add(new THREE.CylinderGeometry(0.03, 0.03, 1.7, 8), toon({ color: '#6a4a2e' }), x, 0.85, z, streetEaselG);
-      leg.rotation.x = ry;
-    }
-    add(tbox(0.9, 1.1, 0.05, 1), toon({ color: '#f7f1de' }), 0, 1.15, 0.05, streetEaselG);
-    const cols = ['#e84a6a', '#f2c230', '#3a7ac8', '#5da83a', '#e87ab0'];
-    for (let i = 0; i < 5; i++) {
-      const st = add(new THREE.PlaneGeometry(0.5 - i * 0.05, 0.12), new THREE.MeshBasicMaterial({ color: cols[i] }),
-        -0.15 + (i % 2) * 0.2, 0.85 + i * 0.14, 0.09, streetEaselG, { cast: false });
-      st.rotation.z = (i % 2 ? -1 : 1) * 0.12;
-    }
-  }
-  // suitcase (new city prop)
-  var suitcaseG = new THREE.Group(); suitcaseG.position.set(-1, 0, 0.5); street.add(suitcaseG);
-  add(tbox(0.55, 0.7, 0.22, 1), toon({ color: '#a32e2e' }), 0, 0.38, 0, suitcaseG);
-  add(tbox(0.57, 0.08, 0.24, 1), toon({ color: '#7a2020' }), 0, 0.38, 0, suitcaseG);
-  const hd = add(new THREE.TorusGeometry(0.14, 0.025, 6, 12, Math.PI), toon({ color: '#2a2a2a' }), 0, 0.76, 0, suitcaseG);
-  for (const x of [-0.2, 0.2]) add(new THREE.CylinderGeometry(0.05, 0.05, 0.05, 8), toon({ color: '#1a1a1a' }), x, 0.03, 0.1, suitcaseG);
+  const mkJournal = (tex, x) => {
+    add(tbox(0.45, 0.04, 0.62, 1), toon({ color: '#f7f1de' }), x, 0.84, -1.5, lab, { cast: false });
+    const face = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 0.58), new THREE.MeshStandardMaterial({ map: tex }));
+    face.rotation.x = -Math.PI / 2; face.position.set(x, 0.865, -1.5); lab.add(face);
+  };
+  mkJournal(journalTex('BLOOD & ZATORRE', 'PNAS · MUSIC & CHILLS', '2001', '#1a3a5a'), -2.8);
+  mkJournal(journalTex('CELL', 'THE SECOND JOB', '2020', '#a32e2e'), -2.2);
 }
+// Second skin model in the lab (nerve / stem-cells shots) + the glowing nerve wire
+// from the brain model to the skin model (the "wiring never changed" beat).
+const skinLab = buildSkinModel(lab, 3.5, -2.0);
+const nerveWire = (() => {
+  const pts = [new THREE.Vector3(2, 1.32, -2.5), new THREE.Vector3(2.6, 1.8, -2.2), new THREE.Vector3(3.5, 1.6, -2.0)];
+  const curve = new THREE.CatmullRomCurve3(pts);
+  const m = new THREE.Mesh(new THREE.TubeGeometry(curve, 16, 0.03, 8), new THREE.MeshBasicMaterial({ color: '#f2c230' }));
+  m.visible = false; lab.add(m); return m;
+})();
+
+// ---------- MUSIC (45,0,0): painted evening listening room (local coords: world x = local x + 45) ----------
+const music = new THREE.Group(); music.position.set(45, 0, 0); world.add(music);
+var vinylDisc;
+{
+  const fl = add(new THREE.PlaneGeometry(14, 12), texM(P.planks(1), 4, 4), 0, 0, -1, music, { cast: false }); fl.rotation.x = -Math.PI / 2;
+  add(tbox(14, 4.2, 0.3, 2), texM(P.plaster(8), 4, 1), 0, 2.1, -6, music, { cast: false });
+  add(tbox(0.3, 4.2, 12, 2), texM(P.plaster(8), 4, 1), -7, 2.1, -1, music, { cast: false });
+  add(tbox(0.3, 4.2, 12, 2), texM(P.plaster(8), 4, 1), 7, 2.1, -1, music, { cast: false });
+  const rug = add(new THREE.PlaneGeometry(3.2, 2.2), toon({ color: '#c89888' }), 0, 0.02, -1, music, { cast: false }); rug.rotation.x = -Math.PI / 2;
+  // turntable table + platter + vinyl + tonearm + headphones
+  // FIX R1: table wood + platter lightened — the old dark wood rendered near-black
+  // in the B&W style and the black vinyl vanished against it.
+  add(tbox(1.7, 0.09, 1.0, 1), toon({ color: '#a8845a' }), 0, 0.78, -2, music);
+  for (const [x, z] of [[-0.75, -2.4], [0.75, -2.4], [-0.75, -1.6], [0.75, -1.6]]) add(tbox(0.08, 0.78, 0.08, 1), toon({ color: '#a8845a' }), x, 0.39, z, music);
+  add(new THREE.CylinderGeometry(0.36, 0.36, 0.05, 24), toon({ color: '#55555e' }), 0, 0.86, -2, music, { cast: false });
+  vinylDisc = add(new THREE.CylinderGeometry(0.31, 0.31, 0.015, 24), toon({ color: '#14141a' }), 0, 0.895, -2, music, { cast: false });
+  add(new THREE.CylinderGeometry(0.1, 0.1, 0.02, 16), toon({ color: '#f2c230' }), 0, 0.905, -2, music, { cast: false });
+  // tonearm on the LEFT of the platter: pivot post + arm resting on the vinyl.
+  // (The old right-side arm had its pivot out of the erupts close-up frame, so
+  // the bar read as a floating white block. The left-side pivot is in frame.)
+  add(new THREE.CylinderGeometry(0.035, 0.045, 0.09, 12), toon({ color: '#c8ccd2' }), -0.45, 0.87, -2.32, music, { cast: false });
+  const arm = add(tbox(0.05, 0.03, 0.48, 1), toon({ color: '#c8ccd2' }), -0.315, 0.915, -2.12, music, { cast: false }); arm.rotation.y = 0.59;
+  add(new THREE.SphereGeometry(0.02, 8, 8), toon({ color: '#2a2a2a' }), -0.18, 0.905, -1.92, music, { cast: false }); // stylus tip on the vinyl
+  // headphones resting on the table's front-left corner (was overlapping the forearm)
+  const hp = add(new THREE.TorusGeometry(0.11, 0.02, 8, 20), toon({ color: '#2a2a2a' }), -0.72, 0.845, -1.62, music, { cast: false }); hp.rotation.x = -Math.PI / 2;
+  for (const s of [-1, 1]) add(new THREE.CylinderGeometry(0.05, 0.05, 0.04, 10), toon({ color: '#3a3a42' }), -0.72 + s * 0.11, 0.845, -1.62, music, { cast: false });
+  // wall records (framed vinyls) + floor lamp + bench + plant
+  for (const [x, y] of [[-1.6, 2.4], [0, 2.6], [1.6, 2.4]]) {
+    const r = add(new THREE.CylinderGeometry(0.28, 0.28, 0.03, 20), toon({ color: '#14141a' }), x, y, -5.82, music, { cast: false }); r.rotation.x = Math.PI / 2;
+    add(new THREE.CylinderGeometry(0.08, 0.08, 0.04, 12), toon({ color: '#f2c230' }), x, y, -5.8, music, { cast: false }).rotation.x = Math.PI / 2;
+  }
+  add(new THREE.CylinderGeometry(0.05, 0.07, 1.7, 8), toon({ color: '#2a2a2a' }), 2.5, 0.85, -3.5, music);
+  add(new THREE.ConeGeometry(0.32, 0.36, 10), toon({ color: '#e8c860' }), 2.5, 1.85, -3.5, music);
+  add(tbox(2.2, 0.5, 0.9, 1), toon({ color: '#b8a8c8' }), -2.5, 0.25, -3, music);
+  add(tbox(2.2, 0.7, 0.25, 1), toon({ color: '#b8a8c8' }), -2.5, 0.85, -3.4, music);
+  add(new THREE.CylinderGeometry(0.18, 0.22, 0.35, 10), toon({ color: '#a34a3a' }), -3.5, 0.18, -4.5, music);
+  const pl = add(new THREE.SphereGeometry(0.35, 10, 8), M.bush, -3.5, 0.7, -4.5, music); pl.scale.y = 1.1;
+}
+const forearmMusic = buildForearm(music, 0.0, 0.91, -1.75, -0.25); // table top 0.825 + axis 0.085
 
 // clouds: painted billboards far away (no fog, no ink)
 const clouds = [];
@@ -878,134 +594,75 @@ function placeSun(L, focus) {
 function worldState(S, f) {
   // exactly one set group visible; RoomEnvironment only on 3D shots
   const is3d = !!S.set3d;
-  park.visible = S.set === 'park';
-  roof.visible = S.set === 'roof';
-  street.visible = S.set === 'street';
-  office3dR.group.visible = is3d && S.set === 'off3d';
-  home3dR.group.visible = is3d && S.set === 'home3d';
+  home3dR.group.visible = S.set === 'home3d';
+  clearing.visible = S.set === 'clearing';
+  lab.visible = S.set === 'lab';
+  music.visible = S.set === 'music';
   scene.environment = is3d ? (window.__envTex || null) : null;
-  const night = S.set === 'roof' || shotAt(f).light === 'nightblue' || shotAt(f).light === 'explain' || shotAt(f).light === 'dusk';
-  for (const c of clouds) c.material.color.set(night ? '#4a5068' : '#ffffff');
   waterU.t.value = f / 30;
-  // REV: sun shafts are wide-shot dressing only — in close-ups the camera sits
-  // inside the shaft's floor end and the additive plane washes out the frame.
-  const SHAFT_OFF = ['calendar', 'filing', 'tape', 'clock', 'clock-b', 'oldbook', 'album', 'empty-a', 'empty-b', 'routine', 'twist-a', 'twist-b', 'tryit-a', 'tryit-b', 'payoff'];
-  const shaftsOn = !SHAFT_OFF.includes(S.id);
-  (office3dR.shafts || []).forEach((m) => { m.visible = shaftsOn; });
-  (home3dR.shafts || []).forEach((m) => { m.visible = shaftsOn; });
-  // office pie table: exactly one prop per shot
-  pie10G.visible = S.id === 'pie10';
-  pie50G.visible = S.id === 'pie50';
-  tapeG.visible = S.id === 'tape';
-  if (S.id === 'tape') { tapeH.scale.x = Math.max(0.05, S.tapeK); tapeV.scale.y = Math.max(0.05, S.tapeK); }
-  // office calendar pages flip sequentially with calK; they tear off in office-flash
-  // and stay gone until the calendar shot (the year vanished)
-  offCalPages.forEach((pg, i) => {
-    const k = Math.max(0, Math.min(1, S.calK * 2.2 - i * 0.6)); pg.rotation.x = -k * Math.PI;
-    pg.visible = S.id === 'calendar' || (S.id === 'office-flash' && S.flashK < 0.25 + i * 0.25);
+  const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+  // --- forearm bumps (home + music): staggered scale-in (bumps + hairs grow) ---
+  const bumpSet = (fa, k) => {
+    const n = fa.bumps.length;
+    fa.bumps.forEach((b, i) => {
+      const kk = cl(k * 1.6 - i / n * 1.4);
+      b.scale.setScalar(Math.max(0.01, kk));
+    });
+    (fa.hairs || []).forEach((h, i) => {
+      const kk = cl(k * 1.6 - i / fa.hairs.length * 1.4);
+      h.scale.set(1, Math.max(0.01, kk), 1);
+    });
+  };
+  bumpSet(forearmHome, S.bumpK);
+  bumpSet(forearmMusic, S.bumpK2);
+  // --- skin models: muscle contracts, hair stands, nerve held, stem cells glow ---
+  const skinAnim = (sk, muscleK, hairK, nerveK, stemK) => {
+    sk.muscle.scale.y = 1 - muscleK * 0.35;
+    sk.muscle.rotation.z = 0.65 + muscleK * 0.35;
+    sk.hairPivot.rotation.x = 1.25 - hairK * 1.17; // flat -> upright
+    sk.nerve.position.x = 0.14 - nerveK * 0.08; // the muscle pulls the nerve into place
+    sk.nerve.scale.y = 0.9 + nerveK * 0.1;
+    sk.stemDots.forEach((d, i) => d.scale.setScalar(Math.max(0.01, cl(stemK * 1.8 - i * 0.15))));
+    sk.sproutPivot.scale.setScalar(Math.max(0.01, stemK));
+  };
+  skinAnim(skinHome, S.muscleK, S.hairK, 0, 0);
+  skinAnim(skinLab, 0, 0, S.nerveK, S.stemK);
+  // --- cat fur spikes rise ---
+  catFur.forEach((sp, i) => {
+    const k = cl(S.furK * 1.5 - i / 14);
+    sp.scale.setScalar(Math.max(0.25, 0.25 + k));
+    sp.scale.y = Math.max(0.25, 0.25 + k * 1.4);
   });
-  // flying calendar pages — REV2 (#24-rev2, 2026-12-02): the rev1 flight path ended
-  // 1 m from the lens, 60° off-axis, so ZERO pages were ever visible in
-  // office-flash (audit f0193/f0210), and the vanish burst ended 0.5–1.5 m from
-  // the lens as one giant blurred page (audit f0245). New paths stay inside the
-  // narrow 9:16 frustum at a readable distance (z ≈ −1…0, x ≈ −44.7 world).
-  // Flash end positions (local office coords; world x = local − 45, camera axis
-  // local x 0.3) — the burst starts here, so the cut reads as continuous.
-  const FLY_ENDS = [[-0.55, 1.55, -0.9], [0.15, 1.05, -0.3], [0.85, 1.65, -0.7], [1.15, 1.15, -0.1], [-0.25, 1.75, -0.5], [0.55, 1.35, -1.0]];
-  // Burst end positions — a small rise + outward drift, still z ≈ −1…0 so the
-  // pages read as pages mid-flight, then they fade out in the last ~0.3 s.
-  const BURST_ENDS = [[-0.75, 2.1, -1.0], [0.05, 1.7, -0.6], [1.05, 2.2, -0.9], [1.35, 1.6, -0.4], [-0.45, 2.3, -0.7], [0.65, 1.9, -0.9]];
-  flyPages.forEach((m, i) => {
-    let show = false;
-    if (S.id === 'office-flash') {
-      const k = Math.max(0, Math.min(1, (S.flashK - i * 0.12) / 0.3));
-      if (k > 0) {
-        show = true;
-        const e = 1 - Math.pow(1 - k, 3);
-        const s = [-2.2, 2.2, -5.86], t = FLY_ENDS[i];
-        m.position.set(s[0] + (t[0] - s[0]) * e, s[1] + (t[1] - s[1]) * e, s[2] + (t[2] - s[2]) * e);
-        // gentle tumble only — the rev1 spin (up to 3 rad) turned pages edge-on
-        m.rotation.set(e * 0.6, e * 0.5 * (i % 2 ? 1 : -1), e * 0.8 * (i % 2 ? 1 : -1));
-        m.material.opacity = 1;
-      }
-    } else if (S.id === 'office-vanish') {
-      const k = S.vanishK;
-      if (k > 0) {
-        show = true;
-        const e = k; // linear — pages drift steadily, mid-flight at "vanishes." (f244)
-        const s = FLY_ENDS[i], t = BURST_ENDS[i];
-        m.position.set(s[0] + (t[0] - s[0]) * e, s[1] + (t[1] - s[1]) * e, s[2] + (t[2] - s[2]) * e);
-        m.rotation.set(e * 1.0, e * 0.6 * (i % 2 ? 1 : -1), e * 1.2 * (i % 2 ? 1 : -1));
-        // clear in the last ~0.3 s (vanishK 0.8 → 1.0 ≈ f252–263) to reveal the empty desk
-        m.material.opacity = 1 - Math.max(0, Math.min(1, (k - 0.8) / 0.2));
-        if (m.material.opacity <= 0) show = false;
-      }
-    }
-    m.visible = show;
+  // --- vinyl spins ---
+  vinylDisc.rotation.y = S.vinylK * Math.PI * 4;
+  // --- scanner bed slides the volunteer into the donut ---
+  scannerBed.position.z = -1.0 - S.slideK * 2.2;
+  // --- brain reward nodes light gold one by one ---
+  brainNodes.forEach((n, i) => {
+    const k = cl(S.rewardK * 2 - i * 0.25);
+    n.scale.setScalar(Math.max(0.01, k));
   });
-  // filing folder slides into the drawer; photos converge into it
-  fileG.position.z = -4.6 - S.fileK * 0.85;
-  filePhotos.forEach((ph, i) => {
-    ph.position.lerpVectors(ph.userData.base, new THREE.Vector3(-7.7, 1.0, -4.6 - S.fileK * 0.85), S.fileK);
-    ph.material.opacity = 1 - S.fileK * 0.7;
+  // --- 10-scan row: panels light gold in sequence (77% = 8 of 10) ---
+  scanPanels.forEach((p, i) => {
+    p.visible = S.scanK * 1.3 - i / 10 > 0;
   });
-  // home props by shot
-  bookG.visible = S.id === 'oldbook';
-  wallClock.visible = S.id === 'clock';
-  brainPic.visible = false; // REV: replaced by the manuscript in clock-b
-  msG.visible = S.id === 'clock-b';
-  albumG.visible = S.id === 'album';
-  albumPhotos.forEach((ph, i) => {
-    const k = Math.max(0, Math.min(1, S.albumK * 2 - i * 0.3));
-    ph.position.set(ph.userData.base.x + Math.sin(i * 2.1) * 0.3 * k, ph.userData.base.y + k * (0.5 + i * 0.12), ph.userData.base.z - k * 0.3);
-    ph.rotation.y = k * (i - 1.5) * 0.5; ph.rotation.x = -k * 0.2;
-  });
-  const routineOn = S.id === 'routine' || S.id === 'twist-a' || S.id === 'twist-b';
-  alarmG.visible = routineOn; plateG.visible = routineOn;
-  if (S.id === 'routine') {
-    alarmHandM.rotation.z = -S.clockK * Math.PI * 2 * 3;
-    alarmHandH.rotation.z = -S.clockK * Math.PI * 2 * 0.5;
+  // --- range line grows 55 -> 86 ---
+  rangeLine.visible = S.id === 'range';
+  if (S.id === 'range') rangeLine.scale.x = Math.max(0.01, S.rangeK * 3.6);
+  // --- nerve wire: brain model -> skin model (wiring shot only) ---
+  nerveWire.visible = S.id === 'wiring';
+  // --- alarm bell pulses; dusty book tosses; phone waits ---
+  alarmBell.visible = S.id === 'alarm';
+  if (S.id === 'alarm') alarmBell.scale.setScalar(1 + S.alarmK * 0.15);
+  dustyBook.visible = S.id === 'useless';
+  if (S.id === 'useless') {
+    dustyBook.position.x = -0.75 + S.tossK * 0.9;
+    dustyBook.position.y = 0.52 - S.tossK * S.tossK * 0.5;
+    dustyBook.rotation.z = -S.tossK * 0.8;
+  } else {
+    dustyBook.position.x = -0.75; dustyBook.position.y = 0.52; dustyBook.rotation.z = 0;
   }
-  homeCal.visible = S.id === 'routine' || S.id === 'empty-a' || S.id === 'empty-b' || S.id === 'twist-a' || S.id === 'twist-b' || S.id === 'payoff';
-  homeCalPages.forEach((pg, i) => { pg.rotation.x = -Math.sin(f * 0.25 + i * 1.7) * 0.35 * S.emptyK; });
-  easelG.visible = S.id === 'tryit-a' || S.id === 'tryit-b';
-  paintStrokes.forEach((st, i) => { st.material.opacity = Math.max(0, Math.min(1, S.paintK * 2 - i * 0.25)); });
-  weekG.visible = S.id === 'payoff';
-  // REV: day cells widen AND spread so the week visibly stretches
-  weekCells.forEach((c) => { c.scale.x = 1 + S.stretchK * 0.7; c.position.x = c.userData.bx * (1 + S.stretchK * 0.6); });
-  weekBar.scale.x = 1 + S.stretchK * 0.6;
-  phoneG.visible = S.id === 'payoff';
-  twistGlow.visible = S.id === 'twist-b';
-  // REV2: glow reaches full opacity by twistK 0.125 (was linear — near-invisible
-  // during the calendar beat at the shot's start)
-  glowMats.forEach((m) => { m.opacity = Math.min(1, S.twistK * 8) * 0.5; });
-  // rooftop: net sags once the fall is nearly done; brain dots pop in staggered
-  // REV2: hide the tower's intermediate platforms during the fall (dropK > 0.02
-  // ≈ f1289) — the volunteer falls past empty air, never onto a ledge
-  towerMidPlats.forEach((p) => { p.visible = S.dropK < 0.02; });
-  netG.position.y = 1.0 - Math.max(0, S.dropK - 0.9) * 10 * 0.35;
-  netG.rotation.x = Math.max(0, S.dropK - 0.9) * 10 * 0.06;
-  // REV2: dot scale uses ph/40 now (40 dots)
-  brainDots.forEach((d) => {
-    const k = Math.max(0, Math.min(1, S.dotsK * 2 - d.userData.ph / 40));
-    const kb = Math.max(0, Math.min(1, S.dotsKb * 2.2 - (d.userData.ph / 40) * 1.2)); // REV: rapid pop-in inside braindots-b
-    d.scale.setScalar(0.01 + Math.max(k, kb) * 0.99);
-  });
-  // REV2: the suitcase is a new-city prop — gate it to newcity-a/b (it leaked into
-  // ageline-b as a stray red box at the frame edge, f1731)
-  suitcaseG.visible = S.id === 'newcity-a' || S.id === 'newcity-b';
-  // street: gold 10-year ribbon segment stretches with ribbonK
-  ribbonGold.scale.x = 0.1 + S.ribbonK * 0.9;
-  // REV: street set pieces are gated to their shots (the compact ribbon/easel/crowd
-  // sit center-frame in newcity-a otherwise)
-  const isAgeline = S.id.indexOf('ageline') === 0;
-  crowdG.visible = isAgeline;
-  ageBoards.forEach((b) => { b.visible = isAgeline; });
-  cbG.visible = isAgeline;
-  count499G.visible = S.id === 'ageline-b'; // REV2: number proof, wide shot only
-  ageMiniBoards.forEach((b) => { b.visible = S.id === 'ageline-c'; }); // REV2: trio markers only
-  ribbonG.visible = S.id === 'ribbon' || S.id === 'days-hours';
-  streetEaselG.visible = S.id === 'newcity-b';
+  phoneProp.visible = S.id === 'comment';
 }
 
 function drawActors(list, cam) {
@@ -1086,9 +743,8 @@ window.TOTAL = TOTAL;
 // CDN-first (farm has no local assets/props/); local renders fall back to ./assets/props/.
 {
   const { put } = await makePropLoader('./assets/props/');
-  await Promise.all([layoutOffice(put, office3dR), layoutHome(put, home3dR)]);
-  window.__envTex = await setupRoomLight(renderer, scene, office3dR.group, { z: 0, fy: 0 });
-  await setupRoomLight(renderer, scene, home3dR.group, { z: 0, fy: 0 });
+  await layoutHome(put, home3dR);
+  window.__envTex = await setupRoomLight(renderer, scene, home3dR.group, { z: 0, fy: 0 });
   scene.environment = null; // worldState() toggles it per shot
 }
 window.ready = true;

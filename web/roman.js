@@ -17,12 +17,11 @@ export const OUTFITS = {
   civA: { tunic: "#4f7fb8", skin: "#f5c9a0", hair: "#5a3b2a" },
   civB: { tunic: "#d9a441", skin: SKIN, hair: "#2b211c", jeans: "#3a6ea5" }, // JEANS TRIAL 2026-12-01: was dress "#c25a7a" — the slimmed dress read as ugly purple long pants, so she wears blue denim jeans instead (dress system untouched, still driven by O.dress)
   civC: { tunic: "#5d8a3a", skin: "#c99067", hair: "#1e1714", stout: true },
-  // #25 — generic figures only, no real living person depicted.
-  you: { tunic: "#3a6a9a", skin: SKIN, hair: "#2b211c" }, // analyst / presenter, deep-blue top (from #22/#23/#24)
-  guardA: { tunic: "#6a7a3a", skin: SKIN, hair: "#2b211c", cap: "#4a5a2a" }, // border guard, olive
-  guardB: { tunic: "#7a6a4a", skin: "#c99067", hair: "#1e1714", cap: "#3a3a2a" }, // border guard, khaki
-  captain: { tunic: "#2a3a5a", skin: SKIN, hair: "#2b211c", cap: "#1a2a4a" }, // naval captain
-  tourist: { tunic: "#c25a7a", skin: SKIN, hair: "#5a3b2a" }, // valley tourist, rose top
+  // #26 goosebumps — generic figures only, no real living person depicted.
+  you: { tunic: "#3a6a9a", skin: SKIN, hair: "#2b211c" }, // viewer / presenter, deep-blue top (from #22–#25)
+  ancestor: { tunic: "#b89a72", skin: "#c99067", hair: "#8a7a62", beard: "#8a7a62", stout: true }, // furry prehistoric ancestor (lightened again for B&W halftone)
+  scientist: { tunic: "#f0ede6", skin: "#f5c9a0", hair: "#3b2a20" }, // McGill lab scientist, white coat
+  volunteer: { tunic: "#8a9ab0", skin: SKIN, hair: "#5a3b2a" }, // scanner volunteer, grey-blue gown
   workA: { tunic: "#8a5d3b", skin: "#f5c9a0", cap: "#c2733a", apron: "#d8c9a6" },
   workB: { tunic: "#3f6a6f", skin: "#ecd0b6", cap: "#5b4a8a", moustache: "#4a3020" },
 };
@@ -326,17 +325,7 @@ export const fxDust = (p, k, col = "#e8dcc4") => {
 export const fxDrip = (p) => p.ell(300, 500, 40, 64, "#9fd4ff", 10);
 export const fxWood = (p, seed) => { p.poly([[200, 420], [400, 400], [420, 560], [230, 600]], "#5b3d22", 14); p.stroke([[240, 450], [380, 440]], 6, "#3a2614"); p.ell(330, 520, 26, 18, "#4d7a32", 0); };
 
-export const headCenter = (seed = 3) => { const H = headBlob(seed, 128 * STYLE.headScale, 0), HH = 2 * H.b; return 975 - 1.25 * HH - 1.08 * HH - H.b; };
-
-/** diagram label: a fraction ("1/10") in gold, transparent background — NOT a text card. */
-export const fxFrac = (p, txt) => {
-  const g = p.g; g.save();
-  g.textAlign = "center"; g.textBaseline = "middle"; g.lineJoin = "round"; g.strokeStyle = "#241726";
-  g.font = "900 150px Arial Black, Arial"; g.lineWidth = 16;
-  g.strokeText(txt, 300, 500); g.fillStyle = "#f2c230"; g.fillText(txt, 300, 500);
-  g.restore();
-};
-/** diagram label: a big gold number ("360", "26", "190", "170"), transparent background — NOT a text card. */
+/** diagram label: a big gold number ("77%", "55–86%"), transparent background — NOT a text card. */
 export const fxGoldNum = (p, txt) => {
   const g = p.g; g.save();
   g.textAlign = "center"; g.textBaseline = "middle"; g.lineJoin = "round"; g.strokeStyle = "#241726";
@@ -344,3 +333,21 @@ export const fxGoldNum = (p, txt) => {
   g.strokeText(txt, 300, 500); g.fillStyle = "#f2c230"; g.fillText(txt, 300, 500);
   g.restore();
 };
+/** a simple heart (for the "falling in love" beat) — drawn shape, not text. */
+export const fxHeart = (p, t) => {
+  const g = p.g; g.save(); g.translate(300, 500 - t * 120); const s = 1 + 0.12 * Math.sin(t * 9); g.scale(s, s);
+  g.fillStyle = "#d2372f"; g.strokeStyle = "#7a1a1a"; g.lineWidth = 10; g.lineJoin = "round";
+  g.beginPath(); g.moveTo(0, 90);
+  g.bezierCurveTo(-130, -10, -95, -130, 0, -55); g.bezierCurveTo(95, -130, 130, -10, 0, 90);
+  g.closePath(); g.fill(); g.stroke(); g.restore();
+};
+/** warm-air wisp curling upward (t 0..1) — an effect, not text. */
+export const fxWisp = (p, t) => {
+  const g = p.g; g.save(); g.globalAlpha = Math.max(0, 0.75 * (1 - t));
+  g.strokeStyle = "#f7f1de"; g.lineWidth = 12; g.lineCap = "round";
+  g.beginPath();
+  for (let i = 0; i <= 20; i++) { const k = i / 20, x = 300 + Math.sin(k * 9 + t * 3) * 55, y = 700 - k * 560; i ? g.lineTo(x, y) : g.moveTo(x, y); }
+  g.stroke(); g.restore();
+};
+
+export const headCenter = (seed = 3) => { const H = headBlob(seed, 128 * STYLE.headScale, 0), HH = 2 * H.b; return 975 - 1.25 * HH - 1.08 * HH - H.b; };

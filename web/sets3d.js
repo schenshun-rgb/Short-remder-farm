@@ -237,11 +237,6 @@ export function buildRoom(scene, set = 'office', origin = { x: 0, z: 0, fy: 0 })
     g.fillStyle = gr; g.fillRect(0, 0, 128, 128);
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
   })();
-  // #24 REV 2026-12-02: sun shafts are set dressing for WIDE shots only — in
-  // close-ups the camera sits inside the shaft's floor end and the additive
-  // plane washes out the frame (calendar f0482). Collect the shaft + patch
-  // meshes so main.js can hide them per shot (S.shafts === false).
-  const sunShafts = [];
   for (const x of [-6.2, -3.2]) { // sunlight shaft: window -> floor, plus the bright patch where it lands
     const yT = FY + 3.2, yB = FY + 1.4, zW = ZB + 0.2, zF = ZB + 5.6;
     const g = new THREE.BufferGeometry();
@@ -250,10 +245,10 @@ export function buildRoom(scene, set = 'office', origin = { x: 0, z: 0, fy: 0 })
     g.setAttribute('position', new THREE.Float32BufferAttribute(v, 3));
     g.setAttribute('uv', new THREE.Float32BufferAttribute([0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0], 2));
     g.setIndex([0, 1, 2, 0, 2, 3, 4, 5, 6, 4, 6, 7, 0, 4, 7, 0, 7, 3, 1, 5, 6, 1, 6, 2]);
-    const sh = new THREE.Mesh(g, shaftM); sh.renderOrder = 5; O.add(sh); sunShafts.push(sh);
+    const sh = new THREE.Mesh(g, shaftM); sh.renderOrder = 5; O.add(sh);
     const pt = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 3.0),
       new THREE.MeshBasicMaterial({ map: patchT, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }));
-    pt.rotation.x = -Math.PI / 2; pt.position.set(x, FY + 0.012, zF - 1.4); O.add(pt); sunShafts.push(pt);
+    pt.rotation.x = -Math.PI / 2; pt.position.set(x, FY + 0.012, zF - 1.4); O.add(pt);
     ob(2.4, 1.8, 0.05, '#ffffff', x, FY + 2.3, ZB + 0.12,
       { mat: new THREE.MeshBasicMaterial({ color: new THREE.Color(0.55, 0.75, 0.95) }) });
     ob(2.6, 0.1, 0.12, '#f7f5f0', x, FY + 3.25, ZB + 0.15);
@@ -286,7 +281,7 @@ export function buildRoom(scene, set = 'office', origin = { x: 0, z: 0, fy: 0 })
   { const jug = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.5, 16),
       new THREE.MeshBasicMaterial({ color: '#9fd3f5', transparent: true, opacity: 0.85 }));
     jug.position.set(8.4, FY + 1.35, Z + 1.5); O.add(jug); }
-  return { group: O, Z, ZB, ZF, FY, W0, shafts: sunShafts };
+  return { group: O, Z, ZB, ZF, FY, W0 };
 }
 
 // ---------- room lighting (port of main.js: RoomEnvironment + point lights) ----------
