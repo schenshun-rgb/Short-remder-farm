@@ -4,7 +4,6 @@ import * as P from './paint.js';
 import { SHOTS, TOTAL, shotAt, camAt, dofAt, LIGHTS, lightFor, actorsAt, worldAt, fxAt } from './story.js';
 import * as _STORY from './story.js';
 import { styleFor } from './styles.js';
-import { buildRoom, layoutHome, makePropLoader, setupRoomLight } from './sets3d.js';
 
 // HIGGSFIELD TRIAL 2026-12-01: per-video look preset from story.js
 // (`export const STYLE = '<name>'`). Old story.js files without STYLE
@@ -35,7 +34,7 @@ const M = {
   stone: texM(P.stone(4), 1, 1), stoneMoss: texM(P.mossy(P.stone(4), 5, 1.2), 1, 1),
   grass: texM(P.grass(6), 40, 40), dirt: texM(P.dirt(7), 6, 30), plaster: texM(P.plaster(8), 1, 1), plaster2: texM(P.plaster(18, 28), 1, 1),
   roof: texM(P.roof(9), 2, 2), marble: texM(P.marble(10), 1, 1), marbleTop: toon({ color: '#ece2cf' }),
-  trunk: texM(P.texFlat('#8a6a42', 29), 1, 1), cypress: texM(P.grass(26), 2, 2), pine: texM(P.grass(27), 2, 2), bush: texM(P.grass(28), 2, 2),
+  trunk: texM(P.texFlat('#6a4a32', 29), 1, 1), cypress: texM(P.grass(26), 2, 2), pine: texM(P.grass(27), 2, 2), bush: texM(P.grass(28), 2, 2),
   hill: texM(P.texFlat('#7aa64c', 21), 2, 2), hillFar: texM(P.texFlat('#86ad60', 22), 2, 2), mount: texM(P.stone(24, 210, 12, 58), 2, 2), snow: texM(P.texFlat('#f4f6fa', 25), 1, 1),
   iron: toon({ color: '#5c5a57' }), bronze: toon({ color: '#b08a4a' }), wood: toon({ color: '#7a5434' }), door: toon({ color: '#5a3a24' }),
   window: toon({ color: '#2b2430' }), red: toon({ color: '#b8282b' }),
@@ -98,10 +97,11 @@ scene.add(sun); scene.add(sun.target);
 scene.fog = new THREE.Fog('#ffffff', 40, 600);
 
 // ---------- world ----------
-// #27 baby-memories: HOME3D (0,0,0) 3D home | VAULT (90,0,0) painted memory
-// vault dreamscape | LAB (-90,0,0) painted lab (Magic Shrinking Machine,
-// brain model, mice cage, survey desk). Hero props are 3D geometry in the
-// world, never flat cards.
+// #28 moon-illusion: HILL (0,0,0) night hill + rooftops + giant Moon |
+// SKY (90,0,0) night clearing with tall trees | ARCHIVE (-90,0,0) painted
+// archive room (1962 experiment). Hero prop: the Moon itself — a 3D sphere
+// with a crater canvas texture, repositioned per shot by worldState.
+// Never a flat card.
 const DECK = 0;
 const world = new THREE.Group(); scene.add(world);
 // applyLight() reads waterU every frame even with no water set — keep the uniforms.
@@ -128,254 +128,174 @@ const pine = (parent, x, z, h = 6, y = 0) => {
   const c = add(new THREE.SphereGeometry(1, 12, 8), M.pine, 0.3, h + 0.3, 0, g); c.scale.set(3.2, 1.1, 3.2);
   return g;
 };
-
-// ---------- HOME3D (0,0,0): 3D home set (furniture loads async in the init block) ----------
-const home3dR = buildRoom(scene, 'home', { x: 0, z: 0, fy: 0 });
-// Birthday cake hero prop: two tiers + frosting + 2 lit candles on the low
-// table. The flames shrink out (flameK) when you blow them out in the hook.
-// Table top is y ~0.40 (kaykit table_low at (-1.2, -2.4), k 1.2).
-const buildCake = (parent, x, y, z) => {
-  const g = new THREE.Group(); g.position.set(x, y, z); parent.add(g);
-  add(new THREE.CylinderGeometry(0.34, 0.36, 0.03, 20), toon({ color: '#f0ede6' }), 0, 0.015, 0, g, { cast: false }); // plate
-  add(new THREE.CylinderGeometry(0.26, 0.26, 0.14, 20), toon({ color: '#b8707e' }), 0, 0.10, 0, g); // bottom tier (deep pink — must read mid-grey in B&W, not white)
-  add(new THREE.CylinderGeometry(0.27, 0.27, 0.03, 20), toon({ color: '#f7f1de' }), 0, 0.18, 0, g, { cast: false }); // frosting ring
-  add(new THREE.CylinderGeometry(0.17, 0.17, 0.12, 20), toon({ color: '#f7f1de' }), 0, 0.25, 0, g); // top tier (cream)
-  add(new THREE.CylinderGeometry(0.18, 0.18, 0.025, 20), toon({ color: '#e8a8b8' }), 0, 0.32, 0, g, { cast: false });
-  const flames = [];
-  for (const cx of [-0.07, 0.07]) {
-    add(new THREE.CylinderGeometry(0.012, 0.012, 0.11, 8), toon({ color: '#f7f1de' }), cx, 0.38, 0, g, { cast: false }); // candle
-    const fl = add(new THREE.ConeGeometry(0.022, 0.07, 8), new THREE.MeshBasicMaterial({ color: '#ff9a2a' }), cx, 0.47, 0, g, { cast: false });
-    fl.userData.bx = cx; // frozen-span fix: flame sway base x
-    flames.push(fl);
+// Stars: tiny warm dots scattered high in the sky (MeshBasic — they read
+// through the saturday-hero halftone).
+const addStars = (parent, n, seed) => {
+  const r = P.rng(seed);
+  for (let i = 0; i < n; i++) {
+    const a = r() * Math.PI * 2, d = 40 + r() * 90;
+    add(new THREE.SphereGeometry(0.1 + r() * 0.22, 6, 6), new THREE.MeshBasicMaterial({ color: '#fff8e0' }),
+      Math.cos(a) * d, 22 + r() * 80, -30 - r() * 90, parent, { cast: false });
   }
-  // sprinkles: tiny coloured dots on the frosting
-  const sprCols = ['#c03028', '#2a6a3a', '#2a4a8a', '#e8a13a'];
-  for (let i = 0; i < 10; i++) {
-    const a = (i / 10) * Math.PI * 2;
-    add(new THREE.SphereGeometry(0.012, 6, 6), new THREE.MeshBasicMaterial({ color: sprCols[i % 4] }), Math.cos(a) * 0.24, 0.19, Math.sin(a) * 0.24, g, { cast: false });
-  }
-  return { group: g, flames };
 };
-const cakeHome = buildCake(home3dR.group, -1.2, 0.40, -2.4);
-// Crib in the nursery corner: wooden rails + mattress + blanket. The baby
-// card (s ~0.35) stands inside it, rails occluding the lower body.
-const crib = new THREE.Group(); crib.position.set(3.3, 0, -3.4); home3dR.group.add(crib);
-{
-  const woodM = toon({ color: '#a8845a' });
-  add(tbox(1.1, 0.06, 0.6, 1), woodM, 0, 0.35, 0, crib); // mattress base
-  add(tbox(1.0, 0.1, 0.5, 1), toon({ color: '#f7f1de' }), 0, 0.4, 0, crib, { cast: false }); // mattress
-  add(tbox(0.9, 0.06, 0.45, 1), toon({ color: '#b8d8e8' }), 0, 0.46, 0, crib, { cast: false }); // blanket
-  for (const sx of [-0.55, 0.55]) for (const sz of [-0.3, 0.3]) add(tbox(0.06, 0.85, 0.06, 1), woodM, sx, 0.42, sz, crib); // corner posts
-  for (let i = 0; i < 7; i++) { // side rails (front + back)
-    add(tbox(0.04, 0.5, 0.04, 1), woodM, -0.45 + i * 0.15, 0.6, 0.3, crib, { cast: false });
-    add(tbox(0.04, 0.5, 0.04, 1), woodM, -0.45 + i * 0.15, 0.6, -0.3, crib, { cast: false });
+// Drifting fireflies/motes: slow ambient drift so night wides never freeze.
+const addMotes = (parent, n, seed) => {
+  const r = P.rng(seed), out = [];
+  for (let i = 0; i < n; i++) {
+    const mo = add(new THREE.SphereGeometry(0.04 + r() * 0.03, 6, 6), new THREE.MeshBasicMaterial({ color: '#ffe9a8' }),
+      -9 + r() * 18, 0.8 + r() * 3.5, -6 + r() * 6, parent, { cast: false });
+    mo.userData.bx = mo.position.x; mo.userData.by = mo.position.y; mo.userData.bz = mo.position.z;
+    out.push(mo);
   }
-  add(tbox(1.1, 0.05, 0.05, 1), woodM, 0, 0.85, 0.3, crib, { cast: false });
-  add(tbox(1.1, 0.05, 0.05, 1), woodM, 0, 0.85, -0.3, crib, { cast: false });
-  // mobile above the crib: arm + 3 hanging stars
-  add(tbox(0.04, 0.5, 0.04, 1), woodM, 0, 1.1, 0, crib, { cast: false });
-  for (let i = 0; i < 3; i++) {
-    const a = (i / 3) * Math.PI * 2;
-    add(new THREE.SphereGeometry(0.05, 8, 8), new THREE.MeshBasicMaterial({ color: ['#f2c230', '#e8a8b8', '#7ac8e8'][i] }), Math.cos(a) * 0.25, 0.95, Math.sin(a) * 0.2, crib, { cast: false });
+  return out;
+};
+
+// ---------- MOON hero prop (3D sphere, crater texture) ----------
+const moonTex = (() => {
+  const c = document.createElement('canvas'); c.width = 1024; c.height = 512;
+  const g = c.getContext('2d');
+  g.fillStyle = '#ece4c8'; g.fillRect(0, 0, 1024, 512);
+  const r = P.rng(7);
+  for (let i = 0; i < 14; i++) { // maria: big soft grey blotches
+    g.fillStyle = `rgba(150,145,125,${0.18 + r() * 0.2})`;
+    g.beginPath(); g.ellipse(r() * 1024, r() * 512, 40 + r() * 90, 30 + r() * 60, r() * 3, 0, Math.PI * 2); g.fill();
   }
-}
-// Timeline rail on the home floor: a floor line with year posts 0-3.5.
-// Posts light gold one by one (railK) as the "three and a half" number lands.
-const timelineRail = new THREE.Group(); timelineRail.position.set(0, 0, 0.8); home3dR.group.add(timelineRail);
-var railPosts = [];
+  for (let i = 0; i < 60; i++) { // craters: darker disc + light rim arc
+    const x = r() * 1024, y = r() * 512, cr = 4 + r() * 22;
+    g.fillStyle = 'rgba(120,115,95,0.55)';
+    g.beginPath(); g.arc(x, y, cr, 0, Math.PI * 2); g.fill();
+    g.strokeStyle = 'rgba(250,245,225,0.7)'; g.lineWidth = 2;
+    g.beginPath(); g.arc(x, y, cr, Math.PI * 1.1, Math.PI * 1.9); g.stroke();
+  }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+})();
+const moonProp = new THREE.Group(); scene.add(moonProp); moonProp.visible = false;
+const moonBall = add(new THREE.SphereGeometry(1, 48, 32), new THREE.MeshBasicMaterial({ map: moonTex }), 0, 0, 0, moonProp); // FIX R1: MeshBasic — toon shading made the Moon grey; it must read bright cream
+
+// ---------- HILL (0,0,0): night hill, rooftops, giant Moon on the horizon ----------
+const hill = new THREE.Group(); hill.position.set(0, 0, 0); world.add(hill);
+var hillMotes = [];
 {
-  add(tbox(5.2, 0.04, 0.08, 1), toon({ color: '#8a6a4a' }), 0, 0.03, 0, timelineRail, { cast: false });
-  const years = [0, 1, 2, 3, 3.5];
-  years.forEach((yr, i) => {
-    const x = -2.4 + (yr / 3.5) * 4.8;
-    add(tbox(0.06, 0.5, 0.06, 1), toon({ color: '#5a4a3a' }), x, 0.25, 0, timelineRail, { cast: false });
-    const dot = add(new THREE.SphereGeometry(0.09, 10, 8), new THREE.MeshBasicMaterial({ color: '#f2c230' }), x, 0.56, 0, timelineRail, { cast: false });
-    dot.scale.setScalar(0.01); railPosts.push(dot);
-  });
+  const gr = add(new THREE.PlaneGeometry(90, 70), M.grass, 0, 0, -8, hill, { cast: false }); gr.rotation.x = -Math.PI / 2;
+  // rolling hill bumps at the back/sides
+  for (const [x, z, r_] of [[-20, -22, 14], [22, -24, 16], [0, -34, 20], [-30, -8, 10], [30, -10, 11]]) {
+    const h = add(new THREE.SphereGeometry(r_, 20, 10), M.hill, x, -r_ * 0.55, z, hill, { cast: false }); h.scale.y = 0.45;
+  }
+  // rooftops row: 5 houses with lit windows (warm light reads at night)
+  const house = (x, z, w, d, h, rot) => {
+    const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = rot; hill.add(g);
+    add(tbox(w, h, d, 2), M.plaster2, 0, h / 2, 0, g);
+    const rf = add(new THREE.ConeGeometry(Math.hypot(w, d) / 2 + 0.5, 1.8, 4), M.roof, 0, h + 0.9, 0, g); rf.rotation.y = Math.PI / 4;
+    rf.scale.set(w / Math.hypot(w, d) * 1.414, 1, d / Math.hypot(w, d) * 1.414);
+    add(box(0.9, 1.8, 0.1), M.door, 0, 0.9, d / 2 + 0.03, g, { cast: false });
+    const winM = new THREE.MeshBasicMaterial({ color: '#ffd890' });
+    for (const s of [-1, 1]) {
+      const win = add(new THREE.PlaneGeometry(0.7, 0.8), winM, s * w * 0.28, h * 0.6, d / 2 + 0.04, g, { cast: false });
+      win.rotation.y = 0;
+    }
+    add(tbox(0.5, 1.2, 0.5, 1), M.stone, w * 0.3, h + 1.4, -d * 0.2, g, { cast: false }); // chimney
+    return g;
+  };
+  house(-13, -13, 5, 4.5, 3.4, 0.15); house(-6, -16, 4.5, 4, 3.8, -0.1);
+  house(1, -14, 5.5, 5, 3.2, 0.05); house(8, -17, 4.5, 4, 4.0, 0.2); house(14, -13, 5, 4.5, 3.5, -0.15);
+  // trees framing the hill
+  cypress(hill, -9, -8, 7); pine(hill, 11, -9, 7); cypress(hill, -17, -15, 8); pine(hill, 17, -16, 6);
+  cypress(hill, -4, -20, 6); pine(hill, 5, -21, 7);
+  // bushes + stones (detail props)
+  const rt = P.rng(44);
+  for (let i = 0; i < 8; i++) { const b = add(new THREE.SphereGeometry(0.7 + rt() * 0.7, 10, 8), M.bush, -14 + rt() * 28, 0.3, -4 - rt() * 10, hill, { cast: false }); b.scale.y = 0.7; }
+  for (let i = 0; i < 6; i++) add(new THREE.SphereGeometry(0.25 + rt() * 0.3, 8, 6), M.stone, -10 + rt() * 20, 0.15, -2 - rt() * 8, hill, { cast: false });
+  // lantern post by the hero's spot (warm practical light)
+  var lanternGlow;
+  {
+    const lp = new THREE.Group(); lp.position.set(-2.4, 0, 1.4); hill.add(lp);
+    add(new THREE.CylinderGeometry(0.07, 0.09, 2.4, 8), M.wood, 0, 1.2, 0, lp);
+    add(tbox(0.7, 0.07, 0.07, 1), M.wood, 0.32, 2.35, 0, lp, { cast: false });
+    lanternGlow = new THREE.MeshBasicMaterial({ color: '#ffb46c' });
+    add(new THREE.SphereGeometry(0.16, 10, 8), lanternGlow, 0.62, 2.2, 0, lp, { cast: false });
+    add(new THREE.ConeGeometry(0.24, 0.18, 8), toon({ color: '#3a3a44' }), 0.62, 2.42, 0, lp, { cast: false });
+  }
+  addStars(hill, 50, 31);
+  hillMotes = addMotes(hill, 10, 55);
 }
 
-// Phone on the coffee table — the comment CTA prop.
-const phoneProp = new THREE.Group(); phoneProp.position.set(-1.6, 0.5, -2.2); home3dR.group.add(phoneProp); phoneProp.visible = false;
+// ---------- SKY (90,0,0): night clearing, tall trees, Moon high ----------
+const skySet = new THREE.Group(); skySet.position.set(90, 0, 0); world.add(skySet);
+var skyMotes = [];
 {
-  add(tbox(0.16, 0.02, 0.3, 1), toon({ color: '#1a1a22' }), 0, 0, 0, phoneProp, { cast: false });
-  add(new THREE.PlaneGeometry(0.13, 0.26), new THREE.MeshBasicMaterial({ color: '#7ac8e8' }), 0, 0.012, 0, phoneProp, { cast: false }).rotation.x = -Math.PI / 2;
+  const gr = add(new THREE.PlaneGeometry(60, 50), M.grass, 0, 0, -6, skySet, { cast: false }); gr.rotation.x = -Math.PI / 2;
+  // tall pines framing the clearing (the "trees tell your brain" beat)
+  pine(skySet, -7, -7, 12); pine(skySet, 8, -8, 13); pine(skySet, -11, -13, 11); pine(skySet, 12, -14, 12);
+  cypress(skySet, -4, -16, 9); cypress(skySet, 5, -18, 10); pine(skySet, -14, -4, 10); pine(skySet, 14, -5, 11); pine(skySet, 3.5, -6, 9); pine(skySet, 1.2, -5, 9); pine(skySet, -1.5, -7, 10); // FIX R1/R2: near-hero pines for the retina shot
+  // fallen log + bushes + stones
+  const log = add(new THREE.CylinderGeometry(0.35, 0.4, 3.2, 10), M.trunk, 2.5, 0.35, -2.5, skySet); log.rotation.z = Math.PI / 2; log.rotation.y = 0.3;
+  const rt = P.rng(77);
+  for (let i = 0; i < 6; i++) { const b = add(new THREE.SphereGeometry(0.7 + rt() * 0.6, 10, 8), M.bush, -10 + rt() * 20, 0.3, -3 - rt() * 8, skySet, { cast: false }); b.scale.y = 0.7; }
+  for (let i = 0; i < 5; i++) add(new THREE.SphereGeometry(0.25 + rt() * 0.3, 8, 6), M.stone, -8 + rt() * 16, 0.15, -1 - rt() * 6, skySet, { cast: false });
+  addStars(skySet, 40, 33);
+  skyMotes = addMotes(skySet, 8, 57);
 }
 
-// ---------- VAULT (90,0,0): painted memory vault dreamscape ----------
-// Dark violet hall, tall shelves of glowing memory orbs — most dim grey,
-// a few lit gold (orbK lights them). A locked gate at the back (lockK pulses
-// the padlock). The twist lives here: memories locked, not lost.
-const vault = new THREE.Group(); vault.position.set(90, 0, 0); world.add(vault);
-var vaultOrbs = [], vaultLit = [], vaultMotes = [], orbDimM = null; // motes + dim-orb mat: frozen-span fix 2026-12-03
+// ---------- ARCHIVE (-90,0,0): painted archive room (1962 experiment) ----------
+const archive = new THREE.Group(); archive.position.set(-90, 0, 0); world.add(archive);
+var deskLampGlow;
 {
-  const fl = add(new THREE.PlaneGeometry(22, 18), texM(P.plaster(18, 28), 4, 4), 0, 0, -1, vault, { cast: false }); fl.rotation.x = -Math.PI / 2;
-  // back wall + side walls, deep violet plaster
+  const fl = add(new THREE.PlaneGeometry(18, 16), texM(P.planks(1), 4, 4), 0, 0, -1, archive, { cast: false }); fl.rotation.x = -Math.PI / 2;
   const wallM = texM(P.plaster(8), 4, 1);
-  add(tbox(22, 7, 0.3, 2), wallM, 0, 3.5, -9, vault, { cast: false });
-  add(tbox(0.3, 7, 18, 2), wallM, -11, 3.5, -1, vault, { cast: false });
-  add(tbox(0.3, 7, 18, 2), wallM, 11, 3.5, -1, vault, { cast: false });
-  // tall shelves along the back wall: 3 units, 4 shelves each, orbs on every shelf
-  const shelfM = toon({ color: '#4a3560' });
-  orbDimM = toon({ color: '#6a6a72' }); // hoisted var: worldState pulses it (frozen-span fix)
-  const orbLitM = new THREE.MeshBasicMaterial({ color: '#f2c230' });
-  const r = P.rng(27);
-  for (const sx of [-6.5, 0, 6.5]) {
-    add(tbox(5.5, 0.18, 0.9, 1), shelfM, sx, 0.1, -8.4, vault, { cast: false });
-    for (let sh = 0; sh < 4; sh++) {
-      const sy = 0.9 + sh * 1.35;
-      add(tbox(5.5, 0.12, 0.9, 1), shelfM, sx, sy, -8.4, vault, { cast: false });
-      for (let k = 0; k < 4; k++) {
-        const ox = sx - 2 + k * 1.35 + (r() - 0.5) * 0.3;
-        const lit = r() < 0.28; // ~1 in 4 orbs glows gold — most memories dim, a few lit
-        const o = add(new THREE.SphereGeometry(0.22, 12, 10), lit ? orbLitM : orbDimM, ox, sy + 0.34, -8.4, vault, { cast: false });
-        if (lit) { o.scale.setScalar(0.01); vaultLit.push(o); }
-        vaultOrbs.push(o);
+  add(tbox(18, 5.5, 0.3, 2), wallM, 0, 2.75, -6, archive, { cast: false });
+  add(tbox(0.3, 5.5, 16, 2), wallM, -9, 2.75, -1, archive, { cast: false });
+  add(tbox(0.3, 5.5, 16, 2), wallM, 9, 2.75, -1, archive, { cast: false });
+  // shelves with books + archive boxes along the back wall
+  const shelfM = toon({ color: '#5a4028' });
+  const bookCols = ['#b8322f', '#2a5a8a', '#3a7a4a', '#c08020', '#6a4a8a', '#8a6a3a'];
+  const r = P.rng(19);
+  for (const sx of [-5.5, 4.5]) {
+    add(tbox(5, 0.16, 0.9, 1), shelfM, sx, 0.08, -5.4, archive, { cast: false });
+    for (let sh = 0; sh < 3; sh++) {
+      const sy = 0.9 + sh * 1.3;
+      add(tbox(5, 0.12, 0.9, 1), shelfM, sx, sy, -5.4, archive, { cast: false });
+      for (let k = 0; k < 8; k++) {
+        const bw = 0.32 + r() * 0.2, bh = 0.8 + r() * 0.25;
+        add(tbox(bw, bh, 0.6, 1), toon({ color: bookCols[(k + sh) % bookCols.length] }), sx - 2.1 + k * 0.55, sy + 0.06 + bh / 2, -5.4, archive, { cast: false });
       }
     }
+    // archive boxes on the bottom shelf
+    for (let k = 0; k < 3; k++) add(tbox(1.2, 0.7, 0.8, 1), toon({ color: '#a8845a' }), sx - 1.5 + k * 1.5, 0.43, -5.4, archive, { cast: false });
   }
-  // floor orbs: a few dim ones scattered + two lit ones near the gate
-  for (let i = 0; i < 6; i++) {
-    const ox = -8 + r() * 16, oz = -6 + r() * 5;
-    add(new THREE.SphereGeometry(0.16, 10, 8), orbDimM, ox, 0.16, oz, vault, { cast: false });
-  }
-  // locked gate: arched door at the back centre, iron bars + big gold padlock
-  const gate = new THREE.Group(); gate.position.set(0, 0, -8.6); vault.add(gate);
-  add(tbox(2.6, 3.6, 0.25, 1), toon({ color: '#6a5578' }), 0, 1.8, 0, gate);
-  add(new THREE.CylinderGeometry(1.3, 1.3, 0.25, 20, 1, false, 0, Math.PI), toon({ color: '#6a5578' }), 0, 3.6, 0, gate);
-  for (let i = 0; i < 5; i++) add(tbox(0.09, 3.4, 0.06, 1), toon({ color: '#8a7a9a' }), -0.9 + i * 0.45, 1.7, 0.16, gate, { cast: false });
-  add(tbox(2.6, 0.12, 0.06, 1), toon({ color: '#8a7a9a' }), 0, 1.7, 0.16, gate, { cast: false });
-  var vaultLock = add(tbox(0.34, 0.42, 0.12, 1), new THREE.MeshBasicMaterial({ color: '#f2c230' }), 0, 1.7, 0.26, gate, { cast: false });
-  add(new THREE.TorusGeometry(0.14, 0.035, 8, 16, Math.PI), new THREE.MeshBasicMaterial({ color: '#f2c230' }), 0, 1.95, 0.26, gate, { cast: false });
-  // side pillars for depth
-  for (const sx of [-8.5, 8.5]) {
-    add(tbox(0.8, 6.5, 0.8, 1), toon({ color: '#3a2a4e' }), sx, 3.25, -4, vault);
-    add(tbox(1.1, 0.3, 1.1, 1), toon({ color: '#4a3560' }), sx, 0.15, -4, vault, { cast: false });
-  }
-  // faint stars on the vault ceiling (tiny gold dots, MeshBasic — they read through the B&W halftone)
-  for (let i = 0; i < 24; i++) {
-    add(new THREE.SphereGeometry(0.03, 6, 6), new THREE.MeshBasicMaterial({ color: '#f7f1de' }), -10 + r() * 20, 5.5 + r() * 1.2, -8 + r() * 7, vault, { cast: false });
-  }
-  // drifting dust motes: slow ambient drift so vault wides never freeze
-  // (frozen-span fix 2026-12-03 — nothingbefore + threeyears tails)
-  for (let i = 0; i < 14; i++) {
-    const mo = add(new THREE.SphereGeometry(0.035 + r() * 0.025, 6, 6), new THREE.MeshBasicMaterial({ color: '#e8dcf5' }), -9 + r() * 18, 0.6 + r() * 4.8, -8 + r() * 7, vault, { cast: false });
-    mo.userData.bx = mo.position.x; mo.userData.by = mo.position.y; mo.userData.bz = mo.position.z;
-    vaultMotes.push(mo);
-  }
-}
-
-// ---------- LAB (-90,0,0): painted neuroscience lab (local coords: world x = local x - 90) ----------
-const lab = new THREE.Group(); lab.position.set(-90, 0, 0); world.add(lab);
-{
-  const fl = add(new THREE.PlaneGeometry(18, 16), texM(P.plaster(18, 28), 4, 4), 0, 0, -1, lab, { cast: false }); fl.rotation.x = -Math.PI / 2;
-  add(tbox(18, 5.5, 0.3, 2), texM(P.plaster(8), 4, 1), 0, 2.75, -6, lab, { cast: false });
-  add(tbox(0.3, 5.5, 16, 2), texM(P.plaster(8), 4, 1), -9, 2.75, -1, lab, { cast: false });
-  add(tbox(0.3, 5.5, 16, 2), texM(P.plaster(8), 4, 1), 9, 2.75, -1, lab, { cast: false });
-  // benches with bottles along the left wall
-  add(tbox(1.0, 0.9, 6, 1), toon({ color: '#8a8078' }), -8.2, 0.45, -2, lab);
-  const bottleCols = ['#3a8a5a', '#3a6a9a', '#c08020', '#a03030'];
-  for (let i = 0; i < 6; i++) add(new THREE.CylinderGeometry(0.07, 0.07, 0.3 + (i % 3) * 0.1, 8), toon({ color: bottleCols[i % 4] }), -8.2, 1.05, -4.2 + i * 0.85, lab, { cast: false });
-  // whiteboard + wall clock on the back wall
-  add(tbox(2.4, 1.4, 0.05, 1), toon({ color: '#f4f6fa' }), 5, 2.2, -5.82, lab, { cast: false });
-  const clock = add(new THREE.CylinderGeometry(0.4, 0.4, 0.08, 20), toon({ color: '#f0ede6' }), 4, 3.2, -5.82, lab, { cast: false }); clock.rotation.x = Math.PI / 2;
-  add(tbox(0.05, 0.3, 0.05, 1), toon({ color: '#222222' }), 4, 3.3, -5.76, lab, { cast: false });
-}
-// Magic Shrinking Machine: box with lever, chute, lights + a toy duck that
-// slides along the front track and shrinks (machineK 0..1: lever pulls,
-// toy x -1.0 -> +1.0, scale 1 -> 0.35, green light lands at the end).
-const machine = new THREE.Group(); machine.position.set(-5.5, 0, -3.0); lab.add(machine);
-var machineLever, machineToy, machineGreen;
-{
-  const bodyM = toon({ color: '#c8ccd2' }), darkM = toon({ color: '#5a6a7a' });
-  add(tbox(1.5, 1.6, 1.0, 1), bodyM, 0, 0.8, 0, machine); // body
-  add(tbox(1.6, 0.12, 1.1, 1), darkM, 0, 1.66, 0, machine, { cast: false }); // top cap
-  add(tbox(1.0, 0.8, 0.1, 1), toon({ color: '#2a2a33' }), 0, 0.95, 0.5, machine, { cast: false }); // front opening (dark)
-  add(new THREE.TorusGeometry(0.5, 0.06, 8, 20, Math.PI), toon({ color: '#f2c230' }), 0, 0.95, 0.55, machine, { cast: false }); // arch trim
-  // track rail the toy slides on, in front of the opening
-  add(tbox(2.6, 0.06, 0.12, 1), darkM, 0, 0.52, 0.62, machine, { cast: false });
-  // label plate on the front (in-world text — a machine label, allowed)
-  const plate = new THREE.Mesh(new THREE.PlaneGeometry(0.7, 0.18), new THREE.MeshStandardMaterial({ map: textTex('SHRINK', '#2b2b33', '#f7f1de', 64, 256, 64) }));
-  plate.position.set(0, 1.45, 0.51); machine.add(plate);
-  // lever on the left side (pivot group; rotates with machineK)
-  machineLever = new THREE.Group(); machineLever.position.set(-0.8, 1.15, 0.2); machine.add(machineLever);
-  add(new THREE.CylinderGeometry(0.05, 0.06, 0.1, 10), darkM, 0, 0, 0, machineLever, { cast: false });
-  const leverArm = add(tbox(0.05, 0.55, 0.05, 1), toon({ color: '#c03028' }), 0, 0.28, 0, machineLever, { cast: false });
-  add(new THREE.SphereGeometry(0.07, 10, 8), toon({ color: '#c03028' }), 0, 0.58, 0, machineLever, { cast: false });
-  machineLever.rotation.z = 0.5;
-  // lights on top: red + yellow always on, green lights when the shrink lands
-  add(new THREE.SphereGeometry(0.06, 10, 8), new THREE.MeshBasicMaterial({ color: '#ff4030' }), -0.4, 1.78, 0, machine, { cast: false });
-  add(new THREE.SphereGeometry(0.06, 10, 8), new THREE.MeshBasicMaterial({ color: '#f2c230' }), 0, 1.78, 0, machine, { cast: false });
-  machineGreen = add(new THREE.SphereGeometry(0.06, 10, 8), new THREE.MeshBasicMaterial({ color: '#3a8a3a' }), 0.4, 1.78, 0, machine, { cast: false });
-  machineGreen.scale.setScalar(0.01);
-  // toy duck: yellow body + head + orange beak, slides + shrinks on the track
-  machineToy = new THREE.Group(); machineToy.position.set(-1.0, 0.62, 0.62); machine.add(machineToy);
-  const duckM = toon({ color: '#f2c230' });
-  const db = add(new THREE.SphereGeometry(0.2, 14, 10), duckM, 0, 0, 0, machineToy, { cast: false }); db.scale.set(1.15, 0.9, 1);
-  add(new THREE.SphereGeometry(0.12, 12, 10), duckM, 0.16, 0.16, 0, machineToy, { cast: false });
-  const bk = add(new THREE.ConeGeometry(0.05, 0.12, 8), toon({ color: '#e8641e' }), 0.3, 0.15, 0, machineToy, { cast: false }); bk.rotation.z = -Math.PI / 2;
-  add(new THREE.SphereGeometry(0.025, 8, 8), new THREE.MeshBasicMaterial({ color: '#1a1a1a' }), 0.22, 0.2, 0.07, machineToy, { cast: false });
-  add(new THREE.SphereGeometry(0.025, 8, 8), new THREE.MeshBasicMaterial({ color: '#1a1a1a' }), 0.22, 0.2, -0.07, machineToy, { cast: false });
-}
-// Brain model on a pedestal — hippocampus nodes light gold (brainK).// Brain model on a pedestal — hippocampus nodes light gold (brainK).
-const brainModel = new THREE.Group(); brainModel.position.set(2, 0, -2.5); lab.add(brainModel);
-var brainNodes = [];
-{
-  add(new THREE.CylinderGeometry(0.16, 0.2, 1.0, 12), toon({ color: '#b8a894' }), 0, 0.5, 0, brainModel);
-  const brain = add(new THREE.SphereGeometry(0.32, 16, 12), toon({ color: '#d98a9a' }), 0, 1.32, 0, brainModel);
-  brain.scale.set(1, 0.85, 1.1);
-  for (const [nx, ny, nz] of [[0.2, 0.15, 0.15], [-0.18, 0.2, 0.1], [0.1, -0.1, 0.25], [-0.1, 0.05, -0.28]]) {
-    const n = add(new THREE.SphereGeometry(0.07, 10, 8), new THREE.MeshBasicMaterial({ color: '#f2c230' }), nx, 1.32 + ny, nz, brainModel, { cast: false });
-    n.scale.setScalar(0.01); brainNodes.push(n);
-  }
-}
-// Lab desk: the Simcock & Hayne 2002 journal (diegetic text — a paper lying
-// flat, literally flat in-world) + a stack of survey forms (the 6,313-adult
-// survey; the gold "6,313" number is an FX card in story.js).
-{
-  add(tbox(1.6, 0.08, 0.9, 1), toon({ color: '#6a4a2e' }), -2.5, 0.78, -1.5, lab);
-  for (const [x, z] of [[-3.2, -1.85], [-1.8, -1.85], [-3.2, -1.15], [-1.8, -1.15]]) add(tbox(0.08, 0.78, 0.08, 1), toon({ color: '#6a4a2e' }), x, 0.39, z, lab);
-  const journalTex = (title, sub, year, bg) => labelTex((g, w, h) => {
-    g.fillStyle = bg; g.fillRect(0, 0, w, h);
-    g.fillStyle = '#f7f1de'; g.font = '900 22px Arial'; g.textAlign = 'center';
-    g.fillText(title, w / 2, 52);
-    g.font = '900 18px Arial'; g.fillText(sub, w / 2, 86);
-    g.font = '900 44px Arial'; g.fillText(year, w / 2, h - 40);
-    g.strokeStyle = '#f7f1de'; g.lineWidth = 4; g.strokeRect(10, 10, w - 20, h - 20);
+  // desk with the 1962 document (diegetic paper — literally flat in-world),
+  // a lamp, and a stack of papers
+  const desk = new THREE.Group(); desk.position.set(-2.5, 0, -1.5); archive.add(desk);
+  add(tbox(1.8, 0.08, 1.0, 1), toon({ color: '#6a4a2e' }), 0, 0.78, 0, desk);
+  for (const [x, z] of [[-0.8, -0.4], [0.8, -0.4], [-0.8, 0.4], [0.8, 0.4]]) add(tbox(0.08, 0.78, 0.08, 1), toon({ color: '#6a4a2e' }), x, 0.39, z, desk);
+  const doc1962Tex = labelTex((g, w, h) => {
+    g.fillStyle = '#f7f1de'; g.fillRect(0, 0, w, h);
+    g.fillStyle = '#2b2b33'; g.font = '900 44px Arial'; g.textAlign = 'center';
+    g.fillText('1962', w / 2, 70);
+    g.font = '900 20px Arial'; g.fillText('KAUFMAN & ROCK', w / 2, 105);
+    g.fillStyle = '#5a5a66';
+    for (let i = 0; i < 8; i++) g.fillRect(30, 135 + i * 18, w - 60 - (i % 3) * 40, 6);
+    g.strokeStyle = '#2b2b33'; g.lineWidth = 4; g.strokeRect(8, 8, w - 16, h - 16);
   }, 256, 320);
-  add(tbox(0.45, 0.04, 0.62, 1), toon({ color: '#f7f1de' }), -2.8, 0.84, -1.5, lab, { cast: false });
-  const jface = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 0.58), new THREE.MeshStandardMaterial({ map: journalTex('SIMCOCK & HAYNE', 'PSYCHOLOGICAL SCIENCE', '2002', '#1a3a5a') }));
-  jface.rotation.x = -Math.PI / 2; jface.position.set(-2.8, 0.865, -1.5); lab.add(jface);
-  // survey forms stack on the desk's right side
-  for (let i = 0; i < 5; i++) {
-    const f = add(tbox(0.42, 0.012, 0.58, 1), toon({ color: '#f7f1de' }), -2.2, 0.83 + i * 0.014, -1.5, lab, { cast: false });
-    f.rotation.y = (i % 2 ? 1 : -1) * 0.06 * i;
+  const doc = new THREE.Mesh(new THREE.PlaneGeometry(0.5, 0.62), new THREE.MeshStandardMaterial({ map: doc1962Tex }));
+  doc.rotation.x = -Math.PI / 2; doc.rotation.z = 0.15; doc.position.set(-0.3, 0.83, 0); desk.add(doc);
+  for (let i = 0; i < 4; i++) { // papers stack
+    const pp = add(tbox(0.42, 0.012, 0.58, 1), toon({ color: '#f7f1de' }), 0.55, 0.83 + i * 0.014, -0.2, desk, { cast: false });
+    pp.rotation.y = (i % 2 ? 1 : -1) * 0.06 * i;
   }
-  add(tbox(0.46, 0.02, 0.62, 1), toon({ color: '#8a6a4a' }), -2.2, 0.82, -1.5, lab, { cast: false }); // clipboard under the stack
-}
-// Mice cage on the left bench (bench top y 0.9): wire bars + 2 small mice
-// that scurry (miceK) when the neurogenesis beat lands.
-const miceCage = new THREE.Group(); miceCage.position.set(-8.2, 0.9, -2); lab.add(miceCage);
-var cageMice = [];
-{
-  const barM = toon({ color: '#5a6a7a' });
-  add(tbox(1.1, 0.06, 0.7, 1), toon({ color: '#8a8078' }), 0, 0.03, 0, miceCage, { cast: false }); // tray
-  add(tbox(1.1, 0.05, 0.7, 1), barM, 0, 0.62, 0, miceCage, { cast: false }); // top frame
-  for (let i = 0; i < 6; i++) {
-    const x = -0.5 + i * 0.2;
-    add(tbox(0.03, 0.55, 0.03, 1), barM, x, 0.33, 0.33, miceCage, { cast: false });
-    add(tbox(0.03, 0.55, 0.03, 1), barM, x, 0.33, -0.33, miceCage, { cast: false });
-  }
-  for (const sx of [-0.55, 0.55]) for (const sz of [-0.33, 0.33]) add(tbox(0.03, 0.55, 0.03, 1), barM, sx, 0.33, sz, miceCage, { cast: false });
-  const mkMouse = (x, z) => {
-    const g = new THREE.Group(); g.position.set(x, 0.12, z); miceCage.add(g);
-    const mM = toon({ color: '#9a9aa2' });
-    const b = add(new THREE.SphereGeometry(0.09, 12, 10), mM, 0, 0, 0, g, { cast: false }); b.scale.set(1.3, 0.9, 1);
-    add(new THREE.SphereGeometry(0.05, 10, 8), mM, 0.12, 0.03, 0, g, { cast: false });
-    for (const s of [-1, 1]) add(new THREE.SphereGeometry(0.025, 8, 8), mM, 0.1, 0.09, s * 0.045, g, { cast: false });
-    const tail = add(new THREE.CylinderGeometry(0.008, 0.005, 0.2, 6), toon({ color: '#c9a0a0' }), -0.2, 0, 0, g, { cast: false }); tail.rotation.z = Math.PI / 2;
-    cageMice.push(g); return g;
-  };
-  mkMouse(-0.25, 0.1); mkMouse(0.25, -0.12);
+  // desk lamp: warm practical light
+  add(new THREE.CylinderGeometry(0.09, 0.12, 0.05, 10), toon({ color: '#3a3a44' }), 0.65, 0.85, 0.25, desk, { cast: false });
+  add(new THREE.CylinderGeometry(0.03, 0.03, 0.4, 8), toon({ color: '#3a3a44' }), 0.65, 1.05, 0.25, desk, { cast: false });
+  add(new THREE.ConeGeometry(0.18, 0.16, 12, 1, true), toon({ color: '#2a6a3a' }), 0.65, 1.28, 0.25, desk, { cast: false });
+  deskLampGlow = new THREE.MeshBasicMaterial({ color: '#ffb46c' });
+  add(new THREE.SphereGeometry(0.07, 10, 8), deskLampGlow, 0.65, 1.2, 0.25, desk, { cast: false });
+  // wall clock + framed Moon print on the back wall
+  const clock = add(new THREE.CylinderGeometry(0.4, 0.4, 0.08, 20), toon({ color: '#f0ede6' }), 0.5, 4.3, -5.82, archive, { cast: false }); clock.rotation.x = Math.PI / 2; // FIX R1: was x 4.5, hidden behind shelf2 books
+  add(tbox(0.05, 0.3, 0.05, 1), toon({ color: '#222222' }), 0.5, 4.4, -5.76, archive, { cast: false });
+  add(tbox(0.9, 1.1, 0.06, 1), toon({ color: '#3a2a1a' }), 0.5, 1.7, -5.82, archive, { cast: false }); // FIX R1: was x -4.5 — hidden behind shelf1 books (reach ~4.1 m); clear wall now
+  const print = new THREE.Mesh(new THREE.PlaneGeometry(0.7, 0.9), new THREE.MeshBasicMaterial({ map: moonTex })); // FIX R2: Standard made it dark olive; a Moon picture must read bright
+  print.position.set(0.5, 1.7, -5.78); archive.add(print);
+  // stack of archive boxes in the corner
+  for (let i = 0; i < 3; i++) add(tbox(1.0 - i * 0.12, 0.6, 0.9 - i * 0.1, 1), toon({ color: '#a8845a' }), 7.2, 0.3 + i * 0.6, -3.5, archive, { cast: false });
 }
 
 // clouds: painted billboards far away (no fog, no ink)
@@ -522,64 +442,34 @@ function placeSun(L, focus) {
 }
 
 function worldState(S, f) {
-  // exactly one set group visible; RoomEnvironment only on 3D shots
-  const is3d = !!S.set3d;
-  home3dR.group.visible = S.set === 'home3d';
-  vault.visible = S.set === 'vault';
-  lab.visible = S.set === 'lab';
-  scene.environment = is3d ? (window.__envTex || null) : null;
+  // exactly one set group visible; the Moon prop is positioned per shot
+  hill.visible = S.set === 'hill';
+  skySet.visible = S.set === 'sky';
+  archive.visible = S.set === 'archive';
+  // Moon hero prop: positioned + scaled per shot; hidden in the archive.
+  // moonK (shrink shot): Moon rises (dy) and shrinks (shrink) across the shot.
+  const mp = S.moon || null;
+  moonProp.visible = !!mp;
+  if (mp) {
+    const k = S.moonK ?? 0;
+    moonProp.position.set(mp.x, mp.y + (mp.dy || 0) * k, mp.z);
+    moonProp.scale.setScalar(mp.r * (1 - (mp.shrink || 0) * k));
+    moonBall.rotation.y = f * 0.002; // craters drift slowly — never frozen
+  }
+  // fireflies drift so night wides never freeze
+  for (const mo of hillMotes) {
+    mo.position.x = mo.userData.bx + Math.sin(f * 0.05 + mo.userData.by) * 0.5;
+    mo.position.y = mo.userData.by + Math.sin(f * 0.037 + mo.userData.bz) * 0.25;
+  }
+  for (const mo of skyMotes) {
+    mo.position.x = mo.userData.bx + Math.sin(f * 0.05 + mo.userData.by) * 0.5;
+    mo.position.y = mo.userData.by + Math.sin(f * 0.037 + mo.userData.bz) * 0.25;
+  }
+  // lamp glows breathe gently
+  const lv = 0.92 + 0.08 * Math.sin(f * 0.25);
+  deskLampGlow.color.setRGB(1.0 * lv, 0.72 * lv, 0.42 * lv);
+  lanternGlow.color.setRGB(1.0 * lv, 0.70 * lv, 0.40 * lv);
   waterU.t.value = f / 30;
-  const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
-  // --- birthday cake candles: lit (1) until you blow them out (flameK -> 0),
-  // with a STRONG flicker + lateral sway while lit — the old ±13% flicker on
-  // 2 tiny flames was too small to register (frozen-span fix 2026-12-03, hook tail) ---
-  const fk = S.flameK ?? 1;
-  cakeHome.flames.forEach((fl, i) => {
-    const flick = 1 + 0.25 * Math.sin(f * 0.9 + i * 2.1) + 0.15 * Math.sin(f * 2.3 + i * 1.3);
-    fl.scale.setScalar(Math.max(0.01, fk * flick));
-    fl.position.x = (fl.userData.bx ?? 0) + Math.sin(f * 0.55 + i * 2.4) * 0.008 * fk;
-  });
-  // --- timeline rail posts light gold one by one (railK 0..1 across the 5 posts) ---
-  railPosts.forEach((p, i) => {
-    const k = cl(S.railK * 1.6 - i / 5 * 1.2);
-    p.scale.setScalar(Math.max(0.01, k));
-  });
-  // --- Magic Shrinking Machine: lever pulls, toy slides + shrinks, green light lands ---
-  const mk = S.machineK ?? 0;
-  machineLever.rotation.z = 0.5 - mk * 1.0;
-  machineToy.position.x = -1.0 + mk * 2.0;
-  machineToy.position.y = 0.62 - Math.sin(mk * Math.PI) * 0.06; // dips through the arch
-  machineToy.scale.setScalar(Math.max(0.05, 1 - mk * 0.65));
-  machineGreen.scale.setScalar(Math.max(0.01, cl((mk - 0.8) * 5)));
-  // --- brain hippocampus nodes light gold one by one, then keep pulsing
-  // after the ramp so the tail never freezes (frozen-span fix 2026-12-03) ---
-  brainNodes.forEach((n, i) => {
-    const k = cl((S.brainK ?? 0) * 2 - i * 0.25);
-    const pulse = 1 + 0.20 * Math.sin(f * 0.35 + i * 1.7);
-    n.scale.setScalar(Math.max(0.01, k * pulse));
-  });
-  // --- mice scurry in the cage (small position wiggle while miceK is on) ---
-  cageMice.forEach((m, i) => {
-    m.position.x = (i === 0 ? -0.25 : 0.25) + Math.sin(f * 0.35 + i * 2.1) * 0.12 * (S.miceK ?? 0);
-    m.rotation.y = Math.sin(f * 0.2 + i) * 0.6 * (S.miceK ?? 0);
-  });
-  // --- vault orbs: lit ones grow in (orbK) on the twist; padlock pulses (lockK) ---
-  vaultLit.forEach((o, i) => {
-    const k = cl((S.orbK ?? 0) * 1.8 - i / vaultLit.length * 1.2);
-    o.scale.setScalar(Math.max(0.01, k));
-  });
-  // --- vault dust motes drift + dim orbs breathe (frozen-span fix 2026-12-03:
-  // nothingbefore has orbK=0, so the lit orbs are invisible — the DIM orbs
-  // and the motes carry the motion in the vault wides) ---
-  vaultMotes.forEach((mo, i) => {
-    mo.position.x = mo.userData.bx + Math.sin(f * 0.05 + i * 1.7) * 0.35;
-    mo.position.y = mo.userData.by + Math.sin(f * 0.037 + i * 2.3) * 0.18;
-    mo.position.z = mo.userData.bz + Math.cos(f * 0.043 + i * 1.1) * 0.2;
-  });
-  if (orbDimM) { const v = 0.42 + 0.07 * Math.sin(f * 0.22); orbDimM.color.setRGB(v, v, v * 1.07); }
-  vaultLock.scale.setScalar(1 + (S.lockK ?? 0) * 0.12);
-  // --- phone waits for the comment CTA ---
-  phoneProp.visible = S.id === 'comment';
 }
 
 function drawActors(list, cam) {
@@ -656,12 +546,4 @@ window.renderFrame = (f) => {
   return true;
 };
 window.TOTAL = TOTAL;
-// ---------- 3D sets: async furniture + environment (awaited before ready) ----------
-// CDN-first (farm has no local assets/props/); local renders fall back to ./assets/props/.
-{
-  const { put } = await makePropLoader('./assets/props/');
-  await layoutHome(put, home3dR);
-  window.__envTex = await setupRoomLight(renderer, scene, home3dR.group, { z: 0, fy: 0 });
-  scene.environment = null; // worldState() toggles it per shot
-}
 window.ready = true;
