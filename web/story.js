@@ -17,11 +17,13 @@ export const STYLE = 'classic-manga';
 export const FPS = 30, TOTAL = 2525, DECK = 0;
 export const SHOTS = [
   { id: 'hook', a: 0, b: 186, light: 'homeday', set: 'home3d', set3d: true,
-    move: { type: 'push', amount: 0.05 } },
+    // FROZEN-SPAN FIX 2026-12-03: keys push with easeIn (M has no linear ease; easeIn velocity
+    // PEAKS at the tail, where the smootherstep push died and f168-187 froze). Same framing, 0.20 m in.
+    move: { type: 'keys', keys: [{ f: 0, pos: [0.2, 1.2, -0.2], look: [-1.2, 0.45, -2.4], fov: 30 }, { f: 186, pos: [0.10, 1.14, -0.36], look: [-1.2, 0.45, -2.4], fov: 30, ease: 'easeIn' }] } },
   { id: 'blow', a: 187, b: 239, light: 'homeday', set: 'home3d', set3d: true, // cake-only CU: flames shrink out (flameK); you would block the camera here
     move: { type: 'push', amount: 0.05 } },
   { id: 'blank', a: 240, b: 347, light: 'homeday', set: 'home3d', set3d: true,
-    motion: { you: [{ type: 'speak', at: 0.0, dur: 0.804, words: [[0.001, 0.162], [0.162, 0.323], [0.323, 0.485], [0.485, 0.807], [1.244, 2.208], [2.584, 2.894]] }, { type: 'look', at: 0.05, dur: 0.3, to: 0.5 }, { type: 'shake', at: 0.35, dur: 0.4 }, { type: 'look', at: 0.7, dur: 0.25, to: -0.4 }], baby: [{ type: 'look', at: 0.2, dur: 0.4, to: 0.5 }, { type: 'wave', at: 0.55, dur: 0.4 }] },
+    motion: { you: [{ type: 'speak', at: 0.0, dur: 0.804, words: [[0.001, 0.162], [0.162, 0.323], [0.323, 0.485], [0.485, 0.807], [1.2, 1.72], [2.584, 2.894]] }, { type: 'look', at: 0.05, dur: 0.3, to: 0.5 }, { type: 'shake', at: 0.35, dur: 0.4 }, { type: 'look', at: 0.7, dur: 0.25, to: -0.4 }], baby: [{ type: 'look', at: 0.2, dur: 0.4, to: 0.5 }, { type: 'wave', at: 0.55, dur: 0.4 }] },
     move: { type: 'push', amount: 0.05 } },
   { id: 'mystery', a: 348, b: 461, light: 'homeday', set: 'home3d', set3d: true,
     motion: { you: [{ type: 'speak', at: 0.003, dur: 0.853, words: [[0.012, 0.228], [0.228, 0.443], [0.443, 0.658], [0.658, 0.874], [0.874, 1.089], [1.089, 1.304], [1.304, 1.735], [1.735, 2.381], [2.381, 2.596], [2.596, 3.242]] }, { type: 'look', at: 0.05, dur: 0.3, to: 0.6 }, { type: 'point', at: 0.35, dur: 0.4, arm: 'R', look: 0.6 }, { type: 'turn', at: 0.65, dur: 0.3, to: -0.4 }] },
@@ -30,9 +32,11 @@ export const SHOTS = [
     motion: { you: [{ type: 'speak', at: 0.0, dur: 0.859, words: [[0.0, 0.153], [0.153, 0.621], [0.743, 0.913], [0.913, 1.254], [1.254, 1.765], [1.765, 1.935], [1.935, 2.106], [2.106, 2.276], [2.276, 2.446], [2.446, 2.617], [2.617, 2.787], [2.787, 2.957], [2.957, 3.127], [3.127, 3.298], [3.298, 3.468], [3.468, 3.638]] }, { type: 'point', at: 0.1, dur: 0.5, arm: 'R', look: 0.5 }, { type: 'look', at: 0.5, dur: 0.3, to: 0.5 }, { type: 'nod', at: 0.75, dur: 0.2, n: 1 }] },
     move: { type: 'push', amount: 0.1 } },
   { id: 'survey', a: 589, b: 769, light: 'labday', set: 'lab', // prop-only CU: journal + forms stack + gold 6,313
-    move: { type: 'push', amount: 0.05 } },
+    // FROZEN-SPAN FIX 2026-12-03: keys push with easeIn (velocity peaks at the tail), 0.25 m in.
+    move: { type: 'keys', keys: [{ f: 0, pos: [-92.5, 2.0, 1.8], look: [-92.5, 0.85, -1.5], fov: 42 }, { f: 180, pos: [-92.5, 1.92, 1.56], look: [-92.5, 0.85, -1.5], fov: 42, ease: 'easeIn' }] } },
   { id: 'nothingbefore', a: 770, b: 826, light: 'vault', set: 'vault',
-    move: { type: 'push', amount: 0.05 } },
+    // FROZEN-SPAN FIX 2026-12-03: keys pan +0.5 m with easeIn (velocity peaks at the tail).
+    move: { type: 'keys', keys: [{ f: 0, pos: [90, 2.6, 6.5], look: [90, 1.5, -4], fov: 42 }, { f: 56, pos: [90.5, 2.6, 6.5], look: [90.5, 1.5, -4], fov: 42, ease: 'easeIn' }] } },
   { id: 'language', a: 827, b: 940, light: 'labday', set: 'lab',
     motion: { toddler: [{ type: 'speak', at: 0.0, dur: 0.787, words: [[0.0, 0.182], [0.182, 0.37], [0.6, 0.864], [0.864, 1.129], [1.129, 1.393], [1.615, 1.767], [1.767, 1.92], [1.92, 2.225], [2.225, 2.378], [2.378, 2.683], [2.683, 2.989]] }, { type: 'look', at: 0.05, dur: 0.3, to: 0.5 }, { type: 'shrug', at: 0.35, dur: 0.4 }, { type: 'wave', at: 0.7, dur: 0.25 }] },
     move: { type: 'push', amount: 0.05 } },
@@ -69,12 +73,14 @@ export const SHOTS = [
     move: { type: 'push', amount: 0.1 } },
   { id: 'hippocampus', a: 1845, b: 1994, light: 'labday', set: 'lab',
     motion: { scientist: [{ type: 'speak', at: 0.0, dur: 0.863, words: [[0.0, 0.192], [0.192, 1.017], [1.017, 1.224], [1.224, 1.636], [1.636, 1.842], [1.842, 2.048], [2.048, 2.255], [2.255, 2.461], [2.461, 2.873], [2.873, 3.08], [3.08, 3.698], [3.698, 3.904], [3.904, 4.317]] }, { type: 'point', at: 0.1, dur: 0.5, arm: 'R', look: 0.5 }, { type: 'look', at: 0.55, dur: 0.3, to: 0 }, { type: 'nod', at: 0.8, dur: 0.15, n: 1 }] },
-    move: { type: 'push', amount: 0.3 } },
+    // FROZEN-SPAN FIX 2026-12-03: keys push with easeIn (velocity peaks at the tail), 0.20 m in.
+    move: { type: 'keys', keys: [{ f: 0, pos: [-87.0, 1.55, 0.2], look: [-88, 1.3, -2.5], fov: 34 }, { f: 149, pos: [-87.07, 1.53, 0.01], look: [-88, 1.3, -2.5], fov: 34, ease: 'easeIn' }] } },
   { id: 'mice', a: 1995, b: 2145, light: 'labday', set: 'lab',
     motion: { scientist: [{ type: 'speak', at: 0.002, dur: 0.843, words: [[0.009, 0.322], [0.322, 0.635], [0.794, 1.279], [1.279, 1.763], [1.763, 2.005], [2.005, 2.248], [2.562, 2.702], [2.702, 2.842], [2.842, 3.123], [3.123, 3.263], [3.263, 3.684], [3.684, 4.244]] }, { type: 'look', at: 0.05, dur: 0.3, to: 0.5 }, { type: 'point', at: 0.35, dur: 0.4, arm: 'R', look: 0.5 }, { type: 'surprise', at: 0.7, dur: 0.25 }] },
     move: { type: 'push', amount: 0.05 } },
   { id: 'threeyears', a: 2146, b: 2225, light: 'vault', set: 'vault',
-    move: { type: 'push', amount: 0.1 } },
+    // FROZEN-SPAN FIX 2026-12-03: keys pan +0.5 m with easeIn (velocity peaks at the tail).
+    move: { type: 'keys', keys: [{ f: 0, pos: [90, 2.6, 6.5], look: [90, 1.5, -4], fov: 42 }, { f: 79, pos: [90.5, 2.6, 6.5], look: [90.5, 1.5, -4], fov: 42, ease: 'easeIn' }] } },
   { id: 'language2', a: 2226, b: 2291, light: 'homeday', set: 'home3d', set3d: true,
     motion: { you: [{ type: 'speak', at: 0.001, dur: 0.835, words: [[0.003, 0.169], [0.169, 0.336], [0.336, 0.503], [0.503, 0.67], [0.67, 1.003], [1.003, 1.17], [1.17, 1.336], [1.336, 1.837]] }, { type: 'shake', at: 0.1, dur: 0.4 }, { type: 'look', at: 0.45, dur: 0.3, to: -0.5 }, { type: 'nod', at: 0.75, dur: 0.2, n: 1 }], toddler: [{ type: 'look', at: 0.2, dur: 0.4, to: 0.5 }, { type: 'shrug', at: 0.6, dur: 0.35 }] },
     move: { type: 'push', amount: 0.05 } },
@@ -242,8 +248,8 @@ export const fxAt = (f, T) => {
   if (S.id === 'threehalf' && f >= 561) { // "3.5" lands on "half" (ends f561)
     out.push(FX('n35-fxGoldNum', (p) => T.fxGoldNum(p, "3.5"), [0, 0.4, 0.8], 0.45));
   }
-  if (S.id === 'survey' && f >= 674) { // "6,313" lands on "thirteen" (ends f674)
-    out.push(FX('n6313-fxGoldNum', (p) => T.fxGoldNum(p, "6,313"), [-92.5, 0.7, -1.5], 0.45));
+  if (S.id === 'survey' && f >= 674) { // "6,313" lands on "thirteen" (ends f674); gentle pulse so the prop-only CU never freezes (frozen-span fix 2026-12-03)
+    out.push(FX('n6313-fxGoldNum', (p) => T.fxGoldNum(p, "6,313"), [-92.5, 0.7, -1.5], 0.45 * (1 + 0.04 * Math.sin(f * 0.3)), { alpha: 0.88 + 0.12 * Math.sin(f * 0.3 + 1) }));
   }
   if (S.id === 'faces' && f >= 1023) { // "100" lands on "hundred" (ends f1023)
     out.push(FX('n100-fxGoldNum', (p) => T.fxGoldNum(p, "100"), [0, 1.9, -2.6], 0.45));
@@ -257,8 +263,8 @@ export const fxAt = (f, T) => {
   if (S.id === 'sixmonths' && f >= 1465) { // "6" lands on "Six" (ends f1465)
     out.push(FX('n6-fxGoldNum', (p) => T.fxGoldNum(p, "6"), [-95.5, 1.55, -3.0], 0.45)); // FINALIZE FIX: y 0.8 -> 1.55, was inside the machine body (CU cam: 2.2 flies off-frame)
   }
-  if (S.id === 'threeyears' && f >= 2175) { // "3" lands on "three" (ends f2175)
-    out.push(FX('n3-fxGoldNum', (p) => T.fxGoldNum(p, "3"), [90, 1.2, -4], 0.45));
+  if (S.id === 'threeyears' && f >= 2175) { // "3" lands on "three" (ends f2175); gentle pulse for the vault-wide tail (frozen-span fix 2026-12-03)
+    out.push(FX('n3-fxGoldNum', (p) => T.fxGoldNum(p, "3"), [90, 1.2, -4], 0.45 * (1 + 0.04 * Math.sin(f * 0.3 + 2)), { alpha: 0.88 + 0.12 * Math.sin(f * 0.3 + 3) }));
   }
   return out;
 };

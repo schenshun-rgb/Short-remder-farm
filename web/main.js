@@ -145,6 +145,7 @@ const buildCake = (parent, x, y, z) => {
   for (const cx of [-0.07, 0.07]) {
     add(new THREE.CylinderGeometry(0.012, 0.012, 0.11, 8), toon({ color: '#f7f1de' }), cx, 0.38, 0, g, { cast: false }); // candle
     const fl = add(new THREE.ConeGeometry(0.022, 0.07, 8), new THREE.MeshBasicMaterial({ color: '#ff9a2a' }), cx, 0.47, 0, g, { cast: false });
+    fl.userData.bx = cx; // frozen-span fix: flame sway base x
     flames.push(fl);
   }
   // sprinkles: tiny coloured dots on the frosting
@@ -205,7 +206,7 @@ const phoneProp = new THREE.Group(); phoneProp.position.set(-1.6, 0.5, -2.2); ho
 // a few lit gold (orbK lights them). A locked gate at the back (lockK pulses
 // the padlock). The twist lives here: memories locked, not lost.
 const vault = new THREE.Group(); vault.position.set(90, 0, 0); world.add(vault);
-var vaultOrbs = [], vaultLit = [];
+var vaultOrbs = [], vaultLit = [], vaultMotes = [], orbDimM = null; // motes + dim-orb mat: frozen-span fix 2026-12-03
 {
   const fl = add(new THREE.PlaneGeometry(22, 18), texM(P.plaster(18, 28), 4, 4), 0, 0, -1, vault, { cast: false }); fl.rotation.x = -Math.PI / 2;
   // back wall + side walls, deep violet plaster
@@ -215,7 +216,7 @@ var vaultOrbs = [], vaultLit = [];
   add(tbox(0.3, 7, 18, 2), wallM, 11, 3.5, -1, vault, { cast: false });
   // tall shelves along the back wall: 3 units, 4 shelves each, orbs on every shelf
   const shelfM = toon({ color: '#4a3560' });
-  const orbDimM = toon({ color: '#6a6a72' });
+  orbDimM = toon({ color: '#6a6a72' }); // hoisted var: worldState pulses it (frozen-span fix)
   const orbLitM = new THREE.MeshBasicMaterial({ color: '#f2c230' });
   const r = P.rng(27);
   for (const sx of [-6.5, 0, 6.5]) {
@@ -253,6 +254,13 @@ var vaultOrbs = [], vaultLit = [];
   // faint stars on the vault ceiling (tiny gold dots, MeshBasic — they read through the B&W halftone)
   for (let i = 0; i < 24; i++) {
     add(new THREE.SphereGeometry(0.03, 6, 6), new THREE.MeshBasicMaterial({ color: '#f7f1de' }), -10 + r() * 20, 5.5 + r() * 1.2, -8 + r() * 7, vault, { cast: false });
+  }
+  // drifting dust motes: slow ambient drift so vault wides never freeze
+  // (frozen-span fix 2026-12-03 — nothingbefore + threeyears tails)
+  for (let i = 0; i < 14; i++) {
+    const mo = add(new THREE.SphereGeometry(0.035 + r() * 0.025, 6, 6), new THREE.MeshBasicMaterial({ color: '#e8dcf5' }), -9 + r() * 18, 0.6 + r() * 4.8, -8 + r() * 7, vault, { cast: false });
+    mo.userData.bx = mo.position.x; mo.userData.by = mo.position.y; mo.userData.bz = mo.position.z;
+    vaultMotes.push(mo);
   }
 }
 
@@ -523,9 +531,14 @@ function worldState(S, f) {
   waterU.t.value = f / 30;
   const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
   // --- birthday cake candles: lit (1) until you blow them out (flameK -> 0),
-  // with a tiny flicker while lit ---
-  const flick = 1 + 0.08 * Math.sin(f * 0.9) + 0.05 * Math.sin(f * 2.3);
-  cakeHome.flames.forEach((fl) => fl.scale.setScalar(Math.max(0.01, (S.flameK ?? 1) * flick)));
+  // with a STRONG flicker + lateral sway while lit — the old ±13% flicker on
+  // 2 tiny flames was too small to register (frozen-span fix 2026-12-03, hook tail) ---
+  const fk = S.flameK ?? 1;
+  cakeHome.flames.forEach((fl, i) => {
+    const flick = 1 + 0.25 * Math.sin(f * 0.9 + i * 2.1) + 0.15 * Math.sin(f * 2.3 + i * 1.3);
+    fl.scale.setScalar(Math.max(0.01, fk * flick));
+    fl.position.x = (fl.userData.bx ?? 0) + Math.sin(f * 0.55 + i * 2.4) * 0.008 * fk;
+  });
   // --- timeline rail posts light gold one by one (railK 0..1 across the 5 posts) ---
   railPosts.forEach((p, i) => {
     const k = cl(S.railK * 1.6 - i / 5 * 1.2);
@@ -538,10 +551,12 @@ function worldState(S, f) {
   machineToy.position.y = 0.62 - Math.sin(mk * Math.PI) * 0.06; // dips through the arch
   machineToy.scale.setScalar(Math.max(0.05, 1 - mk * 0.65));
   machineGreen.scale.setScalar(Math.max(0.01, cl((mk - 0.8) * 5)));
-  // --- brain hippocampus nodes light gold one by one ---
+  // --- brain hippocampus nodes light gold one by one, then keep pulsing
+  // after the ramp so the tail never freezes (frozen-span fix 2026-12-03) ---
   brainNodes.forEach((n, i) => {
     const k = cl((S.brainK ?? 0) * 2 - i * 0.25);
-    n.scale.setScalar(Math.max(0.01, k));
+    const pulse = 1 + 0.20 * Math.sin(f * 0.35 + i * 1.7);
+    n.scale.setScalar(Math.max(0.01, k * pulse));
   });
   // --- mice scurry in the cage (small position wiggle while miceK is on) ---
   cageMice.forEach((m, i) => {
@@ -553,6 +568,15 @@ function worldState(S, f) {
     const k = cl((S.orbK ?? 0) * 1.8 - i / vaultLit.length * 1.2);
     o.scale.setScalar(Math.max(0.01, k));
   });
+  // --- vault dust motes drift + dim orbs breathe (frozen-span fix 2026-12-03:
+  // nothingbefore has orbK=0, so the lit orbs are invisible — the DIM orbs
+  // and the motes carry the motion in the vault wides) ---
+  vaultMotes.forEach((mo, i) => {
+    mo.position.x = mo.userData.bx + Math.sin(f * 0.05 + i * 1.7) * 0.35;
+    mo.position.y = mo.userData.by + Math.sin(f * 0.037 + i * 2.3) * 0.18;
+    mo.position.z = mo.userData.bz + Math.cos(f * 0.043 + i * 1.1) * 0.2;
+  });
+  if (orbDimM) { const v = 0.42 + 0.07 * Math.sin(f * 0.22); orbDimM.color.setRGB(v, v, v * 1.07); }
   vaultLock.scale.setScalar(1 + (S.lockK ?? 0) * 0.12);
   // --- phone waits for the comment CTA ---
   phoneProp.visible = S.id === 'comment';
