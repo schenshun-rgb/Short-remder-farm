@@ -1,0 +1,108 @@
+name: FL render beat2165
+
+on:
+  push:
+    paths:
+      - 'fl-render/trigger.txt'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  render:
+    runs-on: windows-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download FL Studio 26.2.0.5858 trial
+        shell: powershell
+        run: |
+          $url = "https://demodownload.image-line.com/flstudio/flstudio_win64_26.2.0.5858.exe"
+          Invoke-WebRequest -Uri $url -OutFile "$env:TEMP\flsetup.exe"
+          $f = Get-Item "$env:TEMP\flsetup.exe"
+          Write-Host "installer bytes: $($f.Length)"
+          if ($f.Length -ne 1118244384) { throw "installer size mismatch: $($f.Length)" }
+
+      - name: Install FL Studio (silent)
+        shell: powershell
+        run: |
+          $p = Start-Process -FilePath "$env:TEMP\flsetup.exe" -ArgumentList "/S" -Wait -PassThru
+          Write-Host "installer exit: $($p.ExitCode)"
+          $fl = "C:\Program Files\Image-Line\FL Studio 2026\FL64.exe"
+          if (-not (Test-Path $fl)) { throw "FL64.exe not found after install" }
+          Get-ChildItem "C:\Program Files\Image-Line\FL Studio 2026" | Select-Object Name | Format-Table | Out-Host
+          Write-Host "FL64 present"
+
+      - name: Decode project file
+        shell: powershell
+        run: |
+          $parts = Get-ChildItem "fl-render\beat2165.flp.b64.part*" | Sort-Object Name
+          $combined = ($parts | ForEach-Object { [System.IO.File]::ReadAllText($_.FullName) }) -join ''
+          [System.IO.File]::WriteAllText("C:\beat2165.flp.b64", $combined)
+          certutil -decode "C:\beat2165.flp.b64" "C:\beat2165.flp" | Out-Host
+          $f = Get-Item "C:\beat2165.flp"
+          Write-Host "project bytes: $($f.Length)"
+          if ($f.Length -ne 212525) { throw "project size mismatch: $($f.Length)" }
+
+      - name: Render WAV
+        shell: powershell
+        run: |
+          $fl = "C:\Program Files\Image-Line\FL Studio 2026\FL64.exe"
+          $job = Start-Process -FilePath $fl -ArgumentList '/R"C:\beat2165.wav" /Ewav "C:\beat2165.flp"' -PassThru
+          $done = $job.WaitForExit(900000)
+          if (-not $done) {
+            Write-Host "render still running after 15 min, stopping it"
+            $job | Stop-Process -Force
+          }
+          Write-Host "render exit code: $($job.ExitCode)"
+          if (Test-Path C:\beat2165.wav) { Write-Host "wav bytes: $((Get-Item C:\beat2165.wav).Length)" } else { Write-Host "NO WAV PRODUCED" }
+
+      - name: Verify WAV header
+        shell: powershell
+        run: |
+          New-Item -ItemType Directory -Force -Path C:\payload | Out-Null
+          $p = "C:\beat2165.wav"
+          $lines = @()
+          $lines += "render_time_utc: $(Get-Date -Format o)"
+          $lines += "fl_version: 26.2.0.5858"
+          if (Test-Path $p) {
+            $fs = [System.IO.File]::OpenRead($p)
+            $br = New-Object System.IO.BinaryReader($fs)
+            $hdr = $br.ReadBytes(44)
+            $br.Close(); $fs.Close()
+            $channels = [BitConverter]::ToInt16($hdr, 22)
+            $sampleRate = [BitConverter]::ToInt32($hdr, 24)
+            $byteRate = [BitConverter]::ToInt32($hdr, 28)
+            $dataSize = [BitConverter]::ToInt32($hdr, 40)
+            $dur = $dataSize / $byteRate
+            $lines += "wav_exists: true"
+            $lines += "wav_bytes: $((Get-Item $p).Length)"
+            $lines += "channels: $channels"
+            $lines += "sample_rate: $sampleRate"
+            $lines += "duration_seconds: $dur"
+            Write-Host ("WAV duration seconds: {0:N2}" -f $dur)
+            Copy-Item $p C:\payload\beat2165.wav
+          } else {
+            $lines += "wav_exists: false"
+            Write-Host "NO WAV to verify"
+          }
+          $lines | Out-File -Encoding utf8 C:\payload\result.txt
+          Get-Content C:\payload\result.txt | Out-Host
+
+      - name: Publish release with WAV + result
+        if: always()
+        shell: powershell
+        run: |
+          gh release delete fl-render-beat2165 --yes --cleanup-tag 2>$null
+          $files = @()
+          if (Test-Path C:\payload\beat2165.wav) { $files += 'C:\payload\beat2165.wav' }
+          if (Test-Path C:\payload\result.txt) { $files += 'C:\payload\result.txt' }
+          if ($files.Count -gt 0) {
+            gh release create fl-render-beat2165 --title "FL Studio render beat2165" --notes "FL Studio 26.2.0.5858 trial, native Windows render of Populus Woolwich Seidite / Agnete Stemyr (beat 2165, 90 BPM, 44 bars)" @files
+          } else {
+            gh release create fl-render-beat2165 --title "FL Studio render beat2165" --notes "Render produced no files"
+          }
+          Write-Host "release published"
