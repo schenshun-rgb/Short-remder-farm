@@ -45,7 +45,7 @@ jobs:
           certutil -decode "C:\beat2165.flp.b64" "C:\beat2165.flp" | Out-Host
           $f = Get-Item "C:\beat2165.flp"
           Write-Host "project bytes: $($f.Length)"
-          if ($f.Length -ne 212531) { throw "project size mismatch: $($f.Length)" }
+          if ($f.Length -ne 244980) { throw "project size mismatch: $($f.Length)" }
 
       - name: Render WAV (auto-dismiss dialogs)
         shell: powershell
